@@ -89,7 +89,8 @@ Inspired by a game at Flight Club.
 
 - 1 to 8 players, each choosing or creating a name
 - Players throw in a random order
-- Each player is offered three random numbers from 1 to 20 and picks one; no number is offered to two players
+- Each player is offered three random numbers from 1 to 20 and picks one; fresh numbers are dealt for each player, leaving out only those already taken
+- The leading horse is green
 - Each number has a horse on the track
 
 ### Rules
@@ -136,13 +137,17 @@ Working name.
 ### Progress board
 
 - A large grid of all 20 numbers for the current player, each with three blocks that fill in
-- Numbers still needed are yellow; finished ones are crossed out
+- Numbers still needed are yellow; finished ones are green and crossed out
 - A side list shows every player's total out of 60 with a progress bar
 
 ### Turn entry screen
 
 - Choose Single, Double or Triple, then tap the number; it goes back to Single after each dart
 - Includes Miss and Undo
+- Places and the green leader update only when a round ends; each row also shows the hits from that player's latest turn
+- **Miss all** records three misses in one tap (also in Horse Race and Cricket)
+- **Dartboard** opens a board with the current player's unfinished numbers lit
+- **Graph** shows each player's total after every round
 
 ## Game 4: Cricket
 

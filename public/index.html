@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
 /* Every size is a multiple of --u, so the 1194x834 design scales to any screen. */
-:root{color-scheme:dark;--u:min(100vw / 1194,100vh / 834);--ink:#fff;--bg:#0A0A0A;--key:#26292C;--yel:#FFD500;--mut:#B4B8BC}
+:root{color-scheme:dark;--u:min(100vw / 1194,100vh / 834);--ink:#fff;--bg:#0A0A0A;--key:#26292C;--yel:#FFD500;--grn:#3DDC6B;--mut:#B4B8BC}
 @supports(height:100dvh){:root{--u:min(100vw / 1194,100dvh / 834)}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
@@ -43,7 +43,6 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .foot .undo{font-size:calc(var(--u)*50)}
 .foot.three{grid-template-columns:repeat(3,1fr)}
 .top .undo{width:calc(var(--u)*164);height:calc(var(--u)*100);font-size:calc(var(--u)*42)}
-.undo small{display:block;margin-top:calc(var(--u)*6);font-size:calc(var(--u)*30);font-weight:600;color:var(--mut)}
 .fin .foot{height:calc(var(--u)*140);grid-template-columns:1fr calc(var(--u)*440);column-gap:calc(var(--u)*28)}
 .pad{display:grid;grid-template:repeat(2,1fr)/repeat(6,1fr);gap:calc(var(--u)*8)}
 .foot .pad button{border-radius:calc(var(--u)*12);font-size:calc(var(--u)*44)}
@@ -90,13 +89,15 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .cards button{flex:1;height:100%;border-radius:calc(var(--u)*24)}.cards button b{font-size:calc(var(--u)*330)}
 .cards small{display:block;margin-top:calc(var(--u)*12);font-size:calc(var(--u)*42);font-weight:600;color:var(--mut)}.cards span{text-align:center}
 .foot.half{grid-template-columns:1fr 1fr}
+.foot.four{grid-template-columns:1fr 1fr 1fr 1.6fr}.foot.four .undo{font-size:calc(var(--u)*46)}
 .cards b{font-size:calc(var(--u)*260);line-height:.8;color:var(--yel)}
 .other .hit{font-size:calc(var(--u)*104);line-height:1;color:var(--yel)}
 .sweep:not(.tap),.crick{pointer-events:none}
 .lanes{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*14);pointer-events:none}
 .lane{flex:1;max-height:calc(var(--u)*170);display:flex;align-items:center;gap:calc(var(--u)*20)}
 .lane.on{color:var(--yel)}
-.lane .n{width:calc(var(--u)*124);text-align:right;font-size:calc(var(--u)*136);line-height:.8}
+.lane.lead .horse{color:var(--grn)}.lane.lead .run i{background:#3ddc6b4d}
+.lane .n{width:calc(var(--u)*124);text-align:left;font-size:calc(var(--u)*136);line-height:.8}
 .lane .who{width:calc(var(--u)*140);font-size:calc(var(--u)*58)}
 .lane .at{width:calc(var(--u)*112);text-align:center;font-size:calc(var(--u)*84)}
 .run{--h:calc(var(--u)*116);position:relative;flex:1;height:100%;border-radius:calc(var(--u)*14);border-right:calc(var(--u)*12) solid #fff;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 calc((100% - var(--h))/20 - 2px),#383E42 calc((100% - var(--h))/20 - 2px) calc((100% - var(--h))/20)) calc(var(--h)/2) 0/calc(100% - var(--h)) 100% no-repeat #1E2123}
@@ -134,7 +135,23 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .race4>div{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*12);padding:0 calc(var(--u)*20);border-radius:calc(var(--u)*16);background:#1E2123;font-size:calc(var(--u)*54);font-weight:700}
 .race4 .on{color:var(--yel);background:#3D3500}
 .race4 span{display:flex;justify-content:space-between;align-items:baseline}.race4 small{font-size:calc(var(--u)*32)}
-.race4 div>i{height:calc(var(--u)*14);border-radius:9px;background:#454B50;overflow:hidden}.race4 .on>i{background:#6B5E12}
+.race4 .sub{align-items:center;gap:calc(var(--u)*12);height:calc(var(--u)*34);font-size:calc(var(--u)*38)}
+.race4 em{font-style:normal}.race4 .gain{min-width:calc(var(--u)*42);text-align:right}
+.race4 .lead{color:var(--grn)}
+.sweep .shut{color:var(--grn)}.sweep .grid20 .shut{background:#10291A}.sweep .shut .was{background:var(--grn)}
+.target{flex:1;min-height:0;display:flex;gap:calc(var(--u)*40)}
+.target svg{height:100%;aspect-ratio:1;flex:none}
+.target path{stroke:#0A0A0A;stroke-width:3}.target text{font-size:50px;font-weight:700;text-anchor:middle}
+.target .lit path{fill:var(--yel)}.target .lit .thin{fill:#fff}.target .lit text{fill:var(--yel)}
+.target .dim path{fill:#10291A}.target .dim .thin{fill:#1B4229}.target .dim text{fill:var(--grn);text-decoration:line-through}
+.side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*26);font-size:calc(var(--u)*46)}
+.side h1{font-size:calc(var(--u)*110)}.side .need{font-size:calc(var(--u)*84);margin-bottom:calc(var(--u)*30)}
+.side .big{margin-top:calc(var(--u)*50)}.side p{white-space:nowrap}
+.key{display:inline-block;width:calc(var(--u)*34);height:calc(var(--u)*34);margin-right:calc(var(--u)*18);vertical-align:-10%;border-radius:calc(var(--u)*8);background:var(--yel)}.key.dim{background:#1B4229;outline:2px solid var(--grn)}
+.plot{flex:1;min-height:0}.plot svg{width:100%;height:100%}
+.plot text{font-size:32px;font-weight:600;fill:var(--mut)}.plot .tag{font-size:50px;font-weight:700;fill:#fff}
+.plot .grid{stroke:#383E42;stroke-width:2}.plot .ln{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.race4 .sub>i{flex:1;height:calc(var(--u)*14);border-radius:9px;background:#454B50;overflow:hidden}.race4 .on .sub>i{background:#6B5E12}
 .race4 i i{display:block;height:100%;background:currentColor;border-radius:9px}
 .bar h1 small{margin-left:calc(var(--u)*12);font-size:calc(var(--u)*46);color:var(--mut)}
 .kinds{width:calc(var(--u)*230);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
@@ -189,8 +206,9 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '1.1', BUILT = 'Dec 24, 2026, 6:12 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '1.2', BUILT = 'Dec 24, 2026, 6:28 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
+const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const START = 501, TRACK = 20;
 const GAMES = {
   x01: { name: '501', sub: '2 players', min: 2, max: 2, ready: true },
@@ -262,11 +280,10 @@ const shuffle = (list) => {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 };
-// Three numbers for each player to choose from. No number is offered to two players.
+// Three random numbers for the next player to choose from. Only numbers already taken are left out.
 function dealNumbers() {
-  const bag = shuffle(Array.from({ length: 20 }, (_, i) => i + 1));
-  s.opts = s.players.map((_, i) => bag.slice(i * 3, i * 3 + 3).sort((x, y) => x - y));
-  s.nums = []; s.screen = 'choose';
+  const free = Array.from({ length: 20 }, (_, i) => i + 1).filter((n) => !s.nums.includes(n));
+  s.opts = [...s.opts.slice(0, s.nums.length), shuffle(free).slice(0, 3).sort((x, y) => x - y)];
 }
 function startRace() { s.pos = s.players.map(() => 0); s.places = []; s.turn = 0; s.log = []; s.darts = []; s.from = null; s.screen = 'track'; }
 // Where every horse would be after the darts tapped so far. A dart is [horse, steps]; horse -1 is a miss.
@@ -318,11 +335,22 @@ function saveDarts() {
   else { s.turn = (s.turn + 1) % s.players.length; s.screen = 'chart'; }
 }
 
+// The undo log holds everyone's marks before each turn, so round-by-round totals come straight from it.
+const rounds = () => {
+  const n = s.players.length, all = [...s.log.map((t) => t.marks), s.marks], out = [];
+  for (let k = 0; k < all.length; k += n) out.push(all[k].map(sum));
+  return out;                                              // [start, after round 1, after round 2, ...]
+};
+const lastGain = (i) => {                                  // hits on this player's latest turn
+  for (let k = s.log.length - 1; k >= 0; k--) if (s.log[k].turn === i) return sum((s.log[k + 1] || s).marks[i]) - sum(s.log[k].marks[i]);
+  return null;
+};
+
 /* ================= button actions ================= */
 const begin = () => {
   if (s.game === 'x01') return start501();
   s.players = shuffle(s.players);   // every game but 501 throws in a random order
-  if (s.game === 'race') dealNumbers();
+  if (s.game === 'race') { s.nums = []; s.opts = []; dealNumbers(); s.screen = 'choose'; }
   else if (s.players.length > 1) s.screen = 'order';
   else startMarks();
 };
@@ -364,7 +392,7 @@ const act = {
   gdel: () => { if (s.gtyped) s.gtyped = s.gtyped.slice(0, -1); else s.guide.pop(); },
   gok: () => { if (s.gtyped !== '' && oneDart(Number(s.gtyped)) && !guide().over) { s.guide.push(Number(s.gtyped)); s.gtyped = ''; } },
   // Horse Race
-  choose: (n) => { s.nums = [...s.nums, Number(n)]; if (s.nums.length === s.players.length) s.screen = 'draw'; },
+  choose: (n) => { s.nums = [...s.nums, Number(n)]; if (s.nums.length === s.players.length) s.screen = 'draw'; else dealNumbers(); },
   unchoose: () => { if (s.nums.length) { s.nums = s.nums.slice(0, -1); s.screen = 'choose'; } else s.screen = 'pick'; },
   repick: () => { s.screen = 'pick'; },
   race: startRace,
@@ -374,6 +402,7 @@ const act = {
   undart: () => { s.darts.pop(); },
   track: () => { s.screen = 'track'; s.darts = []; s.from = null; },
   move: moveHorses,
+  missall: () => { s.darts = []; if (s.game === 'race') moveHorses(); else saveDarts(); },
   // Clean Sweep and Cricket
   reorder: () => { s.players = shuffle(s.players); },
   play: startMarks,
@@ -382,6 +411,7 @@ const act = {
   mark: (a) => { if (!marksNow().full) { s.darts.push(a.split('x').map(Number)); s.kind = 1; } },
   nomark: () => { if (!marksNow().full) s.darts.push([-1, 0]); },
   chart: () => { s.screen = 'chart'; s.darts = []; },
+  view: (v) => { s.screen = v; },
   record: saveDarts
 };
 
@@ -399,11 +429,7 @@ const ICON = {
   // the mark is drawn: one stroke, two strokes, then the ring
   cricket: '<svg class="i-cricket" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path class="s1" pathLength="1" d="M34 66L66 34"/><path class="s2" pathLength="1" d="M34 34L66 66"/><circle class="s3" pathLength="1" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></g></svg>'
 };
-const undoBtn = () => {
-  const t = s.log[s.log.length - 1];
-  const what = t && (s.game === 'x01' ? `${nm(t.player)} ${t.bust ? 'bust' : t.scored}` : nm(t.turn));
-  return btn('undo', 'Undo' + (t ? `<small>${what}</small>` : ''), 'line undo', off(!t));
-};
+const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
 const topBar = (right) => `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div><div class="other">${right}</div></div>`;
 
 const KIND = ['', 'Single', 'Double', 'Triple'];
@@ -471,13 +497,16 @@ const screens = {
     <div class="cards">${s.players.map((_, i) => `<div><b>${s.nums[i]}</b><span>${nm(i)}<small>Throws ${nth(i + 1)}</small></span></div>`).join('')}</div>
     <div class="foot half">${btn('unchoose', 'Back', 'line undo')}${btn('race', 'Start race', 'white')}</div>`,
 
-  track: () => `${topBar(`<b class="hit">Hit ${s.nums[s.turn]}</b>`)}
+  track: () => {
+    const best = Math.max(...s.pos), lead = (i) => s.places.length ? s.places[0] === i : best > 0 && s.pos[i] === best;
+    return `${topBar(`<b class="hit">Hit ${s.nums[s.turn]}</b>`)}
     <div class="lanes">${s.players.map((_, i) => {
       const place = s.places.indexOf(i);
-      return `<div class="lane ${i === s.turn ? 'on' : ''}" style="--p:${(s.from || s.pos)[i] / TRACK}" data-p="${s.pos[i] / TRACK}"><b class="n">${s.nums[i]}</b><span class="who">${nm(i)}</span>
+      return `<div class="lane ${i === s.turn ? 'on' : ''} ${lead(i) ? 'lead' : ''}" style="--p:${(s.from || s.pos)[i] / TRACK}" data-p="${s.pos[i] / TRACK}"><b class="n">${s.nums[i]}</b><span class="who">${nm(i)}</span>
         <div class="run"><i></i>${horse()}</div><b class="at">${place >= 0 ? nth(place + 1) : s.pos[i]}</b></div>`;
     }).join('')}</div>
-    <div class="foot">${btn('darts', 'Enter darts', 'white')}</div>`,
+    <div class="foot half">${btn('missall', 'Miss all', 'line undo')}${btn('darts', 'Enter darts', 'white')}</div>`;
+  },
 
   hits: () => {
     const now = afterDarts(), full = turnFull(), home = now[s.turn] === TRACK;
@@ -502,15 +531,51 @@ const screens = {
     <div class="foot three">${btn('repick', 'Back', 'line undo')}${btn('play', 'Start game', 'white')}${btn('reorder', 'Shuffle again', 'line undo')}</div>`,
 
   chart: () => {
-    const mine = s.marks[s.turn], foot = `<div class="foot">${btn('marks', 'Enter darts', 'white')}</div>`;
+    const mine = s.marks[s.turn], sweep = s.game === 'sweep';
+    const foot = `<div class="foot ${sweep ? 'four' : 'half'}">${sweep ? btn('view:target', 'Dartboard', 'line undo') + btn('view:graph', 'Graph', 'line undo') : ''}${btn('missall', 'Miss all', 'line undo')}${btn('marks', 'Enter darts', 'white')}</div>`;
     if (s.game === 'sweep') return `${topBar(`<b class="hit">${goal() - sum(mine)} to go</b>`)}
       <div class="sweep"><div class="grid20">${mine.map((v, k) => `<div class="${v === 3 ? 'shut' : 'need'}"><b>${k + 1}</b>${pips(v)}</div>`).join('')}</div>
-      <div class="race4">${s.players.map((_, i) => { const t = sum(s.marks[i]); return `<div class="${i === s.turn ? 'on' : ''}"><span>${nm(i)}<b>${t}<small> / 60</small></b></span><i><i style="width:${t / .6}%"></i></i></div>`; }).join('')}</div></div>${foot}`;
+      <div class="race4">${s.players.map((_, i) => {
+        const t = sum(s.marks[i]), hist = rounds(), at = hist[hist.length - 1], g = lastGain(i);
+        const place = hist.length > 1 ? 1 + at.filter((x) => x > at[i]).length : 0;      // only changes when a round ends
+        return `<div class="${i === s.turn ? 'on' : ''} ${place === 1 && at[i] > 0 && s.players.length > 1 ? 'lead' : ''}"><span>${nm(i)}<b>${t}<small> / 60</small></b></span>
+          <span class="sub"><em>${place && s.players.length > 1 ? nth(place) : ''}</em><i><i style="width:${t / .6}%"></i></i><em class="gain">${g === null ? '' : '+' + g}</em></span></div>`;
+      }).join('')}</div></div>${foot}`;
     const cls = (k) => mine[k] < 3 ? 'need' : openFor(k) ? 'score' : 'shut';
     return `${topBar(`<b>${s.pts[s.turn]}</b> points`)}
       <div class="crick"><div class="heads"><span></span>${nums().map((n, k) => `<b class="${cls(k)}${n === 'Bull' ? ' bull' : ''}">${n}</b>`).join('')}<span class="p">Points</span></div>
       ${s.players.map((_, i) => `<div class="${i === s.turn ? 'on' : ''}"><span class="who">${nm(i)}</span>${s.marks[i].map((v) => pips(v)).join('')}<b class="p">${s.pts[i]}</b></div>`).join('')}
       <p><span class="need">Yellow: still to close</span><span>White: scores you points</span><span class="shut"><s>Crossed out</s>: closed by all</span></p></div>${foot}`;
+  },
+
+  // Dartboard with the thrower's unfinished numbers lit
+  target: () => {
+    const ring = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5], mine = s.marks[s.turn], left = goal() - sum(mine);
+    const pt = (rad, deg) => { const a = (deg - 90) * Math.PI / 180; return (rad * Math.cos(a)).toFixed(1) + ' ' + (rad * Math.sin(a)).toFixed(1); };
+    const seg = (r0, r1, d) => `M${pt(r0, d - 9)}L${pt(r1, d - 9)}A${r1} ${r1} 0 0 1 ${pt(r1, d + 9)}L${pt(r0, d + 9)}A${r0} ${r0} 0 0 0 ${pt(r0, d - 9)}Z`;
+    const wedges = ring.map((n, i) => {
+      const lit = mine[n - 1] < 3, d = i * 18, [x, y] = pt(332, d).split(' ');
+      return `<g class="${lit ? 'lit' : 'dim'}"><path d="${seg(30, 158, d)}"/><path class="thin" d="${seg(158, 186, d)}"/><path d="${seg(186, 272, d)}"/><path class="thin" d="${seg(272, 300, d)}"/><text x="${x}" y="${+y + 17}">${n}</text></g>`;
+    }).join('');
+    return `<div class="target"><svg viewBox="-366 -366 732 732" role="img" aria-label="Still to hit: ${mine.map((v, k) => v < 3 ? k + 1 : 0).filter(Boolean).join(', ')}">${wedges}<circle r="30" fill="#26292C"/></svg>
+      <div class="side"><h1>${nm(s.turn)}</h1><p class="need">${left} to go</p><p><i class="key lit"></i>Still to hit</p><p><i class="key dim"></i>Finished</p>${btn('chart', 'Close', 'white big')}</div></div>`;
+  },
+
+  // Everyone's total after each round
+  graph: () => {
+    const h = rounds(), last = h.length - 1, W = 1130, H = 520, L = 64, R = 250, T = 24, B = 62, span = Math.max(last, 5);
+    const x = (k) => L + (W - L - R) * k / span, y = (v) => H - B - (H - T - B) * v / 60, step = Math.ceil(span / 10);
+    // name labels sit at the line ends, nudged apart so they never overlap
+    const tags = s.players.map((p, i) => ({ i, c: LINES[p], v: h[last][i], ty: y(h[last][i]) })).sort((a, b) => a.ty - b.ty);
+    tags.forEach((t, k) => { if (k) t.ty = Math.max(t.ty, tags[k - 1].ty + 58); });
+    const over = tags[tags.length - 1].ty - (H - B); if (over > 0) tags.forEach((t) => { t.ty -= over; });
+    const grid = [0, 20, 40, 60].map((v) => `<path d="M${L} ${y(v)}H${W - R}" class="grid"/><text x="${L - 14}" y="${y(v) + 11}" text-anchor="end">${v}</text>`).join('');
+    const axis = Array.from({ length: span + 1 }, (_, k) => k).filter((k) => k % step === 0).map((k) => `<text x="${x(k)}" y="${H - 20}" text-anchor="middle">${k || 'Start'}</text>`).join('');
+    const lines = last ? s.players.map((p, i) => `<path class="ln" stroke="${LINES[p]}" d="M${h.map((t, k) => x(k) + ' ' + y(t[i])).join('L')}"/><circle cx="${x(last)}" cy="${y(h[last][i])}" r="10" fill="${LINES[p]}"/>`).join('')
+      + tags.map((t) => `<path d="M${x(last) + 14} ${y(t.v)}L${W - R + 14} ${t.ty}" stroke="${t.c}" stroke-width="2" opacity=".6"/><circle cx="${W - R + 28}" cy="${t.ty}" r="11" fill="${t.c}"/><text class="tag" x="${W - R + 50}" y="${t.ty + 17}">${nm(t.i)} ${t.v}</text>`).join('')
+      : `<text class="tag" x="${(L + W - R) / 2}" y="${H / 2}" text-anchor="middle">Starts after round 1</text>`;
+    return `<div class="bar mid1"><h1>Hits after each round</h1></div><div class="plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.players.map((_, i) => nm(i) + ' ' + h[last][i]).join(', ')} out of 60 after ${last} rounds">${grid}${axis}${lines}</svg></div>
+      <div class="foot">${btn('chart', 'Close', 'white')}</div>`;
   },
 
   tally: () => {
@@ -519,7 +584,7 @@ const screens = {
     const foot = `<div class="foot three slim">${btn('chart', 'Back', 'line undo')}${btn('nomark', 'Miss', 'line undo', off(now.full))}${btn('undart', 'Undo dart', 'line undo', off(!s.darts.length))}</div>
       <div class="foot">${btn('record', now.won ? nm(s.turn) + (s.players.length > 1 ? ' wins!' : ' finishes!') : s.darts.length ? 'Save darts' : 'All missed', now.won ? 'yellow' : 'white')}</div>`;
     if (!c) return `${head}<div class="sweep tap"><div class="kinds">${[1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', `aria-pressed="${s.kind === n}"`)).join('')}</div>
-      <div class="grid20">${now.marks.map((v, k) => btn(`mark:${k}x${s.kind}`, `<b>${k + 1}</b>${pips(was[k], v)}`, '', off(v === 3 || now.full) + ` aria-label="${KIND[s.kind]} ${k + 1}, ${v} of 3 hits"`)).join('')}</div></div>${foot}`;
+      <div class="grid20">${now.marks.map((v, k) => btn(`mark:${k}x${s.kind}`, `<b>${k + 1}</b>${pips(was[k], v)}`, v === 3 ? 'shut' : '', off(v === 3 || now.full) + ` aria-label="${KIND[s.kind]} ${k + 1}, ${v} of 3 hits"`)).join('')}</div></div>${foot}`;
     return `${head}<div class="cols c7">${nums().map((num, k) => {
       const v = now.marks[k], dead = v === 3 && !openFor(k), bull = num === 'Bull';
       return `<div class="col"><div class="top7"><b class="${dead ? 'shut' : v === 3 ? 'score' : 'need'}${bull ? ' bull' : ''}">${num}</b>${pips(was[k], v)}</div>${[1, 2, 3].map((n) => {
