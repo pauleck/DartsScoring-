@@ -1,0 +1,6 @@
+{
+  // Must match the Worker's name in the Cloudflare dashboard
+  "name": "darts-scoring",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
