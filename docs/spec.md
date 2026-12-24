@@ -88,7 +88,8 @@ Inspired by a game at Flight Club.
 ### Setup
 
 - 1 to 8 players, each choosing or creating a name
-- Each player gets a random number from 1 to 20, with no duplicates *(assumed)*
+- Players throw in a random order
+- Each player is offered three random numbers from 1 to 20 and picks one; no number is offered to two players
 - Each number has a horse on the track
 
 ### Rules
@@ -126,7 +127,7 @@ Working name.
 
 ### Rules
 
-- 2 to 8 players, three darts per turn
+- 2 to 8 players in a random throwing order, three darts per turn
 - Numbers in play: 1 to 20, no bull
 - Each number must be hit 3 times: a single counts as 1, a double as 2, a triple as 3
 - Extra hits on a finished number do nothing
@@ -147,7 +148,7 @@ Working name.
 
 ### Rules
 
-- 2 to 8 players, three darts per turn
+- 2 to 8 players in a random throwing order, three darts per turn
 - Numbers in play: 15 to 20 and the bull
 - Three hits close a number: a single counts as 1, a double as 2, a triple as 3
 - Outer bull counts as 1 hit, inner bull as 2; each is worth 25 points

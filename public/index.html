@@ -87,6 +87,9 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .horse{color:inherit}
 .cards{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .cards div{flex:1;border-radius:calc(var(--u)*24);background:#1E2123;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*30);font-size:calc(var(--u)*76);font-weight:700}
+.cards button{flex:1;height:100%;border-radius:calc(var(--u)*24)}.cards button b{font-size:calc(var(--u)*330)}
+.cards small{display:block;margin-top:calc(var(--u)*12);font-size:calc(var(--u)*42);font-weight:600;color:var(--mut)}.cards span{text-align:center}
+.foot.half{grid-template-columns:1fr 1fr}
 .cards b{font-size:calc(var(--u)*260);line-height:.8;color:var(--yel)}
 .other .hit{font-size:calc(var(--u)*104);line-height:1;color:var(--yel)}
 .sweep:not(.tap),.crick{pointer-events:none}
@@ -234,10 +237,16 @@ function guide() {
 }
 
 /* ================= Horse Race rules ================= */
-function drawNumbers() {
-  const bag = Array.from({ length: 20 }, (_, i) => i + 1);
-  for (let i = 19; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
-  s.nums = bag.slice(0, s.players.length);
+const shuffle = (list) => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+};
+// Three numbers for each player to choose from. No number is offered to two players.
+function dealNumbers() {
+  const bag = shuffle(Array.from({ length: 20 }, (_, i) => i + 1));
+  s.opts = s.players.map((_, i) => bag.slice(i * 3, i * 3 + 3).sort((x, y) => x - y));
+  s.nums = []; s.screen = 'choose';
 }
 function startRace() { s.pos = s.players.map(() => 0); s.places = []; s.turn = 0; s.log = []; s.darts = []; s.from = null; s.screen = 'track'; }
 // Where every horse would be after the darts tapped so far. A dart is [horse, steps]; horse -1 is a miss.
@@ -291,8 +300,10 @@ function saveDarts() {
 
 /* ================= button actions ================= */
 const begin = () => {
-  if (s.game === 'x01') start501();
-  else if (s.game === 'race') { drawNumbers(); s.screen = 'draw'; }
+  if (s.game === 'x01') return start501();
+  s.players = shuffle(s.players);   // every game but 501 throws in a random order
+  if (s.game === 'race') dealNumbers();
+  else if (s.players.length > 1) s.screen = 'order';
   else startMarks();
 };
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
@@ -319,7 +330,7 @@ const act = {
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.pts = t.pts; s.turn = t.turn; s.darts = []; s.kind = 1; s.screen = 'chart'; }
     else { s.from = s.pos; s.pos = t.pos; s.places = t.places; s.turn = t.turn; s.darts = []; s.screen = 'track'; }
   },
-  again: () => { rotate(); begin(); },
+  again: () => { if (s.game === 'x01') rotate(); begin(); },
   // 501
   enter: () => { s.screen = 'entry'; s.typed = ''; },
   back: () => { s.screen = 'board'; s.typed = ''; },
@@ -333,7 +344,8 @@ const act = {
   gdel: () => { if (s.gtyped) s.gtyped = s.gtyped.slice(0, -1); else s.guide.pop(); },
   gok: () => { if (s.gtyped !== '' && oneDart(Number(s.gtyped)) && !guide().over) { s.guide.push(Number(s.gtyped)); s.gtyped = ''; } },
   // Horse Race
-  redraw: drawNumbers,
+  choose: (n) => { s.nums = [...s.nums, Number(n)]; if (s.nums.length === s.players.length) s.screen = 'draw'; },
+  unchoose: () => { if (s.nums.length) { s.nums = s.nums.slice(0, -1); s.screen = 'choose'; } else s.screen = 'pick'; },
   repick: () => { s.screen = 'pick'; },
   race: startRace,
   darts: () => { s.screen = 'hits'; s.darts = []; },
@@ -343,6 +355,8 @@ const act = {
   track: () => { s.screen = 'track'; s.darts = []; s.from = null; },
   move: moveHorses,
   // Clean Sweep and Cricket
+  reorder: () => { s.players = shuffle(s.players); },
+  play: startMarks,
   marks: () => { s.screen = 'tally'; s.darts = []; s.kind = 1; },
   kind: (n) => { s.kind = Number(n); },
   mark: (a) => { if (!marksNow().full) { s.darts.push(a.split('x').map(Number)); s.kind = 1; } },
@@ -382,8 +396,8 @@ const screens = {
   pick: () => {
     const g = GAMES[s.game], n = s.players.length, ok = n >= g.min;
     return `<div class="bar mid1"><h1>${g.name}: ${g.max === 2 ? 'pick 2 players' : "who's playing?"}</h1></div>
-      <div class="people">${FAMILY.map((name, i) => { const k = s.players.indexOf(i); return btn('pick:' + i, `${name}<small>${k >= 0 ? 'Throws ' + nth(k + 1) : 'Tap to pick'}</small>`, k >= 0 ? 'yellow' : '', `aria-pressed="${k >= 0}" ${off(k < 0 && n >= g.max)}`); }).join('')}</div>
-      <div class="foot three">${btn('menu', 'Menu', 'line undo')}${btn('go', s.game === 'race' ? 'Draw numbers' : 'Start game', 'white', off(!ok))}${btn('nobody', 'Clear', 'line undo', off(!n))}</div>`;
+      <div class="people">${FAMILY.map((name, i) => { const k = s.players.indexOf(i); return btn('pick:' + i, `${name}<small>${k < 0 ? 'Tap to pick' : s.game === 'x01' ? 'Throws ' + nth(k + 1) : 'Playing'}</small>`, k >= 0 ? 'yellow' : '', `aria-pressed="${k >= 0}" ${off(k < 0 && n >= g.max)}`); }).join('')}</div>
+      <div class="foot three">${btn('menu', 'Menu', 'line undo')}${btn('go', s.game === 'x01' ? 'Start game' : 'Next', 'white', off(!ok))}${btn('nobody', 'Clear', 'line undo', off(!n))}</div>`;
   },
 
   leave: () => `<div class="ask"><h1>Leave this game?</h1><p>The scores will be lost.</p></div>
@@ -422,9 +436,16 @@ const screens = {
     <div class="foot three">${undoBtn()}${btn('again', 'Play again', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`,
 
   /* ----- Horse Race ----- */
-  draw: () => `<div class="bar mid1"><h1>Your numbers</h1></div>
-    <div class="cards">${s.players.map((_, i) => `<div><b>${s.nums[i]}</b>${nm(i)}</div>`).join('')}</div>
-    <div class="foot three">${btn('repick', 'Back', 'line undo')}${btn('race', 'Start race', 'white')}${btn('redraw', 'Draw again', 'line undo')}</div>`,
+  choose: () => {
+    const i = s.nums.length;
+    return `<div class="bar mid1"><h1>${nm(i)}, pick your number</h1></div>
+      <div class="cards">${s.opts[i].map((n) => btn('choose:' + n, `<b>${n}</b>`, '', `aria-label="${n}"`)).join('')}</div>
+      <div class="foot">${btn('unchoose', 'Back', 'line undo')}</div>`;
+  },
+
+  draw: () => `<div class="bar mid1"><h1>Ready to race</h1></div>
+    <div class="cards">${s.players.map((_, i) => `<div><b>${s.nums[i]}</b><span>${nm(i)}<small>Throws ${nth(i + 1)}</small></span></div>`).join('')}</div>
+    <div class="foot half">${btn('unchoose', 'Back', 'line undo')}${btn('race', 'Start race', 'white')}</div>`,
 
   track: () => `${topBar(`<b class="hit">Hit ${s.nums[s.turn]}</b>`)}
     <div class="lanes">${s.players.map((_, i) => {
@@ -452,6 +473,10 @@ const screens = {
     <div class="foot three">${undoBtn()}${btn('again', 'Race again', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`,
 
   /* ----- Clean Sweep and Cricket ----- */
+  order: () => `<div class="bar mid1"><h1>Throwing order</h1></div>
+    <div class="cards">${s.players.map((_, i) => `<div><b>${i + 1}</b><span>${nm(i)}</span></div>`).join('')}</div>
+    <div class="foot three">${btn('repick', 'Back', 'line undo')}${btn('play', 'Start game', 'white')}${btn('reorder', 'Shuffle again', 'line undo')}</div>`,
+
   chart: () => {
     const mine = s.marks[s.turn], foot = `<div class="foot">${btn('marks', 'Enter darts', 'white')}</div>`;
     if (s.game === 'sweep') return `${topBar(`<b class="hit">${goal() - sum(mine)} to go</b>`)}
@@ -491,6 +516,7 @@ const screens = {
 };
 const SPEAK = {
   board: () => `${nm(s.turn)} to throw, ${s.scores[s.turn]} left`, entry: () => check().msg, win: () => nm(s.turn) + ' wins',
+  choose: () => `${nm(s.nums.length)}, pick ${s.opts[s.nums.length].join(', ')}`,
   track: () => `${nm(s.turn)} to throw, hit ${s.nums[s.turn]}`, results: () => nm(s.places[0]) + ' wins the race',
   chart: () => `${nm(s.turn)} to throw`, over: () => nm(s.turn) + ' wins'
 };
