@@ -156,6 +156,25 @@ button:disabled .new{background:var(--yel)}
 .c7 .col button{flex-direction:column;gap:calc(var(--u)*5);font-size:calc(var(--u)*31);border-radius:calc(var(--u)*16)}.c7 .col button b{font-size:calc(var(--u)*40)}
 .podium .champ h1{font-size:calc(var(--u)*230)}
 .rest small{display:block;margin-top:calc(var(--u)*8);font-size:calc(var(--u)*40);color:var(--mut)}
+/* ---------- menu version and moving icons ---------- */
+.ver{margin-left:auto;margin-right:calc(var(--u)*28);text-align:right;font-size:calc(var(--u)*28);line-height:1.2;font-weight:500;color:var(--mut)}
+.games svg{overflow:visible}
+.i-x01 .dart{animation:dart 4s cubic-bezier(.3,0,.6,1) infinite}
+.i-x01 .ring{animation:ring 4s ease-out infinite}.i-x01 .r2{animation-delay:.12s}
+@keyframes dart{0%{transform:translate(75px,-75px);opacity:0}8%{opacity:1}16%,85%{transform:none;opacity:1}18%{transform:rotate(-5deg)}20%{transform:rotate(4deg)}22%{transform:none}95%,100%{transform:none;opacity:0}}
+@keyframes ring{0%,15%{stroke-width:5}20%{stroke-width:10}32%,100%{stroke-width:5}}
+.i-race .gallop{transform-box:fill-box;transform-origin:50% 100%;animation:gallop .75s ease-in-out infinite}
+@keyframes gallop{0%,100%{transform:rotate(-5deg)}30%{transform:translateY(-3px) rotate(1deg)}60%{transform:rotate(7deg)}}
+.i-race .wind path{animation:wind .75s linear infinite}.i-race .wind path:nth-child(2){animation-delay:-.25s}.i-race .wind path:nth-child(3){animation-delay:-.5s}
+@keyframes wind{0%{transform:translateX(6px);opacity:0}35%{opacity:1}100%{transform:translateX(-5px);opacity:0}}
+.i-sweep rect{transform-box:fill-box;transform-origin:center;animation:fill 4s ease-in-out infinite both}
+@keyframes fill{0%{opacity:.25;transform:scale(.8)}6%{opacity:1;transform:scale(1.14)}12%,80%{opacity:1;transform:none}92%,100%{opacity:.25;transform:scale(.8)}}
+.i-cricket [pathLength]{stroke-dasharray:1;animation:4s ease-in-out infinite both}
+.i-cricket .s1{animation-name:s1}.i-cricket .s2{animation-name:s2}.i-cricket .s3{animation-name:s3}
+@keyframes s1{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}10%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes s2{0%,12%{stroke-dashoffset:1;opacity:0}13%{opacity:1}22%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes s3{0%,24%{stroke-dashoffset:1;opacity:0}25%{opacity:1}45%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.games svg *{animation:none!important}.games .wind{display:none}}
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
 :root{--u:min(100vh / 1194,100vw / 834)}
@@ -170,6 +189,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
+const VERSION = '1.1', BUILT = 'Dec 24, 2026, 6:12 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const START = 501, TRACK = 20;
 const GAMES = {
@@ -370,10 +390,14 @@ const btn = (a, label, cls = '', extra = '') => `<button data-a="${a}" class="${
 const off = (no) => no ? 'disabled' : '';
 const horse = (eye = 'var(--bg)') => `<svg class="horse" aria-hidden="true" viewBox="6 3 38 40"><path d="M34 42C34 32 28 29 28 23L36 27L41 22L32 10L30 4L25 9C14 10 8 20 8 42Z" fill="currentColor"/><circle cx="29.5" cy="15" r="1.7" fill="${eye}"/></svg>`;
 const ICON = {
-  x01: '<svg aria-hidden="true" viewBox="-50 -50 100 100"><circle r="48" fill="#0A0A0A"/><g fill="none" stroke="#FFD500" stroke-width="5"><circle r="36"/><circle r="20"/></g><circle r="7" fill="#FFD500"/></svg>',
-  race: horse('#fff'),
-  sweep: `<svg aria-hidden="true" viewBox="0 0 100 100">${Array.from({ length: 16 }, (_, i) => `<rect x="${2 + i % 4 * 25}" y="${2 + (i >> 2) * 25}" width="21" height="21" rx="4" fill="currentColor" opacity="${i < 11 ? 1 : .35}"/>`).join('')}</svg>`,
-  cricket: '<svg aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><circle cx="50" cy="50" r="42"/><path d="M34 66L66 34M34 34L66 66"/></g></svg>'
+  // a dart flies in and the rings ripple
+  x01: '<svg class="i-x01" aria-hidden="true" viewBox="-50 -50 100 100"><circle r="48" fill="#0A0A0A"/><g fill="none" stroke="#FFD500" stroke-width="5"><circle class="ring r2" r="36"/><circle class="ring r1" r="20"/></g><circle r="7" fill="#FFD500"/><g class="dart" stroke-linecap="round"><path d="M0 0L30 -30" stroke="#fff" stroke-width="5"/><path d="M26 -26L44 -30L52 -46L46 -52L30 -44Z" fill="#fff" stroke="#0A0A0A" stroke-width="3" stroke-linejoin="round"/></g></svg>',
+  // the horse gallops past speed lines
+  race: '<svg class="i-race" aria-hidden="true" viewBox="6 3 38 40"><g class="wind" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M-1 16H5"/><path d="M-3 25H4"/><path d="M-1 34H5"/></g><g class="gallop"><path d="M34 42C34 32 28 29 28 23L36 27L41 22L32 10L30 4L25 9C14 10 8 20 8 42Z" fill="currentColor"/><circle cx="29.5" cy="15" r="1.7" fill="#fff"/></g></svg>',
+  // the blocks fill in one by one
+  sweep: `<svg class="i-sweep" aria-hidden="true" viewBox="0 0 100 100">${Array.from({ length: 16 }, (_, i) => `<rect x="${2 + i % 4 * 25}" y="${2 + (i >> 2) * 25}" width="21" height="21" rx="4" fill="currentColor" opacity="${i < 11 ? 1 : .35}" style="animation-delay:${i * .12}s"/>`).join('')}</svg>`,
+  // the mark is drawn: one stroke, two strokes, then the ring
+  cricket: '<svg class="i-cricket" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path class="s1" pathLength="1" d="M34 66L66 34"/><path class="s2" pathLength="1" d="M34 34L66 66"/><circle class="s3" pathLength="1" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></g></svg>'
 };
 const undoBtn = () => {
   const t = s.log[s.log.length - 1];
@@ -390,7 +414,7 @@ const markLabel = ([k, n]) => k < 0 ? 'Miss' : nums()[k] === 'Bull' ? (n === 2 ?
 
 /* ================= screens ================= */
 const screens = {
-  menu: () => `<div class="bar"><h1>Choose a game</h1>${document.fullscreenEnabled ? btn('full', 'Full screen', 'line') : ''}</div>
+  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}</p>${document.fullscreenEnabled ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g], i) => btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, i % 3 ? 'white' : 'yellow', off(!g.ready))).join('')}</div>`,
 
   pick: () => {

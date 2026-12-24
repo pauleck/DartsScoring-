@@ -24,6 +24,15 @@ Rules and design notes are in `docs/spec.md`.
 - Keep buttons large and centred. Size everything with `calc(var(--u)*N)`, based on a 1194x834 screen.
 - Huge text can cover nearby buttons, so give it `pointer-events: none`.
 
+## Version (every push that changes the app)
+
+The menu shows the version with its build date and time (New York time). You decide which number goes up:
+
+- **major** (1.4 to 2.0): a new game, saved data or logins, or a change that players must relearn.
+- **minor** (1.4 to 1.5): everything else, such as fixes, looks and small rule changes.
+
+Run `node scripts/version.mjs minor` (or `major`) as the last step before committing, then `node scripts/version.mjs check`. If the check fails, don't push. Tell the user the new version number.
+
 ## Before pushing
 
 Play the changed game to the end in a browser, including Undo, and look at every changed screen at 1194x790.
