@@ -140,14 +140,25 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .race4 .lead{color:var(--grn)}
 .sweep .shut{color:var(--grn)}.sweep .grid20 .shut{background:#10291A}.sweep .shut .was{background:var(--grn)}
 .target{flex:1;min-height:0;display:flex;gap:calc(var(--u)*40)}
-.target svg{height:100%;aspect-ratio:1;flex:none}
-.target path{stroke:#0A0A0A;stroke-width:3}.target text{font-size:50px;font-weight:700;text-anchor:middle}
-.target .lit path{fill:var(--yel)}.target .lit .thin{fill:#fff}.target .lit text{fill:var(--yel)}
-.target .dim path{fill:#10291A}.target .dim .thin{fill:#1B4229}.target .dim text{fill:var(--grn);text-decoration:line-through}
+.dboard{height:100%;aspect-ratio:1;flex:none;pointer-events:none}
+.dboard .rim{fill:#17191B;stroke:#4A5055;stroke-width:3}
+.dboard .bed,.dboard .ring3{stroke:#D5D9DC;stroke-width:2.5}
+.dark .bed{fill:#1B1C1F}.dark .ring3{fill:#E0312B}.pale .bed{fill:#EFE6CF}.pale .ring3{fill:#1FA04B}
+.fin3 .bed,.fin3 .ring3{fill:#14803C;stroke:#0E5C2B}
+.dboard text{font-size:58px;font-weight:700;text-anchor:middle;fill:#fff}.dboard .fin3 text{fill:var(--grn);text-decoration:line-through}
+.bar3{fill:none;stroke:#565D63;stroke-width:17}.bar3.hit{stroke:var(--yel)}.fin3 .bar3{stroke:var(--grn)}
+.bull3{fill:#565D63;stroke:#A3A8AD;stroke-width:2.5}
+.boardview{flex:1;min-height:0;display:flex;gap:calc(var(--u)*24)}
+.panel{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*14)}
+.panel .race4{flex:1;min-height:0;width:auto;gap:calc(var(--u)*8)}
+.panel .race4>div{min-height:0;max-height:calc(var(--u)*110);gap:calc(var(--u)*6);font-size:calc(var(--u)*46);line-height:.86}
+.panel .race4 .sub{height:calc(var(--u)*26);font-size:calc(var(--u)*32)}.panel .race4 small{font-size:calc(var(--u)*28)}
+.who3{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}.who3 h1{font-size:calc(var(--u)*92)}.who3 b{font-size:calc(var(--u)*56)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*14)}.pair button{height:calc(var(--u)*76);font-size:calc(var(--u)*44)}
+.go3{height:calc(var(--u)*104);font-size:calc(var(--u)*60)}
 .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*26);font-size:calc(var(--u)*46)}
 .side h1{font-size:calc(var(--u)*110)}.side .need{font-size:calc(var(--u)*84);margin-bottom:calc(var(--u)*30)}
 .side .big{margin-top:calc(var(--u)*50)}.side p{white-space:nowrap}
-.key{display:inline-block;width:calc(var(--u)*34);height:calc(var(--u)*34);margin-right:calc(var(--u)*18);vertical-align:-10%;border-radius:calc(var(--u)*8);background:var(--yel)}.key.dim{background:#1B4229;outline:2px solid var(--grn)}
 .plot{flex:1;min-height:0}.plot svg{width:100%;height:100%}
 .plot text{font-size:32px;font-weight:600;fill:var(--mut)}.plot .tag{font-size:50px;font-weight:700;fill:#fff}
 .plot .grid{stroke:#383E42;stroke-width:2}.plot .ln{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
@@ -206,9 +217,10 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '1.2', BUILT = 'Dec 24, 2026, 6:28 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '1.3', BUILT = 'Dec 24, 2026, 7:04 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
+const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
 const START = 501, TRACK = 20;
 const GAMES = {
   x01: { name: '501', sub: '2 players', min: 2, max: 2, ready: true },
@@ -438,6 +450,27 @@ const pips = (was, now = was) => `<i class="pips">${[0, 1, 2].map((x) => `<i cla
 const slots = (label, full) => `<div class="slots">${[0, 1, 2].map((i) => `<div class="${s.darts[i] ? 'got' : i === s.darts.length && !full ? 'next' : ''}">${s.darts[i] ? label(s.darts[i]) : 'Dart ' + (i + 1)}</div>`).join('')}</div>`;
 const markLabel = ([k, n]) => k < 0 ? 'Miss' : nums()[k] === 'Bull' ? (n === 2 ? 'Bull x2' : 'Bull') : ['', '', 'D', 'T'][n] + nums()[k];
 
+// Clean Sweep: each player's total, place after the last full round, and latest turn
+const standings = () => `<div class="race4">${s.players.map((_, i) => {
+        const t = sum(s.marks[i]), hist = rounds(), at = hist[hist.length - 1], g = lastGain(i);
+        const place = Math.max(...at) > 0 ? 1 + at.filter((x) => x > at[i]).length : 0;      // only changes when a round ends
+        return `<div class="${i === s.turn ? 'on' : ''} ${place === 1 && at[i] > 0 && s.players.length > 1 ? 'lead' : ''}"><span>${nm(i)}<b>${t}<small> / 60</small></b></span>
+          <span class="sub"><em>${place && s.players.length > 1 ? nth(place) : ''}</em><i><i style="width:${t / .6}%"></i></i><em class="gain">${g === null ? '' : '+' + g}</em></span></div>`;
+      }).join('')}</div>`;
+// A real dartboard. Finished numbers turn solid green; the three bars by each number fill in with every hit.
+const RING = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+function dartboard(mine) {
+  const pt = (rad, deg) => { const a = (deg - 90) * Math.PI / 180; return (rad * Math.cos(a)).toFixed(1) + ' ' + (rad * Math.sin(a)).toFixed(1); };
+  const seg = (r0, r1, d) => `M${pt(r0, d - 9)}L${pt(r1, d - 9)}A${r1} ${r1} 0 0 1 ${pt(r1, d + 9)}L${pt(r0, d + 9)}A${r0} ${r0} 0 0 0 ${pt(r0, d - 9)}Z`;
+  const wedges = RING.map((n, i) => {
+    const hits = mine[n - 1], d = i * 18, [x, y] = pt(351, d).split(' ');
+    const bars = [0, 1, 2].map((k) => { const c = d + (k - 1) * 5; return `<path class="bar3 ${k < hits ? 'hit' : ''}" d="M${pt(311, c - 1.9)}A311 311 0 0 1 ${pt(311, c + 1.9)}"/>`; }).join('');
+    return `<g class="${hits === 3 ? 'fin3' : i % 2 ? 'pale' : 'dark'}"><path class="bed" d="${seg(36, 160, d)}"/><path class="ring3" d="${seg(160, 186, d)}"/><path class="bed" d="${seg(186, 268, d)}"/><path class="ring3" d="${seg(268, 294, d)}"/>${bars}<text x="${x}" y="${+y + 20}">${n}</text></g>`;
+  }).join('');
+  const left = mine.map((v, k) => v < 3 ? `${k + 1} needs ${3 - v}` : '').filter(Boolean).join(', ');
+  return `<svg class="dboard" viewBox="-392 -392 784 784" role="img" aria-label="Still to hit: ${left}"><circle r="390" class="rim"/>${wedges}<circle r="36" class="bull3"/><circle r="15" class="bull3"/></svg>`;
+}
+
 /* ================= screens ================= */
 const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}</p>${document.fullscreenEnabled ? btn('full', 'Full screen', 'line') : ''}</div>
@@ -533,14 +566,13 @@ const screens = {
   chart: () => {
     const mine = s.marks[s.turn], sweep = s.game === 'sweep';
     const foot = `<div class="foot ${sweep ? 'four' : 'half'}">${sweep ? btn('view:target', 'Dartboard', 'line undo') + btn('view:graph', 'Graph', 'line undo') : ''}${btn('missall', 'Miss all', 'line undo')}${btn('marks', 'Enter darts', 'white')}</div>`;
-    if (s.game === 'sweep') return `${topBar(`<b class="hit">${goal() - sum(mine)} to go</b>`)}
+    if (sweep && SWEEP_LOOK === 'board') return `<div class="boardview">${dartboard(mine)}<div class="panel">
+      <div class="who3"><h1>${nm(s.turn)}</h1><b class="need">${goal() - sum(mine)} to go</b></div>
+      <div class="pair">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div>${standings()}
+      <div class="pair">${btn('view:graph', 'Graph', 'line undo')}${btn('missall', 'Miss all', 'line undo')}</div>${btn('marks', 'Enter darts', 'white go3')}</div></div>`;
+    if (sweep) return `${topBar(`<b class="hit">${goal() - sum(mine)} to go</b>`)}
       <div class="sweep"><div class="grid20">${mine.map((v, k) => `<div class="${v === 3 ? 'shut' : 'need'}"><b>${k + 1}</b>${pips(v)}</div>`).join('')}</div>
-      <div class="race4">${s.players.map((_, i) => {
-        const t = sum(s.marks[i]), hist = rounds(), at = hist[hist.length - 1], g = lastGain(i);
-        const place = hist.length > 1 ? 1 + at.filter((x) => x > at[i]).length : 0;      // only changes when a round ends
-        return `<div class="${i === s.turn ? 'on' : ''} ${place === 1 && at[i] > 0 && s.players.length > 1 ? 'lead' : ''}"><span>${nm(i)}<b>${t}<small> / 60</small></b></span>
-          <span class="sub"><em>${place && s.players.length > 1 ? nth(place) : ''}</em><i><i style="width:${t / .6}%"></i></i><em class="gain">${g === null ? '' : '+' + g}</em></span></div>`;
-      }).join('')}</div></div>${foot}`;
+      ${standings()}</div>${foot}`;
     const cls = (k) => mine[k] < 3 ? 'need' : openFor(k) ? 'score' : 'shut';
     return `${topBar(`<b>${s.pts[s.turn]}</b> points`)}
       <div class="crick"><div class="heads"><span></span>${nums().map((n, k) => `<b class="${cls(k)}${n === 'Bull' ? ' bull' : ''}">${n}</b>`).join('')}<span class="p">Points</span></div>
@@ -548,17 +580,10 @@ const screens = {
       <p><span class="need">Yellow: still to close</span><span>White: scores you points</span><span class="shut"><s>Crossed out</s>: closed by all</span></p></div>${foot}`;
   },
 
-  // Dartboard with the thrower's unfinished numbers lit
+  // Full-size dartboard, opened from the 'grid' look
   target: () => {
-    const ring = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5], mine = s.marks[s.turn], left = goal() - sum(mine);
-    const pt = (rad, deg) => { const a = (deg - 90) * Math.PI / 180; return (rad * Math.cos(a)).toFixed(1) + ' ' + (rad * Math.sin(a)).toFixed(1); };
-    const seg = (r0, r1, d) => `M${pt(r0, d - 9)}L${pt(r1, d - 9)}A${r1} ${r1} 0 0 1 ${pt(r1, d + 9)}L${pt(r0, d + 9)}A${r0} ${r0} 0 0 0 ${pt(r0, d - 9)}Z`;
-    const wedges = ring.map((n, i) => {
-      const lit = mine[n - 1] < 3, d = i * 18, [x, y] = pt(332, d).split(' ');
-      return `<g class="${lit ? 'lit' : 'dim'}"><path d="${seg(30, 158, d)}"/><path class="thin" d="${seg(158, 186, d)}"/><path d="${seg(186, 272, d)}"/><path class="thin" d="${seg(272, 300, d)}"/><text x="${x}" y="${+y + 17}">${n}</text></g>`;
-    }).join('');
-    return `<div class="target"><svg viewBox="-366 -366 732 732" role="img" aria-label="Still to hit: ${mine.map((v, k) => v < 3 ? k + 1 : 0).filter(Boolean).join(', ')}">${wedges}<circle r="30" fill="#26292C"/></svg>
-      <div class="side"><h1>${nm(s.turn)}</h1><p class="need">${left} to go</p><p><i class="key lit"></i>Still to hit</p><p><i class="key dim"></i>Finished</p>${btn('chart', 'Close', 'white big')}</div></div>`;
+    const mine = s.marks[s.turn];
+    return `<div class="target">${dartboard(mine)}<div class="side"><h1>${nm(s.turn)}</h1><p class="need">${goal() - sum(mine)} to go</p>${btn('chart', 'Close', 'white big')}</div></div>`;
   },
 
   // Everyone's total after each round
