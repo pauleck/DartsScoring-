@@ -136,7 +136,7 @@ Working name.
 
 ### Progress board
 
-- A large dartboard in real colors for the current player. Three bars by each number fill in with every hit, and a finished number turns solid green with its number crossed out
+- A large dartboard in real colors for the current player. Three bars by each number fill in with every hit, and a finished slice goes black and loses its number
 - The original number grid is kept in the code but not used (`SWEEP_LOOK`)
 - A side list shows every player's total out of 60 with a progress bar
 
