@@ -136,7 +136,7 @@ Working name.
 
 ### Progress board
 
-- A large dartboard in real colors for the current player. Three bars by each number fill in with every hit, and a finished slice goes black and loses its number
+- A large dartboard in real colors for the current player. Three bars by each number fill in with every hit, and a finished slice goes black and loses its number, with only the outer wire around the board still showing
 - The original number grid is kept in the code but not used (`SWEEP_LOOK`)
 - A side list shows every player's total out of 60 with a progress bar
 
@@ -146,7 +146,7 @@ Working name.
 - Includes Miss and Undo
 - Places and the green leader update only when a round ends; each row also shows the hits from that player's latest turn
 - **Miss all** records three misses in one tap (also in Horse Race and Cricket)
-- **Graph** shows each player's total after every round
+- **Graph** replays each player's total round by round in 5 seconds, with the leader in green; it is also on the winner screen
 
 ## Game 4: Cricket
 

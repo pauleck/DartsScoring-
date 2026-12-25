@@ -90,6 +90,7 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .cards small{display:block;margin-top:calc(var(--u)*12);font-size:calc(var(--u)*42);font-weight:600;color:var(--mut)}.cards span{text-align:center}
 .foot.half{grid-template-columns:1fr 1fr}
 .foot.four{grid-template-columns:1fr 1fr 1fr 1.6fr}.foot.four .undo{font-size:calc(var(--u)*46)}
+.foot.four.even{grid-template-columns:repeat(4,1fr)}.foot.four.even .white{font-size:calc(var(--u)*50)}
 .cards b{font-size:calc(var(--u)*260);line-height:.8;color:var(--yel)}
 .other .hit{font-size:calc(var(--u)*104);line-height:1;color:var(--yel)}
 .sweep:not(.tap),.crick{pointer-events:none}
@@ -145,6 +146,7 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .dboard .bed,.dboard .ring3{stroke:#D5D9DC;stroke-width:2.5}
 .dark .bed{fill:#1B1C1F}.dark .ring3{fill:#E0312B}.pale .bed{fill:#EFE6CF}.pale .ring3{fill:#1FA04B}
 .dboard .fin3 path{fill:#0A0A0A;stroke:#0A0A0A}
+.dboard .wire{fill:none;stroke:#D5D9DC;stroke-width:3.5}
 .dboard text{font-size:58px;font-weight:700;text-anchor:middle;fill:#fff}
 .bar3{fill:none;stroke:#565D63;stroke-width:17}.bar3.hit{stroke:var(--yel)}
 .bull3{fill:#565D63;stroke:#A3A8AD;stroke-width:2.5}
@@ -160,7 +162,7 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .side h1{font-size:calc(var(--u)*110)}.side .need{font-size:calc(var(--u)*84);margin-bottom:calc(var(--u)*30)}
 .side .big{margin-top:calc(var(--u)*50)}.side p{white-space:nowrap}
 .plot{flex:1;min-height:0}.plot svg{width:100%;height:100%}
-.plot text{font-size:32px;font-weight:600;fill:var(--mut)}.plot .tag{font-size:50px;font-weight:700;fill:#fff}
+.plot text{font-size:32px;font-weight:600;fill:var(--mut)}.plot .tag{font-size:50px;font-weight:700;fill:#fff}.plot .top{fill:var(--grn)}
 .plot .grid{stroke:#383E42;stroke-width:2}.plot .ln{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
 .race4 .sub>i{flex:1;height:calc(var(--u)*14);border-radius:9px;background:#454B50;overflow:hidden}.race4 .on .sub>i{background:#6B5E12}
 .race4 i i{display:block;height:100%;background:currentColor;border-radius:9px}
@@ -217,7 +219,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '1.4', BUILT = 'Dec 25, 2026, 11:25 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '1.5', BUILT = 'Dec 25, 2026, 11:31 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -422,7 +424,7 @@ const act = {
   kind: (n) => { s.kind = Number(n); },
   mark: (a) => { if (!marksNow().full) { s.darts.push(a.split('x').map(Number)); s.kind = 1; } },
   nomark: () => { if (!marksNow().full) s.darts.push([-1, 0]); },
-  chart: () => { s.screen = 'chart'; s.darts = []; },
+  chart: () => { s.screen = swept() ? 'over' : 'chart'; s.darts = []; },
   view: (v) => { s.screen = v; },
   record: saveDarts
 };
@@ -457,18 +459,57 @@ const standings = () => `<div class="race4">${s.players.map((_, i) => {
         return `<div class="${i === s.turn ? 'on' : ''} ${place === 1 && at[i] > 0 && s.players.length > 1 ? 'lead' : ''}"><span>${nm(i)}<b>${t}<small> / 60</small></b></span>
           <span class="sub"><em>${place && s.players.length > 1 ? nth(place) : ''}</em><i><i style="width:${t / .6}%"></i></i><em class="gain">${g === null ? '' : '+' + g}</em></span></div>`;
       }).join('')}</div>`;
-// A real dartboard. Finished numbers go black and lose their number; the three bars by each number fill in with every hit.
+// A real dartboard. Finished slices go black and lose their number, but the one wire around the edge always stays; the three bars by each number fill in with every hit.
 const RING = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
 function dartboard(mine) {
   const pt = (rad, deg) => { const a = (deg - 90) * Math.PI / 180; return (rad * Math.cos(a)).toFixed(1) + ' ' + (rad * Math.sin(a)).toFixed(1); };
   const seg = (r0, r1, d) => `M${pt(r0, d - 9)}L${pt(r1, d - 9)}A${r1} ${r1} 0 0 1 ${pt(r1, d + 9)}L${pt(r0, d + 9)}A${r0} ${r0} 0 0 0 ${pt(r0, d - 9)}Z`;
+  // finished slices are drawn first so their neighbours keep crisp white edges
   const wedges = RING.map((n, i) => [n, i]).sort((a, b) => (mine[b[0] - 1] === 3) - (mine[a[0] - 1] === 3)).map(([n, i]) => {
     const hits = mine[n - 1], d = i * 18, [x, y] = pt(351, d).split(' ');
     const bars = [0, 1, 2].map((k) => { const c = d + (k - 1) * 5; return `<path class="bar3 ${k < hits ? 'hit' : ''}" d="M${pt(311, c - 1.9)}A311 311 0 0 1 ${pt(311, c + 1.9)}"/>`; }).join('');
     return `<g class="${hits === 3 ? 'fin3' : i % 2 ? 'pale' : 'dark'}"><path class="bed" d="${seg(36, 160, d)}"/><path class="ring3" d="${seg(160, 186, d)}"/><path class="bed" d="${seg(186, 268, d)}"/><path class="ring3" d="${seg(268, 294, d)}"/>${hits === 3 ? '' : `${bars}<text x="${x}" y="${+y + 20}">${n}</text>`}</g>`;
   }).join('');
   const left = mine.map((v, k) => v < 3 ? `${k + 1} needs ${3 - v}` : '').filter(Boolean).join(', ');
-  return `<svg class="dboard" viewBox="-392 -392 784 784" role="img" aria-label="Still to hit: ${left}"><circle r="390" class="rim"/>${wedges}<circle r="36" class="bull3"/><circle r="15" class="bull3"/></svg>`;
+  return `<svg class="dboard" viewBox="-392 -392 784 784" role="img" aria-label="Still to hit: ${left}"><circle r="390" class="rim"/>${wedges}<circle r="294" class="wire"/><circle r="36" class="bull3"/><circle r="15" class="bull3"/></svg>`;
+}
+
+// The graph plays the whole game back in REPLAY milliseconds: lines grow, names ride on the ends, the leader is green.
+const REPLAY = 5000;
+const swept = () => s.game === 'sweep' && s.marks.some((m) => sum(m) === goal());
+const graphRounds = () => { const h = rounds(); return swept() && s.log.length % s.players.length ? [...h, s.marks.map(sum)] : h; };   // a win can end a round early
+function replayGraph() {
+  const svg = app.querySelector('.plot svg'), h = graphRounds(), last = h.length - 1;
+  const W = 1130, H = 520, L = 64, R = 270, T = 30, B = 62, span = Math.max(last, 5), step = Math.ceil(span / 10), GAP = 56;
+  const x = (k) => L + (W - L - R) * k / span, y = (v) => H - B - (H - T - B) * v / 60;
+  const grid = [0, 20, 40, 60].map((v) => `<path d="M${L} ${y(v)}H${W - R}" class="grid"/><text x="${L - 14}" y="${y(v) + 11}" text-anchor="end">${v}</text>`).join('')
+    + Array.from({ length: span + 1 }, (_, k) => k).filter((k) => k % step === 0).map((k) => `<text x="${x(k)}" y="${H - 20}" text-anchor="middle">${k || 'Start'}</text>`).join('');
+  if (!last) { svg.innerHTML = grid + `<text class="tag" x="${(L + W - R) / 2}" y="${H / 2}" text-anchor="middle">Starts after round 1</text>`; return; }
+  const n = s.players.length, tagY = Array(n).fill(null);
+  function frame(k, glide) {
+    const whole = Math.min(Math.floor(k), last - 1), part = k - whole;
+    const now = s.players.map((_, i) => h[whole][i] + (h[whole + 1][i] - h[whole][i]) * part), best = Math.max(...now);
+    // keep names in score order and apart, and let them glide past each other when places change
+    const order = now.map((v, i) => i).sort((a, b) => now[b] - now[a] || a - b), want = [];
+    order.forEach((i, j) => { want[j] = Math.max(y(now[i]), j ? want[j - 1] + GAP : T + 8); });
+    const over = want[n - 1] - (H - B); if (over > 0) for (let j = n - 1; j >= 0; j--) want[j] = Math.min(want[j], H - B - (n - 1 - j) * GAP);
+    order.forEach((i, j) => { tagY[i] = tagY[i] === null || !glide ? want[j] : tagY[i] + (want[j] - tagY[i]) * glide; });
+    const lines = s.players.map((p, i) => `<path class="ln" stroke="${LINES[p]}" d="M${h.slice(0, whole + 1).map((t, r) => x(r) + ' ' + y(t[i])).join('L')}L${x(k)} ${y(now[i])}"/>`).join('');
+    const ends = s.players.map((p, i) => `<path d="M${x(k)} ${y(now[i])}L${x(k) + 34} ${tagY[i]}" stroke="${LINES[p]}" stroke-width="3" opacity=".6"/><circle cx="${x(k)}" cy="${y(now[i])}" r="10" fill="${LINES[p]}"/><circle cx="${x(k) + 44}" cy="${tagY[i]}" r="11" fill="${LINES[p]}"/>
+      <text class="tag${n > 1 && best > 0 && Math.round(now[i]) === Math.round(best) ? ' top' : ''}" x="${x(k) + 64}" y="${tagY[i] + 17}">${nm(i)} ${Math.round(now[i])}</text>`).join('');
+    svg.innerHTML = grid + lines + ends;
+  }
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return frame(last, 0);
+  let t0 = null, prev = 0;
+  const tick = (t) => {
+    if (!svg.isConnected) return;                           // the player closed the graph
+    t0 ??= t;
+    const done = Math.min(1, (t - t0) / REPLAY);
+    frame(done * last, 1 - Math.exp(-(t - prev) / 110)); prev = t;
+    if (done < 1 || t - t0 < REPLAY + 600) requestAnimationFrame(tick);   // a little longer so the names settle
+    else frame(last, 0);
+  };
+  frame(0, 0); requestAnimationFrame(tick);
 }
 
 /* ================= screens ================= */
@@ -586,22 +627,9 @@ const screens = {
     return `<div class="target">${dartboard(mine)}<div class="side"><h1>${nm(s.turn)}</h1><p class="need">${goal() - sum(mine)} to go</p>${btn('chart', 'Close', 'white big')}</div></div>`;
   },
 
-  // Everyone's total after each round
-  graph: () => {
-    const h = rounds(), last = h.length - 1, W = 1130, H = 520, L = 64, R = 250, T = 24, B = 62, span = Math.max(last, 5);
-    const x = (k) => L + (W - L - R) * k / span, y = (v) => H - B - (H - T - B) * v / 60, step = Math.ceil(span / 10);
-    // name labels sit at the line ends, nudged apart so they never overlap
-    const tags = s.players.map((p, i) => ({ i, c: LINES[p], v: h[last][i], ty: y(h[last][i]) })).sort((a, b) => a.ty - b.ty);
-    tags.forEach((t, k) => { if (k) t.ty = Math.max(t.ty, tags[k - 1].ty + 58); });
-    const over = tags[tags.length - 1].ty - (H - B); if (over > 0) tags.forEach((t) => { t.ty -= over; });
-    const grid = [0, 20, 40, 60].map((v) => `<path d="M${L} ${y(v)}H${W - R}" class="grid"/><text x="${L - 14}" y="${y(v) + 11}" text-anchor="end">${v}</text>`).join('');
-    const axis = Array.from({ length: span + 1 }, (_, k) => k).filter((k) => k % step === 0).map((k) => `<text x="${x(k)}" y="${H - 20}" text-anchor="middle">${k || 'Start'}</text>`).join('');
-    const lines = last ? s.players.map((p, i) => `<path class="ln" stroke="${LINES[p]}" d="M${h.map((t, k) => x(k) + ' ' + y(t[i])).join('L')}"/><circle cx="${x(last)}" cy="${y(h[last][i])}" r="10" fill="${LINES[p]}"/>`).join('')
-      + tags.map((t) => `<path d="M${x(last) + 14} ${y(t.v)}L${W - R + 14} ${t.ty}" stroke="${t.c}" stroke-width="2" opacity=".6"/><circle cx="${W - R + 28}" cy="${t.ty}" r="11" fill="${t.c}"/><text class="tag" x="${W - R + 50}" y="${t.ty + 17}">${nm(t.i)} ${t.v}</text>`).join('')
-      : `<text class="tag" x="${(L + W - R) / 2}" y="${H / 2}" text-anchor="middle">Starts after round 1</text>`;
-    return `<div class="bar mid1"><h1>Hits after each round</h1></div><div class="plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.players.map((_, i) => nm(i) + ' ' + h[last][i]).join(', ')} out of 60 after ${last} rounds">${grid}${axis}${lines}</svg></div>
-      <div class="foot">${btn('chart', 'Close', 'white')}</div>`;
-  },
+  // Everyone's total after each round. replayGraph() draws the lines.
+  graph: () => `<div class="bar mid1"><h1>Hits after each round</h1></div><div class="plot"><svg viewBox="0 0 1130 520" role="img" aria-label="${s.players.map((_, i) => nm(i) + ' ' + graphRounds().at(-1)[i]).join(', ')} out of 60 after ${graphRounds().length - 1} rounds"></svg></div>
+    <div class="foot half">${btn('view:graph', 'Replay', 'line undo', off(graphRounds().length < 2))}${btn('chart', 'Close', 'white')}</div>`,
 
   tally: () => {
     const now = marksNow(), was = s.marks[s.turn], c = s.game === 'cricket';
@@ -625,7 +653,7 @@ const screens = {
     const solo = !order.length;
     return `<div class="podium"><div class="win champ"><h1>${nm(s.turn)}</h1><p>${solo ? `swept the board in ${s.log.length} turns!` : c ? `wins with ${s.pts[s.turn]} points!` : 'wins!'}</p></div>
       ${solo ? '' : `<div class="rest">${order.map((i, k) => `<div><span>${nth(k + 2)}</span><b>${nm(i)}<small>${c ? s.pts[i] + ' points' : sum(s.marks[i]) + ' of 60'}</small></b></div>`).join('')}</div>`}</div>
-      <div class="foot three">${undoBtn()}${btn('again', 'Play again', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`;
+      <div class="foot ${c ? 'three' : 'four even'}">${undoBtn()}${c ? '' : btn('view:graph', 'Graph', 'line undo')}${btn('again', 'Play again', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`;
   }
 };
 const SPEAK = {
@@ -641,6 +669,7 @@ function draw() {
   app.className = '';
   app.innerHTML = screens[s.screen]();
   if (focus) app.querySelector(`[data-a="${focus}"]`)?.focus({ preventScroll: true });
+  if (s.screen === 'graph') replayGraph();
   if (s.screen === 'track') { // start from the old positions, then let the horses run
     app.offsetWidth;
     app.querySelectorAll('.lane').forEach((l) => l.style.setProperty('--p', l.dataset.p));
