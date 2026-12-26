@@ -38,48 +38,24 @@ Items marked *(assumed)* were not specified and need a yes or no.
 
 ### Rules
 
-- Two players, single games
-- The first player picked throws first *(assumed)*
-- Each player starts at 501 and counts down to exactly 0
-- Three darts per turn
+- Two players, single games. The first player picked throws first; Play again swaps
+- Each player starts at 501 and counts down to exactly 0, three darts per turn
 - Must finish on a double (the bullseye counts as a double)
-- Going below 0, or leaving 1, is a bust: the score returns to what it was before the turn *(assumed: standard rules)*
+- Going below 0, or leaving 1, is a bust: the score goes back to what it was before the turn
 
-### Scoreboard screen
+### One screen for score and scoring
 
-- Current player's remaining score: very large
-- Other player's remaining score: smaller
-- Suggested finish when one is possible, e.g. 57 left shows **17, D20**
-- One large button to enter a score
+- Left: the current player's score, very large. The other player's score is at the top right
+- Right: number pad. Type the turn's total, then **Save**. The button shows the amount, and the line above the keys shows what it leaves
+- Totals three darts can't make are rejected
+- **Bust** and **Finished!** buttons, and **Undo** for the last turn
 
-### Score entry screen
+### Finishing
 
-1. Player walks up and taps the score button
-2. A large number pad appears
-3. Player adds up their three darts and types the total
-4. App subtracts it and switches to the next player
-
-Also on this screen:
-
-- **Finished** button, for when the player wins the game
-- **Bust** button *(assumed)*
-- **Undo** for the last turn *(assumed)*
-- Rejects impossible totals, e.g. anything above 180 *(assumed)*
-
-### Finish suggestions
-
-- Shown at 170 or below, when the score can be finished in three darts
-- No three-dart finish exists for 169, 168, 166, 165, 163, 162 or 159
-- Worked out at the start of each turn
-
-### Dart helper (optional)
-
-- A small number pad sits in the bottom corner of the finish screen
-- The player types the points one dart scored (60 for a triple 20) and presses Enter
-- The app shows what is left and a new finish for the remaining darts
-- Del clears a digit, or removes the last dart if nothing is typed
-- Totals one dart cannot score, such as 59, are rejected
-- It is a guide only: the official score changes only through the score entry screen
+- From 170 down, when a three-dart finish exists, a yellow strip under the score shows it (none for 169, 168, 166, 165, 163, 162 or 159)
+- Buttons under the strip answer for the next dart in one tap, e.g. **Hit T20**, **Single 20** or **Miss**. The score and the finish update straight away
+- For any other dart, type its points and tap **1 dart**
+- Darts entered this way add up, so **Save** needs no typing. Delete removes the last dart
 
 ## Game 2: Horse Race
 

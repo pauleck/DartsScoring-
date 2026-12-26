@@ -36,41 +36,32 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .other b{font-size:calc(var(--u)*116);line-height:.9}
 .mid{flex:1;min-height:0;display:flex;gap:calc(var(--u)*28)}
 .left{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*20)}
-.num{position:relative;font-weight:700;line-height:.72;letter-spacing:-.01em;font-size:calc(var(--u)*670);top:calc(var(--u)*-33)}
-.fin .num{font-size:calc(var(--u)*500);top:calc(var(--u)*-25)}
-.guide{font-size:calc(var(--u)*52);color:var(--mut);white-space:nowrap}
-.guide.on{color:var(--yel)}
-.route{width:calc(var(--u)*440);padding:calc(var(--u)*8) calc(var(--u)*28);border-radius:calc(var(--u)*24);background:var(--yel);color:#0A0A0A;display:flex;flex-direction:column}
-.route div{flex:1;display:flex;align-items:center;justify-content:space-between;font-size:calc(var(--u)*44)}
-.route div+div{border-top:calc(var(--u)*3) solid #0A0A0A}
-.route b{font-size:calc(var(--u)*164);line-height:.9}
-.route p{margin:auto;text-align:center;font-size:calc(var(--u)*88);font-weight:700}
+/* 501: score and finish on the left, number pad on the right */
+.num{position:relative;font-weight:700;line-height:.72;letter-spacing:-.01em;font-size:calc(var(--u)*480);top:calc(var(--u)*-24)}
+.fin .num{font-size:calc(var(--u)*390);top:calc(var(--u)*-19)}
+.right{width:calc(var(--u)*456);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.mid button{pointer-events:auto}
+.out{width:100%;height:calc(var(--u)*112);display:flex;align-items:center;border-radius:calc(var(--u)*18);background:var(--yel);color:#0A0A0A}
+.out b{flex:1;text-align:center;font-size:calc(var(--u)*82)}.out b+b{border-left:calc(var(--u)*3) solid #0A0A0A}.out .next{font-size:calc(var(--u)*108);line-height:.8}
+.out p{margin:auto;font-size:calc(var(--u)*56)}
+.quick{width:100%;height:calc(var(--u)*88);display:flex;gap:calc(var(--u)*12)}.quick button{flex:1;font-size:calc(var(--u)*46);border-radius:calc(var(--u)*16)}
+.foot.x01{grid-template-columns:1fr 1fr calc(var(--u)*456);column-gap:calc(var(--u)*20)}
 .foot{display:grid;grid-template-columns:1fr;gap:calc(var(--u)*20);height:calc(var(--u)*120)}
 .foot button{height:100%;font-size:calc(var(--u)*60)}
 .foot .undo{font-size:calc(var(--u)*50)}
 .foot.three{grid-template-columns:repeat(3,1fr)}
 .top .undo{width:calc(var(--u)*164);height:calc(var(--u)*100);font-size:calc(var(--u)*42)}
-.fin .foot{height:calc(var(--u)*140);grid-template-columns:1fr calc(var(--u)*440);column-gap:calc(var(--u)*28)}
-.pad{display:grid;grid-template:repeat(2,1fr)/repeat(6,1fr);gap:calc(var(--u)*8)}
-.foot .pad button{border-radius:calc(var(--u)*12);font-size:calc(var(--u)*44)}
-.foot .pad .w{font-size:calc(var(--u)*28)}
 .win{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*24);text-align:center}
 .top,.foot{flex:none}
 .win{border-radius:calc(var(--u)*28);background:var(--yel);color:#0A0A0A}
 .win h1{font-size:calc(var(--u)*250);line-height:.9;font-weight:700}
 .win p{font-size:calc(var(--u)*80)}
-.entry{flex:1;min-height:0;display:flex;gap:calc(var(--u)*32)}
-.info{flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.info .row{display:flex;justify-content:space-between;font-size:calc(var(--u)*72)}
-.info .row span{color:var(--mut)}
-.typed{height:calc(var(--u)*280);border-radius:calc(var(--u)*24);background:#fff;color:#0A0A0A;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*320);line-height:.8;font-weight:700;padding-bottom:calc(var(--u)*32)}
-.msg{font-size:calc(var(--u)*56);text-align:center;height:calc(var(--u)*60)}
+.typed{flex:none;height:calc(var(--u)*100);border-radius:calc(var(--u)*18);background:#fff;color:#0A0A0A;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*92);font-weight:700;white-space:nowrap}.typed.idle{font-size:calc(var(--u)*60)}
+.msg{flex:none;font-size:calc(var(--u)*40);text-align:center;height:calc(var(--u)*42)}
 .msg.warn{color:var(--yel)}
-.two{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*16)}
-.two button{height:calc(var(--u)*112);font-size:calc(var(--u)*46)}
-.keys{width:calc(var(--u)*560);display:grid;grid-template:repeat(4,1fr)/repeat(3,1fr);gap:calc(var(--u)*16)}
-.keys button{font-size:calc(var(--u)*104)}
-.keys .w{font-size:calc(var(--u)*48)}
+.keys{flex:1;min-height:0;display:grid;grid-template:repeat(4,1fr)/repeat(3,1fr);gap:calc(var(--u)*10)}
+.keys button{font-size:calc(var(--u)*62);border-radius:calc(var(--u)*16)}
+.keys .w{font-size:calc(var(--u)*42)}
 button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:default;transform:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* ---------- menu, picking players, leaving ---------- */
@@ -226,7 +217,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '1.6', BUILT = 'Dec 26, 2026, 11:06 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '1.7', BUILT = 'Dec 26, 2026, 11:19 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -272,15 +263,21 @@ function route(left, darts) {
 const short = (d) => d === 'S25' ? '25' : d[0] === 'S' ? d.slice(1) : d;
 const word = (d) => d === 'Bull' ? '' : { S: 'Single', D: 'Double', T: 'Triple' }[d[0]];
 
+/* A turn is typed as one total, or built from single darts: s.shots = [{ v: points, d: true if a double }].
+   Once a single dart is in, anything typed counts as the next dart. */
+const shotSum = () => s.shots.reduce((a, x) => a + x.v, 0);
 function check() {
-  const left = s.scores[s.turn], n = Number(s.typed), after = left - n;
-  if (s.typed === '') return { msg: 'Type your total' };
-  if (n > 180 || NO_SCORE.includes(n)) return { msg: 'Not a possible score', warn: true };
-  if (after === 0 && canFinish(left)) return { msg: 'On a double? Tap Finished!', warn: true };
-  if (after < 2) return { msg: 'Bust: stays on ' + left, warn: true, ok: 'bust' };
-  return { msg: 'Leaves ' + after, ok: 'score' };
+  const left = s.scores[s.turn], typing = s.typed !== '', t = Number(s.typed), byDart = s.shots.length > 0;
+  const n = shotSum() + (typing ? t : 0), after = left - n, last = s.shots[s.shots.length - 1];
+  if (!typing && !byDart) return { n, msg: canFinish(left) ? 'Type total, or tap each dart' : 'Type your total' };
+  if (byDart && typing && s.shots.length === 3) return { n, msg: 'That is already 3 darts', warn: true };
+  if (byDart && typing && !oneDart(t)) return { n, msg: t + ' is not one dart', warn: true };
+  if (n > 180 || NO_SCORE.includes(n)) return { n, msg: 'Not a possible score', warn: true };
+  if (after === 0 && canFinish(left) && (typing ? !byDart || isDouble(t) : last.d)) return { n, msg: typing ? 'On a double? Tap Finished!' : 'Tap Finished!', warn: true, won: true };
+  if (after < 2) return { n: 0, msg: 'Bust: stays on ' + left, warn: true, ok: 'bust' };
+  return { n, msg: 'Leaves ' + after, ok: 'score' };
 }
-const clean = () => { s.typed = ''; s.guide = []; s.gtyped = ''; };
+const clean = () => { s.typed = ''; s.shots = []; };
 function start501() { s.scores = s.players.map(() => START); s.turn = 0; s.log = []; clean(); s.screen = 'board'; }
 function endTurn(scored, bust) {
   s.log.push({ player: s.turn, before: s.scores[s.turn], scored, bust });
@@ -289,10 +286,19 @@ function endTurn(scored, bust) {
   if (s.scores[s.turn] === 0) s.screen = 'win';
   else { s.turn = 1 - s.turn; s.screen = 'board'; }
 }
-function guide() {
-  const start = s.scores[s.turn], left = start - s.guide.reduce((a, b) => a + b, 0), more = 3 - s.guide.length;
-  const won = left === 0 && isDouble(s.guide[s.guide.length - 1]), bust = !won && left < 2;
-  return { left: bust ? start : left, more, won, bust, over: won || bust || more === 0 };
+// Where the thrower stands after the single darts entered so far
+function standing() {
+  const start = s.scores[s.turn], left = start - shotSum(), more = 3 - s.shots.length, last = s.shots[s.shots.length - 1];
+  const won = left === 0 && last.d, bust = !won && left < 2;
+  return { left, more, won, bust, over: won || bust || more === 0 };
+}
+// One-tap answers for the dart being thrown at a target: [label, points, is a double]
+function answers(target) {
+  const n = Number(target.slice(1));
+  if (target === 'Bull') return [['Hit Bull', 50, true], ['Outer 25', 25, false]];
+  if (target === 'S25') return [['Hit 25', 25, false], ['Bull 50', 50, true]];
+  if (target[0] === 'S') return [['Hit ' + n, n, false]];
+  return [['Hit ' + target, val(target), target[0] === 'D'], ['Single ' + n, n, false]];
 }
 
 /* ================= Horse Race rules ================= */
@@ -401,17 +407,14 @@ const act = {
   },
   again: () => { if (s.game === 'x01') rotate(); begin(); },
   // 501
-  enter: () => { s.screen = 'entry'; s.typed = ''; },
-  back: () => { s.screen = 'board'; s.typed = ''; },
   key: (k) => { if (s.typed.length < 3) s.typed = s.typed === '0' ? k : s.typed + k; },
   clear: () => { s.typed = ''; },
-  del: () => { s.typed = s.typed.slice(0, -1); },
-  save: () => { const c = check(); if (c.ok) endTurn(c.ok === 'bust' ? 0 : Number(s.typed), c.ok === 'bust'); },
+  del: () => { if (s.typed) s.typed = s.typed.slice(0, -1); else s.shots.pop(); },
+  save: () => { const c = check(); if (c.ok) endTurn(c.n, c.ok === 'bust'); },
   bust: () => endTurn(0, true),
   finish: () => { if (canFinish(s.scores[s.turn])) endTurn(s.scores[s.turn], false); },
-  gkey: (k) => { if (!guide().over && s.gtyped.length < 2) s.gtyped = s.gtyped === '0' ? k : s.gtyped + k; },
-  gdel: () => { if (s.gtyped) s.gtyped = s.gtyped.slice(0, -1); else s.guide.pop(); },
-  gok: () => { if (s.gtyped !== '' && oneDart(Number(s.gtyped)) && !guide().over) { s.guide.push(Number(s.gtyped)); s.gtyped = ''; } },
+  shot: (a) => { const [v, d] = a.split('x').map(Number); if (!standing().over) { s.shots.push({ v, d: !!d }); s.typed = ''; } },
+  onedart: () => { const v = Number(s.typed); if (s.typed !== '' && oneDart(v) && !standing().over) { s.shots.push({ v, d: isDouble(v) && standing().left === v }); s.typed = ''; } },
   // Horse Race
   choose: (n) => { s.nums = [...s.nums, Number(n)]; if (s.nums.length === s.players.length) s.screen = 'draw'; else dealNumbers(); },
   unchoose: () => { if (s.nums.length) { s.nums = s.nums.slice(0, -1); s.screen = 'choose'; } else s.screen = 'pick'; },
@@ -536,31 +539,19 @@ const screens = {
 
   /* ----- 501 ----- */
   board: () => {
-    const score = s.scores[s.turn], fin = canFinish(score), g = guide(), them = 1 - s.turn;
+    const score = s.scores[s.turn], fin = canFinish(score), g = standing(), c = check(), them = 1 - s.turn;
+    const r = fin && !g.over ? route(g.left, g.more) : null;
     app.className = fin ? 'fin' : '';
-    const top = topBar(`${nm(them)} <b>${s.scores[them]}</b>`);
-    if (!fin) return `${top}<div class="mid"><div class="left"><div class="num">${score}</div></div></div><div class="foot">${btn('enter', 'Enter score', 'white')}</div>`;
-    const r = g.over ? null : route(g.left, g.more);
     const note = g.won ? 'Finished!' : g.bust ? 'Bust' : g.more === 0 ? 'Turn over' : 'No finish this turn';
-    const typing = s.gtyped !== '', wrong = typing && !oneDart(Number(s.gtyped));
-    const status = wrong ? s.gtyped + ' is not one dart' : typing ? `Dart ${s.guide.length + 1} scored ${s.gtyped}`
-      : s.guide.length ? 'Guide: hit ' + s.guide.join(', ') + (g.over ? '' : ` · ${g.more} dart${g.more === 1 ? '' : 's'} left`) : 'Guide: type each dart below';
-    const pad = ['1', '2', '3', '4', '5', 'Del', '6', '7', '8', '9', '0', 'Enter'].map((k) =>
-      k === 'Del' ? btn('gdel', k, 'w', 'aria-label="Delete digit or last dart"') : k === 'Enter' ? btn('gok', k, 'w' + (typing && !wrong ? ' yellow' : ''), 'aria-label="Enter dart"') : btn('gkey:' + k, k)).join('');
-    return `${top}<div class="mid"><div class="left"><div class="num">${g.left}</div><div class="guide ${typing || s.guide.length ? 'on' : ''}">${status}</div></div>
-      <div class="route">${r ? r.map((d) => `<div><b>${short(d)}</b>${word(d)}</div>`).join('') : `<p>${note}</p>`}</div></div>
-      <div class="foot">${btn('enter', 'Enter score', 'white')}<div class="pad">${pad}</div></div>`;
-  },
-
-  entry: () => {
-    const left = s.scores[s.turn], c = check();
-    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((k) => btn('key:' + k, k)).join('') + btn('clear', 'Clear', 'w') + btn('key:0', '0') + btn('del', 'Delete', 'w');
-    return `<div class="entry"><div class="info">
-      <div class="row"><h1 style="font-size:inherit">${nm(s.turn)}</h1><span>${left} left</span></div>
-      <div class="typed">${s.typed || '–'}</div><div class="msg ${c.warn ? 'warn' : ''}">${c.msg}</div>
-      <div class="two">${btn('back', 'Back', 'line')}${btn('bust', 'Bust', 'line')}${btn('finish', 'Finished!', 'yellow', off(!canFinish(left)))}</div></div>
-      <div class="keys">${keys}</div></div>
-      <div class="foot">${btn('save', c.ok === 'bust' ? 'Save bust' : 'Save score', 'white', off(!c.ok))}</div>`;
+    const thrown = s.shots.map((x) => x.v || 'Miss').join(' + ');
+    const quick = g.over ? '' : [...(r ? answers(r[0]) : []), ['Miss', 0, false]].map(([label, v, d], i) => btn(`shot:${v}x${d ? 1 : 0}`, label, i === 0 && r ? 'yellow' : '')).join('');
+    const finish = fin ? `<div class="out">${r ? r.map((d, i) => `<b class="${i ? '' : 'next'}">${short(d)}</b>`).join('') : `<p>${note}</p>`}</div><div class="quick">${quick}</div>` : '';
+    const last = fin ? btn('onedart', '1 dart', 'w', off(s.typed === '' || !oneDart(Number(s.typed)) || g.over)) : btn('clear', 'Clear', 'w');
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((k) => btn('key:' + k, k)).join('') + btn('del', 'Delete', 'w') + btn('key:0', '0') + last;
+    return `${topBar(`${nm(them)} <b>${s.scores[them]}</b>`)}
+      <div class="mid"><div class="left"><div class="num">${g.bust ? score : g.left}</div>${finish}</div>
+        <div class="right"><div class="typed ${s.typed ? '' : 'idle'}">${s.typed || thrown || '–'}</div><div class="msg ${c.warn ? 'warn' : ''}">${c.msg}</div><div class="keys">${keys}</div></div></div>
+      <div class="foot x01">${btn('bust', 'Bust', 'line undo', off(score > 181))}${btn('finish', 'Finished!', (c.won ? 'yellow' : 'line') + ' undo', off(!fin))}${btn('save', c.ok === 'bust' ? 'Save bust' : c.ok ? 'Save ' + c.n : 'Save score', 'white', off(!c.ok))}</div>`;
   },
 
   win: () => `<div class="win"><h1>${nm(s.turn)}<br>wins!</h1><p>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left</p></div>
@@ -664,7 +655,7 @@ const screens = {
   }
 };
 const SPEAK = {
-  board: () => `${nm(s.turn)} to throw, ${s.scores[s.turn]} left`, entry: () => check().msg, win: () => nm(s.turn) + ' wins',
+  board: () => s.typed || s.shots.length ? check().msg : `${nm(s.turn)} to throw, ${s.scores[s.turn]} left`, win: () => nm(s.turn) + ' wins',
   choose: () => `${nm(s.nums.length)}, pick ${s.opts[s.nums.length].join(', ')}`,
   track: () => `${nm(s.turn)} to throw, hit ${s.nums[s.turn]}`, results: () => nm(s.places[0]) + ' wins the race',
   chart: () => `${nm(s.turn)} to throw`, over: () => nm(s.turn) + ' wins'
