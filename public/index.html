@@ -22,7 +22,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hi
 body{display:flex;align-items:center;font:600 16px/1 'Barlow Condensed','Arial Narrow',sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #app{width:100%;height:100vh;height:100dvh;max-height:calc(var(--u)*1000);padding:calc(var(--u)*32);display:flex;flex-direction:column;gap:calc(var(--u)*20)}
 h1,p{margin:0}
-.name,.other,.mid,.typed,.msg,.win,.row{pointer-events:none} /* huge text must never catch taps meant for buttons */
+.name,.other,.mid,.win{pointer-events:none} /* huge text must never catch taps meant for buttons */
 button{font:inherit;font-weight:700;color:var(--ink);background:var(--key);border:0;border-radius:calc(var(--u)*20);padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 button:active{transform:scale(.97)}
 button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
@@ -36,16 +36,19 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .other b{font-size:calc(var(--u)*116);line-height:.9}
 .mid{flex:1;min-height:0;display:flex;gap:calc(var(--u)*28)}
 .left{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*20)}
-/* 501: score and finish on the left, number pad on the right */
-.num{position:relative;font-weight:700;line-height:.72;letter-spacing:-.01em;font-size:calc(var(--u)*480);top:calc(var(--u)*-24)}
-.fin .num{font-size:calc(var(--u)*390);top:calc(var(--u)*-19)}
-.right{width:calc(var(--u)*456);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+/* 501: score, darts and finish on the left; tap each dart on the right */
+.num{position:relative;font-weight:700;line-height:.72;letter-spacing:-.01em;font-size:calc(var(--u)*430);top:calc(var(--u)*-21)}
+.fin .num{font-size:calc(var(--u)*380);top:calc(var(--u)*-19)}
+.fin .left{gap:calc(var(--u)*14)}
+.left .slots{width:100%}.left .slots div{flex:1;width:auto;height:calc(var(--u)*84)}.left .slots .got{font-size:calc(var(--u)*64)}
+.right{width:calc(var(--u)*570);display:flex;flex-direction:column;gap:calc(var(--u)*12)}
 .mid button{pointer-events:auto}
-.out{width:100%;height:calc(var(--u)*112);display:flex;align-items:center;border-radius:calc(var(--u)*18);background:var(--yel);color:#0A0A0A}
-.out b{flex:1;text-align:center;font-size:calc(var(--u)*82)}.out b+b{border-left:calc(var(--u)*3) solid #0A0A0A}.out .next{font-size:calc(var(--u)*108);line-height:.8}
-.out p{margin:auto;font-size:calc(var(--u)*56)}
-.quick{width:100%;height:calc(var(--u)*88);display:flex;gap:calc(var(--u)*12)}.quick button{flex:1;font-size:calc(var(--u)*46);border-radius:calc(var(--u)*16)}
-.foot.x01{grid-template-columns:1fr 1fr calc(var(--u)*456);column-gap:calc(var(--u)*20)}
+.kinds3{flex:none;height:calc(var(--u)*88);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*10)}.kinds3 button{font-size:calc(var(--u)*50);border-radius:calc(var(--u)*16)}
+.out{width:100%;height:calc(var(--u)*128);display:flex;align-items:stretch;gap:calc(var(--u)*4);padding:calc(var(--u)*8);border-radius:calc(var(--u)*20);background:var(--yel);color:#0A0A0A}
+.out>b{flex:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*78)}
+.out .next{flex:1.35;background:#fff;color:#0A0A0A;font-size:calc(var(--u)*27);font-weight:600;gap:calc(var(--u)*8);border-radius:calc(var(--u)*14)}.out .next b{font-size:calc(var(--u)*80);line-height:.8}
+.out p{margin:auto;font-size:calc(var(--u)*60)}
+.foot.x01{grid-template-columns:1fr calc(var(--u)*570);column-gap:calc(var(--u)*28)}
 .foot{display:grid;grid-template-columns:1fr;gap:calc(var(--u)*20);height:calc(var(--u)*120)}
 .foot button{height:100%;font-size:calc(var(--u)*60)}
 .foot .undo{font-size:calc(var(--u)*50)}
@@ -56,11 +59,9 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .win{border-radius:calc(var(--u)*28);background:var(--yel);color:#0A0A0A}
 .win h1{font-size:calc(var(--u)*250);line-height:.9;font-weight:700}
 .win p{font-size:calc(var(--u)*80)}
-.typed{flex:none;height:calc(var(--u)*100);border-radius:calc(var(--u)*18);background:#fff;color:#0A0A0A;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*92);font-weight:700;white-space:nowrap}.typed.idle{font-size:calc(var(--u)*60)}
-.msg{flex:none;font-size:calc(var(--u)*40);text-align:center;height:calc(var(--u)*42)}
-.msg.warn{color:var(--yel)}
-.keys{flex:1;min-height:0;display:grid;grid-template:repeat(4,1fr)/repeat(3,1fr);gap:calc(var(--u)*10)}
-.keys button{font-size:calc(var(--u)*62);border-radius:calc(var(--u)*16)}
+.keys{flex:1;min-height:0;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:calc(var(--u)*10)}
+.keys button{font-size:calc(var(--u)*58);border-radius:calc(var(--u)*14)}.keys .big2{font-size:calc(var(--u)*50);color:var(--yel)}
+.keys .bull25,.keys .bull50{grid-column:span 2;color:#fff;background:#14803C}.keys .bull50{background:#C4231E;font-size:calc(var(--u)*50)}.keys button:disabled{background:#141516;color:#8E9499}
 .keys .w{font-size:calc(var(--u)*42)}
 button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:default;transform:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -217,7 +218,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '1.7', BUILT = 'Dec 26, 2026, 11:19 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '2.0', BUILT = 'Dec 26, 2026, 11:41 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -230,18 +231,47 @@ const GAMES = {
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
 const NO_FINISH = [169, 168, 166, 165, 163, 162, 159];           // under 170 but not possible in 3 darts
-const NO_SCORE = [163, 166, 169, 172, 173, 175, 176, 178, 179];  // totals 3 darts can't make
 
 /* s.players holds FAMILY indexes in throwing order. s.turn is a position in s.players. */
 let s = { v: 2, screen: 'menu', game: '', players: [], turn: 0, log: [] };
 const nm = (i) => FAMILY[s.players[i]];
 const nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
 
+/* ================= collecting every throw =================
+   Each game is one record in this device's storage, for stats later. It is rewritten after every turn:
+   { v, id, game, app, started, ended, players: [names in throwing order], numbers (Horse Race), winner,
+     turns: [{ p: index in players, at, darts: ['T20', 'S5', 'Miss'], bust }] }
+   A game with no 'ended' was left unfinished. */
+const STORE = 'darts:game:';
+const stamp = () => new Date().toISOString();
+function saveGame() {
+  try {
+    if (s.rec.turns.length) localStorage.setItem(STORE + s.rec.id, JSON.stringify(s.rec)); else localStorage.removeItem(STORE + s.rec.id);
+    s.unsaved = false;
+  } catch { s.unsaved = true; }   // storage full or blocked: the game carries on
+}
+function newRecord() {
+  s.rec = { v: 1, id: stamp() + '-' + Math.random().toString(36).slice(2, 7), game: GAMES[s.game].name, app: VERSION, started: stamp(), ended: null, players: s.players.map((p) => FAMILY[p]), winner: null, turns: [] };
+  if (s.game === 'race') s.rec.numbers = [...s.nums];
+}
+// done: the turn stopped early because the player won or got home, so missing darts were never thrown
+function collect(p, darts, done, bust) {
+  const all = [...darts]; if (!done && !bust) while (all.length < 3) all.push('Miss');
+  s.rec.turns.push({ p, at: stamp(), darts: all, ...(bust ? { bust: true } : {}) }); saveGame();
+}
+function closeRecord(winner) { s.rec.ended = stamp(); s.rec.winner = FAMILY[s.players[winner]]; saveGame(); }
+function uncollect() { s.rec.turns.pop(); s.rec.ended = s.rec.winner = null; saveGame(); }
+function collected() {
+  let n = 0;
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(STORE)) n += JSON.parse(localStorage.getItem(k)).turns.reduce((a, t) => a + t.darts.length, 0); } } catch { /* storage blocked */ }
+  return n;
+}
+
 /* ================= 501 rules ================= */
-const val = (d) => d === 'Bull' ? 50 : Number(d.slice(1)) * { S: 1, D: 2, T: 3 }[d[0]];
+// A dart is written 'S20', 'D20', 'T20', 'S25' (outer bull), 'Bull' or 'Miss'
+const val = (d) => d === 'Miss' ? 0 : d === 'Bull' ? 50 : Number(d.slice(1)) * { S: 1, D: 2, T: 3 }[d[0]];
 const canFinish = (n) => n >= 2 && n <= 170 && !NO_FINISH.includes(n);
-const oneDart = (n) => n <= 20 || n === 25 || n === 50 || (n <= 40 && n % 2 === 0) || (n <= 60 && n % 3 === 0);
-const isDouble = (n) => n === 50 || (n >= 2 && n <= 40 && n % 2 === 0);
+const isDouble = (d) => d === 'Bull' || d[0] === 'D';
 
 // Last dart must be a double or the bull. Favourite doubles cost least; every extra dart costs more.
 const LAST = [20, 16, 18, 12, 8, 10, 14, 4, 6, 2, 1, 17, 19, 15, 13, 11, 9, 7, 5, 3].map((n, i) => ['D' + n, i * .15]);
@@ -263,42 +293,21 @@ function route(left, darts) {
 const short = (d) => d === 'S25' ? '25' : d[0] === 'S' ? d.slice(1) : d;
 const word = (d) => d === 'Bull' ? '' : { S: 'Single', D: 'Double', T: 'Triple' }[d[0]];
 
-/* A turn is typed as one total, or built from single darts: s.shots = [{ v: points, d: true if a double }].
-   Once a single dart is in, anything typed counts as the next dart. */
-const shotSum = () => s.shots.reduce((a, x) => a + x.v, 0);
-function check() {
-  const left = s.scores[s.turn], typing = s.typed !== '', t = Number(s.typed), byDart = s.shots.length > 0;
-  const n = shotSum() + (typing ? t : 0), after = left - n, last = s.shots[s.shots.length - 1];
-  if (!typing && !byDart) return { n, msg: canFinish(left) ? 'Type total, or tap each dart' : 'Type your total' };
-  if (byDart && typing && s.shots.length === 3) return { n, msg: 'That is already 3 darts', warn: true };
-  if (byDart && typing && !oneDart(t)) return { n, msg: t + ' is not one dart', warn: true };
-  if (n > 180 || NO_SCORE.includes(n)) return { n, msg: 'Not a possible score', warn: true };
-  if (after === 0 && canFinish(left) && (typing ? !byDart || isDouble(t) : last.d)) return { n, msg: typing ? 'On a double? Tap Finished!' : 'Tap Finished!', warn: true, won: true };
-  if (after < 2) return { n: 0, msg: 'Bust: stays on ' + left, warn: true, ok: 'bust' };
-  return { n, msg: 'Leaves ' + after, ok: 'score' };
-}
-const clean = () => { s.typed = ''; s.shots = []; };
-function start501() { s.scores = s.players.map(() => START); s.turn = 0; s.log = []; clean(); s.screen = 'board'; }
-function endTurn(scored, bust) {
-  s.log.push({ player: s.turn, before: s.scores[s.turn], scored, bust });
-  if (!bust) s.scores[s.turn] -= scored;
-  clean();
-  if (s.scores[s.turn] === 0) s.screen = 'win';
-  else { s.turn = 1 - s.turn; s.screen = 'board'; }
-}
-// Where the thrower stands after the single darts entered so far
+const clean = () => { s.shots = []; s.kind = 1; };
+function start501() { s.scores = s.players.map(() => START); s.turn = 0; s.log = []; clean(); s.screen = 'board'; newRecord(); }
+// Where the thrower stands after the darts entered so far
 function standing() {
-  const start = s.scores[s.turn], left = start - shotSum(), more = 3 - s.shots.length, last = s.shots[s.shots.length - 1];
-  const won = left === 0 && last.d, bust = !won && left < 2;
-  return { left, more, won, bust, over: won || bust || more === 0 };
+  const start = s.scores[s.turn], scored = s.shots.reduce((a, d) => a + val(d), 0), left = start - scored, more = 3 - s.shots.length;
+  const won = left === 0 && isDouble(s.shots[s.shots.length - 1]), bust = !won && left < 2;
+  return { start, scored, left, more, won, bust, over: won || bust || more === 0 };
 }
-// One-tap answers for the dart being thrown at a target: [label, points, is a double]
-function answers(target) {
-  const n = Number(target.slice(1));
-  if (target === 'Bull') return [['Hit Bull', 50, true], ['Outer 25', 25, false]];
-  if (target === 'S25') return [['Hit 25', 25, false], ['Bull 50', 50, true]];
-  if (target[0] === 'S') return [['Hit ' + n, n, false]];
-  return [['Hit ' + target, val(target), target[0] === 'D'], ['Single ' + n, n, false]];
+function endTurn() {
+  const g = standing(); if (!g.over) return;
+  s.log.push({ player: s.turn, before: g.start });
+  collect(s.turn, s.shots, g.won, g.bust);
+  if (!g.bust) s.scores[s.turn] = g.left;
+  clean();
+  if (g.won) { closeRecord(s.turn); s.screen = 'win'; } else s.turn = 1 - s.turn;
 }
 
 /* ================= Horse Race rules ================= */
@@ -312,7 +321,7 @@ function dealNumbers() {
   const free = Array.from({ length: 20 }, (_, i) => i + 1).filter((n) => !s.nums.includes(n));
   s.opts = [...s.opts.slice(0, s.nums.length), shuffle(free).slice(0, 3).sort((x, y) => x - y)];
 }
-function startRace() { s.pos = s.players.map(() => 0); s.places = []; s.turn = 0; s.log = []; s.darts = []; s.from = null; s.screen = 'track'; }
+function startRace() { s.pos = s.players.map(() => 0); s.places = []; s.turn = 0; s.log = []; s.darts = []; s.from = null; s.screen = 'track'; newRecord(); }
 // Where every horse would be after the darts tapped so far. A dart is [horse, steps]; horse -1 is a miss.
 function afterDarts() {
   const pos = [...s.pos];
@@ -322,11 +331,13 @@ function afterDarts() {
 const turnFull = () => s.darts.length === 3 || afterDarts()[s.turn] === TRACK;
 function moveHorses() {
   s.log.push({ pos: s.pos, places: s.places, turn: s.turn });
-  s.from = s.pos; s.pos = afterDarts(); s.darts = [];
+  s.from = s.pos; s.pos = afterDarts();
+  collect(s.turn, s.darts.map(([h, n]) => h < 0 ? 'Miss' : ['', 'S', 'D', 'T'][n] + s.nums[h]), s.pos[s.turn] === TRACK);
+  s.darts = [];
   if (s.pos[s.turn] === TRACK) s.places = [...s.places, s.turn];
   const racing = s.players.map((_, i) => i).filter((i) => !s.places.includes(i));
   // Ends when all but one horse is home. A solo race ends when that horse is home.
-  if (racing.length === 0 || (racing.length === 1 && s.players.length > 1)) { s.places = [...s.places, ...racing]; s.screen = 'results'; return; }
+  if (racing.length === 0 || (racing.length === 1 && s.players.length > 1)) { s.places = [...s.places, ...racing]; closeRecord(s.places[0]); s.screen = 'results'; return; }
   do s.turn = (s.turn + 1) % s.players.length; while (s.places.includes(s.turn));
   s.screen = 'track';
 }
@@ -342,7 +353,7 @@ const nums = () => NUMS[s.game], goal = () => nums().length * 3;
 const openFor = (k) => s.players.some((_, i) => i !== s.turn && s.marks[i][k] < 3);   // can the thrower still score on it?
 function startMarks() {
   s.marks = s.players.map(() => nums().map(() => 0)); s.pts = s.players.map(() => 0);
-  s.turn = 0; s.log = []; s.darts = []; s.kind = 1; s.screen = 'chart';
+  s.turn = 0; s.log = []; s.darts = []; s.kind = 1; s.screen = 'chart'; newRecord();
 }
 // What one dart is worth given the thrower's hits so far: [hits, points]
 const gain = (marks, k, n) => { const h = Math.min(n, 3 - marks[k]); return [h, s.game === 'cricket' && openFor(k) ? (n - h) * WORTH[k] : 0]; };
@@ -357,8 +368,9 @@ function saveDarts() {
   s.log.push({ marks: s.marks, pts: s.pts, turn: s.turn });
   s.marks = s.marks.map((m, i) => i === s.turn ? now.marks : m);
   s.pts = s.pts.map((p, i) => i === s.turn ? now.pts : p);
+  collect(s.turn, s.darts.map(([k, n]) => k < 0 ? 'Miss' : nums()[k] === 'Bull' ? (n === 2 ? 'Bull' : 'S25') : ['', 'S', 'D', 'T'][n] + nums()[k]), now.won);
   s.darts = []; s.kind = 1;
-  if (now.won) s.screen = 'over';
+  if (now.won) { closeRecord(s.turn); s.screen = 'over'; }
   else { s.turn = (s.turn + 1) % s.players.length; s.screen = 'chart'; }
 }
 
@@ -401,20 +413,16 @@ const act = {
   stay: () => { s.screen = s.back; },
   undo: () => {
     const t = s.log.pop(); if (!t) return;
+    uncollect();
     if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; clean(); s.screen = 'board'; }
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.pts = t.pts; s.turn = t.turn; s.darts = []; s.kind = 1; s.screen = 'chart'; }
     else { s.from = s.pos; s.pos = t.pos; s.places = t.places; s.turn = t.turn; s.darts = []; s.screen = 'track'; }
   },
   again: () => { if (s.game === 'x01') rotate(); begin(); },
   // 501
-  key: (k) => { if (s.typed.length < 3) s.typed = s.typed === '0' ? k : s.typed + k; },
-  clear: () => { s.typed = ''; },
-  del: () => { if (s.typed) s.typed = s.typed.slice(0, -1); else s.shots.pop(); },
-  save: () => { const c = check(); if (c.ok) endTurn(c.n, c.ok === 'bust'); },
-  bust: () => endTurn(0, true),
-  finish: () => { if (canFinish(s.scores[s.turn])) endTurn(s.scores[s.turn], false); },
-  shot: (a) => { const [v, d] = a.split('x').map(Number); if (!standing().over) { s.shots.push({ v, d: !!d }); s.typed = ''; } },
-  onedart: () => { const v = Number(s.typed); if (s.typed !== '' && oneDart(v) && !standing().over) { s.shots.push({ v, d: isDouble(v) && standing().left === v }); s.typed = ''; } },
+  shot: (d) => { if (!standing().over) { s.shots.push(d); s.kind = 1; } },
+  unshot: () => { s.shots.pop(); s.kind = 1; },
+  endturn: endTurn,
   // Horse Race
   choose: (n) => { s.nums = [...s.nums, Number(n)]; if (s.nums.length === s.players.length) s.screen = 'draw'; else dealNumbers(); },
   unchoose: () => { if (s.nums.length) { s.nums = s.nums.slice(0, -1); s.screen = 'choose'; } else s.screen = 'pick'; },
@@ -459,7 +467,10 @@ const topBar = (right) => `<div class="top"><h1 class="name">${nm(s.turn)}</h1><
 const KIND = ['', 'Single', 'Double', 'Triple'];
 // Three blocks: filled before this turn, filled this turn, still empty
 const pips = (was, now = was) => `<i class="pips">${[0, 1, 2].map((x) => `<i class="${x < was ? 'was' : x < now ? 'new' : ''}"></i>`).join('')}</i>`;
-const slots = (label, full) => `<div class="slots">${[0, 1, 2].map((i) => `<div class="${s.darts[i] ? 'got' : i === s.darts.length && !full ? 'next' : ''}">${s.darts[i] ? label(s.darts[i]) : 'Dart ' + (i + 1)}</div>`).join('')}</div>`;
+const slots = (label, full) => {
+  const list = s.game === 'x01' ? s.shots : s.darts;
+  return `<div class="slots">${[0, 1, 2].map((i) => `<div class="${list[i] ? 'got' : i === list.length && !full ? 'next' : ''}">${list[i] ? label(list[i]) : 'Dart ' + (i + 1)}</div>`).join('')}</div>`;
+};
 const markLabel = ([k, n]) => k < 0 ? 'Miss' : nums()[k] === 'Bull' ? (n === 2 ? 'Bull x2' : 'Bull') : ['', '', 'D', 'T'][n] + nums()[k];
 
 // Clean Sweep: each player's total, place after the last full round, and latest turn
@@ -524,7 +535,7 @@ function replayGraph() {
 
 /* ================= screens ================= */
 const screens = {
-  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}</p>${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
+  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g], i) => btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, i % 3 ? 'white' : 'yellow', off(!g.ready))).join('')}</div>`,
 
   pick: () => {
@@ -534,24 +545,23 @@ const screens = {
       <div class="foot three">${btn('menu', 'Menu', 'line undo')}${btn('go', s.game === 'x01' ? 'Start game' : 'Next', 'white', off(!ok))}${btn('nobody', 'Clear', 'line undo', off(!n))}</div>`;
   },
 
-  leave: () => `<div class="ask"><h1>Leave this game?</h1><p>The scores will be lost.</p></div>
+  leave: () => `<div class="ask"><h1>Leave this game?</h1><p>The game won't be finished.</p></div>
     <div class="foot two2">${btn('stay', 'Keep playing', 'white')}${btn('menu', 'Leave game', 'line undo')}</div>`,
 
   /* ----- 501 ----- */
   board: () => {
-    const score = s.scores[s.turn], fin = canFinish(score), g = standing(), c = check(), them = 1 - s.turn;
-    const r = fin && !g.over ? route(g.left, g.more) : null;
-    app.className = fin ? 'fin' : '';
+    const fin = canFinish(s.scores[s.turn]), g = standing(), them = 1 - s.turn, r = fin && !g.over ? route(g.left, g.more) : null;
+    app.className = fin || g.bust ? 'fin' : '';
     const note = g.won ? 'Finished!' : g.bust ? 'Bust' : g.more === 0 ? 'Turn over' : 'No finish this turn';
-    const thrown = s.shots.map((x) => x.v || 'Miss').join(' + ');
-    const quick = g.over ? '' : [...(r ? answers(r[0]) : []), ['Miss', 0, false]].map(([label, v, d], i) => btn(`shot:${v}x${d ? 1 : 0}`, label, i === 0 && r ? 'yellow' : '')).join('');
-    const finish = fin ? `<div class="out">${r ? r.map((d, i) => `<b class="${i ? '' : 'next'}">${short(d)}</b>`).join('') : `<p>${note}</p>`}</div><div class="quick">${quick}</div>` : '';
-    const last = fin ? btn('onedart', '1 dart', 'w', off(s.typed === '' || !oneDart(Number(s.typed)) || g.over)) : btn('clear', 'Clear', 'w');
-    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((k) => btn('key:' + k, k)).join('') + btn('del', 'Delete', 'w') + btn('key:0', '0') + last;
+    const out = !(fin || g.bust) ? '' : `<div class="out">${r ? btn('shot:' + r[0], `<b>${short(r[0])}</b>Tap if hit`, 'next') + r.slice(1).map((d) => `<b>${short(d)}</b>`).join('') : `<p>${note}</p>`}</div>`;
+    const m = ' SDT'[s.kind], pre = s.kind > 1 ? m : '', lock = off(g.over);
+    const kinds = [1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', `aria-pressed="${s.kind === n}"`)).join('');
+    const keys = Array.from({ length: 20 }, (_, i) => btn(`shot:${m}${i + 1}`, pre + (i + 1), s.kind > 1 ? 'big2' : '', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
+      + btn('shot:Miss', 'Miss', 'w', lock) + btn('shot:S25', '25', 'bull25', lock + ' aria-label="Outer bull, 25"') + btn('shot:Bull', 'Bull 50', 'bull50', lock);
     return `${topBar(`${nm(them)} <b>${s.scores[them]}</b>`)}
-      <div class="mid"><div class="left"><div class="num">${g.bust ? score : g.left}</div>${finish}</div>
-        <div class="right"><div class="typed ${s.typed ? '' : 'idle'}">${s.typed || thrown || '–'}</div><div class="msg ${c.warn ? 'warn' : ''}">${c.msg}</div><div class="keys">${keys}</div></div></div>
-      <div class="foot x01">${btn('bust', 'Bust', 'line undo', off(score > 181))}${btn('finish', 'Finished!', (c.won ? 'yellow' : 'line') + ' undo', off(!fin))}${btn('save', c.ok === 'bust' ? 'Save bust' : c.ok ? 'Save ' + c.n : 'Save score', 'white', off(!c.ok))}</div>`;
+      <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div>${slots((d) => d === 'Miss' ? d : short(d), g.over)}${out}</div>
+        <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div></div></div>
+      <div class="foot x01">${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${btn('endturn', g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : g.more ? `${g.more} dart${g.more === 1 ? '' : 's'} to enter` : 'Save ' + g.scored, g.won ? 'yellow' : 'white', off(!g.over))}</div>`;
   },
 
   win: () => `<div class="win"><h1>${nm(s.turn)}<br>wins!</h1><p>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left</p></div>
@@ -655,7 +665,7 @@ const screens = {
   }
 };
 const SPEAK = {
-  board: () => s.typed || s.shots.length ? check().msg : `${nm(s.turn)} to throw, ${s.scores[s.turn]} left`, win: () => nm(s.turn) + ' wins',
+  board: () => { const g = standing(); return g.won ? 'Finished' : g.bust ? 'Bust' : `${nm(s.turn)}, ${g.left} left, ${g.more} darts`; }, win: () => nm(s.turn) + ' wins',
   choose: () => `${nm(s.nums.length)}, pick ${s.opts[s.nums.length].join(', ')}`,
   track: () => `${nm(s.turn)} to throw, hit ${s.nums[s.turn]}`, results: () => nm(s.places[0]) + ' wins the race',
   chart: () => `${nm(s.turn)} to throw`, over: () => nm(s.turn) + ' wins'
@@ -682,6 +692,8 @@ app.addEventListener('click', (e) => {
   const [a, arg] = b.dataset.a.split(':');
   act[a](arg); draw();
 });
+
+navigator.storage?.persist?.().catch(() => {});   // ask the browser not to clear the saved throws
 
 /* Keep the tablet awake during a game, where the browser allows it */
 let lock = null;

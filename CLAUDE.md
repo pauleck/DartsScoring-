@@ -15,7 +15,8 @@ Rules and design notes are in `docs/spec.md`.
 
 - The whole app is `public/index.html`: plain HTML, CSS and JavaScript, with no build step.
 - All state is in `s`. Buttons use `data-a="action:arg"`, handled by `act`. Each screen is a function in `screens`.
-- Players are fixed in `FAMILY`. Nothing is saved yet; a database comes later.
+- Players are fixed in `FAMILY`. Games in progress are not restored after a refresh.
+- Every dart of every game is collected in the device's `localStorage`, one record per game under `darts:game:<id>` (format in the comment above `STORE`). It is only on that device. A database and stats come later, so keep old records readable: raise `v` if the format changes.
 
 ## Design rules
 

@@ -24,7 +24,7 @@ Items marked *(assumed)* were not specified and need a yes or no.
 - Names are stored in an online database
 - Players can be added, edited and removed on a Players screen, with a confirmation before deleting
 - Deleting a player keeps their past results *(assumed)*
-- Game results are saved from day one so stats can be added later *(assumed)*
+- Every dart of every game is collected on the tablet for stats later; the menu shows how many are saved
 
 ## Hosting and data
 
@@ -43,19 +43,17 @@ Items marked *(assumed)* were not specified and need a yes or no.
 - Must finish on a double (the bullseye counts as a double)
 - Going below 0, or leaving 1, is a bust: the score goes back to what it was before the turn
 
-### One screen for score and scoring
+### One screen, every dart entered
 
-- Left: the current player's score, very large. The other player's score is at the top right
-- Right: number pad. Type the turn's total, then **Save**. The button shows the amount, and the line above the keys shows what it leaves
-- Totals three darts can't make are rejected
-- **Bust** and **Finished!** buttons, and **Undo** for the last turn
+- Left: the current player's score, very large, with the three darts of this turn under it
+- Right: tap the number hit. For a double or triple, tap **Double** or **Triple** first; it goes back to Single after each dart. **25**, **Bull 50** and **Miss** are one tap
+- The score drops with every dart. Busts and wins are worked out automatically
+- After three darts, a bust or a win, one button saves the turn. **Undo dart** fixes the last dart, **Undo** the last turn
 
 ### Finishing
 
-- From 170 down, when a three-dart finish exists, a yellow strip under the score shows it (none for 169, 168, 166, 165, 163, 162 or 159)
-- Buttons under the strip answer for the next dart in one tap, e.g. **Hit T20**, **Single 20** or **Miss**. The score and the finish update straight away
-- For any other dart, type its points and tap **1 dart**
-- Darts entered this way add up, so **Save** needs no typing. Delete removes the last dart
+- From 170 down, when a three-dart finish exists, a yellow strip shows it (none for 169, 168, 166, 165, 163, 162 or 159) and it changes after every dart
+- The next dart in the strip is a button: tap it if it was hit
 
 ## Game 2: Horse Race
 
