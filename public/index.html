@@ -5,6 +5,13 @@
 <title>Darts scoreboard</title>
 <meta name="claude:search" content="A darts scoreboard for a tablet mounted beside a dartboard, used in horizontal. Pick players, then play 501 with huge scores and suggested finishes, Horse Race, where hitting your number moves your horse, Clean Sweep, where you hit 1 to 20 three times each, or Cricket with points. Black screen with white and yellow.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Darts">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
 /* Every size is a multiple of --u, so the 1194x834 design scales to any screen. */
@@ -219,7 +226,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '1.5', BUILT = 'Dec 25, 2026, 11:31 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '1.6', BUILT = 'Dec 26, 2026, 11:06 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -514,7 +521,7 @@ function replayGraph() {
 
 /* ================= screens ================= */
 const screens = {
-  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}</p>${document.fullscreenEnabled ? btn('full', 'Full screen', 'line') : ''}</div>
+  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}</p>${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g], i) => btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, i % 3 ? 'white' : 'yellow', off(!g.ready))).join('')}</div>`,
 
   pick: () => {
