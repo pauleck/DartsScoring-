@@ -264,7 +264,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '5.0', BUILT = 'Dec 26, 2026, 3:07 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '5.1', BUILT = 'Dec 26, 2026, 3:24 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -629,9 +629,11 @@ const ICON = {
   // the mark is drawn: one stroke, two strokes, then the ring
   cricket: '<svg class="i-cricket" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path class="s1" pathLength="1" d="M34 66L66 34"/><path class="s2" pathLength="1" d="M34 34L66 66"/><circle class="s3" pathLength="1" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></g></svg>',
   // a proper Wigan pie: it is served steaming, then somebody eats it
-  pie: `<svg class="i-pie" aria-hidden="true" viewBox="8 9 84 86"><g class="whole"><path d="M17 62H83L75 90Q74 93 71 93H29Q26 93 25 90Z" fill="#B9C0C6" stroke="#4A2A0E" stroke-width="3" stroke-linejoin="round"/><path d="M31 66L34 89M43.500 66L45 89M56.500 66L55 89M69 66L66 89" stroke="#7F888F" stroke-width="2.500" stroke-linecap="round"/><path d="M14 60C16 38 32 28 50 28S84 38 86 60Z" fill="#E9A63F" stroke="#4A2A0E" stroke-width="3"/><path d="M24 50C28 40 37 35 46 34" fill="none" stroke="#F8CF85" stroke-width="4" stroke-linecap="round"/><path d="M38 42L43 53L50 43L57 53L62 42" fill="none" stroke="#7A4312" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${Array.from({ length: 8 }, (_, i) => `<circle cx="${(15 + i * 10).toFixed(1)}" cy="61" r="6.500" fill="#D48A2B" stroke="#4A2A0E" stroke-width="2.500"/>`).join('')}
-    <g fill="var(--tile)"><g class="bite b1"><circle cx="90" cy="42" r="12"/><circle cx="84" cy="53" r="9"/><circle cx="92" cy="62" r="11"/></g><g class="bite b2"><circle cx="76" cy="30" r="12"/><circle cx="71" cy="42" r="10"/><circle cx="77" cy="54" r="11"/></g><g class="bite b3"><circle cx="60" cy="25" r="11"/><circle cx="56" cy="36" r="10"/><circle cx="62" cy="48" r="12"/></g></g></g>
-    <g class="steam" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" opacity=".6"><path d="M34 22q-5 -5 0 -10t0 -10"/><path d="M50 19q-5 -5 0 -10t0 -10"/><path d="M66 22q-5 -5 0 -10t0 -10"/></g></svg>`
+  pie: `<svg class="i-pie" aria-hidden="true" viewBox="2 7 96 88"><g class="whole"><g fill="currentColor"><path d="M13 72H87L80 87Q78.500 91 74 91H26Q21.500 91 20 87Z"/><path d="M12 62C14 42 30 33 50 33S86 42 88 62Z"/></g>
+    <g fill="none" stroke="var(--tile)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 82H73"/><path d="M38 41L43 53L50 43L57 53L62 41"/></g>
+    <g fill="currentColor" stroke="var(--tile)" stroke-width="2.500">${Array.from({ length: 9 }, (_, i) => `<circle cx="${10 + i * 10}" cy="67" r="6.500"/>`).join('')}</g>
+    <g fill="var(--tile)"><g class="bite b1"><circle cx="90" cy="46" r="12"/><circle cx="84" cy="57" r="9"/><circle cx="95" cy="67" r="13"/></g><g class="bite b2"><circle cx="76" cy="35" r="12"/><circle cx="71" cy="47" r="10"/><circle cx="79" cy="60" r="13"/></g><g class="bite b3"><circle cx="60" cy="31" r="11"/><circle cx="56" cy="42" r="10"/><circle cx="63" cy="55" r="13"/></g></g></g>
+    <g class="steam" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" opacity=".6"><path d="M34 27q-5 -5 0 -10t0 -10"/><path d="M50 24q-5 -5 0 -10t0 -10"/><path d="M66 27q-5 -5 0 -10t0 -10"/></g></svg>`
 };
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
 const topBar = (right) => `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div><div class="other">${right}</div></div>`;
