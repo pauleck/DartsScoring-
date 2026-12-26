@@ -25,6 +25,7 @@ Items marked *(assumed)* were not specified and need a yes or no.
 - Players can be added, edited and removed on a Players screen, with a confirmation before deleting
 - Deleting a player keeps their past results *(assumed)*
 - Every dart of every game is collected on the tablet for stats later; the menu shows how many are saved
+- 501 matches are also copied to an online database (Cloudflare D1): each match, its winner, how many darts each player threw, and every dart
 
 ## Hosting and data
 

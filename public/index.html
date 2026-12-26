@@ -68,8 +68,8 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 /* ---------- menu, picking players, leaving ---------- */
 .bar{flex:none;display:flex;justify-content:space-between;align-items:center;height:calc(var(--u)*104)}
 .bar.mid1{justify-content:center}
-.bar h1{font-size:calc(var(--u)*84);white-space:nowrap}
-.bar>button{height:calc(var(--u)*90);padding:0 calc(var(--u)*34);font-size:calc(var(--u)*42)}
+.bar .ver{flex:none}.bar h1{font-size:calc(var(--u)*84);white-space:nowrap}
+.bar>button{height:calc(var(--u)*90);padding:0 calc(var(--u)*24);font-size:calc(var(--u)*36);white-space:nowrap}
 .games,.people{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:calc(var(--u)*24)}
 .games button{flex-direction:row;justify-content:center;gap:calc(var(--u)*30);border-radius:calc(var(--u)*24);text-align:left}
 .games svg{flex:none;width:calc(var(--u)*180);height:calc(var(--u)*180)}
@@ -81,6 +81,14 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .ask h1{font-size:calc(var(--u)*150)}.ask p{font-size:calc(var(--u)*56);color:var(--mut)}
 .foot.two2{grid-template-columns:1fr 1fr}
 .mini{display:flex;gap:calc(var(--u)*14)}
+/* ---------- online backup ---------- */
+.bar>button+button{margin-left:calc(var(--u)*14)}
+.passlabel{font-size:calc(var(--u)*44);color:var(--mut)}
+.passrow{display:grid;grid-template-columns:1fr calc(var(--u)*260);gap:calc(var(--u)*16);height:calc(var(--u)*120)}
+.passrow input{font:700 calc(var(--u)*64) 'Barlow Condensed','Arial Narrow',sans-serif;padding:0 calc(var(--u)*32);border:0;border-radius:calc(var(--u)*20);background:#fff;color:#0A0A0A;-webkit-user-select:text;user-select:text}
+.passrow input:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
+.passrow button{font-size:calc(var(--u)*56)}
+#backup{flex:1;font-size:calc(var(--u)*44);line-height:1.2}
 /* ---------- Horse Race ---------- */
 .horse{color:inherit}
 .cards{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
@@ -218,7 +226,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '2.0', BUILT = 'Dec 26, 2026, 11:41 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '3.0', BUILT = 'Dec 26, 2026, 12:45 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -245,8 +253,9 @@ const nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
 const STORE = 'darts:game:';
 const stamp = () => new Date().toISOString();
 function saveGame() {
+  s.rec.rev = (s.rec.rev || 0) + 1;                       // so the backup knows this copy is newer
   try {
-    if (s.rec.turns.length) localStorage.setItem(STORE + s.rec.id, JSON.stringify(s.rec)); else localStorage.removeItem(STORE + s.rec.id);
+    if (s.rec.turns.length || s.rec.id in sent()) localStorage.setItem(STORE + s.rec.id, JSON.stringify(s.rec)); else localStorage.removeItem(STORE + s.rec.id);
     s.unsaved = false;
   } catch { s.unsaved = true; }   // storage full or blocked: the game carries on
 }
@@ -259,12 +268,54 @@ function collect(p, darts, done, bust) {
   const all = [...darts]; if (!done && !bust) while (all.length < 3) all.push('Miss');
   s.rec.turns.push({ p, at: stamp(), darts: all, ...(bust ? { bust: true } : {}) }); saveGame();
 }
-function closeRecord(winner) { s.rec.ended = stamp(); s.rec.winner = FAMILY[s.players[winner]]; saveGame(); }
+function closeRecord(winner) { s.rec.ended = stamp(); s.rec.winner = FAMILY[s.players[winner]]; saveGame(); backup(); }
 function uncollect() { s.rec.turns.pop(); s.rec.ended = s.rec.winner = null; saveGame(); }
 function collected() {
   let n = 0;
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(STORE)) n += JSON.parse(localStorage.getItem(k)).turns.reduce((a, t) => a + t.darts.length, 0); } } catch { /* storage blocked */ }
   return n;
+}
+
+/* ================= online backup =================
+   Copies 501 matches from this device to the database, when a match ends, on the menu, and when the internet returns.
+   The iPad keeps its own copy, so a match played offline is simply sent later. */
+const PASS = 'darts:passcode', SENT = 'darts:sent';
+const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { return null; } };
+const sent = () => JSON.parse(keep(SENT) || '{}');           // { game id: last rev the database has }
+function waiting() {
+  const done = sent(), list = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(STORE)) { const g = JSON.parse(localStorage.getItem(k)); if (g.game === '501' && done[g.id] !== (g.rev || 0)) list.push(g); } } } catch { /* storage blocked */ }
+  return list.sort((a, b) => a.id < b.id ? -1 : 1);
+}
+const online = { busy: false, problem: '', total: null };
+const api = (path, options = {}) => fetch('/api/' + path, { ...options, headers: { authorization: 'Bearer ' + encodeURIComponent(keep(PASS) || '') }, signal: AbortSignal.timeout(15000) });
+async function backup() {
+  if (!keep(PASS) || online.busy) return showBackup();
+  online.busy = true; showBackup();
+  try {
+    let ok = true;
+    for (const g of waiting()) {
+      const res = await api('games/' + encodeURIComponent(g.id).replaceAll('%3A', ':'), { method: 'PUT', body: JSON.stringify(g) });
+      if (!res.ok && res.status !== 400) { online.problem = problemFor(res.status); ok = false; break; }
+      if (res.status === 400) console.warn('Match not accepted', g.id, await res.text());
+      const done = sent(); done[g.id] = g.rev || 0; keep(SENT, JSON.stringify(done));
+      if (!g.turns.length) keep(STORE + g.id, null);
+    }
+    if (ok) { const res = await api('status'); online.problem = res.ok ? '' : problemFor(res.status); if (res.ok) online.total = await res.json(); }
+  } catch { online.problem = 'No connection. It will try again'; }
+  online.busy = false; showBackup();
+}
+const problemFor = (status) => status === 401 ? 'Wrong passcode' : status === 503 ? 'The database is not set up yet' : 'The site had a problem. It will try again';
+const backupLabel = () => { const n = waiting().length; return !keep(PASS) ? 'Set up backup' : online.busy ? 'Backing up' : online.problem === 'Wrong passcode' ? 'Wrong passcode' : n || online.problem ? 'Not backed up' : 'Backed up'; };
+const backupLine = () => {
+  const n = waiting().length, some = `${n} match${n === 1 ? '' : 'es'} waiting`;
+  if (!keep(PASS)) return n ? some + '. Enter the family passcode to back up' : 'Enter the family passcode to back up';
+  return online.busy ? 'Backing up…' : online.problem ? online.problem + (n ? `. ${some}` : '') : online.total ? `Everything is backed up: ${online.total.games} match${online.total.games === 1 ? '' : 'es'}, ${online.total.darts.toLocaleString()} darts online` : 'Everything is backed up';
+};
+function showBackup() {   // update the words only, so typing and the menu icons are not disturbed
+  const b = app.querySelector('[data-a="online"]'), p = document.getElementById('backup');
+  if (b) b.textContent = backupLabel();
+  if (p) p.textContent = backupLine();
 }
 
 /* ================= 501 rules ================= */
@@ -408,7 +459,9 @@ const act = {
   },
   nobody: () => { s.players = []; },
   go: () => { stayAwake(); begin(); },
-  menu: () => { s.screen = 'menu'; s.log = []; },
+  menu: () => { s.screen = 'menu'; s.log = []; backup(); },
+  online: () => { s.screen = 'online'; },
+  passcode: () => { const v = document.getElementById('pass').value.trim(); if (!v) return; keep(PASS, v); online.problem = ''; online.total = null; backup(); },
   leave: () => { s.back = s.screen; s.screen = 'leave'; },
   stay: () => { s.screen = s.back; },
   undo: () => {
@@ -535,8 +588,14 @@ function replayGraph() {
 
 /* ================= screens ================= */
 const screens = {
-  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
+  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g], i) => btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, i % 3 ? 'white' : 'yellow', off(!g.ready))).join('')}</div>`,
+
+  online: () => `<div class="bar mid1"><h1>Online backup</h1></div>
+    <label for="pass" class="passlabel">Family passcode</label>
+    <div class="passrow"><input id="pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">${btn('passcode', 'Save', 'yellow')}</div>
+    <p id="backup" aria-live="polite">${backupLine()}</p>
+    <div class="foot">${btn('menu', 'Menu', 'white')}</div>`,
 
   pick: () => {
     const g = GAMES[s.game], n = s.players.length, ok = n >= g.min;
@@ -700,10 +759,13 @@ let lock = null;
 async function stayAwake() { try { if (!lock || lock.released) lock = await navigator.wakeLock.request('screen'); } catch { /* not supported */ } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && s.screen !== 'menu') stayAwake(); });
 
+window.addEventListener('online', backup);
+
 const boot = (d) => { if (d && d.v === 2) s = d; draw(); };
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => s);
 if (hot?.ready) hot.ready(boot); else boot(hot?.data);
+backup();
 }
 </script>
 </body>
