@@ -71,10 +71,13 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .bar .ver{flex:none}.bar h1{font-size:calc(var(--u)*84);white-space:nowrap}
 .bar>button{height:calc(var(--u)*90);padding:0 calc(var(--u)*24);font-size:calc(var(--u)*36);white-space:nowrap}
 .games,.people{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:calc(var(--u)*24)}
-.games button{flex-direction:row;justify-content:center;gap:calc(var(--u)*30);border-radius:calc(var(--u)*24);text-align:left}
-.games svg{flex:none;width:calc(var(--u)*180);height:calc(var(--u)*180)}
-.games span{width:calc(var(--u)*230);font-size:calc(var(--u)*36);font-weight:500}
-.games b{display:block;margin-bottom:calc(var(--u)*10);font-size:calc(var(--u)*76);line-height:.95}
+.games{grid-template-columns:repeat(6,minmax(0,1fr))}
+.games button{grid-column:span 2;gap:calc(var(--u)*18);border-radius:calc(var(--u)*24)}
+.games svg{flex:none;width:calc(var(--u)*140);height:calc(var(--u)*140)}
+.games span{font-size:calc(var(--u)*36);font-weight:500;white-space:nowrap}
+.games b{display:block;margin-bottom:calc(var(--u)*8);font-size:calc(var(--u)*68);line-height:.95}
+.games button:nth-child(n+4){grid-column:span 3;flex-direction:row;gap:calc(var(--u)*36);text-align:left}
+.games button:nth-child(n+4) svg{width:calc(var(--u)*200);height:calc(var(--u)*200)}.games button:nth-child(n+4) b{font-size:calc(var(--u)*88)}
 .people button{font-size:calc(var(--u)*110)}
 .people small{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*40);font-weight:600}
 .ask{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*28)}
@@ -198,7 +201,7 @@ button:disabled .new{background:var(--yel)}
 .crick{--c:calc(var(--u)*76)}.crick.n3{--c:calc(var(--u)*98)}.crick.n2{--c:calc(var(--u)*104)}
 .pop svg{animation:chalk .3s ease-out}@keyframes chalk{from{transform:scale(1.35)}}
 .foot.trio{grid-template-columns:1fr 1fr 2fr}
-.podium .champ h1{font-size:calc(var(--u)*230)}
+.podium .champ h1{font-size:calc(var(--u)*230)}.podium .champ .i-pie~h1{font-size:calc(var(--u)*190)}.podium .tie .i-pie~h1{font-size:calc(var(--u)*92)}.podium .champ .i-pie~p{font-size:calc(var(--u)*60)}
 .rest small{display:block;margin-top:calc(var(--u)*8);font-size:calc(var(--u)*40);color:var(--mut)}
 /* ---------- menu version and moving icons ---------- */
 .ver{margin-left:auto;margin-right:calc(var(--u)*28);text-align:right;font-size:calc(var(--u)*28);line-height:1.2;font-weight:500;color:var(--mut)}
@@ -218,7 +221,35 @@ button:disabled .new{background:var(--yel)}
 @keyframes s1{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}10%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes s2{0%,12%{stroke-dashoffset:1;opacity:0}13%{opacity:1}22%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes s3{0%,24%{stroke-dashoffset:1;opacity:0}25%{opacity:1}45%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
-@media(prefers-reduced-motion:reduce){.games svg *{animation:none!important}.games .wind{display:none}}
+.i-pie{overflow:visible;--tile:#fff}.win .i-pie{--tile:var(--yel);width:calc(var(--u)*170);height:calc(var(--u)*170)}
+.i-pie .whole{transform-box:fill-box;transform-origin:50% 100%;animation:served 7s ease-in-out infinite}
+@keyframes served{0%{transform:scale(0)}5%{transform:scale(1.1)}8%,40%,45%,57%,62%,74%,90%{transform:none}42%{transform:rotate(3deg)}59%{transform:rotate(-3deg)}76%{transform:rotate(3deg)}97%,100%{transform:scale(0)}}
+.i-pie .bite{transform-box:fill-box;transform-origin:center;animation:7s ease-out infinite both}.i-pie .b1{animation-name:b1}.i-pie .b2{animation-name:b2}.i-pie .b3{animation-name:b3}
+@keyframes b1{0%,40%{transform:scale(0)}42%,100%{transform:none}}@keyframes b2{0%,57%{transform:scale(0)}59%,100%{transform:none}}@keyframes b3{0%,74%{transform:scale(0)}76%,100%{transform:none}}
+.i-pie .steam path{animation:steam 2.4s linear infinite both}.i-pie .steam path:nth-child(2){animation-delay:-.8s}.i-pie .steam path:nth-child(3){animation-delay:-1.6s}
+@keyframes steam{0%{transform:translateY(7px);opacity:0}40%{opacity:.6}100%{transform:translateY(-9px);opacity:0}}
+/* ---------- Pie ---------- */
+.ptop{flex:none;position:relative;z-index:1;display:flex;align-items:center;gap:calc(var(--u)*24);height:calc(var(--u)*96);padding-right:calc(var(--u)*302);pointer-events:none}
+.ptop h1{font-size:calc(var(--u)*100)}.ptop p{display:flex;align-items:baseline;gap:calc(var(--u)*10);font-size:calc(var(--u)*44);font-weight:500;color:var(--mut)}.ptop b{font-size:calc(var(--u)*100);line-height:.9;color:var(--yel)}
+.ptop div{margin-left:auto;display:flex;gap:calc(var(--u)*14)}.ptop button{width:calc(var(--u)*138);height:calc(var(--u)*88);font-size:calc(var(--u)*40);pointer-events:auto}
+.where{position:absolute;right:0;top:calc(var(--u)*-6);width:calc(var(--u)*286);height:calc(var(--u)*286)}
+.where text{font-size:58px;font-weight:700;text-anchor:middle;fill:#8E9499}.where .in{fill:#fff}.where .mid2{fill:var(--yel);font-size:92px}
+.stage{flex:1;min-height:0;position:relative}.stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fan text{font-weight:700;text-anchor:middle;pointer-events:none}.fan path{stroke:var(--bg);stroke-width:7;stroke-linejoin:round}
+.fan [data-a]{cursor:pointer;pointer-events:auto;outline:none;-webkit-tap-highlight-color:transparent}.fan [data-a]:focus-visible path{stroke:#6FB7FF}.fan [data-a]:active path{fill:#fff}
+.fan .full{opacity:.62}
+.rnd{position:absolute;left:0;top:calc(var(--u)*2);font-size:calc(var(--u)*50);color:var(--mut)}.rnd b{color:#fff}
+.stage .tools{position:absolute;left:0;top:calc(var(--u)*66);display:flex;gap:calc(var(--u)*10)}.tools button{width:calc(var(--u)*122);height:calc(var(--u)*76);font-size:calc(var(--u)*36);border-radius:calc(var(--u)*18)}.tools button+button{width:calc(var(--u)*156)}
+.stage .slots{position:absolute;left:0;bottom:0;gap:calc(var(--u)*10)}.stage .slots div{width:calc(var(--u)*90);height:calc(var(--u)*84);border-radius:calc(var(--u)*16);font-size:calc(var(--u)*34)}.stage .slots .got{font-size:calc(var(--u)*54)}.stage .slots .no{font-size:calc(var(--u)*42)}
+.stage .nopie{position:absolute;right:0;bottom:0;width:calc(var(--u)*290);height:calc(var(--u)*84);font-size:calc(var(--u)*52)}
+.pfoot{flex:none;display:flex;gap:calc(var(--u)*28);height:calc(var(--u)*86)}.pfoot button{flex:1;font-size:calc(var(--u)*54)}
+.eaters{width:calc(var(--u)*552);display:flex;gap:calc(var(--u)*10)}.eaters div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);border-radius:calc(var(--u)*14);background:#1E2123;font-size:calc(var(--u)*32);font-weight:700}
+.eaters b{font-size:calc(var(--u)*44)}.eaters .on{background:#3D3500;color:var(--yel)}.eaters .lead b{color:var(--grn)}
+/* a new round: the pie spins round the small board, then the big one is served */
+.spin .slice{animation:whirl 1.5s cubic-bezier(.15,.6,.25,1) both}@keyframes whirl{from{transform:rotate(-900deg)}}
+.spin .in{animation:light .3s 1.35s both}@keyframes light{from{fill:#8E9499;font-size:58px}}
+.serve{transform-origin:565px 612px;animation:serve .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes serve{from{transform:scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
 :root{--u:min(100vh / 1194,100vw / 834)}
@@ -233,7 +264,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '4.2', BUILT = 'Dec 26, 2026, 2:01 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '5.0', BUILT = 'Dec 26, 2026, 3:07 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -242,7 +273,8 @@ const GAMES = {
   x01: { name: '501', sub: '2 players', min: 2, max: 2, ready: true },
   race: { name: 'Horse Race', sub: '1 to 4 players', min: 1, max: 4, ready: true },
   sweep: { name: 'Clean Sweep', sub: '1 to 4 players', min: 1, max: 4, ready: true },
-  cricket: { name: 'Cricket', sub: '2 to 4 players', min: 2, max: 4, ready: true }
+  cricket: { name: 'Cricket', sub: '2 to 4 players', min: 2, max: 4, ready: true },
+  pie: { name: 'Pie', sub: '1 to 4 pie eaters<br>Baked in Wigan', min: 1, max: 4, ready: true }
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
 const NO_FINISH = [169, 168, 166, 165, 163, 162, 159];           // under 170 but not possible in 3 darts
@@ -257,6 +289,8 @@ const nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
    { v, id, game, app, started, ended, players: [names in throwing order], numbers (Horse Race), winner,
      turns: [{ p: index in players, at, darts: ['T20', 'S5', 'Miss'], bust }] }
    Cricket is v 2: a turn has hits: ['20', '20', 'Bull'] instead of darts, one for every tap.
+   In Pie each turn also has pie: the middle number of that round's pie. A dart outside the pie is a 'Miss'.
+   A tied game of Pie has winner null and tied: [names].
    A game with no 'ended' was left unfinished. */
 const STORE = 'darts:game:';
 const stamp = () => new Date().toISOString();
@@ -272,11 +306,11 @@ function newRecord() {
   if (s.game === 'race') s.rec.numbers = [...s.nums];
 }
 // done: the turn stopped early because the player won or got home, so missing darts were never thrown
-function collect(p, darts, done, bust) {
+function collect(p, darts, done, bust, more) {
   const all = [...darts]; if (!done && !bust) while (all.length < 3) all.push('Miss');
-  s.rec.turns.push({ p, at: stamp(), darts: all, ...(bust ? { bust: true } : {}) }); saveGame();
+  s.rec.turns.push({ p, at: stamp(), darts: all, ...(bust ? { bust: true } : {}), ...more }); saveGame();
 }
-function closeRecord(winner) { s.rec.ended = stamp(); s.rec.winner = FAMILY[s.players[winner]]; saveGame(); backup(); }
+function closeRecord(winner) { s.rec.ended = stamp(); s.rec.winner = FAMILY[s.players[winner]] ?? null; saveGame(); backup(); }
 function uncollect() { s.rec.turns.pop(); s.rec.ended = s.rec.winner = null; saveGame(); }
 function collected() {
   let n = 0;
@@ -455,6 +489,46 @@ function saveTaps() {
   else s.turn = (s.turn + 1) % s.players.length;
 }
 
+/* ================= Pie rules =================
+   Every round a random pie of five neighbouring numbers is served, the same one for everybody.
+   The middle number is worth 5, the next ones 4, the outer ones 3. Doubles and triples count two and three times.
+   Three darts a turn. It goes on for ever: End game stops it, and the most points wins.
+   s.pies[round] is the middle number's place on the board (RING). s.bites is this turn's darts: 'T18', 'S4', 'Miss';
+   a lower-case s is the inner single, kept apart only so the count shows on the right piece. */
+const PIE_HALF = 2;
+const round = () => Math.floor(s.log.length / s.players.length);
+const pieAt = () => {
+  const r = round();
+  while (s.pies.length <= r) { let c; do c = Math.floor(Math.random() * 20); while (c === s.pies.at(-1)); s.pies.push(c); }
+  return s.pies[r];
+};
+const worth = (d) => {
+  if (d === 'Miss') return 0;
+  const away = Math.abs(RING.indexOf(Number(d.slice(1))) - pieAt()), k = Math.min(away, 20 - away);
+  return (5 - k) * { S: 1, s: 1, D: 2, T: 3 }[d[0]];
+};
+const eaten = () => sum(s.bites.map(worth));
+function startPie() {
+  s.marks = null; s.pts = s.players.map(() => 0); s.champ = null; s.pies = []; s.bites = []; s.spun = -1;
+  s.turn = 0; s.log = []; s.screen = 'chart'; newRecord();
+}
+function savePie() {
+  const got = eaten();
+  s.log.push({ pts: s.pts, turn: s.turn });
+  collect(s.turn, s.bites.map((d) => d === 'Miss' ? d : d.toUpperCase()), false, false, { pie: RING[pieAtLast()] });
+  s.pts = s.pts.map((v, i) => i === s.turn ? v + got : v);
+  s.bites = []; s.turn = (s.turn + 1) % s.players.length;
+}
+const pieAtLast = () => s.pies[Math.floor((s.log.length - 1) / s.players.length)];   // the pie of the turn just logged
+const pieWinners = () => s.pts.map((v, i) => i).filter((i) => s.pts[i] === Math.max(...s.pts));
+function endPie() {
+  if (s.bites.length) savePie();
+  const top = pieWinners(); s.champ = top[0];
+  if (top.length > 1) s.rec.tied = top.map(nm);
+  closeRecord(top.length > 1 ? null : top[0]); s.screen = 'over';
+}
+function reopenPie() { s.champ = null; s.rec.ended = s.rec.winner = null; delete s.rec.tied; saveGame(); s.screen = 'chart'; }
+
 // The undo log holds everyone's marks before each turn, so round-by-round totals come straight from it.
 const rounds = (score = (t) => t.marks.map(sum)) => {
   const n = s.players.length, all = [...s.log, s], out = [];
@@ -472,8 +546,9 @@ const begin = () => {
   s.players = shuffle(s.players);   // every game but 501 throws in a random order
   if (s.game === 'race') { s.nums = []; s.opts = []; dealNumbers(); s.screen = 'choose'; }
   else if (s.players.length > 1) s.screen = 'order';
-  else startMarks();
+  else startGame();
 };
+const startGame = () => s.game === 'pie' ? startPie() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
   // menu and picking players
@@ -495,8 +570,10 @@ const act = {
   leave: () => { s.back = s.screen; s.screen = 'leave'; },
   stay: () => { s.screen = s.back; },
   undo: () => {
+    if (s.game === 'pie' && s.champ !== null) return reopenPie();   // carry on after End game
     const t = s.log.pop(); if (!t) return;
     uncollect();
+    if (s.game === 'pie') { s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
     if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; clean(); s.screen = 'board'; }
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.extra = t.extra ?? s.extra; s.pts = t.pts; s.turn = t.turn; s.champ = null; s.taps = []; s.darts = []; s.kind = 1; s.screen = 'chart'; }
     else { s.from = s.pos; s.pos = t.pos; s.places = t.places; s.turn = t.turn; s.darts = []; s.screen = 'track'; }
@@ -520,7 +597,7 @@ const act = {
   missall: () => { s.darts = []; if (s.game === 'race') moveHorses(); else saveDarts(); },
   // Clean Sweep and Cricket
   reorder: () => { s.players = shuffle(s.players); },
-  play: startMarks,
+  play: startGame,
   marks: () => { s.screen = 'tally'; s.darts = []; s.kind = 1; },
   kind: (n) => { s.kind = Number(n); },
   mark: (a) => { if (!marksNow().full) { s.darts.push(a.split('x').map(Number)); s.kind = 1; } },
@@ -530,7 +607,12 @@ const act = {
   record: saveDarts,
   tap: (k) => { if (s.taps.length < MAX_TAPS && cricketNow().champ === null && !shut(cricketNow().marks, k)) s.taps.push(Number(k)); },
   untap: () => { s.taps.pop(); },
-  endtaps: saveTaps
+  endtaps: saveTaps,
+  // Pie
+  bite: (d) => { if (s.bites.length < 3) s.bites.push(d); },
+  unbite: () => { s.bites.pop(); },
+  eat: savePie,
+  endpie: endPie
 };
 
 /* ================= pieces ================= */
@@ -545,7 +627,11 @@ const ICON = {
   // the blocks fill in one by one
   sweep: `<svg class="i-sweep" aria-hidden="true" viewBox="0 0 100 100">${Array.from({ length: 16 }, (_, i) => `<rect x="${2 + i % 4 * 25}" y="${2 + (i >> 2) * 25}" width="21" height="21" rx="4" fill="currentColor" opacity="${i < 11 ? 1 : .35}" style="animation-delay:${i * .12}s"/>`).join('')}</svg>`,
   // the mark is drawn: one stroke, two strokes, then the ring
-  cricket: '<svg class="i-cricket" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path class="s1" pathLength="1" d="M34 66L66 34"/><path class="s2" pathLength="1" d="M34 34L66 66"/><circle class="s3" pathLength="1" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></g></svg>'
+  cricket: '<svg class="i-cricket" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path class="s1" pathLength="1" d="M34 66L66 34"/><path class="s2" pathLength="1" d="M34 34L66 66"/><circle class="s3" pathLength="1" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></g></svg>',
+  // a proper Wigan pie: it is served steaming, then somebody eats it
+  pie: `<svg class="i-pie" aria-hidden="true" viewBox="8 9 84 86"><g class="whole"><path d="M17 62H83L75 90Q74 93 71 93H29Q26 93 25 90Z" fill="#B9C0C6" stroke="#4A2A0E" stroke-width="3" stroke-linejoin="round"/><path d="M31 66L34 89M43.500 66L45 89M56.500 66L55 89M69 66L66 89" stroke="#7F888F" stroke-width="2.500" stroke-linecap="round"/><path d="M14 60C16 38 32 28 50 28S84 38 86 60Z" fill="#E9A63F" stroke="#4A2A0E" stroke-width="3"/><path d="M24 50C28 40 37 35 46 34" fill="none" stroke="#F8CF85" stroke-width="4" stroke-linecap="round"/><path d="M38 42L43 53L50 43L57 53L62 42" fill="none" stroke="#7A4312" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${Array.from({ length: 8 }, (_, i) => `<circle cx="${(15 + i * 10).toFixed(1)}" cy="61" r="6.500" fill="#D48A2B" stroke="#4A2A0E" stroke-width="2.500"/>`).join('')}
+    <g fill="var(--tile)"><g class="bite b1"><circle cx="90" cy="42" r="12"/><circle cx="84" cy="53" r="9"/><circle cx="92" cy="62" r="11"/></g><g class="bite b2"><circle cx="76" cy="30" r="12"/><circle cx="71" cy="42" r="10"/><circle cx="77" cy="54" r="11"/></g><g class="bite b3"><circle cx="60" cy="25" r="11"/><circle cx="56" cy="36" r="10"/><circle cx="62" cy="48" r="12"/></g></g></g>
+    <g class="steam" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" opacity=".6"><path d="M34 22q-5 -5 0 -10t0 -10"/><path d="M50 19q-5 -5 0 -10t0 -10"/><path d="M66 22q-5 -5 0 -10t0 -10"/></g></svg>`
 };
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
 const topBar = (right) => `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div><div class="other">${right}</div></div>`;
@@ -587,7 +673,8 @@ function dartboard(mine) {
 const REPLAY = 5000;
 const GRAPHS = {
   sweep: { title: 'Hits after each round', score: (t) => t.marks.map(sum), max: () => 60 },
-  cricket: { title: 'Points after each round', score: (t) => [...t.pts], max: (best) => best }
+  cricket: { title: 'Points after each round', score: (t) => [...t.pts], max: (best) => best },
+  pie: { title: 'Pie eaten after each round', score: (t) => [...t.pts], max: (best) => best }
 };
 function graphData() {
   const g = GRAPHS[s.game], all = rounds(g.score);
@@ -672,6 +759,45 @@ function cricketBoard() {
 }
 
 /* ================= screens ================= *//* ================= screens ================= */
+// Brighter pieces are worth more; the best one is gold
+const CRUST = { 3: ['#0F3D24', '#fff'], 4: ['#14522F', '#fff'], 5: ['#1A6B3B', '#fff'], 6: ['#1F7F45', '#fff'], 8: ['#278F4C', '#fff'], 9: ['#3DB260', '#0A0A0A'], 10: ['#5ACB72', '#0A0A0A'], 12: ['#8CE585', '#0A0A0A'], 15: ['#FFD500', '#0A0A0A'] };
+const polar = (cx, cy, rad, deg) => { const a = (deg - 90) * Math.PI / 180; return (cx + rad * Math.cos(a)).toFixed(1) + ' ' + (cy + rad * Math.sin(a)).toFixed(1); };
+const wedge = (cx, cy, a, b, from, to) => `M${polar(cx, cy, a, from)}L${polar(cx, cy, b, from)}A${b} ${b} 0 0 1 ${polar(cx, cy, b, to)}L${polar(cx, cy, a, to)}A${a} ${a} 0 0 0 ${polar(cx, cy, a, from)}Z`;
+// The small board: where this round's pie really is
+function whereBoard(c) {
+  const near = (i) => Math.min((i - c + 20) % 20, (c - i + 20) % 20), cut = (i, look) => `<path d="${wedge(0, 0, 30, 280, i * 18 - 9, i * 18 + 9)}" stroke-width="5" ${look}/>`;
+  return `<svg class="where" role="img" aria-label="Aim around ${RING[c]}" viewBox="-392 -392 784 784"><circle r="388" fill="#17191B" stroke="#6B7075" stroke-width="5"/>
+    ${RING.map((_, i) => cut(i, 'fill="#0E0F10" stroke="#3A4045"')).join('')}<g class="slice">${RING.map((_, i) => near(i) <= PIE_HALF ? cut(i, `fill="${near(i) ? '#278F4C' : '#FFD500'}" stroke="#0A0A0A"`) : '').join('')}</g>
+    ${RING.map((n, i) => { const [x, y] = polar(0, 0, 333, i * 18).split(' '); return `<text x="${x}" y="${+y + (near(i) ? 21 : 33)}" class="${near(i) > PIE_HALF ? '' : near(i) ? 'in' : 'in mid2'}">${n}</text>`; }).join('')}<circle r="30" fill="#3A4045"/></svg>`;
+}
+// The big pie: every piece is a button. It always points up and is stretched, so the doubles and triples are easy to tap.
+const BEDS = [['s', 130, 255, 1, 56], ['T', 255, 345, 3, 70], ['S', 345, 465, 1, 76], ['D', 465, 545, 2, 64]];
+function pieFan(c, serve) {
+  const X = 565, Y = 612, WIDE = 24, full = s.bites.length === 3; let counts = '';
+  const pieces = Array.from({ length: PIE_HALF * 2 + 1 }, (_, i) => i - PIE_HALF).map((j) => {
+    const n = RING[(c + j + 20) % 20], d = j * WIDE, [nx, ny] = polar(X, Y, j ? 590 : 576, d).split(' ');
+    return BEDS.map(([m, a, b, times, size]) => {
+      const pts = (5 - Math.abs(j)) * times, id = m + n, hits = s.bites.filter((x) => x === id).length, [x, y] = polar(X, Y, (a + b) / 2, d).split(' ');
+      if (hits) { const [cx, cy] = polar(X, Y, b + (m === 'T' ? 6 : -8), d + (m === 'T' ? 10 : 8)).split(' '); counts += `<circle cx="${cx}" cy="${cy}" r="27" fill="#fff" stroke="#0A0A0A" stroke-width="6"/><text x="${cx}" y="${+cy + 14}" font-size="40" fill="#0A0A0A">${hits}</text>`; }
+      const kind = { s: 'Inner single', S: 'Single', D: 'Double', T: 'Triple' }[m];
+      return `<g role="button" ${full ? 'aria-disabled="true"' : `tabindex="0" data-a="bite:${id}"`} aria-label="${kind} ${n}, ${pts} points${hits ? `, hit ${hits}` : ''}"><path d="${wedge(X, Y, a, b, d - WIDE / 2, d + WIDE / 2)}" fill="${CRUST[pts][0]}"/><text x="${x}" y="${+y + size * .36}" font-size="${size}" fill="${CRUST[pts][1]}">${pts}</text></g>`;
+    }).join('') + `<text x="${nx}" y="${+ny + (j ? 23 : 24)}" font-size="${j ? 66 : 72}" fill="${j ? '#fff' : '#FFD500'}">${n}</text>`;
+  }).join('');
+  return `<svg class="fan" viewBox="0 0 1130 552" preserveAspectRatio="xMidYMax meet"><g class="${serve ? 'serve' : ''}"><g class="${full ? 'full' : ''}">${pieces}</g>${counts}</g></svg>`;
+}
+function pieBoard() {
+  const c = pieAt(), r = round(), t = s.turn, solo = s.players.length === 1, got = eaten(), now = s.pts.map((v, i) => i === t ? v + got : v), best = Math.max(...now);
+  const fresh = s.spun !== r; s.spun = r;                  // spin only when the round's pie is first shown
+  const next = solo ? 'next pie' : 'next: ' + nm((t + 1) % s.players.length), full = s.bites.length === 3;
+  const go = got === 45 ? `Whole pie! ${next[0].toUpperCase() + next.slice(1)}` : (got ? '+' + got : 'No pie') + ', ' + next;
+  return `<div class="ptop ${fresh ? 'spin' : ''}"><h1>${nm(t)}</h1><p><b>${now[t]}</b>${now[t] < 1000 ? 'points' : ''}</p><div>${btn('leave', 'Menu', 'line')}${s.bites.length ? btn('unbite', 'Undo', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}</div>${whereBoard(c)}</div>
+    <div class="stage">${pieFan(c, fresh)}<div class="rnd">Round <b>${r + 1}</b></div>
+      <div class="tools">${btn('view:graph', 'Graph', 'line')}${btn('view:stop', 'End game', 'line', off(!s.log.length && !s.bites.length))}</div>
+      <div class="slots">${[0, 1, 2].map((i) => { const d = s.bites[i]; return `<div class="${d ? d === 'Miss' ? 'got no' : 'got' : i === s.bites.length ? 'next' : ''}">${d ? d === 'Miss' ? d : worth(d) : i === s.bites.length ? 'Dart ' + (i + 1) : i + 1}</div>`; }).join('')}</div>
+      ${btn('bite:Miss', 'Miss', 'nopie', off(full))}</div>
+    <div class="pfoot">${solo ? '' : `<div class="eaters">${now.map((v, i) => `<div class="${i === t ? 'on' : ''} ${v === best && v ? 'lead' : ''}">${nm(i)}<b>${v}</b></div>`).join('')}</div>`}${btn('eat', go, got === 45 ? 'yellow' : 'white')}</div>`;
+}
+
 const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g], i) => btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, i % 3 ? 'white' : 'yellow', off(!g.ready))).join('')}</div>`,
@@ -752,12 +878,13 @@ const screens = {
     <div class="foot three">${undoBtn()}${btn('again', 'Race again', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`,
 
   /* ----- Clean Sweep and Cricket ----- */
-  order: () => `<div class="bar mid1"><h1>Throwing order</h1></div>
+  order: () => `<div class="bar mid1"><h1>${s.game === 'pie' ? 'Form a pie queue' : 'Throwing order'}</h1></div>
     <div class="cards">${s.players.map((_, i) => `<div><b>${i + 1}</b><span>${nm(i)}</span></div>`).join('')}</div>
     <div class="foot three">${btn('repick', 'Back', 'line undo')}${btn('play', 'Start game', 'white')}${btn('reorder', 'Shuffle again', 'line undo')}</div>`,
 
   chart: () => {
     if (s.game === 'cricket') return cricketBoard();
+    if (s.game === 'pie') return pieBoard();
     const mine = s.marks[s.turn];
     const foot = `<div class="foot four">${btn('view:target', 'Dartboard', 'line undo')}${btn('view:graph', 'Graph', 'line undo')}${btn('missall', 'Miss all', 'line undo')}${btn('marks', 'Enter darts', 'white')}</div>`;
     if (SWEEP_LOOK === 'board') return `<div class="boardview">${dartboard(mine)}<div class="panel">
@@ -773,6 +900,13 @@ const screens = {
   target: () => {
     const mine = s.marks[s.turn];
     return `<div class="target">${dartboard(mine)}<div class="side"><h1>${nm(s.turn)}</h1><p class="need">${goal() - sum(mine)} to go</p>${btn('chart', 'Close', 'white big')}</div></div>`;
+  },
+
+  // Pie: stop a game that would go on for ever
+  stop: () => {
+    const n = s.players.length, done = (s.log.length + (s.bites.length ? 1 : 0)) % n, left = done ? s.players.map((_, i) => nm(i)).slice(done) : [];
+    return `<div class="ask"><h1>Had enough pie?</h1><p>${left.length ? `${left.join(' and ')} still ${left.length > 1 ? 'have' : 'has'} a turn left in this round.` : 'Everyone has had the same number of turns.'}</p></div>
+      <div class="foot two2">${btn('chart', 'Keep playing', 'white')}${btn('endpie', 'End game', 'line undo')}</div>`;
   },
 
   // Everyone's total after each round. raceGraph() draws the lines.
@@ -792,6 +926,12 @@ const screens = {
   },
 
   over: () => {
+    if (s.game === 'pie') {
+      const top = pieWinners(), tie = top.length > 1, many = s.players.length > 1, rest = s.pts.map((_, i) => i).filter((i) => !top.includes(i)).sort((a, b) => s.pts[b] - s.pts[a]);
+      return `<div class="podium"><div class="win champ ${tie ? 'tie' : ''}">${ICON.pie}<p>Who ate all the pies?</p><h1>${top.map(nm).join(' & ')}</h1><p>${s.pts[top[0]]} points${tie ? ' each' : ''}. Wigan is proud!</p></div>
+        ${rest.length ? `<div class="rest">${rest.map((i) => `<div><span>${nth(1 + s.pts.filter((v) => v > s.pts[i]).length)}</span><b>${nm(i)}<small>${s.pts[i]} points</small></b></div>`).join('')}</div>` : ''}</div>
+        <div class="foot four even">${btn('undo', 'Undo', 'line undo')}${btn('view:graph', 'Graph', 'line undo')}${btn('again', 'More pie', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`;
+    }
     const c = s.game === 'cricket', order = s.players.map((_, i) => i).filter((i) => i !== s.champ).sort((a, b) => s.pts[b] - s.pts[a] || sum(s.marks[b]) - sum(s.marks[a]));
     const solo = !order.length;
     return `<div class="podium"><div class="win champ"><h1>${nm(s.champ)}</h1><p>${solo ? `swept the board in ${s.log.length} turns!` : c ? `wins with ${s.pts[s.champ]} points!` : 'wins!'}</p></div>
@@ -803,7 +943,7 @@ const SPEAK = {
   board: () => { const g = standing(); return g.won ? 'Finished' : g.bust ? 'Bust' : `${nm(s.turn)}, ${g.left} left, ${g.more} darts`; }, win: () => nm(s.turn) + ' wins',
   choose: () => `${nm(s.nums.length)}, pick ${s.opts[s.nums.length].join(', ')}`,
   track: () => `${nm(s.turn)} to throw, hit ${s.nums[s.turn]}`, results: () => nm(s.places[0]) + ' wins the race',
-  chart: () => s.game === 'cricket' && s.taps.length ? `${s.taps.length} hits, ${cricketNow().pts[s.turn]} points` : `${nm(s.turn)} to throw`, over: () => nm(s.champ) + ' wins'
+  chart: () => s.game === 'pie' ? (s.bites.length ? `${worth(s.bites.at(-1))} points, dart ${s.bites.length}` : `${nm(s.turn)} to throw, aim around ${RING[pieAt()]}`) : s.game === 'cricket' && s.taps.length ? `${s.taps.length} hits, ${cricketNow().pts[s.turn]} points` : `${nm(s.turn)} to throw`, over: () => s.game === 'pie' && pieWinners().length > 1 ? 'It is a tie' : nm(s.champ) + ' wins'
 };
 
 let spoken = '';
@@ -822,11 +962,13 @@ function draw() {
   if (line !== spoken) say.textContent = spoken = line;
 }
 app.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-a]');
+  const b = e.target.closest('button[data-a],[role=button][data-a]');
   if (!b || b.disabled) return;
   const [a, arg] = b.dataset.a.split(':');
   act[a](arg); draw();
 });
+
+app.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g[data-a]')) { e.preventDefault(); act.bite(e.target.closest('g[data-a]').dataset.a.split(':')[1]); draw(); } });
 
 navigator.storage?.persist?.().catch(() => {});   // ask the browser not to clear the saved throws
 

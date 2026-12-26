@@ -2,7 +2,7 @@
 
 Live site: https://dartsscoring.eccleston.workers.dev
 
-Scoreboard for an 11-inch tablet mounted beside a dartboard. Games: 501, Horse Race, Clean Sweep, Cricket.
+Scoreboard for an 11-inch tablet mounted beside a dartboard. Games: 501, Horse Race, Clean Sweep, Cricket, Pie.
 Rules and design notes are in `docs/spec.md`.
 
 ## Deploying
@@ -16,7 +16,7 @@ Rules and design notes are in `docs/spec.md`.
 - The whole app is `public/index.html`: plain HTML, CSS and JavaScript, with no build step.
 - All state is in `s`. Buttons use `data-a="action:arg"`, handled by `act`. Each screen is a function in `screens`.
 - Players are fixed in `FAMILY`. Games in progress are not restored after a refresh.
-- Every dart of every game is collected in the device's `localStorage`, one record per game under `darts:game:<id>` (format in the comment above `STORE`). Keep old records readable: raise `v` if the format changes. Cricket records are `v: 2`: each turn has `hits`, not darts.
+- Every dart of every game is collected in the device's `localStorage`, one record per game under `darts:game:<id>` (format in the comment above `STORE`). Keep old records readable: raise `v` if the format changes. Cricket records are `v: 2`: each turn has `hits`, not darts. Pie turns also have `pie`, the middle number of that round's pie.
 - Graphs share one component, `raceGraph`; each game's settings are in `GRAPHS`.
 
 ## Database
