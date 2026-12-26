@@ -169,8 +169,9 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .side h1{font-size:calc(var(--u)*110)}.side .need{font-size:calc(var(--u)*84);margin-bottom:calc(var(--u)*30)}
 .side .big{margin-top:calc(var(--u)*50)}.side p{white-space:nowrap}
 .plot{flex:1;min-height:0}.plot svg{width:100%;height:100%}
-.plot text{font-size:32px;font-weight:600;fill:var(--mut)}.plot .tag{font-size:50px;font-weight:700;fill:#fff}.plot .top{fill:var(--grn)}
-.plot .grid{stroke:#383E42;stroke-width:2}.plot .ln{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.plot text{font-size:32px;font-weight:600;fill:var(--mut)}.plot .tag{font-size:56px;font-weight:700;fill:#fff}.plot .top{fill:var(--grn)}
+.plot .grid{stroke:#383E42;stroke-width:2}.plot{margin:0 calc(var(--u)*-8) calc(var(--u)*-12)}.gbar{height:calc(var(--u)*76)}.gbar h1{font-size:calc(var(--u)*54)}.gbar div{display:flex;gap:calc(var(--u)*16);height:100%}.gbar button{height:100%;width:calc(var(--u)*170);font-size:calc(var(--u)*40);border-radius:calc(var(--u)*18)}
+.plot .ln{fill:none;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
 .race4 .sub>i{flex:1;height:calc(var(--u)*14);border-radius:9px;background:#454B50;overflow:hidden}.race4 .on .sub>i{background:#6B5E12}
 .race4 i i{display:block;height:100%;background:currentColor;border-radius:9px}
 .bar h1 small{margin-left:calc(var(--u)*12);font-size:calc(var(--u)*46);color:var(--mut)}
@@ -232,7 +233,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '4.1', BUILT = 'Dec 26, 2026, 1:53 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '4.2', BUILT = 'Dec 26, 2026, 2:01 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -591,16 +592,21 @@ const GRAPHS = {
 function graphData() {
   const g = GRAPHS[s.game], all = rounds(g.score);
   if (s.champ !== null && s.log.length % s.players.length) all.push(g.score(s));     // a win can end a round early
-  const best = g.max(Math.max(...all.flat())), step = [10, 20, 25, 50, 100, 200, 500].find((n) => best / n <= 4) ?? 1000;
+  const best = g.max(Math.max(...all.flat())), step = [10, 20, 25, 50, 100, 200, 500].find((n) => best / n <= 6) ?? 1000;
   return { names: s.players.map((_, i) => nm(i)), colors: s.players.map((p) => LINES[p]), rounds: all, max: Math.max(step * 2, Math.ceil(best / step) * step), step };
 }
 function raceGraph(svg, { names, colors, rounds: h, max, step }) {
-  const last = h.length - 1, W = 1130, H = 520, L = 76, R = 290, T = 30, B = 62, span = Math.max(last, 5), every = Math.ceil(span / 10), GAP = 56;
+  // The drawing takes the shape of its box, and the names get only the room they need, so the lines use the full width.
+  const box = svg.parentNode, W = 1130, H = Math.round(W * box.clientHeight / box.clientWidth), last = h.length - 1;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const wide = (texts, cls) => { svg.innerHTML = texts.map((t) => `<text class="${cls}">${t}</text>`).join(''); return Math.max(...[...svg.children].map((t) => t.getComputedTextLength())); };
+  const L = Math.max(40, wide([max], '') + 20), R = last ? wide(names.map((t, i) => `${t} ${Math.max(...h.map((v) => v[i]))}`), 'tag') + 58 : 12;
+  const T = 34, B = 54, span = Math.max(last, 1), every = Math.ceil(span / 12), GAP = 62;
   const x = (k) => L + (W - L - R) * k / span, y = (v) => H - B - (H - T - B) * v / max;
   const grid = Array.from({ length: max / step + 1 }, (_, i) => i * step).map((v) => `<path d="M${L} ${y(v)}H${W - R}" class="grid"/><text x="${L - 14}" y="${y(v) + 11}" text-anchor="end">${v}</text>`).join('')
-    + Array.from({ length: span + 1 }, (_, k) => k).filter((k) => k % every === 0).map((k) => `<text x="${x(k)}" y="${H - 20}" text-anchor="middle">${k || 'Start'}</text>`).join('');
-  if (!last) { svg.innerHTML = grid + `<text class="tag" x="${(L + W - R) / 2}" y="${H / 2}" text-anchor="middle">Starts after round 1</text>`; return; }
-  const n = names.length, tagY = Array(n).fill(null);
+    + Array.from({ length: span + 1 }, (_, k) => k).filter((k) => k % every === 0).map((k) => `<text x="${x(k)}" y="${H - 10}" text-anchor="middle">${k || 'Start'}</text>`).join('');
+  if (!last) { svg.innerHTML = grid.replace(/<text[^>]*>1<\/text>$/, '') + `<text class="tag" x="${(L + W - R) / 2}" y="${y(max * .75) + 20}" text-anchor="middle">Starts after round 1</text>`; return; }
+  const n = names.length, tagY = Array(n).fill(null), glow = Array(n).fill(0);
   function frame(k, glide) {
     const whole = Math.min(Math.floor(k), last - 1), part = k - whole;
     const now = names.map((_, i) => h[whole][i] + (h[whole + 1][i] - h[whole][i]) * part), best = Math.max(...now);
@@ -609,9 +615,14 @@ function raceGraph(svg, { names, colors, rounds: h, max, step }) {
     order.forEach((i, j) => { want[j] = Math.max(y(now[i]), j ? want[j - 1] + GAP : T + 8); });
     const over = want[n - 1] - (H - B); if (over > 0) for (let j = n - 1; j >= 0; j--) want[j] = Math.min(want[j], H - B - (n - 1 - j) * GAP);
     order.forEach((i, j) => { tagY[i] = tagY[i] === null || !glide ? want[j] : tagY[i] + (want[j] - tagY[i]) * glide; });
-    const lines = colors.map((c, i) => `<path class="ln" stroke="${c}" d="M${h.slice(0, whole + 1).map((t, r) => x(r) + ' ' + y(t[i])).join('L')}L${x(k)} ${y(now[i])}"/>`).join('');
-    const ends = colors.map((c, i) => `<path d="M${x(k)} ${y(now[i])}L${x(k) + 34} ${tagY[i]}" stroke="${c}" stroke-width="3" opacity=".6"/><circle cx="${x(k)}" cy="${y(now[i])}" r="10" fill="${c}"/><circle cx="${x(k) + 44}" cy="${tagY[i]}" r="11" fill="${c}"/>
-      <text class="tag${n > 1 && best > 0 && Math.round(now[i]) === Math.round(best) ? ' top' : ''}" x="${x(k) + 64}" y="${tagY[i] + 17}">${names[i]} ${Math.round(now[i])}</text>`).join('');
+    const top = now.map((v) => n > 1 && best > 0 && Math.round(v) === Math.round(best));
+    const d = names.map((_, i) => `M${h.slice(0, whole + 1).map((t, r) => x(r) + ' ' + y(t[i])).join('L')}L${x(k)} ${y(now[i])}`);
+    // the leader's line has a soft glow under it, which fades across when the lead changes
+    top.forEach((on, i) => { glow[i] += ((on ? 1 : 0) - glow[i]) * (glide || 1); });
+    const lines = colors.map((c, i) => glow[i] < .02 ? '' : `<linearGradient id="glow${i}" x1="0" y1="${T}" x2="0" y2="${H - B}" gradientUnits="userSpaceOnUse"><stop stop-color="${c}" stop-opacity="${(.38 * glow[i]).toFixed(3)}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient><path fill="url(#glow${i})" d="${d[i]}V${H - B}H${L}Z"/>`).join('')
+      + colors.map((c, i) => `<path class="ln" stroke="${c}" d="${d[i]}"/>` + (last > 24 ? '' : h.slice(1, whole + 1).map((t, r) => `<circle cx="${x(r + 1)}" cy="${y(t[i])}" r="8" fill="${c}"/>`).join(''))).join('');
+    const ends = colors.map((c, i) => `<path d="M${x(k)} ${y(now[i])}L${x(k) + 34} ${tagY[i]}" stroke="${c}" stroke-width="4" opacity=".6"/><circle cx="${x(k)}" cy="${y(now[i])}" r="12" fill="${c}"/>
+      <text class="tag${top[i] ? ' top' : ''}" x="${x(k) + 42}" y="${tagY[i] + 20}">${names[i]} ${Math.round(now[i])}</text>`).join('');
     svg.innerHTML = grid + lines + ends;
   }
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return frame(last, 0);
@@ -767,8 +778,8 @@ const screens = {
   // Everyone's total after each round. raceGraph() draws the lines.
   graph: () => {
     const { names, rounds: h } = graphData(), end = h.length - 1;
-    return `<div class="bar mid1"><h1>${GRAPHS[s.game].title}</h1></div><div class="plot"><svg viewBox="0 0 1130 520" role="img" aria-label="${names.map((n, i) => n + ' ' + h[end][i]).join(', ')} after ${end} rounds"></svg></div>
-      <div class="foot half">${btn('view:graph', 'Replay', 'line undo', off(!end))}${btn('chart', 'Close', 'white')}</div>`;
+    return `<div class="bar gbar"><h1>${GRAPHS[s.game].title}</h1><div>${btn('view:graph', 'Replay', 'line', off(!end))}${btn('chart', 'Close', 'white')}</div></div>
+      <div class="plot"><svg role="img" aria-label="${names.map((n, i) => n + ' ' + h[end][i]).join(', ')} after ${end} rounds"></svg></div>`;
   },
 
   tally: () => {
