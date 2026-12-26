@@ -186,11 +186,12 @@ button:disabled .new{background:var(--yel)}
 .heads button{height:100%;font-size:calc(var(--u)*27);font-weight:600;gap:calc(var(--u)*6);border-radius:calc(var(--u)*18);pointer-events:auto}
 .heads button b{font-size:calc(var(--u)*84);line-height:.8}.heads .bull b{font-size:calc(var(--u)*58);line-height:1.16}
 .heads .need b{color:var(--yel)}.heads .score{background:#14803C;font-size:calc(var(--u)*36);font-weight:700}
-.heads .dead{background:#101112;color:#8E9499}.heads .dead b{text-decoration:line-through}
+.heads .dead,.heads .dead:disabled{opacity:1;background:#8C1620;color:#fff;font-weight:700;font-size:calc(var(--u)*28);line-height:1;gap:calc(var(--u)*3)}.heads .dead b{font-size:calc(var(--u)*54);line-height:.8}.heads .dead .lock{width:calc(var(--u)*30);height:calc(var(--u)*30)}
+.heads .justshut{animation:chalk .45s ease-out}.hint.shut{color:#FF8A8F;font-weight:700}
 .hint{font-size:calc(var(--u)*32);line-height:1.1;color:var(--mut)}
 .crick .who{font-size:calc(var(--u)*56);font-weight:700}.crick .p{text-align:right;font-size:calc(var(--u)*80)}.crick .heads .p{font-size:calc(var(--u)*40);color:var(--mut)}.crick .p.lead{color:var(--grn)}
 .cell{display:flex;align-items:center;justify-content:center}
-.cell.dead{opacity:.42}
+.cell{align-self:stretch}.cell.dead{background:#3A0D12}.cell.dead svg{opacity:.45}
 .chalk{width:calc(var(--c)*.74);height:calc(var(--c)*.74);fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}.chalk .none{fill:#6B7075;stroke:none}
 .mini20{width:var(--c);height:var(--c)}.mini20 .off{fill:#3A4045}.mini20 .r{fill:#E0312B}.mini20 .g{fill:#1FA04B}.mini20 .new{fill:var(--yel)}.mini20 text{font-size:66px;font-weight:700;text-anchor:middle;fill:#fff}.mini20 .two{font-size:52px}
 .crick{--c:calc(var(--u)*76)}.crick.n3{--c:calc(var(--u)*98)}.crick.n2{--c:calc(var(--u)*104)}
@@ -231,7 +232,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '4.0', BUILT = 'Dec 26, 2026, 1:47 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '4.1', BUILT = 'Dec 26, 2026, 1:53 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -638,13 +639,16 @@ function miniBoard(n, fresh) {
   return `<svg class="mini20" aria-hidden="true" viewBox="0 0 100 100">${ring}<text x="50" y="${n > 9 ? 68 : 73}" class="${n > 9 ? 'two' : ''}">${n}</text></svg>`;
 }
 
+const LOCK = '<svg class="lock" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 11V7.5a5 5 0 0 1 10 0V11" fill="none" stroke="currentColor" stroke-width="3"/><rect x="3.5" y="10.5" width="17" height="12" rx="2.5" fill="currentColor"/></svg>';
+
 // Cricket on one screen: tap a number once for every hit
 function cricketBoard() {
   const now = cricketNow(), t = s.turn, next = (t + 1) % s.players.length, full = s.taps.length >= MAX_TAPS || now.champ !== null;
+  const fresh = nums().filter((_, k) => shut(now.marks, k) && !shut(s.marks, k));   // locked by this turn's taps
   const heads = nums().map((n, k) => {
     const dead = shut(now.marks, k), mine = now.marks[t][k], bull = n === 'Bull' ? ' bull' : '';
-    const says = dead ? 'Closed' : mine === 3 ? '+' + WORTH[k] : `${3 - mine} to close`;
-    return btn('tap:' + k, `<b>${n}</b>${says}`, (dead ? 'dead' : mine === 3 ? 'score' : 'need') + bull, off(dead || full) + ` aria-label="${n}, ${says}"`);
+    const says = dead ? 'Locked' : mine === 3 ? '+' + WORTH[k] : `${3 - mine} to close`;
+    return btn('tap:' + k, `${dead ? LOCK : ''}<b>${n}</b>${says}`, (dead ? 'dead' + (fresh.includes(n) && k === s.taps.at(-1) ? ' justshut' : '') : mine === 3 ? 'score' : 'need') + bull, off(dead || full) + ` aria-label="${n}, ${says}"`);
   }).join('');
   const rows = s.players.map((_, i) => `<div class="${i === t ? 'on' : ''}"><span class="who">${nm(i)}</span>${nums().map((n, k) => {
     const m = now.marks[i][k], e = now.extra[i][k];
@@ -652,7 +656,7 @@ function cricketBoard() {
   }).join('')}<b class="p${now.pts[i] === Math.max(...now.pts) && now.pts[i] ? ' lead' : ''}">${now.pts[i]}</b></div>`).join('');
   const go = now.champ !== null ? nm(now.champ) + ' wins!' : (s.taps.length ? 'Next: ' : 'No hits, next: ') + nm(next);
   return `${topBar(`<b>${now.pts[t]}</b> points`)}
-    <div class="crick n${s.players.length}"><div class="heads"><span class="hint">Tap once<br>for each hit</span>${heads}<span class="p">Points</span></div>${rows}</div>
+    <div class="crick n${s.players.length}"><div class="heads">${fresh.length ? `<span class="hint shut">${fresh.at(-1)} locked<br>for everyone</span>` : '<span class="hint">Tap once<br>for each hit</span>'}${heads}<span class="p">Points</span></div>${rows}</div>
     <div class="foot trio">${btn('untap', 'Undo hit', 'line undo', off(!s.taps.length))}${btn('view:graph', 'Graph', 'line undo')}${btn('endtaps', go, now.champ !== null ? 'yellow' : 'white')}</div>`;
 }
 

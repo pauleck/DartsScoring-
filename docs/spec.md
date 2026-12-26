@@ -130,13 +130,13 @@ Working name.
 - 2 to 4 players in a random order. Numbers in play: 15 to 20 and the bull
 - No doubles or triples to choose: tap a number once for every hit (a triple is three taps, the inner bull two)
 - Three hits close a number for that player. After that, each hit scores the number's value (bull 25)
-- Once two players have closed a number it is closed for everyone: no more hits or points on it (`CLOSE_AT`). With two players, that means both of them
+- Once two players have closed a number it is locked for everyone: no more hits or points on it (`CLOSE_AT`). With two players, that means both of them
 - A player wins when every number is closed, by them or for everyone, and nobody has more points. A tie goes to the thrower
 - A win can come on another player's turn, when their hit closes the last number
 
 ### One screen
 
-- The numbers across the top are the buttons: yellow still to close, green scores points, crossed out is closed for everyone
+- The numbers across the top are the buttons: yellow still to close, green scores points, red with a padlock is locked for everyone, all the way down its column
 - Marks: / for one hit, X for two, a circled X when closed. When a player starts scoring on a number, its mark becomes a mini dartboard that lights a segment for each scoring hit, with the count in the middle
 - **Undo hit** removes the last tap, **Undo** the last turn, and the big button moves on to the next player
 - **Graph** replays everyone's points round by round, like Clean Sweep. The graph is one shared component (`raceGraph` and `GRAPHS`)
