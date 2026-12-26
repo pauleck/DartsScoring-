@@ -127,24 +127,20 @@ Working name.
 
 ### Rules
 
-- 2 to 8 players in a random throwing order, three darts per turn
-- Numbers in play: 15 to 20 and the bull
-- Three hits close a number: a single counts as 1, a double as 2, a triple as 3
-- Outer bull counts as 1 hit, inner bull as 2; each is worth 25 points
-- Once a player has closed a number, further hits score its value until every other player has closed it too
-- One dart can both close a number and score with its extra hits
-- To win, a player must close everything and have at least as many points as anyone else
+- 2 to 4 players in a random order. Numbers in play: 15 to 20 and the bull
+- No doubles or triples to choose: tap a number once for every hit (a triple is three taps, the inner bull two)
+- Three hits close a number for that player. After that, each hit scores the number's value (bull 25)
+- Once two players have closed a number it is closed for everyone: no more hits or points on it (`CLOSE_AT`). With two players, that means both of them
+- A player wins when every number is closed, by them or for everyone, and nobody has more points. A tie goes to the thrower
+- A win can come on another player's turn, when their hit closes the last number
 
-### Board
+### One screen
 
-- One row per player, with blocks for each number and large points totals
-- For the current player: yellow numbers are still to close, white ones score points, crossed-out ones are closed by everyone
-
-### Turn entry screen
-
-- Tap single, double or triple under the number hit, or Miss
-- Each button shows what it is worth: hits, points or both
-- Includes Undo
+- The numbers across the top are the buttons: yellow still to close, green scores points, crossed out is closed for everyone
+- Marks: / for one hit, X for two, a circled X when closed. When a player starts scoring on a number, its mark becomes a mini dartboard that lights a segment for each scoring hit, with the count in the middle
+- **Undo hit** removes the last tap, **Undo** the last turn, and the big button moves on to the next player
+- **Graph** replays everyone's points round by round, like Clean Sweep. The graph is one shared component (`raceGraph` and `GRAPHS`)
+- Saved games keep each hit, not each dart, because the darts are not entered one by one
 
 ## Open questions
 
