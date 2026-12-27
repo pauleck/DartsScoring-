@@ -56,7 +56,7 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .top .undo{width:calc(var(--u)*164);height:calc(var(--u)*100);font-size:calc(var(--u)*42)}
 .win{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*24);text-align:center}
 .top,.foot{flex:none}
-.win{border-radius:calc(var(--u)*28);background:var(--yel);color:#0A0A0A}
+.win{color:#fff}
 .win h1{font-size:calc(var(--u)*250);line-height:.9;font-weight:700}
 .win p{font-size:calc(var(--u)*80)}
 .keys{flex:1;min-height:0;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:calc(var(--u)*10)}
@@ -130,7 +130,7 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .podium{flex:1;min-height:0;display:flex;gap:calc(var(--u)*24)}
 .podium .horse{width:calc(var(--u)*230);height:calc(var(--u)*230)}.podium h1{font-size:calc(var(--u)*190)}
 .rest{width:calc(var(--u)*430);display:flex;flex-direction:column;gap:calc(var(--u)*16)}
-.rest div{flex:1;display:flex;align-items:center;gap:calc(var(--u)*28);padding-left:calc(var(--u)*36);border-radius:calc(var(--u)*24);background:#1E2123;font-size:calc(var(--u)*64);color:var(--mut)}
+.rest div{flex:1;display:flex;align-items:center;gap:calc(var(--u)*28);padding-left:calc(var(--u)*36);border-radius:calc(var(--u)*24);background:#1E2123e0;font-size:calc(var(--u)*64);color:var(--mut)}
 .rest b{font-size:calc(var(--u)*88);color:#fff}
 /* ---------- Clean Sweep and Cricket ---------- */
 .need{color:var(--yel)}.shut{color:#8E9499}b.shut,.shut>b{text-decoration:line-through}
@@ -200,9 +200,24 @@ button:disabled .new{background:var(--yel)}
 .chalk{width:calc(var(--c)*.74);height:calc(var(--c)*.74);fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}.chalk .none{fill:#6B7075;stroke:none}
 .mini20{width:var(--c);height:var(--c)}.mini20 .off{fill:#3A4045}.mini20 .r{fill:#E0312B}.mini20 .g{fill:#1FA04B}.mini20 .new{fill:var(--yel)}.mini20 text{font-size:66px;font-weight:700;text-anchor:middle;fill:#fff}.mini20 .two{font-size:52px}
 .crick{--c:calc(var(--u)*76)}.crick.n3{--c:calc(var(--u)*98)}.crick.n2{--c:calc(var(--u)*104)}
+.chalk.can{stroke:var(--grn)}.chalk.can .new{stroke:var(--grn)}.mini20.can text{fill:var(--grn)}
+.heads button{position:relative;overflow:visible}.plus1{position:absolute;right:calc(var(--u)*-18);top:calc(var(--u)*-22);z-index:1;min-width:calc(var(--u)*62);height:calc(var(--u)*56);padding:0 calc(var(--u)*8);display:flex;align-items:center;justify-content:center;border:calc(var(--u)*4) solid var(--bg);border-radius:calc(var(--u)*30);background:var(--yel);color:#0A0A0A;font-size:calc(var(--u)*42);line-height:1;font-weight:700}.plus1.hot{animation:chalk .3s ease-out}
+/* bull-off */
+.bulls{flex:1;min-height:0;display:flex;gap:calc(var(--u)*30)}.bulls>svg{flex:none;height:100%;aspect-ratio:1;pointer-events:none}.bulls svg text{font-weight:700;text-anchor:middle;fill:#fff;pointer-events:none}
+.bulls [data-a]{cursor:pointer;pointer-events:auto;outline:none}.bulls [data-a]:focus-visible circle{stroke:#6FB7FF}.bulls .full{opacity:.6}
+.bulls .side2{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*14)}.side2 .slots div{flex:1;width:auto;height:calc(var(--u)*92)}.side2 .eaters div{max-height:calc(var(--u)*130);font-size:calc(var(--u)*56)}.side2 .nopie{height:calc(var(--u)*92);font-size:calc(var(--u)*52)}.side2>p{font-size:calc(var(--u)*40);color:var(--mut)}
 .pop svg{animation:chalk .3s ease-out}@keyframes chalk{from{transform:scale(1.35)}}
 .foot.trio{grid-template-columns:1fr 1fr 2fr}
-.podium .champ h1{font-size:calc(var(--u)*230)}.podium .champ .i-pie~h1{font-size:calc(var(--u)*170)}.podium .champ:has(.i-pie){gap:calc(var(--u)*16)}.podium .champ .i-pie~p{font-size:calc(var(--u)*56);line-height:1.1}
+/* the ending: letters drop in, the others slide in from last place up, fireworks behind (#sky) */
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#app{position:relative;z-index:1}
+.podium .win h1{color:var(--yel);font-size:calc(var(--u)*230)}.podium .win{position:relative}.podium .win::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(closest-side,#0A0A0Ab0 40%,transparent)}.podium .win.solo h1{font-size:calc(var(--u)*300)}.podium .win.many h1{font-size:calc(var(--u)*112)}
+.podium .win p{font-size:calc(var(--u)*64);line-height:1.1;text-shadow:0 0 calc(var(--u)*20) #0A0A0A,0 0 calc(var(--u)*8) #0A0A0A}
+.podium .win>*{animation:arrive .5s .9s ease-out both}.podium .win>h1{animation:none}.podium .win>svg{animation-delay:0s}.podium .win .intro{animation-delay:.1s}
+.win h1 i{display:inline-block;font-style:normal;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both,glow 1.8s 1.6s ease-in-out infinite}
+@keyframes drop{from{transform:translateY(-120%) rotate(-18deg) scale(.4);opacity:0}}@keyframes glow{50%{color:#fff;transform:translateY(-3%)}}@keyframes arrive{from{transform:translateY(40%);opacity:0}}
+.rest{justify-content:center}.rest div{max-height:calc(var(--u)*250)}
+.rest div{animation:slide .5s ease-out both}@keyframes slide{from{transform:translateX(120%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.win *,.rest div{animation:none!important}}
 .rest small{display:block;margin-top:calc(var(--u)*8);font-size:calc(var(--u)*40);color:var(--mut)}
 /* ---------- menu version and moving icons ---------- */
 .ver{margin-left:auto;margin-right:calc(var(--u)*28);text-align:right;font-size:calc(var(--u)*28);line-height:1.2;font-weight:500;color:var(--mut)}
@@ -222,7 +237,7 @@ button:disabled .new{background:var(--yel)}
 @keyframes s1{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}10%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes s2{0%,12%{stroke-dashoffset:1;opacity:0}13%{opacity:1}22%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes s3{0%,24%{stroke-dashoffset:1;opacity:0}25%{opacity:1}45%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
-.i-pie{overflow:visible;--tile:#fff}.win .i-pie{--tile:var(--yel);width:calc(var(--u)*170);height:calc(var(--u)*170)}
+.i-pie{overflow:visible;--tile:#fff}.win .i-pie{--tile:var(--bg);width:calc(var(--u)*170);height:calc(var(--u)*170)}
 .i-pie .whole{transform-box:fill-box;transform-origin:50% 100%;animation:served 7s ease-in-out infinite}
 @keyframes served{0%{transform:scale(0)}5%{transform:scale(1.1)}8%,40%,45%,57%,62%,74%,90%{transform:none}42%{transform:rotate(3deg)}59%{transform:rotate(-3deg)}76%{transform:rotate(3deg)}97%,100%{transform:scale(0)}}
 .i-pie .bite{transform-box:fill-box;transform-origin:center;animation:7s ease-out infinite both}.i-pie .b1{animation-name:b1}.i-pie .b2{animation-name:b2}.i-pie .b3{animation-name:b3}
@@ -255,16 +270,18 @@ button:disabled .new{background:var(--yel)}
 :root{--u:min(100vh / 1194,100vw / 834)}
 @supports(height:100dvh){:root{--u:min(100dvh / 1194,100vw / 834)}}
 #app{position:fixed;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;max-height:none;transform-origin:0 0;transform:rotate(90deg)}
+#sky{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
 }
 @media(prefers-reduced-motion:reduce){*,.run i,.run .horse{transition:none!important}button:active{transform:none}}
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <main id="app"></main>
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '6.1', BUILT = 'Dec 26, 2026, 10:08 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '6.2', BUILT = 'Dec 27, 2026, 2:55 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -290,6 +307,7 @@ const nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
      turns: [{ p: index in players, at, darts: ['T20', 'S5', 'Miss'], bust }] }
    Cricket is v 2: a turn has hits: ['20', '20', 'Bull'] instead of darts, one for every tap.
    In Pie each turn also has pie: the middle number of that round's pie. A dart outside the pie is a 'Miss'.
+   A turn with off: true is part of a bull-off after a tie; it also has darts. A shared win has winner null and tied: [names].
    Version 5 of Pie had no target and could end in a tie: winner null and tied: [names].
    A game with no 'ended' was left unfinished. */
 const STORE = 'darts:game:';
@@ -302,6 +320,7 @@ function saveGame() {
   } catch { s.unsaved = true; }   // storage full or blocked: the game carries on
 }
 function newRecord() {
+  s.tied = s.off = null; s.offlog = []; s.bulls = [];
   s.rec = { v: s.game === 'cricket' ? 2 : 1, id: stamp() + '-' + Math.random().toString(36).slice(2, 7), game: GAMES[s.game].name, app: VERSION, started: stamp(), ended: null, players: s.players.map((p) => FAMILY[p]), winner: null, turns: [] };
   if (s.game === 'race') s.rec.numbers = [...s.nums];
 }
@@ -310,7 +329,7 @@ function collect(p, darts, done, bust, more) {
   const all = [...darts]; if (!done && !bust) while (all.length < 3) all.push('Miss');
   s.rec.turns.push({ p, at: stamp(), darts: all, ...(bust ? { bust: true } : {}), ...more }); saveGame();
 }
-function closeRecord(winner) { s.rec.ended = stamp(); s.rec.winner = FAMILY[s.players[winner]]; saveGame(); backup(); }
+function closeRecord(winner) { s.rec.ended = stamp(); s.rec.winner = FAMILY[s.players[winner]] ?? null; saveGame(); backup(); }
 function uncollect() { s.rec.turns.pop(); s.rec.ended = s.rec.winner = null; saveGame(); }
 function collected() {
   let n = 0;
@@ -466,7 +485,9 @@ function saveDarts() {
    15 to 20 and bull. Every tap on a number is one hit (a triple is three taps; the inner bull is two).
    Three hits close a number for you, and more hits score its value, counted in s.extra.
    Once CLOSE_AT players have closed a number it is shut for everyone: no more hits or points.
-   You win when every number is closed by you or shut, and nobody has more points. */
+   The game ends only when all seven are shut, and then the most points wins. If the top scores are level the players
+   choose: share the win, or a bull-off (three darts each at the bull, most hits wins, again if still level).
+   s.off = { who: [tied players], at, got: [hits each], n: round }, s.bulls = this turn's darts, 0, 1 or 2 hits. */
 const WORTH = [20, 19, 18, 17, 16, 15, 25], CLOSE_AT = 2, MAX_TAPS = 9;
 const shut = (marks, k) => marks.filter((m) => m[k] === 3).length >= CLOSE_AT;
 // The board with this turn's taps added
@@ -476,8 +497,8 @@ function cricketNow() {
     if (shut(marks, k)) continue;
     if (marks[t][k] < 3) marks[t][k]++; else { extra[t][k]++; pts[t] += WORTH[k]; }
   }
-  const best = Math.max(...pts), order = s.players.map((_, i) => (t + i) % s.players.length);   // a tie goes to the thrower
-  const champ = order.find((i) => pts[i] === best && marks[i].every((v, k) => v === 3 || shut(marks, k))) ?? null;
+  const best = Math.max(...pts), top = pts.map((_, i) => i).filter((i) => pts[i] === best);
+  const champ = !nums().every((_, k) => shut(marks, k)) ? null : top.length > 1 ? 'tie' : top[0];
   return { marks, extra, pts, champ };
 }
 function saveTaps() {
@@ -485,8 +506,36 @@ function saveTaps() {
   s.log.push({ marks: s.marks, extra: s.extra, pts: s.pts, turn: s.turn });
   s.rec.turns.push({ p: s.turn, at: stamp(), hits: s.taps.map((k) => nums()[k]) }); saveGame();
   s.marks = now.marks; s.extra = now.extra; s.pts = now.pts; s.taps = [];
-  if (now.champ !== null) { s.champ = now.champ; closeRecord(now.champ); s.screen = 'over'; }
+  if (now.champ === 'tie') s.screen = 'tie';
+  else if (now.champ !== null) { s.champ = now.champ; closeRecord(now.champ); s.screen = 'over'; }
   else s.turn = (s.turn + 1) % s.players.length;
+}
+const leaders = () => s.pts.map((_, i) => i).filter((i) => s.pts[i] === Math.max(...s.pts));
+function shareWin() { s.tied = leaders(); s.champ = s.tied[0]; s.rec.tied = s.tied.map(nm); closeRecord(null); s.screen = 'over'; }
+function startBulls() { const who = leaders(); s.off = { who, at: 0, got: who.map(() => 0), n: 1 }; s.offlog = []; s.bulls = []; s.turn = who[0]; s.screen = 'bulloff'; }
+// What happens if this bull-off turn ends now: a winner, 'again', or null when somebody still has to throw
+function bullsNow() {
+  const o = s.off, got = o.got.map((v, i) => i === o.at ? sum(s.bulls) : v), best = Math.max(...got), top = o.who.filter((_, i) => got[i] === best);
+  return { got, top, champ: o.at < o.who.length - 1 ? null : top.length > 1 ? 'again' : top[0] };
+}
+function saveBulls() {
+  const now = bullsNow(), o = s.off, darts = [0, 1, 2].map((i) => ['Miss', 'S25', 'Bull'][s.bulls[i] || 0]);
+  s.offlog.push({ off: o, turn: s.turn });
+  s.rec.turns.push({ p: s.turn, at: stamp(), hits: Array(sum(s.bulls)).fill('Bull'), darts, off: true }); saveGame();
+  s.bulls = [];
+  if (now.champ === null) s.off = { ...o, got: now.got, at: o.at + 1 };
+  else if (now.champ === 'again') s.off = { who: now.top, at: 0, got: now.top.map(() => 0), n: o.n + 1 };
+  else { s.off = { ...o, got: now.got }; s.champ = now.champ; closeRecord(now.champ); s.screen = 'over'; return; }
+  s.turn = s.off.who[s.off.at];
+}
+// Undo inside the tie-break. True when there was something to undo there.
+function undoTie() {
+  if (s.tied) { delete s.rec.tied; s.rec.ended = null; s.tied = s.champ = null; saveGame(); s.screen = 'tie'; return true; }
+  if (!s.off) return false;
+  if (s.bulls.length) { s.bulls.pop(); return true; }
+  const t = s.offlog.pop();
+  if (t) { uncollect(); s.off = t.off; s.turn = t.turn; s.champ = null; s.screen = 'bulloff'; } else { s.off = null; s.screen = 'tie'; }
+  return true;
 }
 
 /* ================= Pie rules =================
@@ -572,6 +621,7 @@ const act = {
   leave: () => { s.back = s.screen; s.screen = 'leave'; },
   stay: () => { s.screen = s.back; },
   undo: () => {
+    if (undoTie()) return;
     const t = s.log.pop(); if (!t) return;
     uncollect();
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
@@ -609,6 +659,10 @@ const act = {
   tap: (k) => { if (s.taps.length < MAX_TAPS && cricketNow().champ === null && !shut(cricketNow().marks, k)) s.taps.push(Number(k)); },
   untap: () => { s.taps.pop(); },
   endtaps: saveTaps,
+  bulloff: startBulls,
+  share: shareWin,
+  bull: (n) => { if (s.bulls.length < 3) s.bulls.push(Number(n)); },
+  endbull: saveBulls,
   // Pie
   bite: (d) => { if (s.bites.length < 3) s.bites.push(d); },
   unbite: () => { s.bites.pop(); },
@@ -758,16 +812,16 @@ function addGraph(svg, { names, colors, rounds: h, best: max }) {
   });
 }
 
-/* Cricket marks: / for one hit, X for two, a circled X when closed. Once closed hits start scoring, the mark becomes
+/* Cricket marks: / for one hit, X for two, a circled X when closed, green while more hits there score points. Once closed hits start scoring, the mark becomes
    a mini dartboard: one segment lights up for each scoring hit, with the count in the middle. */
-const chalk = (hits, fresh) => `<svg class="chalk" aria-hidden="true" viewBox="0 0 44 44">${hits ? '' : '<circle cx="22" cy="22" r="3" class="none"/>'}${['<path d="M11 33L33 11"/>', '<path d="M11 11L33 33"/>', '<circle cx="22" cy="22" r="19"/>'].slice(0, hits).map((p, i) => i >= hits - fresh ? p.replace('/>', ' class="new"/>') : p).join('')}</svg>`;
-function miniBoard(n, fresh) {
+const chalk = (hits, fresh, can) => `<svg class="chalk${can ? ' can' : ''}" aria-hidden="true" viewBox="0 0 44 44">${hits ? '' : '<circle cx="22" cy="22" r="3" class="none"/>'}${['<path d="M11 33L33 11"/>', '<path d="M11 11L33 33"/>', '<circle cx="22" cy="22" r="19"/>'].slice(0, hits).map((p, i) => i >= hits - fresh ? p.replace('/>', ' class="new"/>') : p).join('')}</svg>`;
+function miniBoard(n, fresh, can) {
   const pt = (rad, deg) => { const a = (deg - 90) * Math.PI / 180; return (50 + rad * Math.cos(a)).toFixed(1) + ' ' + (50 + rad * Math.sin(a)).toFixed(1); };
   const ring = Array.from({ length: 10 }, (_, i) => {
     const a = i * 36 + 2, b = a + 32, on = i < n;
     return `<path class="${on ? (i >= n - fresh ? 'new' : i % 2 ? 'g' : 'r') : 'off'}" d="M${pt(36, a)}L${pt(50, a)}A50 50 0 0 1 ${pt(50, b)}L${pt(36, b)}A36 36 0 0 0 ${pt(36, a)}Z"/>`;
   }).join('');
-  return `<svg class="mini20" aria-hidden="true" viewBox="0 0 100 100">${ring}<text x="50" y="${n > 9 ? 68 : 73}" class="${n > 9 ? 'two' : ''}">${n}</text></svg>`;
+  return `<svg class="mini20${can ? ' can' : ''}" aria-hidden="true" viewBox="0 0 100 100">${ring}<text x="50" y="${n > 9 ? 68 : 73}" class="${n > 9 ? 'two' : ''}">${n}</text></svg>`;
 }
 
 const LOCK = '<svg class="lock" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 11V7.5a5 5 0 0 1 10 0V11" fill="none" stroke="currentColor" stroke-width="3"/><rect x="3.5" y="10.5" width="17" height="12" rx="2.5" fill="currentColor"/></svg>';
@@ -778,14 +832,15 @@ function cricketBoard() {
   const fresh = nums().filter((_, k) => shut(now.marks, k) && !shut(s.marks, k));   // locked by this turn's taps
   const heads = nums().map((n, k) => {
     const dead = shut(now.marks, k), mine = now.marks[t][k], bull = n === 'Bull' ? ' bull' : '';
+    const hit = s.taps.filter((x) => x === k).length;      // how often it was tapped this turn
     const says = dead ? 'Locked' : mine === 3 ? '+' + WORTH[k] : `${3 - mine} to close`;
-    return btn('tap:' + k, `${dead ? LOCK : ''}<b>${n}</b>${says}`, (dead ? 'dead' + (fresh.includes(n) && k === s.taps.at(-1) ? ' justshut' : '') : mine === 3 ? 'score' : 'need') + bull, off(dead || full) + ` aria-label="${n}, ${says}"`);
+    return btn('tap:' + k, `${dead ? LOCK : ''}<b>${n}</b>${says}${hit ? `<span class="plus1${k === s.taps.at(-1) ? ' hot' : ''}">+${hit}</span>` : ''}`, (dead ? 'dead' + (fresh.includes(n) && k === s.taps.at(-1) ? ' justshut' : '') : mine === 3 ? 'score' : 'need') + bull, off(dead || full) + ` aria-label="${n}, ${says}${hit ? `, tapped ${hit}` : ''}"`);
   }).join('');
   const rows = s.players.map((_, i) => `<div class="${i === t ? 'on' : ''}"><span class="who">${nm(i)}</span>${nums().map((n, k) => {
-    const m = now.marks[i][k], e = now.extra[i][k];
-    return `<span class="cell${shut(now.marks, k) ? ' dead' : ''}${i === t && k === s.taps.at(-1) ? ' pop' : ''}" role="img" aria-label="${n}: ${m} of 3${e ? `, scored ${e} times` : ''}">${e ? miniBoard(e, e - s.extra[i][k]) : chalk(m, m - s.marks[i][k])}</span>`;
+    const m = now.marks[i][k], e = now.extra[i][k], can = m === 3 && !shut(now.marks, k);
+    return `<span class="cell${shut(now.marks, k) ? ' dead' : ''}${i === t && k === s.taps.at(-1) ? ' pop' : ''}" role="img" aria-label="${n}: ${m} of 3${e ? `, scored ${e} times` : ''}">${e ? miniBoard(e, e - s.extra[i][k], can) : chalk(m, m - s.marks[i][k], can)}</span>`;
   }).join('')}<b class="p${now.pts[i] === Math.max(...now.pts) && now.pts[i] ? ' lead' : ''}">${now.pts[i]}</b></div>`).join('');
-  const go = now.champ !== null ? nm(now.champ) + ' wins!' : (s.taps.length ? 'Next: ' : 'No hits, next: ') + nm(next);
+  const go = now.champ === 'tie' ? "It's a tie!" : now.champ !== null ? nm(now.champ) + ' wins!' : (s.taps.length ? 'Next: ' : 'No hits, next: ') + nm(next);
   return `${topBar(`<b>${now.pts[t]}</b> points`)}
     <div class="crick n${s.players.length}"><div class="heads">${fresh.length ? `<span class="hint shut">${fresh.at(-1)} locked<br>for everyone</span>` : '<span class="hint">Tap once<br>for each hit</span>'}${heads}<span class="p">Points</span></div>${rows}</div>
     <div class="foot trio">${btn('untap', 'Undo hit', 'line undo', off(!s.taps.length))}${btn('view:graph', 'Graph', 'line undo')}${btn('endtaps', go, now.champ !== null ? 'yellow' : 'white')}</div>`;
@@ -827,6 +882,15 @@ function pieFan(c, serve, full) {
   }).join('');
   return `<svg class="fan ${serve ? 'spin' : ''}" viewBox="0 0 ${BOX} ${BOX}">${whereBoard(c)}<g class="${serve ? 'serve' : ''}" style="transform-origin:${X}px ${Y}px"><g class="${full ? 'full' : ''}">${pieces}</g>${counts}</g></svg>`;
 }
+// Every game ends here: the winner's name drops in letter by letter with fireworks, then the others from last place up.
+// rest is [[place, name, note]]
+function finale({ art = '', intro = '', names, line, rest = [], again, graph }) {
+  let k = 0; const drop = (name) => [...name].map((c) => `<i style="animation-delay:${(.15 + k * .09).toFixed(2)}s,${(1.6 + k++ * .12).toFixed(2)}s">${c}</i>`).join('');
+  return `<div class="podium"><div class="win ${names.length > 1 ? 'many' : rest.length || art ? '' : 'solo'}">${art}${intro ? `<p class="intro">${intro}</p>` : ''}<h1 aria-label="${names.join(' and ')}">${names.map(drop).join(' &amp; ')}</h1><p>${line}</p></div>
+    ${rest.length ? `<div class="rest">${rest.map(([place, name, note], i) => `<div style="animation-delay:${(1.4 + (rest.length - 1 - i) * .35).toFixed(2)}s"><span>${nth(place)}</span><b>${name}${note ? `<small>${note}</small>` : ''}</b></div>`).join('')}</div>` : ''}</div>
+    <div class="foot ${graph ? 'four even' : 'three'}">${undoBtn()}${graph ? btn('view:graph', 'Graph', 'line undo') : ''}${btn('again', again, 'white')}${btn('menu', 'Menu', 'line undo')}</div>`;
+}
+
 function pieBoard() {
   const c = pieAt(), r = round(), t = s.turn, solo = s.players.length === 1, got = eaten(), champ = pieChamp(), won = typeof champ === 'number', full = s.bites.length === 3, now = pieNow(), best = Math.max(...now);
   const fresh = s.spun !== r; s.spun = r;                  // spin only when the round's pie is first shown
@@ -879,8 +943,7 @@ const screens = {
       <div class="foot x01">${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${btn('endturn', g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : g.more ? `${g.more} dart${g.more === 1 ? '' : 's'} to enter` : 'Save ' + g.scored, g.won ? 'yellow' : 'white', off(!g.over))}</div>`;
   },
 
-  win: () => `<div class="win"><h1>${nm(s.turn)}<br>wins!</h1><p>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left</p></div>
-    <div class="foot three">${undoBtn()}${btn('again', 'Play again', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`,
+  win: () => finale({ names: [nm(s.turn)], line: `wins 501!<br>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left`, again: 'Play again' }),
 
   /* ----- Horse Race ----- */
   choose: () => {
@@ -918,9 +981,10 @@ const screens = {
       <div class="foot">${btn('move', home ? nm(s.turn) + ' finishes!' : s.darts.length ? 'Move horses' : 'All missed', home ? 'yellow' : 'white')}</div>`;
   },
 
-  results: () => `<div class="podium"><div class="win">${horse('var(--yel)')}<h1>${nm(s.places[0])}</h1><p>${s.players.length > 1 ? 'wins the race!' : `home in ${s.log.length} turn${s.log.length === 1 ? '' : 's'}!`}</p></div>
-    ${s.players.length > 1 ? `<div class="rest">${s.places.slice(1).map((p, k) => `<div><span>${nth(k + 2)}</span><b>${nm(p)}</b></div>`).join('')}</div>` : ''}</div>
-    <div class="foot three">${undoBtn()}${btn('again', 'Race again', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`,
+  results: () => finale({
+    art: horse(), names: [nm(s.places[0])], line: s.players.length > 1 ? 'wins the race!' : `home in ${s.log.length} turn${s.log.length === 1 ? '' : 's'}!`,
+    rest: s.places.slice(1).map((p, k) => [k + 2, nm(p)]), again: 'Race again'
+  }),
 
   /* ----- Clean Sweep and Cricket ----- */
   order: () => `<div class="bar mid1"><h1>${s.game === 'pie' ? 'Form a pie queue' : 'Throwing order'}</h1></div>
@@ -947,6 +1011,23 @@ const screens = {
     return `<div class="target">${dartboard(mine)}<div class="side"><h1>${nm(s.turn)}</h1><p class="need">${goal() - sum(mine)} to go</p>${btn('chart', 'Close', 'white big')}</div></div>`;
   },
 
+  // Cricket: every number is locked and the top scores are level
+  tie: () => { const who = leaders(), names = who.map(nm); return `<div class="ask"><h1>It's a tie!</h1><p>${names.slice(0, -1).join(', ')} and ${names.at(-1)} have ${s.pts[who[0]]} points each.</p><p>Bull-off: three darts each at the bull, most hits wins.</p></div>
+    <div class="foot three">${btn('undo', 'Undo', 'line undo')}${btn('bulloff', 'Bull-off', 'yellow')}${btn('share', 'Share the win', 'line undo')}</div>`; },
+
+  bulloff: () => {
+    const now = bullsNow(), o = s.off, full = s.bulls.length === 3, got = sum(s.bulls);
+    const zone = (n, r, fill, y, what) => `<g role="button" ${full ? 'aria-disabled="true"' : `tabindex="0" data-a="bull:${n}"`} aria-label="${what}, ${n} hit${n > 1 ? 's' : ''}"><circle r="${r}" fill="${fill}" stroke="#D5D9DC" stroke-width="6"/><text y="${y}" font-size="${n > 1 ? 150 : 96}">+${n}</text></g>`;
+    const then = now.champ === null ? 'Next: ' + nm(o.who[o.at + 1]) : now.champ === 'again' ? 'Still level! Go again' : nm(now.champ) + ' wins!';
+    return `${topBar(`<b class="hit">Bull-off</b>`)}
+      <div class="bulls"><svg viewBox="-300 -300 600 600" role="group" aria-label="Tap where the dart hit"><g class="${full ? 'full' : ''}">${zone(1, 290, '#158A3E', -190, 'Outer bull')}${zone(2, 150, '#E0312B', 52, 'Inner bull')}</g></svg>
+      <div class="side2"><div class="slots">${[0, 1, 2].map((i) => { const d = s.bulls[i]; return `<div class="${d !== undefined ? 'got' : i === s.bulls.length ? 'next' : ''}">${d === undefined ? 'Dart ' + (i + 1) : d ? '+' + d : 'Miss'}</div>`; }).join('')}</div>
+        <p>${o.n > 1 ? `Round ${o.n}. ` : ''}Most bulls wins</p>
+        <div class="eaters">${o.who.map((p, i) => `<div class="${i === o.at ? 'on' : ''}"><i style="width:${now.got[i] / 6 * 100}%"></i><span>${nm(p)}</span><b>${i <= o.at ? now.got[i] : '-'}</b></div>`).join('')}</div>
+        ${btn('bull:0', 'Miss', 'nopie', off(full))}</div></div>
+      <div class="foot">${btn('endbull', (full || got ? '' : 'All missed, ') + (full || got ? then : then[0].toLowerCase() === 'n' ? then.replace('Next', 'next') : then), typeof now.champ === 'number' && (full || now.champ === s.turn) ? 'yellow' : 'white')}</div>`;
+  },
+
   // Everyone's total after each round. raceGraph() draws the lines.
   graph: () => {
     const { names, rounds: h } = graphData(), end = h.length - 1;
@@ -964,25 +1045,74 @@ const screens = {
   },
 
   over: () => {
-    if (s.game === 'pie') {
-      const rest = s.pts.map((_, i) => i).filter((i) => i !== s.champ).sort((a, b) => s.pts[b] - s.pts[a]), took = Math.ceil(s.log.length / s.players.length);
-      return `<div class="podium"><div class="win champ">${ICON.pie}<p>Who ate all the pies?</p><h1>${nm(s.champ)}</h1><p>${s.pts[s.champ]} points in ${took} rounds<br>Wigan is proud!</p></div>
-        ${rest.length ? `<div class="rest">${rest.map((i) => `<div><span>${nth(1 + s.pts.filter((v) => v > s.pts[i]).length)}</span><b>${nm(i)}<small>${s.pts[i]} points</small></b></div>`).join('')}</div>` : ''}</div>
-        <div class="foot four even">${undoBtn()}${btn('view:graph', 'Graph', 'line undo')}${btn('again', 'More pie', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`;
-    }
-    const c = s.game === 'cricket', order = s.players.map((_, i) => i).filter((i) => i !== s.champ).sort((a, b) => s.pts[b] - s.pts[a] || sum(s.marks[b]) - sum(s.marks[a]));
-    const solo = !order.length;
-    return `<div class="podium"><div class="win champ"><h1>${nm(s.champ)}</h1><p>${solo ? `swept the board in ${s.log.length} turns!` : c ? `wins with ${s.pts[s.champ]} points!` : 'wins!'}</p></div>
-      ${solo ? '' : `<div class="rest">${order.map((i, k) => `<div><span>${nth(k + 2)}</span><b>${nm(i)}<small>${c ? s.pts[i] + ' points' : sum(s.marks[i]) + ' of 60'}</small></b></div>`).join('')}</div>`}</div>
-      <div class="foot four even">${undoBtn()}${btn('view:graph', 'Graph', 'line undo')}${btn('again', 'Play again', 'white')}${btn('menu', 'Menu', 'line undo')}</div>`;
+    const g = s.game, solo = s.players.length === 1, first = s.tied || [s.champ], points = `${s.pts[s.champ]} points`;
+    const others = s.players.map((_, i) => i).filter((i) => !first.includes(i)).sort((a, b) => s.pts[b] - s.pts[a] || (s.marks ? sum(s.marks[b]) - sum(s.marks[a]) : 0));
+    const rest = others.map((i, k) => [g === 'pie' ? 1 + s.pts.filter((v) => v > s.pts[i]).length : first.length + 1 + k, nm(i), g === 'sweep' ? sum(s.marks[i]) + ' of 60' : s.pts[i] + ' points']);
+    const line = g === 'pie' ? `${points} in ${Math.ceil(s.log.length / s.players.length)} rounds<br>Wigan is proud!`
+      : g === 'sweep' ? (solo ? `swept the board in ${s.log.length} turns!` : 'swept the board!')
+      : s.tied ? `share the win with ${points} each!` : s.off ? `wins the bull-off!<br>${points}` : `wins with ${points}!`;
+    return finale({ ...(g === 'pie' ? { art: ICON.pie, intro: 'Who ate all the pies?' } : {}), names: first.map(nm), line, rest, again: g === 'pie' ? 'More pie' : 'Play again', graph: true });
   }
 };
 const SPEAK = {
   board: () => { const g = standing(); return g.won ? 'Finished' : g.bust ? 'Bust' : `${nm(s.turn)}, ${g.left} left, ${g.more} darts`; }, win: () => nm(s.turn) + ' wins',
   choose: () => `${nm(s.nums.length)}, pick ${s.opts[s.nums.length].join(', ')}`,
   track: () => `${nm(s.turn)} to throw, hit ${s.nums[s.turn]}`, results: () => nm(s.places[0]) + ' wins the race',
-  chart: () => s.game === 'pie' ? (s.bites.length ? `${worth(s.bites.at(-1))} points, dart ${s.bites.length}` : `${nm(s.turn)} to throw, aim around ${RING[pieAt()]}`) : s.game === 'cricket' && s.taps.length ? `${s.taps.length} hits, ${cricketNow().pts[s.turn]} points` : `${nm(s.turn)} to throw`, over: () => nm(s.champ) + ' wins'
+  chart: () => s.game === 'pie' ? (s.bites.length ? `${worth(s.bites.at(-1))} points, dart ${s.bites.length}` : `${nm(s.turn)} to throw, aim around ${RING[pieAt()]}`) : s.game === 'cricket' && s.taps.length ? `${s.taps.length} hits, ${cricketNow().pts[s.turn]} points` : `${nm(s.turn)} to throw`, over: () => s.tied ? s.tied.map(nm).join(' and ') + ' share the win' : nm(s.champ) + ' wins',
+  tie: () => "It's a tie", bulloff: () => `${nm(s.turn)}, bull-off, ${sum(s.bulls)} hits`
 };
+
+/* ================= fireworks =================
+   Drawn on #sky behind the page. A rocket climbs and bursts into a ball, a red and green dartboard, or the game's own shape. */
+const sky = document.getElementById('sky');
+const arc = (from, to, rad = 1) => Array.from({ length: 13 }, (_, i) => { const a = (from + (to - from) * i / 12) * Math.PI / 180; return [rad * Math.cos(a), rad * Math.sin(a)]; });
+const SHAPES = {
+  cricket: [[[-.8, -.8], [.8, .8]], [[.8, -.8], [-.8, .8]]],                    // X
+  pie: [[[-1, -.7], [-.5, .7], [0, -.3], [.5, .7], [1, -.7]]],                  // W for Wigan
+  race: [[[-.75, .95], ...arc(160, 380, .95), [.75, .95]]]                      // horseshoe
+};
+const SPARKS = ['#FFD500', '#FFFFFF', '#FF4B40', '#3DDC6B', '#4DA6FF', '#FF8A3D'];
+let show = 0;                                                // the running show; 0 when dark
+function dark() { cancelAnimationFrame(show); show = 0; sky.width = sky.height = 0; }
+function fireworks(shape) {
+  dark();
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const scale = Math.min(devicePixelRatio || 1, 1.5), W = sky.width = Math.round(sky.clientWidth * scale), H = sky.height = Math.round(sky.clientHeight * scale), g = sky.getContext('2d');
+  const rockets = [], bits = [], any = (list) => list[Math.floor(Math.random() * list.length)], between = (a, b) => a + Math.random() * (b - a);
+  let start = null, last = 0, next = 0, count = 0;
+  const spark = (x, y, vx, vy, color, life) => { if (bits.length < 1100) bits.push({ x, y, vx, vy, color, life, age: 0 }); };
+  function launch() { const x = between(.1, .9) * W, top = between(.12, .45) * H, t = between(.55, .8); rockets.push({ x, y: H, vy: (top - H) / t, t, kind: count++ }); }
+  function burst(x, y, kind) {
+    const R = between(.17, .27) * H * 2.4;                   // sparks slow down and stop about R / 2.4 away
+    if (shape && kind % 3 === 0) {
+      const color = any(SPARKS.slice(0, 2));
+      for (const line of shape) for (let i = 1; i < line.length; i++) { const [a, b] = [line[i - 1], line[i]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) * 14)); for (let k = 0; k < n; k++) spark(x, y, (a[0] + (b[0] - a[0]) * k / n) * R, (a[1] + (b[1] - a[1]) * k / n) * R, color, 1.9); }
+    } else if (kind % 3 === 1 || (!shape && kind % 3 === 0)) {
+      for (const rad of [1, .62]) for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; spark(x, y, Math.cos(a) * R * rad, Math.sin(a) * R * rad, (i >> 1) % 2 ? '#FF4B40' : '#3DDC6B', 1.7); }
+      for (let i = 0; i < 8; i++) spark(x, y, between(-.1, .1) * R, between(-.1, .1) * R, '#FFD500', 1.7);
+    } else { const color = any(SPARKS), other = any(SPARKS); for (let i = 0; i < 90; i++) { const a = Math.random() * Math.PI * 2, v = Math.sqrt(Math.random()) * R * 1.1; spark(x, y, Math.cos(a) * v, Math.sin(a) * v, i % 3 ? color : other, between(1.1, 1.9)); } }
+  }
+  function frame(now) {
+    start ??= last = now;
+    const dt = Math.min(.05, (now - last) / 1000), age = (now - start) / 1000; last = now;
+    if (age >= next && age < 30) { launch(); if (age < 1) launch(); next = age + (age < 10 ? between(.3, .6) : between(1.2, 2.2)); }   // a big start, then now and again
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = `rgba(0,0,0,${1 - Math.pow(.004, dt)})`; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.t -= dt; r.y += r.vy * dt; g.fillStyle = '#FFE9A0'; g.fillRect(r.x - 2 * scale, r.y, 4 * scale, 14 * scale); if (r.t <= 0) { rockets.splice(i, 1); burst(r.x, r.y, r.kind); } }
+    const slow = Math.exp(-2.4 * dt);
+    for (let i = bits.length - 1; i >= 0; i--) {
+      const b = bits[i]; b.age += dt; if (b.age > b.life) { bits[i] = bits.at(-1); bits.pop(); continue; }
+      b.vx *= slow; b.vy = b.vy * slow + H * .07 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      const left = 1 - b.age / b.life, size = (2 + 3 * left) * scale; g.globalAlpha = Math.min(1, left * 1.8) * (left < .35 && Math.random() < .35 ? .3 : 1); g.fillStyle = b.color; g.fillRect(b.x - size / 2, b.y - size / 2, size, size);
+    }
+    g.globalAlpha = 1;
+    if (age > 30 && !rockets.length && !bits.length) return dark();
+    show = requestAnimationFrame(frame);
+  }
+  show = requestAnimationFrame(frame);
+}
+const ENDINGS = ['win', 'results', 'over'];
+let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let spoken = '';
 function draw() {
@@ -996,6 +1126,8 @@ function draw() {
     app.querySelectorAll('.lane').forEach((l) => l.style.setProperty('--p', l.dataset.p));
     s.from = null;
   }
+  if (!ENDINGS.includes(s.screen)) { if (show) dark(); if (s.screen !== 'graph') cheered = false; }
+  else if (!cheered) { cheered = true; fireworks(SHAPES[s.game]); }
   const line = SPEAK[s.screen]?.() || '';
   if (line !== spoken) say.textContent = spoken = line;
 }
@@ -1006,7 +1138,7 @@ app.addEventListener('click', (e) => {
   act[a](arg); draw();
 });
 
-app.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g[data-a]')) { e.preventDefault(); act.bite(e.target.closest('g[data-a]').dataset.a.split(':')[1]); draw(); } });
+app.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g[data-a]')) { e.preventDefault(); const [a, arg] = e.target.closest('g[data-a]').dataset.a.split(':'); act[a](arg); draw(); } });
 
 navigator.storage?.persist?.().catch(() => {});   // ask the browser not to clear the saved throws
 

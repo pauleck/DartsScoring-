@@ -131,13 +131,15 @@ Working name.
 - No doubles or triples to choose: tap a number once for every hit (a triple is three taps, the inner bull two)
 - Three hits close a number for that player. After that, each hit scores the number's value (bull 25)
 - Once two players have closed a number it is locked for everyone: no more hits or points on it (`CLOSE_AT`). With two players, that means both of them
-- A player wins when every number is closed, by them or for everyone, and nobody has more points. A tie goes to the thrower
-- A win can come on another player's turn, when their hit closes the last number
+- The game ends only when all seven numbers are locked. Then the most points wins, whoever is throwing
+- **Tie-break**: if the top scores are level, the players choose. **Bull-off**: three darts each at the bull, outer 1, inner 2, most hits wins, and again while still level. **Share the win**: no more darts
 
 ### One screen
 
 - The numbers across the top are the buttons: yellow still to close, green scores points, red with a padlock is locked for everyone, all the way down its column
 - Marks: / for one hit, X for two, a circled X when closed. When a player starts scoring on a number, its mark becomes a mini dartboard that lights a segment for each scoring hit, with the count in the middle
+- A closed number is green for a player while more hits there score points
+- A yellow +1, +2, +3 on a number shows how often it was tapped this turn. It goes away for the next player
 - **Undo hit** removes the last tap, **Undo** the last turn, and the big button moves on to the next player
 - **Graph** replays everyone's points round by round, like Clean Sweep. The graph is one shared component (`raceGraph` and `GRAPHS`)
 - Saved games keep each hit, not each dart, because the darts are not entered one by one
@@ -166,6 +168,10 @@ Working name.
 ### Wigan
 
 Paul is from Wigan, famous for its pies. The menu shows a pie marked W being eaten, and the wording jokes about pie eaters.
+
+## Endings (every game)
+
+The winner's name drops in letter by letter, then the others slide in from last place up (`finale`). Fireworks go off behind for about 30 seconds, some in the game's own shape: X for Cricket, W for Pie, a horseshoe for Horse Race, dartboards for all (`fireworks`). No motion when the device asks for less.
 
 ## Graph (shared by Clean Sweep, Cricket and Pie)
 
