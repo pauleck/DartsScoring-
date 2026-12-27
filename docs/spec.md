@@ -159,6 +159,7 @@ Working name.
 
 - The big pie sits where it is on the real board: a pie around 3 points down, one around 6 points right. It always has the same size, and every piece is a button showing its points
 - Same colors as a dartboard: black and cream, with red and green doubles and triples. The rings are drawn thicker than on a real board so they are easy to tap
+- The three darts of the turn show their points in a column between the pie and the scores
 - Pieces hit this turn get a yellow outline and a count
 - A small whole dartboard sits in the empty corner. It spins to the new place when a round starts
 - Everyone's bar fills up towards 200
@@ -173,11 +174,11 @@ Paul is from Wigan, famous for its pies. The menu shows a pie marked W being eat
 
 The winner's name drops in letter by letter, then the others slide in from last place up (`finale`). Fireworks go off behind for about 30 seconds, some in the game's own shape: X for Cricket, W for Pie, a horseshoe for Horse Race, dartboards for all (`fireworks`). No motion when the device asks for less.
 
-## Graph (shared by Clean Sweep, Cricket and Pie)
+## Graph (shared by 501, Clean Sweep, Cricket and Pie)
 
 One screen with two looks, both replayed in 5 seconds:
 
-- **Total**: a line for each player's running total after each round
+- **Total**: a line for each player's running total after each round. In 501 it is the points scored, climbing to 501; a bust adds nothing
 - **Added**: a bar for each player. Each round's score flies up (+19) and stays in the bar as its own block
 
 ## Open questions

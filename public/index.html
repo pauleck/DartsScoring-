@@ -48,7 +48,7 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .out>b{flex:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*78)}
 .out .next{flex:1.35;background:#fff;color:#0A0A0A;font-size:calc(var(--u)*27);font-weight:600;gap:calc(var(--u)*8);border-radius:calc(var(--u)*14)}.out .next b{font-size:calc(var(--u)*80);line-height:.8}
 .out p{margin:auto;font-size:calc(var(--u)*60)}
-.foot.x01{grid-template-columns:1fr calc(var(--u)*570);column-gap:calc(var(--u)*28)}
+.foot.x01{grid-template-columns:1fr 1fr calc(var(--u)*570);column-gap:calc(var(--u)*28)}
 .foot{display:grid;grid-template-columns:1fr;gap:calc(var(--u)*20);height:calc(var(--u)*120)}
 .foot button{height:100%;font-size:calc(var(--u)*60)}
 .foot .undo{font-size:calc(var(--u)*50)}
@@ -60,7 +60,7 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .win h1{font-size:calc(var(--u)*250);line-height:.9;font-weight:700}
 .win p{font-size:calc(var(--u)*80)}
 .keys{flex:1;min-height:0;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:calc(var(--u)*10)}
-.keys button{font-size:calc(var(--u)*58);border-radius:calc(var(--u)*14)}.keys .big2{font-size:calc(var(--u)*50);color:var(--yel)}
+.keys button{font-size:calc(var(--u)*58);border-radius:calc(var(--u)*14)}
 .keys .bull25,.keys .bull50{grid-column:span 2;color:#fff;background:#14803C}.keys .bull50{background:#C4231E;font-size:calc(var(--u)*50)}.keys button:disabled{background:#141516;color:#8E9499}
 .keys .w{font-size:calc(var(--u)*42)}
 button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:default;transform:none}
@@ -245,15 +245,15 @@ button:disabled .new{background:var(--yel)}
 .i-pie .steam path{animation:steam 2.4s linear infinite both}.i-pie .steam path:nth-child(2){animation-delay:-.8s}.i-pie .steam path:nth-child(3){animation-delay:-1.6s}
 @keyframes steam{0%{transform:translateY(7px);opacity:0}40%{opacity:.6}100%{transform:translateY(-9px);opacity:0}}
 /* ---------- Pie ---------- */
-.piebox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*24)}
-.fan{flex:none;width:calc(var(--u)*770);height:100%;overflow:visible;pointer-events:none}
+.piebox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*16)}
+.fan{flex:none;width:calc(var(--u)*688);height:100%;overflow:visible;pointer-events:none}
 .fan text{font-weight:700;text-anchor:middle;pointer-events:none}.fan .bed4{stroke:#D5D9DC;stroke-width:4;stroke-linejoin:round}
 .fan [data-a]{cursor:pointer;pointer-events:auto;outline:none;-webkit-tap-highlight-color:transparent}.fan [data-a]:focus-visible path{stroke:#6FB7FF;stroke-width:9}.fan [data-a]:active path{fill:var(--yel)}
 .fan .full{opacity:.6}
 .where text{font-size:62px;font-weight:700;fill:#8E9499}.where .in{fill:#fff}.where .mid2{fill:var(--yel);font-size:100px}
 .pside{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*12)}
-.pside h1{display:flex;justify-content:space-between;font-size:calc(var(--u)*92);line-height:.9}.pside h1 b{color:var(--yel)}
-.pside .slots{gap:calc(var(--u)*10)}.pside .slots div{flex:1;height:calc(var(--u)*80);border-radius:calc(var(--u)*16);font-size:calc(var(--u)*38)}.pside .slots .got{font-size:calc(var(--u)*58)}.pside .slots .no{font-size:calc(var(--u)*44)}
+.pside h1{display:flex;justify-content:space-between;font-size:calc(var(--u)*84);line-height:.95}.pside h1 b{color:var(--yel)}
+.piebox>.slots{flex:none;flex-direction:column;justify-content:center;gap:calc(var(--u)*16);width:calc(var(--u)*96)}.piebox>.slots div{flex:none;width:100%;height:calc(var(--u)*150);border-radius:calc(var(--u)*16);font-size:calc(var(--u)*50)}.piebox>.slots .got{font-size:calc(var(--u)*72)}.piebox>.slots .no{font-size:calc(var(--u)*42)}
 .tools{display:flex;gap:calc(var(--u)*10)}.tools button{flex:1;height:calc(var(--u)*76);font-size:calc(var(--u)*38);border-radius:calc(var(--u)*18)}
 .togo{display:flex;justify-content:space-between;font-size:calc(var(--u)*36);color:var(--mut)}.togo b{color:var(--yel)}
 .eaters{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
@@ -281,7 +281,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '6.2', BUILT = 'Dec 27, 2026, 2:55 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '6.3', BUILT = 'Dec 27, 2026, 8:35 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -406,7 +406,7 @@ const short = (d) => d === 'S25' ? '25' : d[0] === 'S' ? d.slice(1) : d;
 const word = (d) => d === 'Bull' ? '' : { S: 'Single', D: 'Double', T: 'Triple' }[d[0]];
 
 const clean = () => { s.shots = []; s.kind = 1; };
-function start501() { s.scores = s.players.map(() => START); s.turn = 0; s.log = []; clean(); s.screen = 'board'; newRecord(); }
+function start501() { s.scores = s.players.map(() => START); s.turn = 0; s.log = []; s.champ = null; clean(); s.screen = 'board'; newRecord(); }
 // Where the thrower stands after the darts entered so far
 function standing() {
   const start = s.scores[s.turn], scored = s.shots.reduce((a, d) => a + val(d), 0), left = start - scored, more = 3 - s.shots.length;
@@ -415,11 +415,11 @@ function standing() {
 }
 function endTurn() {
   const g = standing(); if (!g.over) return;
-  s.log.push({ player: s.turn, before: g.start });
+  s.log.push({ player: s.turn, before: g.start, scores: [...s.scores] });
   collect(s.turn, s.shots, g.won, g.bust);
   if (!g.bust) s.scores[s.turn] = g.left;
   clean();
-  if (g.won) { closeRecord(s.turn); s.screen = 'win'; } else s.turn = 1 - s.turn;
+  if (g.won) { s.champ = s.turn; closeRecord(s.turn); s.screen = 'win'; } else s.turn = 1 - s.turn;
 }
 
 /* ================= Horse Race rules ================= */
@@ -625,7 +625,7 @@ const act = {
     const t = s.log.pop(); if (!t) return;
     uncollect();
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
-    if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; clean(); s.screen = 'board'; }
+    if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; s.champ = null; clean(); s.screen = 'board'; }
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.extra = t.extra ?? s.extra; s.pts = t.pts; s.turn = t.turn; s.champ = null; s.taps = []; s.darts = []; s.kind = 1; s.screen = 'chart'; }
     else { s.from = s.pos; s.pos = t.pos; s.places = t.places; s.turn = t.turn; s.darts = []; s.screen = 'track'; }
   },
@@ -653,7 +653,7 @@ const act = {
   kind: (n) => { s.kind = Number(n); },
   mark: (a) => { if (!marksNow().full) { s.darts.push(a.split('x').map(Number)); s.kind = 1; } },
   nomark: () => { if (!marksNow().full) s.darts.push([-1, 0]); },
-  chart: () => { s.screen = s.champ === null ? 'chart' : 'over'; s.darts = []; },
+  chart: () => { s.screen = s.game === 'x01' ? (s.champ === null ? 'board' : 'win') : s.champ === null ? 'chart' : 'over'; s.darts = []; },
   view: (v) => { s.screen = v; },
   record: saveDarts,
   tap: (k) => { if (s.taps.length < MAX_TAPS && cricketNow().champ === null && !shut(cricketNow().marks, k)) s.taps.push(Number(k)); },
@@ -731,6 +731,7 @@ function dartboard(mine) {
    To add it to a game, give the game an entry in GRAPHS and a btn('view:graph', 'Graph'). */
 const REPLAY = 5000;
 const GRAPHS = {
+  x01: { title: 'Scored', score: (t) => t.scores.map((v) => START - v), max: () => START, top: START },   // climbs to 501; a bust adds nothing
   sweep: { title: 'Hits', score: (t) => t.marks.map(sum), max: () => 60 },
   cricket: { title: 'Points', score: (t) => [...t.pts], max: (best) => best },
   pie: { title: 'Pie eaten', score: (t) => [...t.pts], max: (best) => Math.max(best, PIE_GOAL) }
@@ -739,7 +740,7 @@ function graphData() {
   const g = GRAPHS[s.game], all = rounds(g.score);
   if (s.champ !== null && s.log.length % s.players.length) all.push(g.score(s));     // a win can end a round early
   const best = g.max(Math.max(...all.flat())), step = [10, 20, 25, 50, 100, 200, 500].find((n) => best / n <= 6) ?? 1000;
-  return { names: s.players.map((_, i) => nm(i)), colors: s.players.map((p) => LINES[p]), rounds: all, max: Math.max(step * 2, Math.ceil(best / step) * step), step, best };
+  return { names: s.players.map((_, i) => nm(i)), colors: s.players.map((p) => LINES[p]), rounds: all, max: g.top ?? Math.max(step * 2, Math.ceil(best / step) * step), step, best };
 }
 function raceGraph(svg, { names, colors, rounds: h, max, step }) {
   // The drawing takes the shape of its box, and the names get only the room they need, so the lines use the full width.
@@ -851,7 +852,7 @@ const polar = (cx, cy, rad, deg) => { const a = (deg - 90) * Math.PI / 180; retu
 const wedge = (cx, cy, a, b, from, to) => `M${polar(cx, cy, a, from)}L${polar(cx, cy, b, from)}A${b} ${b} 0 0 1 ${polar(cx, cy, b, to)}L${polar(cx, cy, a, to)}A${a} ${a} 0 0 0 ${polar(cx, cy, a, from)}Z`;
 // The big pie: every piece is a button, in the dartboard's own colors and in the place it has on the real board.
 // Rings are stretched so the doubles and triples are easy to tap. A small whole board sits in the empty corner.
-const BEDS = [['s', 125, 245, 1, 50], ['T', 245, 335, 3, 58], ['S', 335, 445, 1, 72], ['D', 445, 525, 2, 60]], BOX = 770, SMALL = 226;
+const BEDS = [['s', 125, 245, 1, 50], ['T', 245, 335, 3, 58], ['S', 335, 445, 1, 72], ['D', 445, 525, 2, 60]], BOX = 750, TALL = 840, SMALL = 236;
 const LABEL = 574;
 const paint = (i, ring) => i % 2 ? (ring ? ['#1FA04B', '#0A0A0A'] : ['#EFE6CF', '#0A0A0A']) : ring ? ['#E0312B', '#fff'] : ['#1B1C1F', '#fff'];
 // Where the bull goes so that the pie fills the box, leaning the way it points
@@ -859,13 +860,13 @@ function pieSpot(c) {
   const xs = [], ys = [], add = (rad, deg, pad) => { const [x, y] = polar(0, 0, rad, deg).split(' '); xs.push(+x - pad, +x + pad); ys.push(+y - pad, +y + pad); };
   for (let d = c * 18 - 45; d <= c * 18 + 45; d += 3) { add(BEDS[0][1], d, 3); add(BEDS[3][2], d, 3); }
   for (let j = -PIE_HALF; j <= PIE_HALF; j++) add(LABEL, (c + j) * 18, 37);
-  const a = c * 18 * Math.PI / 180, put = (list, lean) => { const lo = Math.min(...list), hi = Math.max(...list); return -lo + (BOX - (hi - lo)) * lean; };
-  return [put(xs, .5 + .5 * Math.sin(a)), put(ys, .5 - .5 * Math.cos(a))];
+  const a = c * 18 * Math.PI / 180, put = (list, lean, room) => { const lo = Math.min(...list), hi = Math.max(...list); return -lo + (room - (hi - lo)) * lean; };
+  return [put(xs, .5 + .5 * Math.sin(a), BOX), put(ys, .5 - .5 * Math.cos(a), TALL)];
 }
 function whereBoard(c) {
   const near = (i) => Math.min((i - c + 20) % 20, (c - i + 20) % 20), slice = (i, a, b, look) => `<path d="${wedge(0, 0, a, b, i * 18 - 9, i * 18 + 9)}" stroke-width="4" ${look}/>`;
   const left = Math.sin(c * 18 * Math.PI / 180) > -.01, low = Math.cos(c * 18 * Math.PI / 180) > -.01;
-  return `<svg class="where" x="${left ? 0 : BOX - SMALL}" y="${low ? BOX - SMALL : 0}" width="${SMALL}" height="${SMALL}" viewBox="-392 -392 784 784" role="img" aria-label="Aim around ${RING[c]}"><circle r="388" fill="#17191B" stroke="#6B7075" stroke-width="5"/>
+  return `<svg class="where" x="${left ? 0 : BOX - SMALL}" y="${low ? TALL - SMALL : 0}" width="${SMALL}" height="${SMALL}" viewBox="-392 -392 784 784" role="img" aria-label="Aim around ${RING[c]}"><circle r="388" fill="#17191B" stroke="#6B7075" stroke-width="5"/>
     ${RING.map((_, i) => slice(i, 30, 280, 'fill="#0E0F10" stroke="#3A4045"')).join('')}<g class="slice">${RING.map((_, i) => near(i) > PIE_HALF ? '' : [[30, 140, 0], [140, 175, 1], [175, 245, 0], [245, 280, 1]].map(([a, b, ring]) => slice(i, a, b, `fill="${paint(i, ring)[0]}" stroke="#D5D9DC"`)).join('')).join('')}</g>
     ${RING.map((n, i) => { const [x, y] = polar(0, 0, 333, i * 18).split(' '); return `<text x="${x}" y="${+y + (near(i) ? 22 : 36)}" class="${near(i) > PIE_HALF ? '' : near(i) ? 'in' : 'in mid2'}">${n}</text>`; }).join('')}<circle r="30" fill="#3A4045"/></svg>`;
 }
@@ -880,7 +881,7 @@ function pieFan(c, serve, full) {
       return `<g role="button" ${full ? 'aria-disabled="true"' : `tabindex="0" data-a="bite:${id}"`} aria-label="${kind} ${n}, ${pts} points${hits ? `, hit ${hits}` : ''}"><path class="bed4" d="${wedge(X, Y, a, b, d - 9, d + 9)}" fill="${fill}"/><text x="${x}" y="${+y + size * .36}" font-size="${size}" fill="${ink}">${pts}</text></g>`;
     }).join('') + `<text x="${nx}" y="${+ny + (j ? 21 : 25)}" font-size="${j ? 58 : 70}" fill="${j ? '#fff' : '#FFD500'}">${n}</text>`;
   }).join('');
-  return `<svg class="fan ${serve ? 'spin' : ''}" viewBox="0 0 ${BOX} ${BOX}">${whereBoard(c)}<g class="${serve ? 'serve' : ''}" style="transform-origin:${X}px ${Y}px"><g class="${full ? 'full' : ''}">${pieces}</g>${counts}</g></svg>`;
+  return `<svg class="fan ${serve ? 'spin' : ''}" viewBox="0 0 ${BOX} ${TALL}">${whereBoard(c)}<g class="${serve ? 'serve' : ''}" style="transform-origin:${X}px ${Y}px"><g class="${full ? 'full' : ''}">${pieces}</g>${counts}</g></svg>`;
 }
 // Every game ends here: the winner's name drops in letter by letter with fireworks, then the others from last place up.
 // rest is [[place, name, note]]
@@ -898,8 +899,9 @@ function pieBoard() {
   const then = won ? nm(champ) + (solo ? ' is full!' : ' wins!') : champ === 'tie' ? 'Tie! Extra pie' : next[0].toUpperCase() + next.slice(1);
   const extra = r > 0 && Math.max(...(s.log[r * s.players.length] || s).pts) >= PIE_GOAL;   // this round is a tie-break
   const go = (got === 45 ? 'Whole pie!' : got ? '+' + got : 'No pie') + `<br>${then}`;
-  return `<div class="piebox">${pieFan(c, fresh, full)}<div class="pside"><h1>${nm(t)}<b>${now[t]}</b></h1>
-    <div class="slots">${[0, 1, 2].map((i) => { const d = s.bites[i]; return `<div class="${d ? d === 'Miss' ? 'got no' : 'got' : i === s.bites.length && !full ? 'next' : ''}">${d ? d === 'Miss' ? d : worth(d) : i === s.bites.length && !full ? 'Dart ' + (i + 1) : i + 1}</div>`; }).join('')}</div>
+  return `<div class="piebox">${pieFan(c, fresh, full)}
+    <div class="slots">${[0, 1, 2].map((i) => { const d = s.bites[i]; return `<div class="${d ? d === 'Miss' ? 'got no' : 'got' : i === s.bites.length && !full ? 'next' : ''}" role="img" aria-label="Dart ${i + 1}${d ? ': ' + (d === 'Miss' ? d : worth(d) + ' points') : ''}">${d ? d === 'Miss' ? d : worth(d) : i + 1}</div>`; }).join('')}</div>
+    <div class="pside"><h1>${nm(t)}<b>${now[t]}</b></h1>
     <div class="tools">${btn('leave', 'Menu', 'line')}${s.bites.length ? btn('unbite', 'Undo', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:graph', 'Graph', 'line')}</div>
     <div class="togo"><span>Round ${r + 1}</span>${extra ? '<b>Tie-break!</b>' : best >= PIE_GOAL && !won ? '<b>Finish the round</b>' : `<span>Race to ${PIE_GOAL}</span>`}</div>
     <div class="eaters">${now.map((v, i) => `<div class="${i === t ? 'on' : ''} ${v === best && v && !solo ? 'lead' : ''}" role="img" aria-label="${nm(i)}, ${v} of ${PIE_GOAL}"><i style="width:${Math.min(100, v / PIE_GOAL * 100)}%"></i><span>${nm(i)}</span><b>${v}</b></div>`).join('')}</div>
@@ -933,17 +935,17 @@ const screens = {
     app.className = fin || g.bust ? 'fin' : '';
     const note = g.won ? 'Finished!' : g.bust ? 'Bust' : g.more === 0 ? 'Turn over' : 'No finish this turn';
     const out = !(fin || g.bust) ? '' : `<div class="out">${r ? btn('shot:' + r[0], `<b>${short(r[0])}</b>Tap if hit`, 'next') + r.slice(1).map((d) => `<b>${short(d)}</b>`).join('') : `<p>${note}</p>`}</div>`;
-    const m = ' SDT'[s.kind], pre = s.kind > 1 ? m : '', lock = off(g.over);
+    const m = ' SDT'[s.kind], lock = off(g.over);
     const kinds = [1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', `aria-pressed="${s.kind === n}"`)).join('');
-    const keys = Array.from({ length: 20 }, (_, i) => btn(`shot:${m}${i + 1}`, pre + (i + 1), s.kind > 1 ? 'big2' : '', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
+    const keys = Array.from({ length: 20 }, (_, i) => btn(`shot:${m}${i + 1}`, i + 1, '', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
       + btn('shot:Miss', 'Miss', 'w', lock) + btn('shot:S25', '25', 'bull25', lock + ' aria-label="Outer bull, 25"') + btn('shot:Bull', 'Bull 50', 'bull50', lock);
     return `${topBar(`${nm(them)} <b>${s.scores[them]}</b>`)}
       <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div>${slots((d) => d === 'Miss' ? d : short(d), g.over)}${out}</div>
         <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div></div></div>
-      <div class="foot x01">${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${btn('endturn', g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : g.more ? `${g.more} dart${g.more === 1 ? '' : 's'} to enter` : 'Save ' + g.scored, g.won ? 'yellow' : 'white', off(!g.over))}</div>`;
+      <div class="foot x01">${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${btn('view:graph', 'Graph', 'line undo')}${btn('endturn', g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : g.more ? `${g.more} dart${g.more === 1 ? '' : 's'} to enter` : 'Save ' + g.scored, g.won ? 'yellow' : 'white', off(!g.over))}</div>`;
   },
 
-  win: () => finale({ names: [nm(s.turn)], line: `wins 501!<br>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left`, again: 'Play again' }),
+  win: () => finale({ names: [nm(s.turn)], line: `wins 501!<br>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left`, again: 'Play again', graph: true }),
 
   /* ----- Horse Race ----- */
   choose: () => {
