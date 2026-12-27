@@ -17,7 +17,8 @@ Rules and design notes are in `docs/spec.md`.
 - All state is in `s`. Buttons use `data-a="action:arg"`, handled by `act`. Each screen is a function in `screens`.
 - Players are fixed in `FAMILY`. Games in progress are not restored after a refresh.
 - Every dart of every game is collected in the device's `localStorage`, one record per game under `darts:game:<id>` (format in the comment above `STORE`). Keep old records readable: raise `v` if the format changes. Cricket records are `v: 2`: each turn has `hits`, not darts. Pie turns also have `pie`, the middle number of that round's pie.
-- Graphs share one component, `raceGraph`; each game's settings are in `GRAPHS`.
+- Graphs share one screen with two looks, `raceGraph` (Total) and `addGraph` (Added); each game's settings are in `GRAPHS`.
+- Menu tiles are all white with plain black icons. Keep new games the same.
 
 ## Database
 

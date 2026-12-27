@@ -150,21 +150,28 @@ Working name.
 - Every round a random pie of five neighbouring numbers is served. Everybody throws at the same pie, and the next round's pie is always a different one
 - The middle number is worth 5 points, the numbers beside it 4, the outer two 3. Doubles count twice and triples three times, so the best dart is 15
 - Outside the pie, and the bull, count as a miss
-- There is no last round. **End game** stops it, says who still has a turn left in the round, and the most points wins. Equal points share the win
+- The first player to reach 200 points wins straight away (`PIE_GOAL`)
 
 ### One screen
 
-- The big pie always points up, and every piece is a button showing its points. Doubles and triples are drawn thicker than on a real board so they are easy to tap
-- Brighter green is worth more and gold is the best piece. No red, which looks like a bad score
-- A white circle on a piece counts the darts that hit it this turn
-- A small dartboard in the corner shows where the pie really is. It spins to the new place when a round starts
-- **Undo** takes back the last dart, or the last turn if no darts are entered. After **End game** it carries on with the game
-- **Graph** is the shared graph, points after each round
+- The big pie sits where it is on the real board: a pie around 3 points down, one around 6 points right. It always has the same size, and every piece is a button showing its points
+- Same colors as a dartboard: black and cream, with red and green doubles and triples. The rings are drawn thicker than on a real board so they are easy to tap
+- Pieces hit this turn get a yellow outline and a count
+- A small whole dartboard sits in the empty corner. It spins to the new place when a round starts
+- Everyone's bar fills up towards 200
+- **Undo** takes back the last dart, or the last turn if no darts are entered, also after a win
 - Every dart is saved with the round's pie, for stats later
 
 ### Wigan
 
 Paul is from Wigan, famous for its pies. The menu shows a pie marked W being eaten, and the wording jokes about pie eaters.
+
+## Graph (shared by Clean Sweep, Cricket and Pie)
+
+One screen with two looks, both replayed in 5 seconds:
+
+- **Total**: a line for each player's running total after each round
+- **Added**: a bar for each player. Each round's score flies up (+19) and stays in the bar as its own block
 
 ## Open questions
 
