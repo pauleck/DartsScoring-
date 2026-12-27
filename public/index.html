@@ -240,7 +240,7 @@ button:disabled .new{background:var(--yel)}
 .pside h1{display:flex;justify-content:space-between;font-size:calc(var(--u)*92);line-height:.9}.pside h1 b{color:var(--yel)}
 .pside .slots{gap:calc(var(--u)*10)}.pside .slots div{flex:1;height:calc(var(--u)*80);border-radius:calc(var(--u)*16);font-size:calc(var(--u)*38)}.pside .slots .got{font-size:calc(var(--u)*58)}.pside .slots .no{font-size:calc(var(--u)*44)}
 .tools{display:flex;gap:calc(var(--u)*10)}.tools button{flex:1;height:calc(var(--u)*76);font-size:calc(var(--u)*38);border-radius:calc(var(--u)*18)}
-.togo{display:flex;justify-content:space-between;font-size:calc(var(--u)*36);color:var(--mut)}
+.togo{display:flex;justify-content:space-between;font-size:calc(var(--u)*36);color:var(--mut)}.togo b{color:var(--yel)}
 .eaters{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
 .eaters div{position:relative;flex:1;max-height:calc(var(--u)*120);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*18);border-radius:calc(var(--u)*14);overflow:hidden;background:#1E2123;font-size:calc(var(--u)*46);font-weight:700}
 .eaters i{position:absolute;inset:0 auto 0 0;background:#4A5055}.eaters .on{color:var(--yel)}.eaters .on i{background:#6B5D00}.eaters span,.eaters b{position:relative}.eaters .lead b{color:var(--grn)}
@@ -264,7 +264,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '6.0', BUILT = 'Dec 26, 2026, 9:13 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '6.1', BUILT = 'Dec 26, 2026, 10:08 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -492,7 +492,8 @@ function saveTaps() {
 /* ================= Pie rules =================
    Every round a random pie of five neighbouring numbers is served, the same one for everybody.
    The middle number is worth 5, the next ones 4, the outer ones 3. Doubles and triples count two and three times.
-   Three darts a turn. The first to PIE_GOAL points wins straight away.
+   Three darts a turn. Once somebody has PIE_GOAL points the round is finished, and then the most points wins.
+   If the top scores are level, everyone gets another round.
    s.pies[round] is the middle number's place on the board (RING). s.bites is this turn's darts: 'T18', 'S4', 'Miss';
    a lower-case s is the inner single, kept apart only so the count shows on the right piece. */
 const PIE_HALF = 2, PIE_GOAL = 200;
@@ -508,18 +509,24 @@ const worth = (d) => {
   return (5 - k) * { S: 1, s: 1, D: 2, T: 3 }[d[0]];
 };
 const eaten = () => sum(s.bites.map(worth));
-const pieDone = () => s.pts[s.turn] + eaten() >= PIE_GOAL;
+const pieNow = () => s.pts.map((v, i) => i === s.turn ? v + eaten() : v);
+// Who has won if this turn ends now: a player, 'tie' for an extra round, or null when the game goes on
+function pieChamp() {
+  const now = pieNow(), best = Math.max(...now);
+  if (best < PIE_GOAL || s.turn < s.players.length - 1) return null;
+  return now.filter((v) => v === best).length > 1 ? 'tie' : now.indexOf(best);
+}
 function startPie() {
   s.marks = null; s.pts = s.players.map(() => 0); s.champ = null; s.pies = []; s.bites = []; s.spun = -1;
   s.turn = 0; s.log = []; s.screen = 'chart'; newRecord();
 }
 function savePie() {
-  const got = eaten(), won = pieDone();
+  const now = pieNow(), champ = pieChamp(), won = typeof champ === 'number';
   s.log.push({ pts: s.pts, turn: s.turn });
-  collect(s.turn, s.bites.map((d) => d === 'Miss' ? d : d.toUpperCase()), won, false, { pie: RING[pieAtLast()] });
-  s.pts = s.pts.map((v, i) => i === s.turn ? v + got : v);
+  collect(s.turn, s.bites.map((d) => d === 'Miss' ? d : d.toUpperCase()), champ === s.turn, false, { pie: RING[pieAtLast()] });
+  s.pts = now;
   s.bites = [];
-  if (won) { s.champ = s.turn; closeRecord(s.turn); s.screen = 'over'; }
+  if (won) { s.champ = champ; closeRecord(champ); s.screen = 'over'; }
   else s.turn = (s.turn + 1) % s.players.length;
 }
 const pieAtLast = () => s.pies[Math.floor((s.log.length - 1) / s.players.length)];   // the pie of the turn just logged
@@ -603,7 +610,7 @@ const act = {
   untap: () => { s.taps.pop(); },
   endtaps: saveTaps,
   // Pie
-  bite: (d) => { if (s.bites.length < 3 && !pieDone()) s.bites.push(d); },
+  bite: (d) => { if (s.bites.length < 3) s.bites.push(d); },
   unbite: () => { s.bites.pop(); },
   eat: savePie,
   // graph
@@ -821,16 +828,18 @@ function pieFan(c, serve, full) {
   return `<svg class="fan ${serve ? 'spin' : ''}" viewBox="0 0 ${BOX} ${BOX}">${whereBoard(c)}<g class="${serve ? 'serve' : ''}" style="transform-origin:${X}px ${Y}px"><g class="${full ? 'full' : ''}">${pieces}</g>${counts}</g></svg>`;
 }
 function pieBoard() {
-  const c = pieAt(), r = round(), t = s.turn, solo = s.players.length === 1, got = eaten(), won = pieDone(), full = won || s.bites.length === 3, now = s.pts.map((v, i) => i === t ? v + got : v), best = Math.max(...now);
+  const c = pieAt(), r = round(), t = s.turn, solo = s.players.length === 1, got = eaten(), champ = pieChamp(), won = typeof champ === 'number', full = s.bites.length === 3, now = pieNow(), best = Math.max(...now);
   const fresh = s.spun !== r; s.spun = r;                  // spin only when the round's pie is first shown
   const next = solo ? 'next pie' : 'next: ' + nm((t + 1) % s.players.length);
-  const go = won ? nm(t) + (solo ? ' is full!' : ' wins!') : (got === 45 ? 'Whole pie!' : got ? '+' + got : 'No pie') + `<br>${next[0].toUpperCase() + next.slice(1)}`;
+  const then = won ? nm(champ) + (solo ? ' is full!' : ' wins!') : champ === 'tie' ? 'Tie! Extra pie' : next[0].toUpperCase() + next.slice(1);
+  const extra = r > 0 && Math.max(...(s.log[r * s.players.length] || s).pts) >= PIE_GOAL;   // this round is a tie-break
+  const go = (got === 45 ? 'Whole pie!' : got ? '+' + got : 'No pie') + `<br>${then}`;
   return `<div class="piebox">${pieFan(c, fresh, full)}<div class="pside"><h1>${nm(t)}<b>${now[t]}</b></h1>
     <div class="slots">${[0, 1, 2].map((i) => { const d = s.bites[i]; return `<div class="${d ? d === 'Miss' ? 'got no' : 'got' : i === s.bites.length && !full ? 'next' : ''}">${d ? d === 'Miss' ? d : worth(d) : i === s.bites.length && !full ? 'Dart ' + (i + 1) : i + 1}</div>`; }).join('')}</div>
     <div class="tools">${btn('leave', 'Menu', 'line')}${s.bites.length ? btn('unbite', 'Undo', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:graph', 'Graph', 'line')}</div>
-    <div class="togo"><span>Round ${r + 1}</span><span>First to ${PIE_GOAL}</span></div>
+    <div class="togo"><span>Round ${r + 1}</span>${extra ? '<b>Tie-break!</b>' : best >= PIE_GOAL && !won ? '<b>Finish the round</b>' : `<span>Race to ${PIE_GOAL}</span>`}</div>
     <div class="eaters">${now.map((v, i) => `<div class="${i === t ? 'on' : ''} ${v === best && v && !solo ? 'lead' : ''}" role="img" aria-label="${nm(i)}, ${v} of ${PIE_GOAL}"><i style="width:${Math.min(100, v / PIE_GOAL * 100)}%"></i><span>${nm(i)}</span><b>${v}</b></div>`).join('')}</div>
-    ${btn('bite:Miss', 'Miss', 'nopie', off(full))}${btn('eat', go, 'eat ' + (won || got === 45 ? 'yellow' : 'white'))}</div></div>`;
+    ${btn('bite:Miss', 'Miss', 'nopie', off(full))}${btn('eat', go, 'eat ' + ((won && (full || champ === t)) || got === 45 ? 'yellow' : 'white'))}</div></div>`;
 }
 
 /* ================= screens ================= */

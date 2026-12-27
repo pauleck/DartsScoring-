@@ -150,7 +150,8 @@ Working name.
 - Every round a random pie of five neighbouring numbers is served. Everybody throws at the same pie, and the next round's pie is always a different one
 - The middle number is worth 5 points, the numbers beside it 4, the outer two 3. Doubles count twice and triples three times, so the best dart is 15
 - Outside the pie, and the bull, count as a miss
-- The first player to reach 200 points wins straight away (`PIE_GOAL`)
+- When a player reaches 200 points (`PIE_GOAL`), everyone finishes the round. Then the most points wins, even if somebody else got to 200 first
+- If the top scores are level, everyone plays another round until one player is ahead
 
 ### One screen
 
