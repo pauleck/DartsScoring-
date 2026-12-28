@@ -348,7 +348,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.8', BUILT = 'Dec 28, 2026, 2:57 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.9', BUILT = 'Dec 28, 2026, 3:01 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -677,7 +677,7 @@ function killerNow() {
     }
   }
   const alive = s.players.map((_, i) => i).filter((i) => lives[i] > 0), won = alive.length === 1 ? alive[0] : null;
-  return { arm, lives, out, alive, won, over: won !== null || s.kdarts.length === 3 };
+  return { arm, lives, out, alive, won, over: won !== null };
 }
 const canHitPlayer = (now, i) => {
   if (now.over || now.lives[i] === 0) return false;
@@ -785,7 +785,7 @@ const act = {
   eat: savePie,
   // Killer
   kstart: startKiller,
-  khit: (a) => { const [i, n] = a.split('-').map(Number); const now = killerNow(); if (canHitPlayer(now, i)) { s.kdarts.push([i, n || s.kind]); s.kind = 1; } },
+  khit: (a) => { const i = Number(a.split('-')[0]); if (canHitPlayer(killerNow(), i)) s.kdarts.push([i, 1]); },
   kmiss: () => { if (!killerNow().over) { s.kdarts.push([-1, 0]); s.kind = 1; } },
   unkdart: () => { s.kdarts.pop(); s.kind = 1; },
   ksave: saveKiller,
@@ -1146,8 +1146,8 @@ function killerScreen() {
   return `<div class="kbox kfull">
     <div class="kleft"><div class="kpair">${btn('leave', 'Menu', 'line')}${s.kdarts.length ? btn('unkdart', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
       <div class="kplayers">${rows}</div>
-      <p class="kstat${hot ? ' hot' : ''}">${say2}<small>${s.kdarts.length ? s.kdarts.map(dartLabel).join(' · ') : 'Tap the board'}</small></p>
-      ${btn('kmiss', 'Miss', 'line', off(now.over))}${btn('ksave', go, hot || now.over ? 'yellow kgo' : 'white kgo')}</div>
+      <p class="kstat${hot ? ' hot' : ''}">${say2}<small>${s.kdarts.length ? s.kdarts.map(dartLabel).join(' · ') : 'Tap once per hit'}</small></p>
+      ${btn('ksave', go, hot || now.over ? 'yellow kgo' : 'white kgo')}</div>
     ${killerBoard(false)}</div>`;
 }
 
