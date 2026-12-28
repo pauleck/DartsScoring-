@@ -338,7 +338,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.5', BUILT = 'Dec 28, 2026, 2:49 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.6', BUILT = 'Dec 28, 2026, 2:52 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -642,6 +642,7 @@ const pieAtLast = () => s.pies[Math.floor((s.log.length - 1) / s.players.length)
    2 to 4 players get numbers spaced as evenly as possible around RING (quarters of the board for 4, thirds for 3, halves for 2).
    Everyone starts on 0 points (s.arm). Hitting your own number adds its hits (single 1, double 2, triple 3, capped at 3); 3 points makes you a Killer.
    A Killer hitting another alive player's number takes 1, 2 or 3 points off them; a Killer who loses points is no longer a Killer, and going below 0 knocks them out (s.lives is 1 alive, 0 out).
+   s.kdarts holds this turn's darts: [player index, 1|2|3], or [-1, 0] for a miss. */
 const KCOL = ['#389BFF', '#FF5C93', '#2CE08B', '#FF9F2E'];
 let dealAnim = 0;
 function dealKiller() {
