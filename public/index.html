@@ -261,7 +261,7 @@ button:disabled .new{background:var(--yel)}
 .kp{flex:1;max-height:calc(var(--u)*118);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*18);border-radius:calc(var(--u)*16);background:#1E2123;border-left:calc(var(--u)*12) solid var(--c);font-weight:700;color:var(--c)}
 .kp span{font-size:calc(var(--u)*52);color:#fff}.kp b{font-size:calc(var(--u)*76);line-height:.9}
 .kp.on{background:#3D3500;outline:calc(var(--u)*4) solid var(--yel)}.kp.on span{color:var(--yel)}
-.kp.kill b{animation:kflash 1s ease-in-out infinite}
+.kp.on b{animation:kflash 1s ease-in-out infinite}
 .kp.dead{opacity:.4;text-decoration:line-through}
 .kp[role=button]{cursor:pointer}
 .kleft .kstat{flex:none;font-size:calc(var(--u)*40)}.kleft .kstat small{font-size:calc(var(--u)*28)}
@@ -348,7 +348,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.7', BUILT = 'Dec 28, 2026, 2:57 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.8', BUILT = 'Dec 28, 2026, 2:57 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1063,7 +1063,7 @@ function killerBoard(assignMode) {
     };
     const hitOk = !assignMode && canHitPlayer(now, i);
     const segs = bands.map((b, seg) => {
-      const extra = (!assignMode && armed && !dead ? ' class="kfl"' : '') + (hitOk ? ` role="button" tabindex="0" data-a="khit:${i}-${seg + 1}" aria-label="${KIND[seg + 1]} ${num}, ${nm(i)}"` : '');
+      const extra = (!assignMode && active && !dead ? ' class="kfl"' : '') + (hitOk ? ` role="button" tabindex="0" data-a="khit:${i}-${seg + 1}" aria-label="${KIND[seg + 1]} ${num}, ${nm(i)}"` : '');
       return segOne(b, seg).replace('<path ', '<path' + extra + ' ');
     }).join('');
     const [nx, ny] = polar(0, 0, 304, d).split(' ').map(Number);
