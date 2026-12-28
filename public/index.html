@@ -250,6 +250,14 @@ button:disabled .new{background:var(--yel)}
 @keyframes kd2{0%,8%{transform:translate(26px,-26px);opacity:0}18%,86%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
 @keyframes kpop{0%,14%{transform:scale(.72);opacity:0}24%{transform:scale(1.1);opacity:1}30%,86%{transform:none;opacity:1}96%,100%{transform:scale(.85);opacity:0}}
 /* ---------- Killer ---------- */
+.kbox.kfull{flex-direction:column;gap:calc(var(--u)*10)}
+.kbox.kfull .kboard{flex:1;width:100%;height:auto;min-height:0}
+.kbar{flex:none;display:flex;align-items:center;gap:calc(var(--u)*12);height:calc(var(--u)*92)}
+.kbar button{height:100%;padding:0 calc(var(--u)*24);font-size:calc(var(--u)*38);white-space:nowrap}
+.kbar .kstat{flex:1;min-width:0;font-size:calc(var(--u)*46);font-weight:700;line-height:1;color:var(--yel);text-align:center;white-space:nowrap}
+.kbar .kstat.hot{color:#FF6B7A}.kbar .kstat small{display:block;margin-top:calc(var(--u)*6);font-size:calc(var(--u)*30);font-weight:600;color:var(--mut);min-height:calc(var(--u)*30)}
+.kbar .kk{display:flex;gap:calc(var(--u)*6);height:100%}.kbar .kk button{padding:0 calc(var(--u)*18)}
+.kbar .kgo{min-width:calc(var(--u)*270)}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -329,7 +337,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.1', BUILT = 'Dec 28, 2026, 9:11 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.2', BUILT = 'Dec 28, 2026, 9:12 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1075,7 +1083,7 @@ function killerBoard(assignMode) {
       ${lifeBars}</g>`;
   }).join('');
   const spot = assignMode ? '<path id="kspot" fill="#FFD500" fill-opacity=".82" stroke="#fff" stroke-width="3" style="display:none"/>' : '';
-  return `<svg class="kboard" viewBox="-480 -385 960 800" role="img" aria-label="Killer dartboard"><circle r="284" fill="#111315" stroke="#3A4046" stroke-width="4"/>${base}${rings}${spot}${players}<circle r="30" fill="#23272B" stroke="#565D63" stroke-width="2.5"/><circle r="13" fill="#3A4046"/></svg>`;
+  return `<svg class="kboard" viewBox="-490 -375 980 790" role="img" aria-label="Killer dartboard"><circle r="284" fill="#111315" stroke="#3A4046" stroke-width="4"/>${base}${rings}${spot}${players}<circle r="30" fill="#23272B" stroke="#565D63" stroke-width="2.5"/><circle r="13" fill="#3A4046"/></svg>`;
 }
 
 // Spins a spotlight round the board and locks onto each player's spaced-out slice one by one
@@ -1129,25 +1137,15 @@ function killerScreen() {
   const now = killerNow(), t = s.turn, armed = now.arm[t] === 3, wasArmed = s.arm[t] === 3;
   let next = t; if (now.won === null) do next = (next + 1) % s.players.length; while (now.lives[next] === 0);
   const kills = now.out.slice(s.out.length).map(([p]) => nm(p));
+  const hot = now.won !== null || kills.length > 0 || (!wasArmed && armed);
+  const say2 = now.won !== null ? nm(now.won) + ' wins!' : kills.length ? 'Knocked out ' + kills.join(', ') + '!' : !wasArmed && armed ? nm(t) + ' is a Killer!' : `${nm(t)} up · dart ${Math.min(3, s.kdarts.length + 1)} of 3`;
+  const go = now.won !== null ? nm(now.won) + ' wins!' : 'Next: ' + nm(next);
   const dartLabel = ([p, n]) => p < 0 ? 'Miss' : ['', '', 'D', 'T'][n] + s.nums[p];
-  const targets = s.players.map((_, i) => {
-    const me = i === t, dead = now.lives[i] === 0, can = canHitPlayer(now, i), isK = now.arm[i] === 3;
-    const gain = Math.min(s.kind, me ? (armed ? 3 - now.lives[t] : 3 - now.arm[t]) : now.lives[i]);
-    const note = dead ? 'Knocked out' : me ? (!armed ? (now.arm[t] + s.kind >= 3 ? 'Become Killer!' : `+${gain} to Killer`) : now.lives[t] < 3 ? `+${gain} heal` : 'Full · 3 lives')
-      : !armed ? 'Need Killer first' : now.lives[i] <= s.kind ? 'Knock out!' : `−${gain} ${gain === 1 ? 'life' : 'lives'}`;
-    return btn('khit:' + i, `<span class="kn" style="color:${dead ? '#565D63' : KCOL[s.players[i]]}">${isK && !dead ? skull() : ''}<b>${s.nums[i]}</b></span><span class="kw">${nm(i)}</span><span class="ke">${note}</span>`, me ? 'me' : armed && !dead ? 'foe' : '', off(!can) + ` aria-label="${KIND[s.kind]} ${s.nums[i]}, ${nm(i)}, ${note}"`);
-  }).join('');
-  const headRight = armed ? `<span class="ktag armed">${skull()}KILLER</span>` : `<span class="ktag">Hit ${s.nums[t]} · ${3 - now.arm[t]} left</span>`;
-  const first = now.won !== null ? `${nm(now.won)} wins!` : kills.length ? `Knocked out ${kills.join(', ')}!` : !wasArmed && armed ? `${nm(t)} is a Killer!` : s.kdarts.length ? `Round ${s.round} · Save turn` : `Round ${s.round} · No hits`;
-  const go = now.won !== null ? first : `${first}<br>Next: ${nm(next)}`;
-  const hot = now.won !== null || kills.length || (!wasArmed && armed);
-  return `<div class="kbox">${killerBoard(false)}
-    <div class="kside"><div class="kheadbar"><h1>${nm(t)}</h1>${headRight}</div>
-      <div class="tools">${btn('leave', 'Menu', 'line')}${s.kdarts.length ? btn('unkdart', 'Undo', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('krules', 'Rules', 'line')}</div>
-      <div class="slots">${[0, 1, 2].map((i) => { const d = s.kdarts[i]; return `<div class="${d ? 'got' : i === s.kdarts.length && !now.over ? 'next' : ''}">${d ? dartLabel(d) : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>
-      <div class="kinds3">${[1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', off(now.over) + ` aria-pressed="${s.kind === n}"`)).join('')}</div>
-      <div class="ktargets n${s.players.length}">${targets}</div>
-      ${btn('kmiss', 'Miss', 'nopie', off(now.over))}${btn('ksave', go, 'eat ' + (hot ? 'yellow' : 'white'))}</div></div>`;
+  return `<div class="kbox kfull">${killerBoard(false)}
+    <div class="kbar">${btn('leave', 'Menu', 'line')}${s.kdarts.length ? btn('unkdart', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}
+      <p class="kstat${hot ? ' hot' : ''}">${say2}<small>${s.kdarts.map(dartLabel).join(' · ')}</small></p>
+      <div class="kk">${[1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : 'line', off(now.over) + ` aria-pressed="${s.kind === n}"`)).join('')}</div>
+      ${btn('kmiss', 'Miss', 'line', off(now.over))}${btn('ksave', go, hot || now.over ? 'yellow kgo' : 'white kgo')}</div></div>`;
 }
 
 /* ================= screens ================= */
