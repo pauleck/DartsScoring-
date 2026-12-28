@@ -348,7 +348,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.9', BUILT = 'Dec 28, 2026, 3:01 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.10', BUILT = 'Dec 28, 2026, 3:04 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1058,7 +1058,7 @@ function killerBoard(assignMode) {
         const segOne = ([r0, r1], seg) => {
       const o = assignMode ? 0 : now.arm[i], was = assignMode ? 0 : s.arm[i], filled = seg < o, fresh = filled && seg >= was, lost = !filled && seg < was;
       if (assignMode) return `<path d="${wedge(0, 0, r0, r1, d - 9, d + 9)}" fill="${col}" fill-opacity=".85" stroke="#fff" stroke-width="2.2"/>`;
-      if (dead) return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="#111315" stroke="#2D3237" stroke-width="2" stroke-dasharray="6 5"/>`;
+      if (dead) return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="#1A0B0D" stroke="#FF3B30" stroke-width="3.5" stroke-linejoin="round"/>`;
       return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="${lost ? '#FF3B30' : fresh ? '#FFD500' : filled ? col : '#121417'}" fill-opacity="${lost ? .28 : filled ? (armed ? .95 : .7) : 1}" stroke="${lost ? '#FF4D5E' : fresh ? '#fff' : active ? '#FFD500' : col}" stroke-opacity="${filled || lost || active ? 1 : .45}" stroke-width="${active ? 3.2 : 2.2}" ${lost ? 'stroke-dasharray="7 5"' : ''}/>`;
     };
     const hitOk = !assignMode && canHitPlayer(now, i);
