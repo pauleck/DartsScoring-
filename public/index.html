@@ -252,7 +252,7 @@ button:disabled .new{background:var(--yel)}
 /* ---------- Killer ---------- */
 .kbox.kfull{flex-direction:row;gap:calc(var(--u)*16)}
 .kbox.kfull .kboard{flex:1;min-width:0;height:100%}
-.kleft{width:calc(var(--u)*260);flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*14)}
+.kleft{width:calc(var(--u)*220);flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*14)}
 .kleft button{height:calc(var(--u)*88);padding:0 calc(var(--u)*16);font-size:calc(var(--u)*38);white-space:nowrap}
 .kleft .kstat{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:calc(var(--u)*48);font-weight:700;line-height:1.1;color:var(--yel);text-align:center}
 .kleft .kstat.hot{color:#FF6B7A}.kleft .kstat small{display:block;margin-top:calc(var(--u)*10);font-size:calc(var(--u)*32);font-weight:600;color:var(--mut)}
@@ -338,7 +338,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.3', BUILT = 'Dec 28, 2026, 9:23 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.4', BUILT = 'Dec 28, 2026, 2:41 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1063,13 +1063,13 @@ function killerBoard(assignMode) {
       const extra = (!assignMode && armed && !dead ? ' class="kfl"' : '') + (hitOk ? ` role="button" tabindex="0" data-a="khit:${i}-${seg + 1}" aria-label="${KIND[seg + 1]} ${num}, ${nm(i)}"` : '');
       return segOne(b, seg).replace('<path ', '<path' + extra + ' ');
     }).join('');
-    const [nx, ny] = polar(0, 0, active ? 322 : 308, d).split(' ').map(Number);
+    const [nx, ny] = polar(0, 0, 308, d).split(' ').map(Number);
     const side = d === 0 ? 1 : d === 180 ? -1 : Math.sin(d * Math.PI / 180) > 0 ? 1 : -1;
-    const bx = nx + side * 82, by = ny < -220 ? ny - 18 : ny;
+    const bx = nx + side * 64, by = ny < -220 ? ny - 18 : ny;
     const ink = dead ? '#6B7075' : armed ? '#0A0A0A' : '#fff';
     const badgeFace = `<text x="${bx}" y="${by + 14}" text-anchor="middle" font-size="40" fill="${ink}">${nm(i).slice(0, 2).toUpperCase()}</text>`;
     const dartDots = !active ? '' : [0, 1, 2].map((k) => {
-      const left = k >= s.kdarts.length, dx = bx + side * 50, dy = by + (k - 1) * 19;
+      const left = k >= s.kdarts.length, dx = bx + side * 52, dy = by + (k - 1) * 19;
       return `<circle cx="${dx}" cy="${dy}" r="6.5" fill="${left ? '#FFD500' : 'none'}" stroke="${left ? '#FFD500' : '#565D63'}" stroke-width="2.5"/>`;
     }).join('');
     const badgeTap = hitOk ? ` role="button" tabindex="0" data-a="khit:${i}-1" aria-label="Single ${num}, ${nm(i)}"` : '';
@@ -1079,7 +1079,7 @@ function killerBoard(assignMode) {
       <g${badgeTap}><circle cx="${bx}" cy="${by}" r="34" fill="${dead ? '#16181A' : armed ? (active ? '#FFD500' : col) : '#1E2124'}" stroke="${dead ? '#3A4045' : active ? '#fff' : col}" stroke-width="3.5"/>${badgeFace}</g>${dartDots}</g>`;
   }).join('');
   const spot = assignMode ? '<path id="kspot" fill="#FFD500" fill-opacity=".82" stroke="#fff" stroke-width="3" style="display:none"/>' : '';
-  return `<svg class="kboard" viewBox="-490 -375 980 790" role="img" aria-label="Killer dartboard"><circle r="284" fill="#111315" stroke="#3A4046" stroke-width="4"/>${base}${rings}${spot}${players}<circle r="30" fill="#23272B" stroke="#565D63" stroke-width="2.5"/><circle r="13" fill="#3A4046"/></svg>`;
+  return `<svg class="kboard" viewBox="-435 -364 870 728" role="img" aria-label="Killer dartboard"><circle r="284" fill="#111315" stroke="#3A4046" stroke-width="4"/>${base}${rings}${spot}${players}<circle r="30" fill="#23272B" stroke="#565D63" stroke-width="2.5"/><circle r="13" fill="#3A4046"/></svg>`;
 }
 
 // Spins a spotlight round the board and locks onto each player's spaced-out slice one by one
