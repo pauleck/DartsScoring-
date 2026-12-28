@@ -329,7 +329,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.0', BUILT = 'Dec 28, 2026, 9:06 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.1', BUILT = 'Dec 28, 2026, 9:11 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -768,7 +768,6 @@ const act = {
   unbite: () => { s.bites.pop(); },
   eat: savePie,
   // Killer
-  redeal: () => { s.players = shuffle(s.players); dealKiller(); },
   kstart: startKiller,
   khit: (i) => { i = Number(i); const now = killerNow(); if (canHitPlayer(now, i)) { s.kdarts.push([i, s.kind]); s.kind = 1; } },
   kmiss: () => { if (!killerNow().over) { s.kdarts.push([-1, 0]); s.kind = 1; } },
@@ -1050,9 +1049,9 @@ function killerBoard(assignMode) {
       const has = seg < now.lives[i], lost = !has && seg < s.lives[i] && s.arm[i] === 3, fresh = has && ((s.arm[i] === 3 && seg >= s.lives[i]) || s.arm[i] < 3);
       return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="${lost ? '#FF3B30' : fresh ? '#FFD500' : has ? col : '#121417'}" fill-opacity="${lost ? .24 : has ? .95 : 1}" stroke="${lost ? '#FF4D5E' : active ? '#fff' : has ? '#0A0A0A' : col}" stroke-opacity="${has || lost || active ? 1 : .3}" stroke-width="${active ? 3.2 : 2.2}" ${lost ? 'stroke-dasharray="7 5"' : ''}/>`;
     }).join('');
-    const [nx, ny] = polar(0, 0, active ? 344 : 334, d).split(' ').map(Number);
+    const [nx, ny] = polar(0, 0, active ? 322 : 308, d).split(' ').map(Number);
     const side = d === 0 ? 1 : d === 180 ? -1 : Math.sin(d * Math.PI / 180) > 0 ? 1 : -1;
-    const bx = nx + side * 96, by = ny < -240 ? ny - 22 : ny;
+    const bx = nx + side * 82, by = ny < -220 ? ny - 18 : ny;
     const badgeFace = dead ? `<text x="${bx}" y="${by + 13}" text-anchor="middle" font-size="38" fill="#6B7075">✕</text>`
       : armed ? `<g transform="translate(${bx - 21} ${by - 22}) scale(.66)"><path d="${SKULL_PATH}" fill="#0A0A0A"/><circle cx="23" cy="29" r="5.5" fill="${active ? '#FFD500' : col}"/><circle cx="41" cy="29" r="5.5" fill="${active ? '#FFD500' : col}"/><path d="M32 35l-3.5 6.5h7Z" fill="${active ? '#FFD500' : col}"/></g>`
       : `<text x="${bx}" y="${by + 13}" text-anchor="middle" font-size="38" fill="#fff">${nm(i)[0]}</text>`;
@@ -1061,7 +1060,7 @@ function killerBoard(assignMode) {
       return `<circle cx="${dx}" cy="${dy}" r="6.5" fill="${left ? '#FFD500' : 'none'}" stroke="${left ? '#FFD500' : '#565D63'}" stroke-width="2.5"/>`;
     }).join('');
     const lifeBars = assignMode ? '' : [0, 1, 2].map((k) => {
-      const lx = bx - 31 + k * 22, ly = by + 72, on = !dead && k < now.lives[i];
+      const lx = bx - 31 + k * 22, ly = by + 62, on = !dead && k < now.lives[i];
       return `<rect x="${lx}" y="${ly}" width="18" height="8" rx="4" fill="${on ? (armed ? col : '#3DDC6B') : '#2C3136'}"/>`;
     }).join('');
     const sub = assignMode ? nth(i + 1) + ' to throw' : dead ? 'OUT' : armed ? 'KILLER' : `${3 - now.arm[i]} TO KILLER`;
@@ -1071,12 +1070,12 @@ function killerBoard(assignMode) {
       ${active ? `<circle cx="${bx}" cy="${by}" r="41" fill="none" stroke="#FFD500" stroke-width="3.5"/>` : ''}
       <circle cx="${bx}" cy="${by}" r="33" fill="${dead ? '#16181A' : armed ? (active ? '#FFD500' : col) : '#1E2124'}" stroke="${dead ? '#3A4045' : active ? '#fff' : col}" stroke-width="3.5"/>
       ${badgeFace}${dartDots}
-      <text x="${bx}" y="${by + 53}" text-anchor="middle" font-size="28" fill="${dead ? '#565D63' : active ? '#FFD500' : '#fff'}">${nm(i).toUpperCase()}</text>
-      <text x="${bx}" y="${by + 98}" text-anchor="middle" font-size="19" fill="${dead ? '#565D63' : armed ? '#FF6B7A' : '#B4B8BC'}">${sub}</text>
+      <text x="${bx}" y="${by + 51}" text-anchor="middle" font-size="28" fill="${dead ? '#565D63' : active ? '#FFD500' : '#fff'}">${nm(i).toUpperCase()}</text>
+      <text x="${bx}" y="${by + 86}" text-anchor="middle" font-size="19" fill="${dead ? '#565D63' : armed ? '#FF6B7A' : '#B4B8BC'}">${sub}</text>
       ${lifeBars}</g>`;
   }).join('');
   const spot = assignMode ? '<path id="kspot" fill="#FFD500" fill-opacity=".82" stroke="#fff" stroke-width="3" style="display:none"/>' : '';
-  return `<svg class="kboard" viewBox="-535 -425 1070 865" role="img" aria-label="Killer dartboard"><circle r="284" fill="#111315" stroke="#3A4046" stroke-width="4"/>${base}${rings}${spot}${players}<circle r="30" fill="#23272B" stroke="#565D63" stroke-width="2.5"/><circle r="13" fill="#3A4046"/></svg>`;
+  return `<svg class="kboard" viewBox="-480 -385 960 800" role="img" aria-label="Killer dartboard"><circle r="284" fill="#111315" stroke="#3A4046" stroke-width="4"/>${base}${rings}${spot}${players}<circle r="30" fill="#23272B" stroke="#565D63" stroke-width="2.5"/><circle r="13" fill="#3A4046"/></svg>`;
 }
 
 // Spins a spotlight round the board and locks onto each player's spaced-out slice one by one
@@ -1305,7 +1304,7 @@ const screens = {
     <div class="kdeal"><h1 id="ktitle">${s.dealt ? 'Ready to hunt!' : 'Picking numbers…'}</h1>
       <p id="ksub">${s.dealt ? '3 hits on your number makes you a Killer' : 'Spacing numbers round the board…'}</p>
       <div class="klist">${s.players.map((_, i) => `<div class="kcard" id="kc${i}" style="--c:${KCOL[s.players[i]]}"><span>${nm(i)}<small>Throws ${nth(i + 1)}</small></span><b id="kn${i}">${s.dealt ? s.nums[i] : '?'}</b></div>`).join('')}</div>
-      <div class="tools">${btn('repick', 'Back', 'line')}${btn('redeal', 'Spin again', 'line')}${btn('krules', 'Rules', 'line')}</div>
+      <div class="tools">${btn('repick', 'Back', 'line')}${btn('krules', 'Rules', 'line')}</div>
       ${btn('kstart', 'Start game', 'white go3')}</div></div>`,
 
   krules: () => `<div class="tombwrap"><div class="tomb">${skull()}<h1>HOW TO PLAY KILLER</h1>
