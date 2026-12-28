@@ -250,14 +250,15 @@ button:disabled .new{background:var(--yel)}
 @keyframes kd2{0%,8%{transform:translate(26px,-26px);opacity:0}18%,86%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
 @keyframes kpop{0%,14%{transform:scale(.72);opacity:0}24%{transform:scale(1.1);opacity:1}30%,86%{transform:none;opacity:1}96%,100%{transform:scale(.85);opacity:0}}
 /* ---------- Killer ---------- */
-.kbox.kfull{flex-direction:column;gap:calc(var(--u)*10)}
-.kbox.kfull .kboard{flex:1;width:100%;height:auto;min-height:0}
-.kbar{flex:none;display:flex;align-items:center;gap:calc(var(--u)*12);height:calc(var(--u)*92)}
-.kbar button{height:100%;padding:0 calc(var(--u)*24);font-size:calc(var(--u)*38);white-space:nowrap}
-.kbar .kstat{flex:1;min-width:0;font-size:calc(var(--u)*46);font-weight:700;line-height:1;color:var(--yel);text-align:center;white-space:nowrap}
-.kbar .kstat.hot{color:#FF6B7A}.kbar .kstat small{display:block;margin-top:calc(var(--u)*6);font-size:calc(var(--u)*30);font-weight:600;color:var(--mut);min-height:calc(var(--u)*30)}
-.kbar .kk{display:flex;gap:calc(var(--u)*6);height:100%}.kbar .kk button{padding:0 calc(var(--u)*18)}
-.kbar .kgo{min-width:calc(var(--u)*270)}
+.kbox.kfull{flex-direction:row;gap:calc(var(--u)*16)}
+.kbox.kfull .kboard{flex:1;min-width:0;height:100%}
+.kleft{width:calc(var(--u)*260);flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*14)}
+.kleft button{height:calc(var(--u)*88);padding:0 calc(var(--u)*16);font-size:calc(var(--u)*38);white-space:nowrap}
+.kleft .kstat{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:calc(var(--u)*48);font-weight:700;line-height:1.1;color:var(--yel);text-align:center}
+.kleft .kstat.hot{color:#FF6B7A}.kleft .kstat small{display:block;margin-top:calc(var(--u)*10);font-size:calc(var(--u)*32);font-weight:600;color:var(--mut)}
+.kleft .kgo{height:calc(var(--u)*120);font-size:calc(var(--u)*42)}
+@keyframes kflash{0%,100%{opacity:1}50%{opacity:.35}}
+.kfl{animation:kflash 1s ease-in-out infinite}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -337,7 +338,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.2', BUILT = 'Dec 28, 2026, 9:12 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.3', BUILT = 'Dec 28, 2026, 9:23 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -777,7 +778,7 @@ const act = {
   eat: savePie,
   // Killer
   kstart: startKiller,
-  khit: (i) => { i = Number(i); const now = killerNow(); if (canHitPlayer(now, i)) { s.kdarts.push([i, s.kind]); s.kind = 1; } },
+  khit: (a) => { const [i, n] = a.split('-').map(Number); const now = killerNow(); if (canHitPlayer(now, i)) { s.kdarts.push([i, n || s.kind]); s.kind = 1; } },
   kmiss: () => { if (!killerNow().over) { s.kdarts.push([-1, 0]); s.kind = 1; } },
   unkdart: () => { s.kdarts.pop(); s.kind = 1; },
   ksave: saveKiller,
@@ -1047,7 +1048,7 @@ function killerBoard(assignMode) {
     const active = !assignMode && i === s.turn && now.won === null;
     const dead = !assignMode && now.lives[i] === 0, armed = !assignMode && now.arm[i] === 3;
     const bands = active ? [[34, 114], [120, 200], [206, 290]] : [[34, 108], [114, 188], [194, 272]], hw = active ? 10 : 9;
-    const segs = bands.map(([r0, r1], seg) => {
+    const segOne = ([r0, r1], seg) => {
       if (assignMode) return `<path d="${wedge(0, 0, r0, r1, d - 9, d + 9)}" fill="${col}" fill-opacity=".85" stroke="#fff" stroke-width="2.2"/>`;
       if (dead) return `<path d="${wedge(0, 0, r0, r1, d - 9, d + 9)}" fill="#111315" stroke="#2D3237" stroke-width="2" stroke-dasharray="6 5"/>`;
       if (!armed) {
@@ -1056,31 +1057,26 @@ function killerBoard(assignMode) {
       }
       const has = seg < now.lives[i], lost = !has && seg < s.lives[i] && s.arm[i] === 3, fresh = has && ((s.arm[i] === 3 && seg >= s.lives[i]) || s.arm[i] < 3);
       return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="${lost ? '#FF3B30' : fresh ? '#FFD500' : has ? col : '#121417'}" fill-opacity="${lost ? .24 : has ? .95 : 1}" stroke="${lost ? '#FF4D5E' : active ? '#fff' : has ? '#0A0A0A' : col}" stroke-opacity="${has || lost || active ? 1 : .3}" stroke-width="${active ? 3.2 : 2.2}" ${lost ? 'stroke-dasharray="7 5"' : ''}/>`;
+    };
+    const hitOk = !assignMode && canHitPlayer(now, i);
+    const segs = bands.map((b, seg) => {
+      const extra = (!assignMode && armed && !dead ? ' class="kfl"' : '') + (hitOk ? ` role="button" tabindex="0" data-a="khit:${i}-${seg + 1}" aria-label="${KIND[seg + 1]} ${num}, ${nm(i)}"` : '');
+      return segOne(b, seg).replace('<path ', '<path' + extra + ' ');
     }).join('');
     const [nx, ny] = polar(0, 0, active ? 322 : 308, d).split(' ').map(Number);
     const side = d === 0 ? 1 : d === 180 ? -1 : Math.sin(d * Math.PI / 180) > 0 ? 1 : -1;
     const bx = nx + side * 82, by = ny < -220 ? ny - 18 : ny;
-    const badgeFace = dead ? `<text x="${bx}" y="${by + 13}" text-anchor="middle" font-size="38" fill="#6B7075">✕</text>`
-      : armed ? `<g transform="translate(${bx - 21} ${by - 22}) scale(.66)"><path d="${SKULL_PATH}" fill="#0A0A0A"/><circle cx="23" cy="29" r="5.5" fill="${active ? '#FFD500' : col}"/><circle cx="41" cy="29" r="5.5" fill="${active ? '#FFD500' : col}"/><path d="M32 35l-3.5 6.5h7Z" fill="${active ? '#FFD500' : col}"/></g>`
-      : `<text x="${bx}" y="${by + 13}" text-anchor="middle" font-size="38" fill="#fff">${nm(i)[0]}</text>`;
+    const ink = dead ? '#6B7075' : armed ? '#0A0A0A' : '#fff';
+    const badgeFace = `<text x="${bx}" y="${by + 14}" text-anchor="middle" font-size="40" fill="${ink}">${nm(i).slice(0, 2).toUpperCase()}</text>`;
     const dartDots = !active ? '' : [0, 1, 2].map((k) => {
       const left = k >= s.kdarts.length, dx = bx + side * 50, dy = by + (k - 1) * 19;
       return `<circle cx="${dx}" cy="${dy}" r="6.5" fill="${left ? '#FFD500' : 'none'}" stroke="${left ? '#FFD500' : '#565D63'}" stroke-width="2.5"/>`;
     }).join('');
-    const lifeBars = assignMode ? '' : [0, 1, 2].map((k) => {
-      const lx = bx - 31 + k * 22, ly = by + 62, on = !dead && k < now.lives[i];
-      return `<rect x="${lx}" y="${ly}" width="18" height="8" rx="4" fill="${on ? (armed ? col : '#3DDC6B') : '#2C3136'}"/>`;
-    }).join('');
-    const sub = assignMode ? nth(i + 1) + ' to throw' : dead ? 'OUT' : armed ? 'KILLER' : `${3 - now.arm[i]} TO KILLER`;
-    const tap = !assignMode && canHitPlayer(now, i) ? `role="button" tabindex="0" data-a="khit:${i}" aria-label="Hit ${nm(i)}, ${num}"` : '';
-    return `<g id="kp${i}" ${tap} style="${assignMode && !s.dealt ? 'opacity:0' : ''}">${segs}
-      <text x="${nx}" y="${ny + 24}" text-anchor="middle" font-size="${active ? 76 : 66}" fill="${dead ? '#4A5056' : active ? '#FFD500' : col}" ${dead ? 'text-decoration="line-through"' : ''}>${num}</text>
-      ${active ? `<circle cx="${bx}" cy="${by}" r="41" fill="none" stroke="#FFD500" stroke-width="3.5"/>` : ''}
-      <circle cx="${bx}" cy="${by}" r="33" fill="${dead ? '#16181A' : armed ? (active ? '#FFD500' : col) : '#1E2124'}" stroke="${dead ? '#3A4045' : active ? '#fff' : col}" stroke-width="3.5"/>
-      ${badgeFace}${dartDots}
-      <text x="${bx}" y="${by + 51}" text-anchor="middle" font-size="28" fill="${dead ? '#565D63' : active ? '#FFD500' : '#fff'}">${nm(i).toUpperCase()}</text>
-      <text x="${bx}" y="${by + 86}" text-anchor="middle" font-size="19" fill="${dead ? '#565D63' : armed ? '#FF6B7A' : '#B4B8BC'}">${sub}</text>
-      ${lifeBars}</g>`;
+    const badgeTap = hitOk ? ` role="button" tabindex="0" data-a="khit:${i}-1" aria-label="Single ${num}, ${nm(i)}"` : '';
+    return `<g id="kp${i}" style="${assignMode && !s.dealt ? 'opacity:0' : ''}">${segs}
+      <text x="${nx}" y="${ny + 24}" text-anchor="middle" font-size="${active ? 76 : 66}" fill="${dead ? '#4A5056' : active ? '#FFD500' : col}">${num}</text>
+      ${active ? `<circle cx="${bx}" cy="${by}" r="42" fill="none" stroke="#FFD500" stroke-width="3.5"/>` : ''}
+      <g${badgeTap}><circle cx="${bx}" cy="${by}" r="34" fill="${dead ? '#16181A' : armed ? (active ? '#FFD500' : col) : '#1E2124'}" stroke="${dead ? '#3A4045' : active ? '#fff' : col}" stroke-width="3.5"/>${badgeFace}</g>${dartDots}</g>`;
   }).join('');
   const spot = assignMode ? '<path id="kspot" fill="#FFD500" fill-opacity=".82" stroke="#fff" stroke-width="3" style="display:none"/>' : '';
   return `<svg class="kboard" viewBox="-490 -375 980 790" role="img" aria-label="Killer dartboard"><circle r="284" fill="#111315" stroke="#3A4046" stroke-width="4"/>${base}${rings}${spot}${players}<circle r="30" fill="#23272B" stroke="#565D63" stroke-width="2.5"/><circle r="13" fill="#3A4046"/></svg>`;
@@ -1138,14 +1134,14 @@ function killerScreen() {
   let next = t; if (now.won === null) do next = (next + 1) % s.players.length; while (now.lives[next] === 0);
   const kills = now.out.slice(s.out.length).map(([p]) => nm(p));
   const hot = now.won !== null || kills.length > 0 || (!wasArmed && armed);
-  const say2 = now.won !== null ? nm(now.won) + ' wins!' : kills.length ? 'Knocked out ' + kills.join(', ') + '!' : !wasArmed && armed ? nm(t) + ' is a Killer!' : `${nm(t)} up · dart ${Math.min(3, s.kdarts.length + 1)} of 3`;
+  const say2 = now.won !== null ? nm(now.won) + ' wins!' : kills.length ? 'Knocked out ' + kills.join(', ') + '!' : !wasArmed && armed ? nm(t) + ' is a Killer!' : `${nm(t)} is up`;
   const go = now.won !== null ? nm(now.won) + ' wins!' : 'Next: ' + nm(next);
   const dartLabel = ([p, n]) => p < 0 ? 'Miss' : ['', '', 'D', 'T'][n] + s.nums[p];
-  return `<div class="kbox kfull">${killerBoard(false)}
-    <div class="kbar">${btn('leave', 'Menu', 'line')}${s.kdarts.length ? btn('unkdart', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}
-      <p class="kstat${hot ? ' hot' : ''}">${say2}<small>${s.kdarts.map(dartLabel).join(' · ')}</small></p>
-      <div class="kk">${[1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : 'line', off(now.over) + ` aria-pressed="${s.kind === n}"`)).join('')}</div>
-      ${btn('kmiss', 'Miss', 'line', off(now.over))}${btn('ksave', go, hot || now.over ? 'yellow kgo' : 'white kgo')}</div></div>`;
+  return `<div class="kbox kfull">
+    <div class="kleft">${btn('leave', 'Menu', 'line')}${s.kdarts.length ? btn('unkdart', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}
+      <p class="kstat${hot ? ' hot' : ''}">${say2}<small>${s.kdarts.length ? s.kdarts.map(dartLabel).join(' · ') : 'Tap the board'}</small></p>
+      ${btn('kmiss', 'Miss', 'line', off(now.over))}${btn('ksave', go, hot || now.over ? 'yellow kgo' : 'white kgo')}</div>
+    ${killerBoard(false)}</div>`;
 }
 
 /* ================= screens ================= */
