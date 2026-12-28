@@ -1,7 +1,7 @@
 # Darts Scoring
 
 A darts scoreboard for an 11-inch tablet mounted beside the board, used in horizontal.
-Games: 501, Horse Race, Clean Sweep and Cricket.
+Games: 501, Horse Race, Clean Sweep, Cricket, Pie and Killer.
 
 - `public/index.html`: the whole app, with no build step
 - `src/worker.js`: receives 501 matches and stores them in the database

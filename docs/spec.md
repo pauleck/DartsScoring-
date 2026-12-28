@@ -1,6 +1,6 @@
 # Darts Scoreboard: App Summary
 
-A website that runs on a tablet mounted next to a dartboard. It keeps score for five games: **501**, **Horse Race**, **Clean Sweep**, **Cricket** and **Pie**.
+A website that runs on a tablet mounted next to a dartboard. It keeps score for six games: **501**, **Horse Race**, **Clean Sweep**, **Cricket**, **Pie** and **Killer**.
 
 Status: mockups drafted, awaiting review. Next step is code.
 
@@ -170,9 +170,31 @@ Working name.
 
 Paul is from Wigan, famous for its pies. The menu shows a pie marked W being eaten, and the wording jokes about pie eaters.
 
+## Game 6: Killer
+
+Inspired by Killer at Flight Club.
+
+### Setup
+
+- 2 to 4 players in a random throwing order
+- Each player is dealt a number spaced as far apart around the dartboard as possible (halves for 2 players, thirds for 3, quarters of the board for 4), revealed one by one with a spinning spotlight around the board
+
+### Rules
+
+- Everyone starts with 3 lives and 0 of 3 hits towards becoming a Killer; three darts a turn
+- Single counts as 1 hit, Double as 2, Triple as 3
+- Hit your own assigned number 3 times to become a Killer (even mid-turn, so remaining darts can attack right away)
+- Once you are a Killer, hitting another alive player's number takes 1, 2 or 3 lives off them (0 knocks them out), and hitting your own number heals lost lives back up to 3
+- Knocked-out players stop throwing; the last player standing wins
+
+### One screen
+
+- Left: a circular dartboard with only the assigned slices lit in each player's color, split into 3 concentric segments, with each player's number, name, skull badge (once a Killer) and 3 life bars outside their slice; the current thrower's slice pops out larger
+- Right: Single, Double and Triple buttons, big player target buttons showing the live effect (`+1 to Killer`, `−2 lives`, `Knock out!`, `+1 heal`), Miss, Rules (Flight Club tombstone card) and Undo
+
 ## Endings (every game)
 
-The winner's name drops in letter by letter, then the others slide in from last place up (`finale`). Fireworks go off behind for about 30 seconds, some in the game's own shape: X for Cricket, W for Pie, a horseshoe for Horse Race, dartboards for all (`fireworks`). No motion when the device asks for less.
+The winner's name drops in letter by letter, then the others slide in from last place up (`finale`). Fireworks go off behind for about 30 seconds, some in the game's own shape: X for Cricket, W for Pie, a horseshoe for Horse Race, a skull and crossbones for Killer, dartboards for all (`fireworks`). No motion when the device asks for less.
 
 ## Graph (shared by 501, Clean Sweep, Cricket and Pie)
 

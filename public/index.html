@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Darts scoreboard</title>
-<meta name="claude:search" content="A darts scoreboard for a tablet mounted beside a dartboard, used in horizontal. Pick players, then play 501 with huge scores and suggested finishes, Horse Race, where hitting your number moves your horse, Clean Sweep, where you hit 1 to 20 three times each, or Cricket with points. Black screen with white and yellow.">
+<meta name="claude:search" content="A darts scoreboard for a tablet mounted beside a dartboard, used in horizontal. Pick players, then play 501 with huge scores and suggested finishes, Horse Race, where hitting your number moves your horse, Clean Sweep, where you hit 1 to 20 three times each, Cricket with points, Pie, or Killer. Black screen with white and yellow.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -71,13 +71,11 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .bar .ver{flex:none}.bar h1{font-size:calc(var(--u)*84);white-space:nowrap}
 .bar>button{height:calc(var(--u)*90);padding:0 calc(var(--u)*24);font-size:calc(var(--u)*36);white-space:nowrap}
 .games,.people{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:calc(var(--u)*24)}
-.games{grid-template-columns:repeat(6,minmax(0,1fr))}
-.games button{grid-column:span 2;gap:calc(var(--u)*18);border-radius:calc(var(--u)*24)}
-.games svg{flex:none;width:calc(var(--u)*140);height:calc(var(--u)*140)}
-.games span{font-size:calc(var(--u)*36);font-weight:500;white-space:nowrap}
-.games b{display:block;margin-bottom:calc(var(--u)*8);font-size:calc(var(--u)*68);line-height:.95}
-.games button:nth-child(n+4){grid-column:span 3;flex-direction:row;gap:calc(var(--u)*36);text-align:left}
-.games button:nth-child(n+4) svg{width:calc(var(--u)*200);height:calc(var(--u)*200)}.games button:nth-child(n+4) b{font-size:calc(var(--u)*88)}
+.games{grid-template-columns:repeat(3,minmax(0,1fr))}
+.games button{gap:calc(var(--u)*14);border-radius:calc(var(--u)*24)}
+.games svg{flex:none;width:calc(var(--u)*128);height:calc(var(--u)*128)}
+.games span{font-size:calc(var(--u)*34);font-weight:500;white-space:nowrap;line-height:1.1}
+.games b{display:block;margin-bottom:calc(var(--u)*6);font-size:calc(var(--u)*64);line-height:.95}
 .people button{font-size:calc(var(--u)*110)}
 .people small{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*40);font-weight:600}
 .ask{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*28)}
@@ -244,6 +242,56 @@ button:disabled .new{background:var(--yel)}
 @keyframes b1{0%,40%{transform:scale(0)}42%,100%{transform:none}}@keyframes b2{0%,57%{transform:scale(0)}59%,100%{transform:none}}@keyframes b3{0%,74%{transform:scale(0)}76%,100%{transform:none}}
 .i-pie .steam path{animation:steam 2.4s linear infinite both}.i-pie .steam path:nth-child(2){animation-delay:-.8s}.i-pie .steam path:nth-child(3){animation-delay:-1.6s}
 @keyframes steam{0%{transform:translateY(7px);opacity:0}40%{opacity:.6}100%{transform:translateY(-9px);opacity:0}}
+.i-killer{overflow:visible;--tile:#fff}.win .i-killer{--tile:var(--bg);width:calc(var(--u)*170);height:calc(var(--u)*170)}
+.i-killer .kdart1{animation:kd1 4.4s cubic-bezier(.25,.9,.35,1) infinite both}
+.i-killer .kdart2{animation:kd2 4.4s cubic-bezier(.25,.9,.35,1) infinite both}
+.i-killer .khead{transform-box:fill-box;transform-origin:center;animation:kpop 4.4s ease-in-out infinite both}
+@keyframes kd1{0%{transform:translate(-26px,-26px);opacity:0}10%,86%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes kd2{0%,8%{transform:translate(26px,-26px);opacity:0}18%,86%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes kpop{0%,14%{transform:scale(.72);opacity:0}24%{transform:scale(1.1);opacity:1}30%,86%{transform:none;opacity:1}96%,100%{transform:scale(.85);opacity:0}}
+/* ---------- Killer ---------- */
+.kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
+.kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
+.kboard text{font-weight:700;pointer-events:none}
+.kboard [data-a]{cursor:pointer;pointer-events:auto;outline:none}.kboard [data-a]:focus-visible path{stroke:#6FB7FF;stroke-width:8}
+.kside{width:calc(var(--u)*434);flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.kheadbar{display:flex;justify-content:space-between;align-items:baseline;height:calc(var(--u)*68);gap:calc(var(--u)*12)}
+.kheadbar h1{font-size:calc(var(--u)*78);line-height:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ktag{display:inline-flex;align-items:center;gap:calc(var(--u)*8);font-size:calc(var(--u)*46);font-weight:700;color:var(--yel);white-space:nowrap}
+.ktag.armed{color:#FF4D5E}.ktag svg{width:calc(var(--u)*40);height:calc(var(--u)*40)}
+.kside .tools button{height:calc(var(--u)*62);font-size:calc(var(--u)*36)}
+.kside .slots div{flex:1;width:auto;height:calc(var(--u)*64);border-radius:calc(var(--u)*16);font-size:calc(var(--u)*36)}
+.kside .slots .got{font-size:calc(var(--u)*52)}
+.kside .kinds3{height:calc(var(--u)*68)}.kside .kinds3 button{font-size:calc(var(--u)*44)}
+.ktargets{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*10)}
+.ktargets.n2{grid-template-columns:1fr}
+.ktargets button{padding:calc(var(--u)*8) calc(var(--u)*12);border-radius:calc(var(--u)*18);gap:calc(var(--u)*4);border:calc(var(--u)*3) solid transparent}
+.ktargets button.me{border-color:var(--yel);background:#332C05}
+.ktargets button.foe{border-color:#FF4D5E;background:#2E1217}
+.ktargets button:disabled{border-color:#26292C;background:#141516;color:#7D8388}
+.ktargets .kn{display:flex;align-items:center;gap:calc(var(--u)*10);font-size:calc(var(--u)*64);line-height:.85}
+.ktargets .kn svg{width:calc(var(--u)*38);height:calc(var(--u)*38)}
+.ktargets .kw{font-size:calc(var(--u)*36);line-height:1}
+.ktargets .ke{font-size:calc(var(--u)*28);font-weight:600;color:var(--yel)}.ktargets .foe .ke{color:#FF8A95}.ktargets button:disabled .ke{color:#6B7075}
+.kside .nopie{height:calc(var(--u)*64);font-size:calc(var(--u)*46)}
+.kside .eat{display:block;height:calc(var(--u)*92);font-size:calc(var(--u)*42);line-height:1.02}
+/* Killer number-deal screen and tombstone rules */
+.kdeal{width:calc(var(--u)*410);flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*12)}
+.kdeal h1{font-size:calc(var(--u)*68);line-height:.95}
+.kdeal p{font-size:calc(var(--u)*34);color:var(--mut)}
+.klist{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.kcard{flex:1;max-height:calc(var(--u)*134);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*22);border-radius:calc(var(--u)*18);background:#1E2123;border-left:calc(var(--u)*10) solid var(--c,#565D63);transition:transform .28s cubic-bezier(.3,1.5,.5,1),background .25s}
+.kcard.pop{background:#2A2E33}
+.kcard span{font-size:calc(var(--u)*52);font-weight:700}.kcard small{display:block;font-size:calc(var(--u)*28);font-weight:600;color:var(--mut)}
+.kcard b{font-size:calc(var(--u)*92);line-height:.85;color:var(--yel)}
+.kpopin{transform-box:fill-box;transform-origin:center;animation:kland .38s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes kland{from{transform:scale(.6);opacity:0}}
+.tombwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*48)}
+.tomb{width:calc(var(--u)*580);height:100%;max-height:calc(var(--u)*610);padding:calc(var(--u)*36) calc(var(--u)*44) calc(var(--u)*28);border-radius:calc(var(--u)*290) calc(var(--u)*290) calc(var(--u)*28) calc(var(--u)*28);background:#191C1F;border:calc(var(--u)*5) solid #6B7075;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*18);text-align:center}
+.tomb svg.skull{width:calc(var(--u)*76);height:calc(var(--u)*76);color:var(--yel)}
+.tomb h1{font-size:calc(var(--u)*64);letter-spacing:.03em;color:var(--yel)}
+.tomb p{font-size:calc(var(--u)*40);line-height:1.12;color:#fff}
+.tomb .bones{width:calc(var(--u)*80);height:calc(var(--u)*24);color:#8E9499}
 /* ---------- Pie ---------- */
 .piebox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*16)}
 .fan{flex:none;width:calc(var(--u)*688);height:100%;overflow:visible;pointer-events:none}
@@ -264,7 +312,7 @@ button:disabled .new{background:var(--yel)}
 .spin .slice{animation:whirl 1.5s cubic-bezier(.15,.6,.25,1) both}@keyframes whirl{from{transform:rotate(-900deg)}}
 .spin .in{animation:light .3s 1.35s both}@keyframes light{from{fill:#8E9499;font-size:62px}}
 .serve{animation:serve .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes serve{from{transform:scale(.2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
+@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
 :root{--u:min(100vh / 1194,100vw / 834)}
@@ -281,7 +329,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '6.3', BUILT = 'Dec 27, 2026, 8:35 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.0', BUILT = 'Dec 28, 2026, 9:06 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -291,7 +339,8 @@ const GAMES = {
   race: { name: 'Horse Race', sub: '1 to 4 players', min: 1, max: 4, ready: true },
   sweep: { name: 'Clean Sweep', sub: '1 to 4 players', min: 1, max: 4, ready: true },
   cricket: { name: 'Cricket', sub: '2 to 4 players', min: 2, max: 4, ready: true },
-  pie: { name: 'Pie', sub: '1 to 4 pie eaters<br>Baked in Wigan', min: 1, max: 4, ready: true }
+  pie: { name: 'Pie', sub: '1 to 4 pie eaters<br>Baked in Wigan', min: 1, max: 4, ready: true },
+  killer: { name: 'Killer', sub: '2 to 4 players<br>Last one standing', min: 2, max: 4, ready: true }
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
 const NO_FINISH = [169, 168, 166, 165, 163, 162, 159];           // under 170 but not possible in 3 darts
@@ -303,7 +352,7 @@ const nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
 
 /* ================= collecting every throw =================
    Each game is one record in this device's storage, for stats later. It is rewritten after every turn:
-   { v, id, game, app, started, ended, players: [names in throwing order], numbers (Horse Race), winner,
+   { v, id, game, app, started, ended, players: [names in throwing order], numbers (Horse Race and Killer), winner,
      turns: [{ p: index in players, at, darts: ['T20', 'S5', 'Miss'], bust }] }
    Cricket is v 2: a turn has hits: ['20', '20', 'Bull'] instead of darts, one for every tap.
    In Pie each turn also has pie: the middle number of that round's pie. A dart outside the pie is a 'Miss'.
@@ -322,7 +371,7 @@ function saveGame() {
 function newRecord() {
   s.tied = s.off = null; s.offlog = []; s.bulls = [];
   s.rec = { v: s.game === 'cricket' ? 2 : 1, id: stamp() + '-' + Math.random().toString(36).slice(2, 7), game: GAMES[s.game].name, app: VERSION, started: stamp(), ended: null, players: s.players.map((p) => FAMILY[p]), winner: null, turns: [] };
-  if (s.game === 'race') s.rec.numbers = [...s.nums];
+  if (s.game === 'race' || s.game === 'killer') s.rec.numbers = [...s.nums];
 }
 // done: the turn stopped early because the player won or got home, so missing darts were never thrown
 function collect(p, darts, done, bust, more) {
@@ -580,6 +629,55 @@ function savePie() {
 }
 const pieAtLast = () => s.pies[Math.floor((s.log.length - 1) / s.players.length)];   // the pie of the turn just logged
 
+/* ================= Killer rules =================
+   2 to 4 players get numbers spaced as evenly as possible around RING (quarters of the board for 4, thirds for 3, halves for 2).
+   Everyone starts with 3 lives and 0 of 3 hits towards becoming a Killer. Single = 1 hit, Double = 2, Triple = 3.
+   Before you are a Killer, hitting your own number builds s.arm from 0 to 3; reaching 3 makes you a Killer (even mid-turn).
+   Once a Killer, hitting another alive player's number takes 1, 2 or 3 lives off them (0 knocks them out), and hitting your own heals up to 3.
+   Last player standing wins. s.kdarts holds this turn's darts: [player index, 1|2|3], or [-1, 0] for a miss. */
+const KCOL = ['#389BFF', '#FF5C93', '#2CE08B', '#FF9F2E'];
+let dealAnim = 0;
+function dealKiller() {
+  const n = s.players.length, base = Math.floor(Math.random() * 20);
+  s.slots = s.players.map((_, i) => (base + Math.round(i * 20 / n)) % 20);
+  s.nums = s.slots.map((k) => RING[k]);
+  s.dealt = false;
+}
+function startKiller() {
+  cancelAnimationFrame(dealAnim);
+  s.arm = s.players.map(() => 0); s.lives = s.players.map(() => 3); s.out = [];
+  s.kdarts = []; s.kind = 1; s.round = 1; s.turn = 0; s.log = []; s.champ = null;
+  s.screen = 'killer'; newRecord();
+}
+function killerNow() {
+  const arm = [...s.arm], lives = [...s.lives], out = [...s.out], t = s.turn;
+  for (const [p, n] of s.kdarts) {
+    if (p < 0 || lives[p] === 0) continue;
+    if (p === t) {
+      for (let k = 0; k < n; k++) { if (arm[t] < 3) arm[t]++; else if (lives[t] < 3) lives[t]++; }
+    } else if (arm[t] === 3) {
+      lives[p] = Math.max(0, lives[p] - n);
+      if (lives[p] === 0) out.push([p, t]);
+    }
+  }
+  const alive = s.players.map((_, i) => i).filter((i) => lives[i] > 0), won = alive.length === 1 ? alive[0] : null;
+  return { arm, lives, out, alive, won, over: won !== null || s.kdarts.length === 3 };
+}
+const canHitPlayer = (now, i) => {
+  if (now.over || now.lives[i] === 0) return false;
+  return i === s.turn ? now.arm[i] < 3 || now.lives[i] < 3 : now.arm[s.turn] === 3;
+};
+function saveKiller() {
+  const now = killerNow();
+  s.log.push({ arm: s.arm, lives: s.lives, out: s.out, turn: s.turn, round: s.round });
+  collect(s.turn, s.kdarts.map(([p, n]) => p < 0 ? 'Miss' : ['', 'S', 'D', 'T'][n] + s.nums[p]), now.won !== null);
+  s.arm = now.arm; s.lives = now.lives; s.out = now.out; s.kdarts = []; s.kind = 1;
+  if (now.won !== null) { s.champ = now.won; closeRecord(now.won); s.screen = 'kwin'; return; }
+  const prev = s.turn;
+  do s.turn = (s.turn + 1) % s.players.length; while (s.lives[s.turn] === 0);
+  if (s.turn <= prev) s.round++;
+}
+
 // The undo log holds everyone's marks before each turn, so round-by-round totals come straight from it.
 const rounds = (score = (t) => t.marks.map(sum)) => {
   const n = s.players.length, all = [...s.log, s], out = [];
@@ -596,10 +694,11 @@ const begin = () => {
   if (s.game === 'x01') return start501();
   s.players = shuffle(s.players);   // every game but 501 throws in a random order
   if (s.game === 'race') { s.nums = []; s.opts = []; dealNumbers(); s.screen = 'choose'; }
+  else if (s.game === 'killer') { dealKiller(); s.screen = 'assign'; }
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
 };
-const startGame = () => s.game === 'pie' ? startPie() : startMarks();
+const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
   // menu and picking players
@@ -624,6 +723,7 @@ const act = {
     if (undoTie()) return;
     const t = s.log.pop(); if (!t) return;
     uncollect();
+    if (s.game === 'killer') { s.arm = t.arm; s.lives = t.lives; s.out = t.out; s.turn = t.turn; s.round = t.round; s.champ = null; s.kdarts = []; s.kind = 1; s.screen = 'killer'; return; }
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
     if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; s.champ = null; clean(); s.screen = 'board'; }
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.extra = t.extra ?? s.extra; s.pts = t.pts; s.turn = t.turn; s.champ = null; s.taps = []; s.darts = []; s.kind = 1; s.screen = 'chart'; }
@@ -667,6 +767,15 @@ const act = {
   bite: (d) => { if (s.bites.length < 3) s.bites.push(d); },
   unbite: () => { s.bites.pop(); },
   eat: savePie,
+  // Killer
+  redeal: () => { s.players = shuffle(s.players); dealKiller(); },
+  kstart: startKiller,
+  khit: (i) => { i = Number(i); const now = killerNow(); if (canHitPlayer(now, i)) { s.kdarts.push([i, s.kind]); s.kind = 1; } },
+  kmiss: () => { if (!killerNow().over) { s.kdarts.push([-1, 0]); s.kind = 1; } },
+  unkdart: () => { s.kdarts.pop(); s.kind = 1; },
+  ksave: saveKiller,
+  krules: () => { s.kback = s.screen; if (s.screen === 'assign') s.dealt = true; s.screen = 'krules'; },
+  kback: () => { s.screen = s.kback || 'killer'; },
   // graph
   look: (v) => { s.look = v; }
 };
@@ -675,6 +784,9 @@ const act = {
 const btn = (a, label, cls = '', extra = '') => `<button data-a="${a}" class="${cls}" ${extra}>${label}</button>`;
 const off = (no) => no ? 'disabled' : '';
 const horse = (eye = 'var(--bg)') => `<svg class="horse" aria-hidden="true" viewBox="6 3 38 40"><path d="M34 42C34 32 28 29 28 23L36 27L41 22L32 10L30 4L25 9C14 10 8 20 8 42Z" fill="currentColor"/><circle cx="29.5" cy="15" r="1.7" fill="${eye}"/></svg>`;
+const SKULL_PATH = 'M32 6C17 6 9 16 9 29c0 8 4 14 10 17v8a3 3 0 0 0 3 3h4v-6h3v6h6v-6h3v6h4a3 3 0 0 0 3-3v-8c6-3 10-9 10-17C55 16 47 6 32 6Z';
+const skull = (cls = 'skull') => `<svg class="${cls}" aria-hidden="true" viewBox="0 0 64 64"><path d="${SKULL_PATH}" fill="currentColor"/><circle cx="23" cy="29" r="5.5" fill="var(--cut,#0A0A0A)"/><circle cx="41" cy="29" r="5.5" fill="var(--cut,#0A0A0A)"/><path d="M32 35l-3.5 6.5h7Z" fill="var(--cut,#0A0A0A)"/></svg>`;
+const BONES = '<svg class="bones" aria-hidden="true" viewBox="0 0 96 28"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M14 7L82 21"/><path d="M82 7L14 21"/></g><g fill="currentColor"><circle cx="12" cy="5" r="4"/><circle cx="12" cy="10" r="4"/><circle cx="84" cy="19" r="4"/><circle cx="84" cy="24" r="4"/><circle cx="84" cy="5" r="4"/><circle cx="84" cy="10" r="4"/><circle cx="12" cy="19" r="4"/><circle cx="12" cy="24" r="4"/></g></svg>';
 const ICON = {
   // a dart flies in and the rings ripple
   x01: '<svg class="i-x01" aria-hidden="true" viewBox="-50 -50 100 100"><circle r="48" fill="#0A0A0A"/><g fill="none" stroke="#fff" stroke-width="5"><circle class="ring r2" r="36"/><circle class="ring r1" r="20"/></g><circle r="7" fill="#fff"/><g class="dart" stroke-linecap="round"><path d="M0 0L30 -30" stroke="#fff" stroke-width="5"/><path d="M26 -26L44 -30L52 -46L46 -52L30 -44Z" fill="#fff" stroke="#0A0A0A" stroke-width="3" stroke-linejoin="round"/></g></svg>',
@@ -689,7 +801,11 @@ const ICON = {
     <g fill="none" stroke="var(--tile)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 82H73"/><path d="M38 41L43 53L50 43L57 53L62 41"/></g>
     <g fill="currentColor" stroke="var(--tile)" stroke-width="2.500">${Array.from({ length: 9 }, (_, i) => `<circle cx="${10 + i * 10}" cy="67" r="6.500"/>`).join('')}</g>
     <g fill="var(--tile)"><g class="bite b1"><circle cx="90" cy="46" r="12"/><circle cx="84" cy="57" r="9"/><circle cx="95" cy="67" r="13"/></g><g class="bite b2"><circle cx="76" cy="35" r="12"/><circle cx="71" cy="47" r="10"/><circle cx="79" cy="60" r="13"/></g><g class="bite b3"><circle cx="60" cy="31" r="11"/><circle cx="56" cy="42" r="10"/><circle cx="63" cy="55" r="13"/></g></g></g>
-    <g class="steam" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" opacity=".6"><path d="M34 27q-5 -5 0 -10t0 -10"/><path d="M50 24q-5 -5 0 -10t0 -10"/><path d="M66 27q-5 -5 0 -10t0 -10"/></g></svg>`
+    <g class="steam" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" opacity=".6"><path d="M34 27q-5 -5 0 -10t0 -10"/><path d="M50 24q-5 -5 0 -10t0 -10"/><path d="M66 27q-5 -5 0 -10t0 -10"/></g></svg>`,
+  // crossed darts strike behind a skull
+  killer: `<svg class="i-killer" aria-hidden="true" viewBox="0 0 100 100"><g class="kdart1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14L86 86" stroke="currentColor" stroke-width="6"/><path d="M12 12L30 16L22 22L16 30Z" fill="currentColor" stroke="currentColor" stroke-width="3"/><path d="M88 88L79 83L83 79Z" fill="currentColor"/></g>
+    <g class="kdart2" stroke-linecap="round" stroke-linejoin="round"><path d="M86 14L14 86" stroke="currentColor" stroke-width="6"/><path d="M88 12L70 16L78 22L84 30Z" fill="currentColor" stroke="currentColor" stroke-width="3"/><path d="M12 88L21 83L17 79Z" fill="currentColor"/></g>
+    <g class="khead" transform="translate(18 17)"><path d="${SKULL_PATH}" fill="currentColor" stroke="var(--tile)" stroke-width="5" paint-order="stroke"/><circle cx="23" cy="29" r="5.5" fill="var(--tile)"/><circle cx="41" cy="29" r="5.5" fill="var(--tile)"/><path d="M32 35l-3.5 6.5h7Z" fill="var(--tile)"/></g></svg>`
 };
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
 const topBar = (right) => `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div><div class="other">${right}</div></div>`;
@@ -908,6 +1024,133 @@ function pieBoard() {
     ${btn('bite:Miss', 'Miss', 'nopie', off(full))}${btn('eat', go, 'eat ' + ((won && (full || champ === t)) || got === 45 ? 'yellow' : 'white'))}</div></div>`;
 }
 
+/* Circular Killer board (Flight Club layout): unassigned slices stay dark; each player's slice has 3 concentric segments
+   and an outer badge with their number, name, skull/initial and 3 life pips. Active thrower's slice pops out larger. */
+function killerBoard(assignMode) {
+  const now = assignMode ? null : killerNow();
+  const base = RING.map((n, slot) => {
+    const d = slot * 18, [rx, ry] = polar(0, 0, 304, d).split(' ');
+    return `<path d="${wedge(0, 0, 30, 272, d - 9, d + 9)}" fill="${slot % 2 ? '#1A1D20' : '#131518'}" stroke="#2C3136" stroke-width="2"/>`
+      + (assignMode ? `<text id="kr${slot}" x="${rx}" y="${+ry + 9}" text-anchor="middle" font-size="25" fill="#5A6168" opacity="${s.dealt && s.slots.includes(slot) ? 0 : 1}">${n}</text>` : '');
+  }).join('');
+  const rings = '<circle r="272" fill="none" stroke="#363C42" stroke-width="2.5"/><circle r="246" fill="none" stroke="#292E33" stroke-width="2"/><circle r="170" fill="none" stroke="#292E33" stroke-width="2"/><circle r="146" fill="none" stroke="#292E33" stroke-width="2"/>';
+  const order = s.players.map((_, i) => i).sort((a, b) => !assignMode && ((a === s.turn) - (b === s.turn)));   // active thrower on top
+  const players = order.map((i) => {
+    const slot = s.slots[i], d = slot * 18, num = s.nums[i], col = KCOL[s.players[i]];
+    const active = !assignMode && i === s.turn && now.won === null;
+    const dead = !assignMode && now.lives[i] === 0, armed = !assignMode && now.arm[i] === 3;
+    const bands = active ? [[34, 114], [120, 200], [206, 290]] : [[34, 108], [114, 188], [194, 272]], hw = active ? 10 : 9;
+    const segs = bands.map(([r0, r1], seg) => {
+      if (assignMode) return `<path d="${wedge(0, 0, r0, r1, d - 9, d + 9)}" fill="${col}" fill-opacity=".85" stroke="#fff" stroke-width="2.2"/>`;
+      if (dead) return `<path d="${wedge(0, 0, r0, r1, d - 9, d + 9)}" fill="#111315" stroke="#2D3237" stroke-width="2" stroke-dasharray="6 5"/>`;
+      if (!armed) {
+        const filled = seg < now.arm[i], fresh = filled && seg >= s.arm[i];
+        return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="${fresh ? '#FFD500' : col}" fill-opacity="${filled ? (fresh ? 1 : .65) : .12}" stroke="${fresh ? '#fff' : active ? '#FFD500' : col}" stroke-opacity="${filled || active ? 1 : .58}" stroke-width="${active ? 3 : 2.2}"/>`;
+      }
+      const has = seg < now.lives[i], lost = !has && seg < s.lives[i] && s.arm[i] === 3, fresh = has && ((s.arm[i] === 3 && seg >= s.lives[i]) || s.arm[i] < 3);
+      return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="${lost ? '#FF3B30' : fresh ? '#FFD500' : has ? col : '#121417'}" fill-opacity="${lost ? .24 : has ? .95 : 1}" stroke="${lost ? '#FF4D5E' : active ? '#fff' : has ? '#0A0A0A' : col}" stroke-opacity="${has || lost || active ? 1 : .3}" stroke-width="${active ? 3.2 : 2.2}" ${lost ? 'stroke-dasharray="7 5"' : ''}/>`;
+    }).join('');
+    const [nx, ny] = polar(0, 0, active ? 344 : 334, d).split(' ').map(Number);
+    const side = d === 0 ? 1 : d === 180 ? -1 : Math.sin(d * Math.PI / 180) > 0 ? 1 : -1;
+    const bx = nx + side * 96, by = ny < -240 ? ny - 22 : ny;
+    const badgeFace = dead ? `<text x="${bx}" y="${by + 13}" text-anchor="middle" font-size="38" fill="#6B7075">✕</text>`
+      : armed ? `<g transform="translate(${bx - 21} ${by - 22}) scale(.66)"><path d="${SKULL_PATH}" fill="#0A0A0A"/><circle cx="23" cy="29" r="5.5" fill="${active ? '#FFD500' : col}"/><circle cx="41" cy="29" r="5.5" fill="${active ? '#FFD500' : col}"/><path d="M32 35l-3.5 6.5h7Z" fill="${active ? '#FFD500' : col}"/></g>`
+      : `<text x="${bx}" y="${by + 13}" text-anchor="middle" font-size="38" fill="#fff">${nm(i)[0]}</text>`;
+    const dartDots = !active ? '' : [0, 1, 2].map((k) => {
+      const left = k >= s.kdarts.length, dx = bx + side * 50, dy = by + (k - 1) * 19;
+      return `<circle cx="${dx}" cy="${dy}" r="6.5" fill="${left ? '#FFD500' : 'none'}" stroke="${left ? '#FFD500' : '#565D63'}" stroke-width="2.5"/>`;
+    }).join('');
+    const lifeBars = assignMode ? '' : [0, 1, 2].map((k) => {
+      const lx = bx - 31 + k * 22, ly = by + 72, on = !dead && k < now.lives[i];
+      return `<rect x="${lx}" y="${ly}" width="18" height="8" rx="4" fill="${on ? (armed ? col : '#3DDC6B') : '#2C3136'}"/>`;
+    }).join('');
+    const sub = assignMode ? nth(i + 1) + ' to throw' : dead ? 'OUT' : armed ? 'KILLER' : `${3 - now.arm[i]} TO KILLER`;
+    const tap = !assignMode && canHitPlayer(now, i) ? `role="button" tabindex="0" data-a="khit:${i}" aria-label="Hit ${nm(i)}, ${num}"` : '';
+    return `<g id="kp${i}" ${tap} style="${assignMode && !s.dealt ? 'opacity:0' : ''}">${segs}
+      <text x="${nx}" y="${ny + 24}" text-anchor="middle" font-size="${active ? 76 : 66}" fill="${dead ? '#4A5056' : active ? '#FFD500' : col}" ${dead ? 'text-decoration="line-through"' : ''}>${num}</text>
+      ${active ? `<circle cx="${bx}" cy="${by}" r="41" fill="none" stroke="#FFD500" stroke-width="3.5"/>` : ''}
+      <circle cx="${bx}" cy="${by}" r="33" fill="${dead ? '#16181A' : armed ? (active ? '#FFD500' : col) : '#1E2124'}" stroke="${dead ? '#3A4045' : active ? '#fff' : col}" stroke-width="3.5"/>
+      ${badgeFace}${dartDots}
+      <text x="${bx}" y="${by + 53}" text-anchor="middle" font-size="28" fill="${dead ? '#565D63' : active ? '#FFD500' : '#fff'}">${nm(i).toUpperCase()}</text>
+      <text x="${bx}" y="${by + 98}" text-anchor="middle" font-size="19" fill="${dead ? '#565D63' : armed ? '#FF6B7A' : '#B4B8BC'}">${sub}</text>
+      ${lifeBars}</g>`;
+  }).join('');
+  const spot = assignMode ? '<path id="kspot" fill="#FFD500" fill-opacity=".82" stroke="#fff" stroke-width="3" style="display:none"/>' : '';
+  return `<svg class="kboard" viewBox="-535 -425 1070 865" role="img" aria-label="Killer dartboard"><circle r="284" fill="#111315" stroke="#3A4046" stroke-width="4"/>${base}${rings}${spot}${players}<circle r="30" fill="#23272B" stroke="#565D63" stroke-width="2.5"/><circle r="13" fill="#3A4046"/></svg>`;
+}
+
+// Spins a spotlight round the board and locks onto each player's spaced-out slice one by one
+function runDeal(svg) {
+  cancelAnimationFrame(dealAnim);
+  if (!svg) return;
+  const spot = svg.querySelector('#kspot'), title = document.getElementById('ktitle'), sub = document.getElementById('ksub');
+  const reveal = (i, pop) => {
+    svg.querySelector('#kr' + s.slots[i])?.setAttribute('opacity', '0');
+    const g = svg.querySelector('#kp' + i), numEl = document.getElementById('kn' + i), card = document.getElementById('kc' + i);
+    if (g) { g.style.opacity = '1'; if (pop) g.classList.add('kpopin'); }
+    if (numEl) numEl.textContent = s.nums[i];
+    if (card && pop) card.classList.add('pop');
+  };
+  if (s.dealt || matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    s.dealt = true; s.players.forEach((_, i) => reveal(i, false));
+    if (title) title.textContent = 'Ready to hunt!';
+    if (sub) sub.textContent = '3 hits on your number makes you a Killer';
+    return;
+  }
+  const steps = [], done = []; let cur = (s.slots[0] + 11) % 20, at = 0;
+  s.slots.forEach((to, i) => {
+    const dur = i === 0 ? 1050 : 800, hold = 220, gap = (to - cur + 20) % 20 || 20;
+    steps.push({ i, from: cur, dist: 20 + gap, start: at, end: at + dur, next: at + dur + hold });
+    cur = to; at += dur + hold;
+  });
+  let t0 = null;
+  const tick = (now) => {
+    if (!svg.isConnected) return;
+    t0 ??= now;
+    const ms = now - t0;
+    steps.forEach((st) => { if (ms >= st.end && !done[st.i]) { done[st.i] = true; reveal(st.i, true); } });
+    const st = steps.find((x) => ms < x.next);
+    if (!st) {
+      if (spot) spot.style.display = 'none';
+      s.dealt = true;
+      if (title) title.textContent = 'Ready to hunt!';
+      if (sub) sub.textContent = '3 hits on your number makes you a Killer';
+      say.textContent = spoken = s.players.map((_, i) => `${nm(i)} gets ${s.nums[i]}`).join(', ');
+      return;
+    }
+    const slot = ms < st.end ? Math.floor(st.from + st.dist * (1 - Math.pow(1 - (ms - st.start) / (st.end - st.start), 3))) % 20 : s.slots[st.i];
+    if (spot) { spot.style.display = ''; spot.setAttribute('d', wedge(0, 0, 32, 280, slot * 18 - 9, slot * 18 + 9)); }
+    if (sub) sub.textContent = ms < st.end ? `Picking ${nm(st.i)}'s number…` : `${nm(st.i)} gets ${s.nums[st.i]}!`;
+    dealAnim = requestAnimationFrame(tick);
+  };
+  dealAnim = requestAnimationFrame(tick);
+}
+
+function killerScreen() {
+  const now = killerNow(), t = s.turn, armed = now.arm[t] === 3, wasArmed = s.arm[t] === 3;
+  let next = t; if (now.won === null) do next = (next + 1) % s.players.length; while (now.lives[next] === 0);
+  const kills = now.out.slice(s.out.length).map(([p]) => nm(p));
+  const dartLabel = ([p, n]) => p < 0 ? 'Miss' : ['', '', 'D', 'T'][n] + s.nums[p];
+  const targets = s.players.map((_, i) => {
+    const me = i === t, dead = now.lives[i] === 0, can = canHitPlayer(now, i), isK = now.arm[i] === 3;
+    const gain = Math.min(s.kind, me ? (armed ? 3 - now.lives[t] : 3 - now.arm[t]) : now.lives[i]);
+    const note = dead ? 'Knocked out' : me ? (!armed ? (now.arm[t] + s.kind >= 3 ? 'Become Killer!' : `+${gain} to Killer`) : now.lives[t] < 3 ? `+${gain} heal` : 'Full · 3 lives')
+      : !armed ? 'Need Killer first' : now.lives[i] <= s.kind ? 'Knock out!' : `−${gain} ${gain === 1 ? 'life' : 'lives'}`;
+    return btn('khit:' + i, `<span class="kn" style="color:${dead ? '#565D63' : KCOL[s.players[i]]}">${isK && !dead ? skull() : ''}<b>${s.nums[i]}</b></span><span class="kw">${nm(i)}</span><span class="ke">${note}</span>`, me ? 'me' : armed && !dead ? 'foe' : '', off(!can) + ` aria-label="${KIND[s.kind]} ${s.nums[i]}, ${nm(i)}, ${note}"`);
+  }).join('');
+  const headRight = armed ? `<span class="ktag armed">${skull()}KILLER</span>` : `<span class="ktag">Hit ${s.nums[t]} · ${3 - now.arm[t]} left</span>`;
+  const first = now.won !== null ? `${nm(now.won)} wins!` : kills.length ? `Knocked out ${kills.join(', ')}!` : !wasArmed && armed ? `${nm(t)} is a Killer!` : s.kdarts.length ? `Round ${s.round} · Save turn` : `Round ${s.round} · No hits`;
+  const go = now.won !== null ? first : `${first}<br>Next: ${nm(next)}`;
+  const hot = now.won !== null || kills.length || (!wasArmed && armed);
+  return `<div class="kbox">${killerBoard(false)}
+    <div class="kside"><div class="kheadbar"><h1>${nm(t)}</h1>${headRight}</div>
+      <div class="tools">${btn('leave', 'Menu', 'line')}${s.kdarts.length ? btn('unkdart', 'Undo', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('krules', 'Rules', 'line')}</div>
+      <div class="slots">${[0, 1, 2].map((i) => { const d = s.kdarts[i]; return `<div class="${d ? 'got' : i === s.kdarts.length && !now.over ? 'next' : ''}">${d ? dartLabel(d) : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>
+      <div class="kinds3">${[1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', off(now.over) + ` aria-pressed="${s.kind === n}"`)).join('')}</div>
+      <div class="ktargets n${s.players.length}">${targets}</div>
+      ${btn('kmiss', 'Miss', 'nopie', off(now.over))}${btn('ksave', go, 'eat ' + (hot ? 'yellow' : 'white'))}</div></div>`;
+}
+
 /* ================= screens ================= */
 const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
@@ -921,7 +1164,8 @@ const screens = {
 
   pick: () => {
     const g = GAMES[s.game], n = s.players.length, ok = n >= g.min;
-    return `<div class="bar mid1"><h1>${g.name}: ${g.max === 2 ? 'pick 2 players' : "who's playing?"}</h1></div>
+    const ask = g.max === 2 ? 'pick 2 players' : s.game === 'killer' ? (n ? `${n} playing` : 'how many are playing?') : "who's playing?";
+    return `<div class="bar mid1"><h1>${g.name}: ${ask}</h1></div>
       <div class="people">${FAMILY.map((name, i) => { const k = s.players.indexOf(i); return btn('pick:' + i, `${name}<small>${k < 0 ? 'Tap to pick' : s.game === 'x01' ? 'Throws ' + nth(k + 1) : 'Playing'}</small>`, k >= 0 ? 'yellow' : '', `aria-pressed="${k >= 0}" ${off(k < 0 && n >= g.max)}`); }).join('')}</div>
       <div class="foot three">${btn('menu', 'Menu', 'line undo')}${btn('go', s.game === 'x01' ? 'Start game' : 'Next', 'white', off(!ok))}${btn('nobody', 'Clear', 'line undo', off(!n))}</div>`;
   },
@@ -1054,6 +1298,32 @@ const screens = {
       : g === 'sweep' ? (solo ? `swept the board in ${s.log.length} turns!` : 'swept the board!')
       : s.tied ? `share the win with ${points} each!` : s.off ? `wins the bull-off!<br>${points}` : `wins with ${points}!`;
     return finale({ ...(g === 'pie' ? { art: ICON.pie, intro: 'Who ate all the pies?' } : {}), names: first.map(nm), line, rest, again: g === 'pie' ? 'More pie' : 'Play again', graph: true });
+  },
+
+  /* ----- Killer ----- */
+  assign: () => `<div class="kbox">${killerBoard(true)}
+    <div class="kdeal"><h1 id="ktitle">${s.dealt ? 'Ready to hunt!' : 'Picking numbers…'}</h1>
+      <p id="ksub">${s.dealt ? '3 hits on your number makes you a Killer' : 'Spacing numbers round the board…'}</p>
+      <div class="klist">${s.players.map((_, i) => `<div class="kcard" id="kc${i}" style="--c:${KCOL[s.players[i]]}"><span>${nm(i)}<small>Throws ${nth(i + 1)}</small></span><b id="kn${i}">${s.dealt ? s.nums[i] : '?'}</b></div>`).join('')}</div>
+      <div class="tools">${btn('repick', 'Back', 'line')}${btn('redeal', 'Spin again', 'line')}${btn('krules', 'Rules', 'line')}</div>
+      ${btn('kstart', 'Start game', 'white go3')}</div></div>`,
+
+  krules: () => `<div class="tombwrap"><div class="tomb">${skull()}<h1>HOW TO PLAY KILLER</h1>
+      <p>Hit your assigned number 3 times<br>to become a Killer</p>${BONES}
+      <p>Then hit other players' numbers<br>to try and knock 'em out</p>${BONES}
+      <p>Single = 1 · Double = 2 · Triple = 3<br>The winner is the last player standing</p></div>
+    <div style="display:flex;flex-direction:column;gap:calc(var(--u)*20);width:calc(var(--u)*320)">${btn('kback', 'Got it', 'white big')}</div></div>`,
+
+  killer: killerScreen,
+
+  kwin: () => {
+    const kos = s.out.filter(([, by]) => by === s.champ).length, lv = s.lives[s.champ];
+    return finale({
+      art: ICON.killer, names: [nm(s.champ)],
+      line: `last player standing!<br>${lv} ${lv === 1 ? 'life' : 'lives'} left${kos ? ` · ${kos} knockout${kos === 1 ? '' : 's'}` : ''}`,
+      rest: [...s.out].reverse().map(([p, by], k) => [k + 2, nm(p), 'Knocked out by ' + nm(by)]),
+      again: 'Play again'
+    });
   }
 };
 const SPEAK = {
@@ -1061,7 +1331,9 @@ const SPEAK = {
   choose: () => `${nm(s.nums.length)}, pick ${s.opts[s.nums.length].join(', ')}`,
   track: () => `${nm(s.turn)} to throw, hit ${s.nums[s.turn]}`, results: () => nm(s.places[0]) + ' wins the race',
   chart: () => s.game === 'pie' ? (s.bites.length ? `${worth(s.bites.at(-1))} points, dart ${s.bites.length}` : `${nm(s.turn)} to throw, aim around ${RING[pieAt()]}`) : s.game === 'cricket' && s.taps.length ? `${s.taps.length} hits, ${cricketNow().pts[s.turn]} points` : `${nm(s.turn)} to throw`, over: () => s.tied ? s.tied.map(nm).join(' and ') + ' share the win' : nm(s.champ) + ' wins',
-  tie: () => "It's a tie", bulloff: () => `${nm(s.turn)}, bull-off, ${sum(s.bulls)} hits`
+  tie: () => "It's a tie", bulloff: () => `${nm(s.turn)}, bull-off, ${sum(s.bulls)} hits`,
+  killer: () => { const now = killerNow(); return now.won !== null ? `${nm(now.won)} wins Killer` : `${nm(s.turn)} to throw, ${now.arm[s.turn] === 3 ? 'Killer' : `hit ${s.nums[s.turn]}`}`; },
+  kwin: () => nm(s.champ) + ' wins Killer'
 };
 
 /* ================= fireworks =================
@@ -1071,7 +1343,8 @@ const arc = (from, to, rad = 1) => Array.from({ length: 13 }, (_, i) => { const 
 const SHAPES = {
   cricket: [[[-.8, -.8], [.8, .8]], [[.8, -.8], [-.8, .8]]],                    // X
   pie: [[[-1, -.7], [-.5, .7], [0, -.3], [.5, .7], [1, -.7]]],                  // W for Wigan
-  race: [[[-.75, .95], ...arc(160, 380, .95), [.75, .95]]]                      // horseshoe
+  race: [[[-.75, .95], ...arc(160, 380, .95), [.75, .95]]],                     // horseshoe
+  killer: [[...arc(150, 390, .62).map(([x, y]) => [x, y - .2]), [.32, .12], [.32, .34], [-.32, .34], [-.32, .12]], [[-.82, .48], [.82, .94]], [[.82, .48], [-.82, .94]]]   // skull and crossbones
 };
 const SPARKS = ['#FFD500', '#FFFFFF', '#FF4B40', '#3DDC6B', '#4DA6FF', '#FF8A3D'];
 let show = 0;                                                // the running show; 0 when dark
@@ -1113,7 +1386,7 @@ function fireworks(shape) {
   }
   show = requestAnimationFrame(frame);
 }
-const ENDINGS = ['win', 'results', 'over'];
+const ENDINGS = ['win', 'results', 'over', 'kwin'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let spoken = '';
@@ -1123,6 +1396,7 @@ function draw() {
   app.innerHTML = screens[s.screen]();
   if (focus) app.querySelector(`[data-a="${focus}"]`)?.focus({ preventScroll: true });
   if (s.screen === 'graph') (s.look === 'added' ? addGraph : raceGraph)(app.querySelector('.plot svg'), graphData());
+  if (s.screen === 'assign') runDeal(app.querySelector('.kboard')); else cancelAnimationFrame(dealAnim);
   if (s.screen === 'track') { // start from the old positions, then let the horses run
     app.offsetWidth;
     app.querySelectorAll('.lane').forEach((l) => l.style.setProperty('--p', l.dataset.p));
