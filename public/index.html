@@ -259,12 +259,13 @@ button:disabled .new{background:var(--yel)}
 .kpair{display:flex;gap:calc(var(--u)*10);height:calc(var(--u)*76)}.kpair button{flex:1;padding:0;font-size:calc(var(--u)*34)}
 .kplayers{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
 .kp{flex:1;max-height:calc(var(--u)*118);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*18);border-radius:calc(var(--u)*16);background:#1E2123;border-left:calc(var(--u)*12) solid var(--c);font-weight:700;color:var(--c)}
-.kp span{font-size:calc(var(--u)*52);color:#fff}.kp b{font-size:calc(var(--u)*76);line-height:.9}
+.kp span{font-size:calc(var(--u)*52);color:#fff}.kp b{min-width:calc(var(--u)*60);text-align:right;font-size:calc(var(--u)*76);line-height:.9}
+.kp.pop{background:#2A2E33}
 .kp.on{background:#3D3500;outline:calc(var(--u)*4) solid var(--yel)}.kp.on span{color:var(--yel)}
 .kp.on b{animation:kflash 1s ease-in-out infinite}
 .kp.dead{opacity:.4;text-decoration:line-through}
 .kp[role=button]{cursor:pointer}
-.kleft .kstat{flex:none;font-size:calc(var(--u)*40)}.kleft .kstat small{font-size:calc(var(--u)*28)}
+.kleft .kstat{flex:none;gap:0;font-size:calc(var(--u)*40)}.kleft .kstat small{font-size:calc(var(--u)*28)}
 .kleft button{height:calc(var(--u)*76)}
 .kleft .kgo{height:calc(var(--u)*120);font-size:calc(var(--u)*42)}
 @keyframes kflash{0%,100%{opacity:1}50%{opacity:.35}}
@@ -348,7 +349,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.10', BUILT = 'Dec 28, 2026, 3:04 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.11', BUILT = 'Dec 28, 2026, 3:07 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1130,6 +1131,9 @@ function runDeal(svg) {
   dealAnim = requestAnimationFrame(tick);
 }
 
+// One left column for picking numbers and for playing: top buttons, a card per player, a status line, a big button
+const kLeft = (top, rows, status, bottom) => `<div class="kleft"><div class="kpair">${top}</div><div class="kplayers">${rows}</div>${status}${bottom}</div>`;
+const kRow = (i, num, cls = '', extra = '', id = '') => `<div class="kp${cls}" ${id} style="--c:${KCOL[s.players[i]]}"${extra}><span>${nm(i)}</span><b ${id ? `id="kn${i}"` : ''}>${num}</b></div>`;
 function killerScreen() {
   const now = killerNow(), t = s.turn, armed = now.arm[t] === 3, wasArmed = s.arm[t] === 3;
   let next = t; if (now.won === null) do next = (next + 1) % s.players.length; while (now.lives[next] === 0);
@@ -1137,18 +1141,15 @@ function killerScreen() {
   const hot = now.won !== null || kills.length > 0 || (!wasArmed && armed);
   const say2 = now.won !== null ? nm(now.won) + ' wins!' : kills.length ? 'Knocked out ' + kills.join(', ') + '!' : !wasArmed && armed ? nm(t) + ' is a Killer!' : `${nm(t)} is up`;
   const go = now.won !== null ? nm(now.won) + ' wins!' : 'Next: ' + nm(next);
-  const dartLabel = ([p, n]) => p < 0 ? 'Miss' : ['', '', 'D', 'T'][n] + s.nums[p];
+  const dartLabel = ([p]) => p < 0 ? 'Miss' : s.nums[p];
   const rows = s.players.map((_, i) => {
-    const dead = now.lives[i] === 0, on = i === t && now.won === null, k = now.arm[i] === 3;
+    const dead = now.lives[i] === 0, on = i === t && now.won === null;
     const tap = canHitPlayer(now, i) ? ` role="button" tabindex="0" data-a="khit:${i}-1" aria-label="${nm(i)}, ${s.nums[i]}"` : '';
-    return `<div class="kp${on ? ' on' : ''}${dead ? ' dead' : ''}${k && !dead ? ' kill' : ''}" style="--c:${KCOL[s.players[i]]}"${tap}><span>${nm(i)}</span><b>${s.nums[i]}</b></div>`;
+    return kRow(i, s.nums[i], (on ? ' on' : '') + (dead ? ' dead' : ''), tap);
   }).join('');
-  return `<div class="kbox kfull">
-    <div class="kleft"><div class="kpair">${btn('leave', 'Menu', 'line')}${s.kdarts.length ? btn('unkdart', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
-      <div class="kplayers">${rows}</div>
-      <p class="kstat${hot ? ' hot' : ''}">${say2}<small>${s.kdarts.length ? s.kdarts.map(dartLabel).join(' · ') : 'Tap once per hit'}</small></p>
-      ${btn('ksave', go, hot || now.over ? 'yellow kgo' : 'white kgo')}</div>
-    ${killerBoard(false)}</div>`;
+  const status = `<p class="kstat${hot ? ' hot' : ''}">${say2}<small>${s.kdarts.length ? s.kdarts.map(dartLabel).join(' · ') : 'Tap once per hit'}</small></p>`;
+  const top = btn('leave', 'Menu', 'line') + (s.kdarts.length ? btn('unkdart', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length)));
+  return `<div class="kbox kfull">${kLeft(top, rows, status, btn('ksave', go, hot || now.over ? 'yellow kgo' : 'white kgo'))}${killerBoard(false)}</div>`;
 }
 
 /* ================= screens ================= */
@@ -1301,12 +1302,11 @@ const screens = {
   },
 
   /* ----- Killer ----- */
-  assign: () => `<div class="kbox">${killerBoard(true)}
-    <div class="kdeal"><h1 id="ktitle">${s.dealt ? 'Ready to hunt!' : 'Picking numbers…'}</h1>
-      <p id="ksub">${s.dealt ? '3 hits on your number makes you a Killer' : 'Spacing numbers round the board…'}</p>
-      <div class="klist">${s.players.map((_, i) => `<div class="kcard" id="kc${i}" style="--c:${KCOL[s.players[i]]}"><span>${nm(i)}<small>Throws ${nth(i + 1)}</small></span><b id="kn${i}">${s.dealt ? s.nums[i] : '?'}</b></div>`).join('')}</div>
-      <div class="tools">${btn('repick', 'Back', 'line')}${btn('krules', 'Rules', 'line')}</div>
-      ${btn('kstart', 'Start game', 'white go3')}</div></div>`,
+  assign: () => {
+    const rows = s.players.map((_, i) => kRow(i, s.dealt ? s.nums[i] : '?', '', '', `id="kc${i}"`)).join('');
+    const status = `<p class="kstat"><span id="ktitle">${s.dealt ? 'Ready to hunt!' : 'Picking numbers…'}</span><small id="ksub">${s.dealt ? '3 hits on your number makes you a Killer' : 'Spacing numbers round the board…'}</small></p>`;
+    return `<div class="kbox kfull">${kLeft(btn('repick', 'Back', 'line') + btn('krules', 'Rules', 'line'), rows, status, btn('kstart', 'Start game', 'white kgo'))}${killerBoard(true)}</div>`;
+  },
 
   krules: () => `<div class="tombwrap"><div class="tomb">${skull()}<h1>HOW TO PLAY KILLER</h1>
       <p>Hit your assigned number 3 times<br>to become a Killer</p>${BONES}
