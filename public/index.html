@@ -349,7 +349,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.11', BUILT = 'Dec 28, 2026, 3:07 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.12', BUILT = 'Dec 28, 2026, 3:10 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1078,7 +1078,7 @@ function killerBoard(assignMode) {
     }).join('');
     const badgeTap = hitOk ? ` role="button" tabindex="0" data-a="khit:${i}-1" aria-label="Single ${num}, ${nm(i)}"` : '';
     return `<g id="kp${i}" style="${assignMode && !s.dealt ? 'opacity:0' : ''}">${segs}
-      <g${badgeTap}><text x="${nx}" y="${ny + 22}" text-anchor="middle" font-size="${active ? 68 : 60}" fill="${dead ? '#4A5056' : active ? '#FFD500' : col}">${num}</text></g></g>`;
+      ${dead ? '' : `<g${badgeTap}><text x="${nx}" y="${ny + 22}" text-anchor="middle" font-size="${active ? 68 : 60}" fill="${dead ? '#4A5056' : active ? '#FFD500' : col}">${num}</text></g>`}</g>`;
   }).join('');
   const spot = assignMode ? '<path id="kspot" fill="#FFD500" fill-opacity=".82" stroke="#fff" stroke-width="3" style="display:none"/>' : '';
   return `<svg class="kboard" viewBox="-345 -345 690 690" role="img" aria-label="Killer dartboard"><circle r="284" fill="#111315" stroke="#3A4046" stroke-width="4"/>${base}${rings}${spot}${players}<circle r="30" fill="#23272B" stroke="#565D63" stroke-width="2.5"/><circle r="13" fill="#3A4046"/></svg>`;
