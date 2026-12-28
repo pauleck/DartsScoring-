@@ -181,16 +181,17 @@ Inspired by Killer at Flight Club.
 
 ### Rules
 
-- Everyone starts with 3 lives and 0 of 3 hits towards becoming a Killer; three darts a turn
+- Everyone starts on 0 points; three darts a turn
 - Single counts as 1 hit, Double as 2, Triple as 3
 - Hit your own assigned number 3 times to become a Killer (even mid-turn, so remaining darts can attack right away)
-- Once you are a Killer, hitting another alive player's number takes 1, 2 or 3 lives off them (0 knocks them out), and hitting your own number heals lost lives back up to 3
+- Hit your own number to score points (single 1, double 2, triple 3, up to 3). At 3 points you are a Killer
+- A Killer hitting another player's number takes 1, 2 or 3 points off them. A player who drops below 3 is no longer a Killer, and one who would go below 0 is knocked out
 - Knocked-out players stop throwing; the last player standing wins
 
 ### One screen
 
 - Left: a circular dartboard with only the assigned slices lit in each player's color, split into 3 concentric segments, with each player's number, name, skull badge (once a Killer) and 3 life bars outside their slice; the current thrower's slice pops out larger
-- Right: Single, Double and Triple buttons, big player target buttons showing the live effect (`+1 to Killer`, `−2 lives`, `Knock out!`, `+1 heal`), Miss, Rules (Flight Club tombstone card) and Undo
+- Tap a player's name badge, or the inner, middle or outer band of their slice for 1, 2 or 3 hits. Segments show points; a Killer's slice flashes. Buttons sit in a left column (Menu, Undo, Miss, Next)
 
 ## Endings (every game)
 

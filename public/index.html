@@ -338,7 +338,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.4', BUILT = 'Dec 28, 2026, 2:41 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '7.5', BUILT = 'Dec 28, 2026, 2:49 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -640,10 +640,8 @@ const pieAtLast = () => s.pies[Math.floor((s.log.length - 1) / s.players.length)
 
 /* ================= Killer rules =================
    2 to 4 players get numbers spaced as evenly as possible around RING (quarters of the board for 4, thirds for 3, halves for 2).
-   Everyone starts with 3 lives and 0 of 3 hits towards becoming a Killer. Single = 1 hit, Double = 2, Triple = 3.
-   Before you are a Killer, hitting your own number builds s.arm from 0 to 3; reaching 3 makes you a Killer (even mid-turn).
-   Once a Killer, hitting another alive player's number takes 1, 2 or 3 lives off them (0 knocks them out), and hitting your own heals up to 3.
-   Last player standing wins. s.kdarts holds this turn's darts: [player index, 1|2|3], or [-1, 0] for a miss. */
+   Everyone starts on 0 points (s.arm). Hitting your own number adds its hits (single 1, double 2, triple 3, capped at 3); 3 points makes you a Killer.
+   A Killer hitting another alive player's number takes 1, 2 or 3 points off them; a Killer who loses points is no longer a Killer, and going below 0 knocks them out (s.lives is 1 alive, 0 out).
 const KCOL = ['#389BFF', '#FF5C93', '#2CE08B', '#FF9F2E'];
 let dealAnim = 0;
 function dealKiller() {
@@ -654,7 +652,7 @@ function dealKiller() {
 }
 function startKiller() {
   cancelAnimationFrame(dealAnim);
-  s.arm = s.players.map(() => 0); s.lives = s.players.map(() => 3); s.out = [];
+  s.arm = s.players.map(() => 0); s.lives = s.players.map(() => 1); s.out = [];
   s.kdarts = []; s.kind = 1; s.round = 1; s.turn = 0; s.log = []; s.champ = null;
   s.screen = 'killer'; newRecord();
 }
@@ -662,11 +660,9 @@ function killerNow() {
   const arm = [...s.arm], lives = [...s.lives], out = [...s.out], t = s.turn;
   for (const [p, n] of s.kdarts) {
     if (p < 0 || lives[p] === 0) continue;
-    if (p === t) {
-      for (let k = 0; k < n; k++) { if (arm[t] < 3) arm[t]++; else if (lives[t] < 3) lives[t]++; }
-    } else if (arm[t] === 3) {
-      lives[p] = Math.max(0, lives[p] - n);
-      if (lives[p] === 0) out.push([p, t]);
+    if (p === t) arm[t] = Math.min(3, arm[t] + n);
+    else if (arm[t] === 3) {
+      if (arm[p] - n < 0) { arm[p] = 0; lives[p] = 0; out.push([p, t]); } else arm[p] -= n;
     }
   }
   const alive = s.players.map((_, i) => i).filter((i) => lives[i] > 0), won = alive.length === 1 ? alive[0] : null;
@@ -674,7 +670,7 @@ function killerNow() {
 }
 const canHitPlayer = (now, i) => {
   if (now.over || now.lives[i] === 0) return false;
-  return i === s.turn ? now.arm[i] < 3 || now.lives[i] < 3 : now.arm[s.turn] === 3;
+  return i === s.turn ? now.arm[i] < 3 : now.arm[s.turn] === 3;
 };
 function saveKiller() {
   const now = killerNow();
@@ -1048,15 +1044,11 @@ function killerBoard(assignMode) {
     const active = !assignMode && i === s.turn && now.won === null;
     const dead = !assignMode && now.lives[i] === 0, armed = !assignMode && now.arm[i] === 3;
     const bands = active ? [[34, 114], [120, 200], [206, 290]] : [[34, 108], [114, 188], [194, 272]], hw = active ? 10 : 9;
-    const segOne = ([r0, r1], seg) => {
+        const segOne = ([r0, r1], seg) => {
+      const o = assignMode ? 0 : now.arm[i], was = assignMode ? 0 : s.arm[i], filled = seg < o, fresh = filled && seg >= was, lost = !filled && seg < was;
       if (assignMode) return `<path d="${wedge(0, 0, r0, r1, d - 9, d + 9)}" fill="${col}" fill-opacity=".85" stroke="#fff" stroke-width="2.2"/>`;
-      if (dead) return `<path d="${wedge(0, 0, r0, r1, d - 9, d + 9)}" fill="#111315" stroke="#2D3237" stroke-width="2" stroke-dasharray="6 5"/>`;
-      if (!armed) {
-        const filled = seg < now.arm[i], fresh = filled && seg >= s.arm[i];
-        return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="${fresh ? '#FFD500' : col}" fill-opacity="${filled ? (fresh ? 1 : .65) : .12}" stroke="${fresh ? '#fff' : active ? '#FFD500' : col}" stroke-opacity="${filled || active ? 1 : .58}" stroke-width="${active ? 3 : 2.2}"/>`;
-      }
-      const has = seg < now.lives[i], lost = !has && seg < s.lives[i] && s.arm[i] === 3, fresh = has && ((s.arm[i] === 3 && seg >= s.lives[i]) || s.arm[i] < 3);
-      return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="${lost ? '#FF3B30' : fresh ? '#FFD500' : has ? col : '#121417'}" fill-opacity="${lost ? .24 : has ? .95 : 1}" stroke="${lost ? '#FF4D5E' : active ? '#fff' : has ? '#0A0A0A' : col}" stroke-opacity="${has || lost || active ? 1 : .3}" stroke-width="${active ? 3.2 : 2.2}" ${lost ? 'stroke-dasharray="7 5"' : ''}/>`;
+      if (dead) return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="#111315" stroke="#2D3237" stroke-width="2" stroke-dasharray="6 5"/>`;
+      return `<path d="${wedge(0, 0, r0, r1, d - hw, d + hw)}" fill="${lost ? '#FF3B30' : fresh ? '#FFD500' : filled ? col : '#121417'}" fill-opacity="${lost ? .28 : filled ? (armed ? .95 : .7) : 1}" stroke="${lost ? '#FF4D5E' : fresh ? '#fff' : active ? '#FFD500' : col}" stroke-opacity="${filled || lost || active ? 1 : .45}" stroke-width="${active ? 3.2 : 2.2}" ${lost ? 'stroke-dasharray="7 5"' : ''}/>`;
     };
     const hitOk = !assignMode && canHitPlayer(now, i);
     const segs = bands.map((b, seg) => {
@@ -1310,10 +1302,10 @@ const screens = {
   killer: killerScreen,
 
   kwin: () => {
-    const kos = s.out.filter(([, by]) => by === s.champ).length, lv = s.lives[s.champ];
+    const kos = s.out.filter(([, by]) => by === s.champ).length;
     return finale({
       art: ICON.killer, names: [nm(s.champ)],
-      line: `last player standing!<br>${lv} ${lv === 1 ? 'life' : 'lives'} left${kos ? ` · ${kos} knockout${kos === 1 ? '' : 's'}` : ''}`,
+      line: `last player standing!${kos ? `<br>${kos} knockout${kos === 1 ? '' : 's'}` : ''}`,
       rest: [...s.out].reverse().map(([p, by], k) => [k + 2, nm(p), 'Knocked out by ' + nm(by)]),
       again: 'Play again'
     });
