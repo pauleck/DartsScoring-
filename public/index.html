@@ -73,9 +73,9 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .games,.people{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:calc(var(--u)*24)}
 .games{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:calc(var(--u)*26);padding:calc(var(--u)*6) calc(var(--u)*4) calc(var(--u)*14);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .games::-webkit-scrollbar{height:calc(var(--u)*10)}.games::-webkit-scrollbar-thumb{background:#3A3F45;border-radius:99px}
-.games button{flex:0 0 calc((100% - calc(var(--u)*52)) / 3);scroll-snap-align:start;gap:calc(var(--u)*22);border-radius:calc(var(--u)*30);padding:calc(var(--u)*24) calc(var(--u)*18);border:calc(var(--u)*5) solid transparent;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.games button{flex:0 0 calc((100% - calc(var(--u)*52)) / 3);scroll-snap-align:start;gap:calc(var(--u)*12);border-radius:calc(var(--u)*30);padding:calc(var(--u)*18) calc(var(--u)*14) calc(var(--u)*20);border:calc(var(--u)*5) solid transparent;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
 .games button:hover{transform:translateY(calc(var(--u)*-6))}
-.games svg{flex:none;width:calc(var(--u)*196);height:calc(var(--u)*196)}
+.games svg{flex:1 1 auto;min-height:0;width:92%;max-height:calc(var(--u)*390)}
 .games span{text-align:center;font-size:calc(var(--u)*32);font-weight:600;line-height:1.15;color:rgba(255,255,255,.92)}
 .games b{display:block;margin-bottom:calc(var(--u)*8);font-size:calc(var(--u)*60);line-height:.95;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.3)}
 .games button[data-a="game:x01"]{background:linear-gradient(160deg,#1F4E79,#0E2A47);border-color:#4DA6FF;color:#FFD54F}
@@ -444,7 +444,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '10.5', BUILT = 'Dec 29, 2026, 2:19 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '10.6', BUILT = 'Dec 29, 2026, 2:22 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
