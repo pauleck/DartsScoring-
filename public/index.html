@@ -121,20 +121,6 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .cards b{font-size:calc(var(--u)*260);line-height:.8;color:var(--yel)}
 .other .hit{font-size:calc(var(--u)*104);line-height:1;color:var(--yel)}
 .sweep:not(.tap),.crick{pointer-events:none}
-.lanes{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*14);pointer-events:none;padding:calc(var(--u)*10);border-radius:calc(var(--u)*22);background:linear-gradient(180deg,#1F5E24 0%,#16451A 100%);border:calc(var(--u)*4) solid rgba(255,255,255,.35)}
-.lane{flex:1;max-height:calc(var(--u)*170);display:flex;align-items:center;gap:calc(var(--u)*20)}
-.lane.on{color:var(--yel)}
-.lane.lead .horse{color:#FFD54F;filter:drop-shadow(0 0 calc(var(--u)*12) rgba(255,213,79,.85))}.lane.lead .run i{background:linear-gradient(90deg,rgba(61,220,107,.25),rgba(255,213,79,.42))}
-.lane .n{width:calc(var(--u)*124);text-align:left;font-size:calc(var(--u)*136);line-height:.8;text-shadow:0 3px 8px rgba(0,0,0,.45)}
-.lane .who{width:calc(var(--u)*140);font-size:calc(var(--u)*58);text-shadow:0 2px 6px rgba(0,0,0,.45)}
-.lane .at{width:calc(var(--u)*112);text-align:center;font-size:calc(var(--u)*84);text-shadow:0 2px 6px rgba(0,0,0,.45)}
-.run{--h:calc(var(--u)*116);position:relative;flex:1;height:100%;border-radius:calc(var(--u)*14);border-top:calc(var(--u)*4) solid rgba(255,255,255,.72);border-bottom:calc(var(--u)*4) solid rgba(255,255,255,.72);border-right:calc(var(--u)*18) solid #fff;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 calc(var(--u)*28),transparent calc(var(--u)*28) calc(var(--u)*56)),repeating-linear-gradient(90deg,transparent 0 calc((100% - var(--h))/20 - 2px),rgba(255,255,255,.22) calc((100% - var(--h))/20 - 2px) calc((100% - var(--h))/20)) calc(var(--h)/2) 0/calc(100% - var(--h)) 100% no-repeat,linear-gradient(180deg,#2E8B3B 0%,#267432 50%,#2E8B3B 100%)}
-.run::after{content:'';position:absolute;top:0;bottom:0;right:0;width:calc(var(--u)*18);background:repeating-conic-gradient(#0A0A0A 0 25%,#fff 0 50%) 0 0/calc(var(--u)*18) calc(var(--u)*18)}
-.run i{position:absolute;inset:0 auto 0 0;width:calc((100% - var(--h))*var(--p) + var(--h)/2);background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.28));transition:width 1.1s cubic-bezier(.3,.9,.2,1)}
-.on .run i{background:linear-gradient(90deg,rgba(255,213,0,.15),rgba(255,213,0,.48))}
-.run .horse{position:absolute;width:var(--h);height:var(--h);top:calc(50% - var(--h)/2);left:calc((100% - var(--h))*var(--p));transition:left 1.1s cubic-bezier(.3,.9,.2,1);animation:hbounce .55s ease-in-out infinite;filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*6) rgba(0,0,0,.45))}
-.lane.on .run .horse{animation-duration:.38s}
-@keyframes hbounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(calc(var(--u)*-8)) rotate(5deg)}}
 .bar em{font-style:normal;color:var(--yel)}
 .slots{display:flex;gap:calc(var(--u)*14)}
 .slots div{width:calc(var(--u)*190);height:calc(var(--u)*100);display:flex;align-items:center;justify-content:center;border:calc(var(--u)*3) solid #6B7075;border-radius:calc(var(--u)*20);color:var(--mut);font-size:calc(var(--u)*42)}
@@ -440,6 +426,26 @@ button:disabled .new{background:var(--yel)}
 .h3dhud .yellow{background:#F4C626;border-color:#FFE27A;color:#0E1116;box-shadow:0 calc(var(--u)*4) calc(var(--u)*18) rgba(0,0,0,.38)}
 .h3dflash{position:absolute;inset:0;pointer-events:none;z-index:8;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,252,235,.45));opacity:0;transition:opacity .28s ease-out}
 .h3dflash.pop{opacity:.78;transition:none}
+.h3drepbadge{position:absolute;top:calc(var(--u)*100);left:calc(var(--u)*24);z-index:10;pointer-events:none;display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*22);border-radius:calc(var(--u)*14);background:rgba(16,20,28,.82);border:calc(var(--u)*2) solid rgba(255,255,255,.28);color:#fff;font-size:calc(var(--u)*28);font-weight:800;letter-spacing:.08em}
+.h3drepbadge i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:#FF3B30;display:block;animation:repblink 1s ease-in-out infinite}
+@keyframes repblink{0%,100%{opacity:1}50%{opacity:.25}}
+.hpick{flex:1;min-height:0;display:flex;gap:calc(var(--u)*24)}
+.hprev{flex:1.25;min-width:0;background:#161A1E;border:calc(var(--u)*3) solid #2C3238;border-radius:calc(var(--u)*26);padding:calc(var(--u)*18) calc(var(--u)*24);display:flex;flex-direction:column;gap:calc(var(--u)*14)}
+.hsvgbox{flex:1;min-height:0;border-radius:calc(var(--u)*18);background:linear-gradient(180deg,#3D82CA 0%,#89BEEA 54%,#4E7E32 54%,#3D6824 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;border:calc(var(--u)*2) solid rgba(255,255,255,.16)}
+.hsvgbox svg{width:92%;height:96%;filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*10) rgba(0,0,0,.35))}
+.cpick{display:flex;align-items:center;gap:calc(var(--u)*12)}
+.cpick span{width:calc(var(--u)*112);flex:none;font-size:calc(var(--u)*30);font-weight:700;color:#DCE2E8}
+.sws{flex:1;display:flex;align-items:center;gap:calc(var(--u)*10);flex-wrap:nowrap}
+.sw{width:calc(var(--u)*52);height:calc(var(--u)*52);padding:0;border-radius:50%;border:calc(var(--u)*3) solid rgba(255,255,255,.32);flex:none}
+.sw.on{border-color:#FFD500;box-shadow:0 0 0 calc(var(--u)*3) #FFD500;transform:scale(1.1)}
+.cwheel{width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:50%;border:calc(var(--u)*3) solid rgba(255,255,255,.55);padding:0;background:conic-gradient(red,yellow,lime,aqua,blue,magenta,red);overflow:hidden;position:relative;flex:none;cursor:pointer}
+.cwheel input{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);opacity:0;cursor:pointer}
+.hnums{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--u)*18)}
+.hnums button{background:var(--btn);border:calc(var(--u)*3) solid #383F47;border-radius:calc(var(--u)*24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4)}
+.hnums button b{font-size:calc(var(--u)*128);line-height:.9;color:#fff}
+.hnums button small{font-size:calc(var(--u)*26);color:var(--mut);font-weight:600}
+.hnums button:active{transform:scale(.96);border-color:var(--yel)}
+.drawsvg{width:calc(var(--u)*168);height:calc(var(--u)*112);flex:none}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -519,7 +525,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '14.4', BUILT = 'Dec 29, 2026, 4:53 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '15.0', BUILT = 'Dec 29, 2026, 4:58 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -675,34 +681,79 @@ function dealNumbers() {
   const free = Array.from({ length: 20 }, (_, i) => i + 1).filter((n) => !s.nums.includes(n));
   s.opts = [...s.opts.slice(0, s.nums.length), shuffle(free).slice(0, 3).sort((x, y) => x - y)];
 }
-function startRace() { s.pos = s.players.map(() => 0); s.places = []; s.turn = 0; s.log = []; s.darts = []; s.from = null; s.win3d = null; s.screen = 'track'; newRecord(); }
-// Where every horse would be after the darts tapped so far. A dart is [horse, steps]; horse -1 is a miss.
-function afterDarts() {
-  const pos = [...s.pos];
-  for (const [h, n] of s.darts) if (h >= 0) pos[h] = h === s.turn ? Math.min(TRACK, pos[h] + n) : Math.max(0, pos[h] - n);
-  return pos;
+const HORSE_SWATCHES = ['#6E3216', '#C89454', '#251B18', '#B86F2E', '#D8D6CE', '#B89048', '#8F4A42', '#263854'];
+const JOCKEY_SWATCHES = ['#C41E22', '#1B5BB8', '#18723A', '#6A2299', '#E6B522', '#D81B60', '#00897B', '#EF6C00'];
+function shadeHex(hex, amt) {
+  const n = parseInt((hex || '#888888').replace('#', ''), 16);
+  const c = (sh) => Math.max(0, Math.min(255, Math.round(((n >> sh) & 255) * (1 + amt))));
+  return '#' + [c(16), c(8), c(0)].map((v) => v.toString(16).padStart(2, '0')).join('');
 }
-const turnFull = () => s.darts.length === 3 || afterDarts()[s.turn] === TRACK;
+function hexLum(hex) {
+  const n = parseInt((hex || '#888888').replace('#', ''), 16);
+  return 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+}
+function horsePreviewSvg(horseHex, jockeyHex, numLbl = '?') {
+  const hBase = horseHex || '#6E3216', hDark = shadeHex(hBase, -0.38), hHi = shadeHex(hBase, 0.24);
+  const mane = hexLum(hBase) > 165 ? '#E6D6B0' : hexLum(hBase) > 125 ? '#EAD5AA' : '#18110D';
+  const jBase = jockeyHex || '#C41E22', jDark = shadeHex(jBase, -0.28), jHi = shadeHex(jBase, 0.28);
+  const stripe = hexLum(jBase) > 175 ? '#1B222C' : '#F6F4EC';
+  return `<svg viewBox="0 0 280 190" aria-hidden="true">
+    <ellipse cx="144" cy="176" rx="88" ry="8" fill="rgba(0,0,0,.28)"/>
+    <!-- Flowing Tail -->
+    <path d="M74 92 C48 94 34 116 32 146 C44 138 56 126 68 112 Z" fill="${mane}"/>
+    <path d="M72 95 C52 104 42 124 44 150 C56 140 66 124 74 106 Z" fill="${mane}" opacity=".85"/>
+    <!-- Far Legs -->
+    <path d="M98 124 L82 168 L90 172 L109 128 Z" fill="${hDark}"/>
+    <path d="M180 120 L204 166 L212 162 L191 116 Z" fill="${hDark}"/>
+    <!-- Horse Body, Chest & Hindquarters -->
+    <ellipse cx="136" cy="108" rx="58" ry="26" fill="${hBase}"/>
+    <ellipse cx="94" cy="105" rx="26" ry="24" fill="${hBase}"/>
+    <ellipse cx="182" cy="104" rx="22" ry="23" fill="${hBase}"/>
+    <ellipse cx="138" cy="96" rx="44" ry="12" fill="${hHi}" opacity=".45"/>
+    <!-- Near Legs + White Socks & Hooves -->
+    <path d="M84 116 L66 172 L77 172 L98 120 Z" fill="${hBase}"/>
+    <path d="M70 158 L66 170 L76 170 L80 158 Z" fill="#F2EFE6"/>
+    <path d="M64 170 L78 170 L77 176 L63 176 Z" fill="#181514"/>
+    <path d="M186 112 L214 164 L224 160 L196 108 Z" fill="${hBase}"/>
+    <path d="M206 150 L214 164 L223 160 L215 146 Z" fill="#F2EFE6"/>
+    <path d="M214 163 L225 159 L227 166 L216 170 Z" fill="#181514"/>
+    <!-- Arched Neck, Mane & Head -->
+    <path d="M178 96 C192 72 206 54 222 46 L236 56 C220 72 208 92 198 112 Z" fill="${hBase}"/>
+    <path d="M178 92 C190 66 204 48 220 42 L214 54 C202 64 190 78 184 96 Z" fill="${mane}"/>
+    <path d="M218 46 L252 62 L246 74 L216 66 Z" fill="${hBase}"/>
+    <path d="M224 44 L222 28 L232 42 Z" fill="${hBase}"/>
+    <path d="M232 45 L234 30 L240 46 Z" fill="${hDark}"/>
+    <circle cx="232" cy="56" r="2.8" fill="#111"/>
+    <path d="M242 58 L250 62 L246 72" fill="none" stroke="#1E140E" stroke-width="2.5"/>
+    <!-- Numbered Saddlecloth & Leather Saddle -->
+    <rect x="108" y="84" width="46" height="34" rx="5" fill="#F6F4EC" stroke="${jBase}" stroke-width="4"/>
+    <text x="128" y="108" text-anchor="middle" font-size="21" font-weight="900" fill="#16191F" font-family="Arial Black,sans-serif">${numLbl}</text>
+    <path d="M118 84 Q138 76 156 84 L152 94 Q138 89 122 94 Z" fill="#1E140E"/>
+    <!-- Crouching Jockey (Breeches, Tall Boot, Patterned Silks, Helmet & Goggles) -->
+    <path d="M128 78 C136 74 154 78 160 90 L146 96 C134 94 124 88 128 78 Z" fill="#F2F3ED"/>
+    <path d="M148 92 L140 114 L149 116 L157 94 Z" fill="#1A1410"/>
+    <path d="M132 76 C140 54 166 48 182 58 L174 78 C158 80 140 82 132 76 Z" fill="${jBase}"/>
+    <path d="M148 56 L166 54 L160 79 L144 79 Z" fill="${stripe}" opacity=".9"/>
+    <path d="M168 60 L194 68 L190 76 L164 70 Z" fill="${jDark}"/>
+    <line x1="194" y1="71" x2="242" y2="68" stroke="#1E140E" stroke-width="2.2"/>
+    <circle cx="186" cy="50" r="11" fill="#D8A886"/>
+    <path d="M174 49 C174 37 197 35 198 48 Z" fill="${jBase}"/>
+    <path d="M184 37 L190 37 L191 48 L184 48 Z" fill="${stripe}"/>
+    <rect x="190" y="45" width="11" height="4.5" rx="2" fill="#192538"/>
+    <path d="M192 47 L205 49" stroke="#181514" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`;
+}
+function startRace() {
+  s.pos = s.players.map(() => 0);
+  s.rhist = [s.players.map(() => 0)];
+  s.places = []; s.turn = 0; s.log = []; s.win3d = null; s.replay = false;
+  s.screen = 'track'; newRecord();
+}
 function moveHorses() {
-  s.log.push({ pos: s.pos, places: s.places, turn: s.turn });
-  s.from = s.pos; s.pos = afterDarts();
-  collect(s.turn, s.darts.map(([h, n]) => h < 0 ? 'Miss' : ['', 'S', 'D', 'T'][n] + s.nums[h]), s.pos[s.turn] === TRACK);
-  s.darts = [];
-  if (s.pos[s.turn] === TRACK) {
-    if (s.h3d && s.win3d == null) {
-      const rest = s.players.map((_, k) => k).filter((k) => k !== s.turn).sort((a, b) => s.pos[b] - s.pos[a]);
-      s.places = [s.turn, ...rest];
-      s.win3d = s.turn;
-      closeRecord(s.turn);
-      s.screen = 'track';
-      return;
-    }
-    s.places = [...s.places, s.turn];
-  }
-  const racing = s.players.map((_, i) => i).filter((i) => !s.places.includes(i));
-  // Ends when all but one horse is home. A solo race ends when that horse is home.
-  if (racing.length === 0 || (racing.length === 1 && s.players.length > 1)) { s.places = [...s.places, ...racing]; closeRecord(s.places[0]); s.screen = 'results'; return; }
-  do s.turn = (s.turn + 1) % s.players.length; while (s.places.includes(s.turn));
+  if (s.win3d != null) return;
+  s.log.push({ pos: [...s.pos], places: [...s.places], turn: s.turn, rlen: (s.rhist || []).length });
+  collect(s.turn, [], false);
+  s.turn = (s.turn + 1) % s.players.length;
   s.screen = 'track';
 }
 
@@ -1274,25 +1325,21 @@ function makeTailTex(baseHex, hiHex) {
   return t;
 }
 
-function makeSilkTex(idx) {
+function makeSilkTex(idx, customHex) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 256;
   const g = c.getContext('2d');
-  if (idx === 0) {
-    g.fillStyle = '#C41E22'; g.fillRect(0, 0, 256, 256);
-    g.fillStyle = '#F2F2EE';
+  const main = customHex || JOCKEY_SWATCHES[idx % 4];
+  const accent = hexLum(main) > 175 ? '#1B222C' : (idx % 4 === 1 ? '#E6B522' : '#F2F2EE');
+  g.fillStyle = main; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = accent;
+  if (idx % 4 === 0) {
     g.beginPath(); g.moveTo(86, 0); g.lineTo(118, 0); g.lineTo(156, 256); g.lineTo(124, 256); g.fill();
     g.beginPath(); g.moveTo(170, 0); g.lineTo(138, 0); g.lineTo(100, 256); g.lineTo(132, 256); g.fill();
-  } else if (idx === 1) {
-    g.fillStyle = '#1B5BB8'; g.fillRect(0, 0, 256, 256);
-    g.fillStyle = '#E6B522';
+  } else if (idx % 4 === 1) {
     g.fillRect(0, 0, 62, 256); g.fillRect(194, 0, 62, 256);
-  } else if (idx === 2) {
-    g.fillStyle = '#18723A'; g.fillRect(0, 0, 256, 256);
-    g.fillStyle = '#F0D042';
+  } else if (idx % 4 === 2) {
     g.fillRect(0, 96, 256, 44);
   } else {
-    g.fillStyle = '#6A2299'; g.fillRect(0, 0, 256, 256);
-    g.fillStyle = '#F2ECE0';
     g.beginPath(); g.moveTo(128, 36); g.lineTo(192, 128); g.lineTo(128, 220); g.lineTo(64, 128); g.fill();
   }
   const sg = g.createLinearGradient(0, 0, 256, 0);
@@ -1465,21 +1512,28 @@ function makeFinishMarquee() {
   return { tex: t, drawStatic, drawScroll };
 }
 
-function makeHorseMesh(idx, num) {
+function makeHorseMesh(idx, num, horseHex, jockeyHex) {
   const g = new THREE.Group();
-  const COATS = [
-    { b: '#6E3216', d: '#341407', h: '#A65228', tail: '#18100B', tailHi: '#3D2B1F', leg: 0x26140A, sock: true },
-    { b: '#C89454', d: '#8A5E2C', h: '#EAC286', tail: '#E8D2A6', tailHi: '#FCF2D6', leg: 0x966A36, sock: true },
-    { b: '#251B18', d: '#110B0A', h: '#4D3C34', tail: '#110C0B', tailHi: '#322622', leg: 0x150E0C, sock: false },
-    { b: '#B86F2E', d: '#743E16', h: '#E09852', tail: '#D8A466', tailHi: '#F4CE98', leg: 0x7A461C, sock: true }
-  ];
-  const SILKS = [
-    { helm: 0xC41E22, stripe: 0xFFFFFF, sleeve: 0xC41E22, pad: '#C41E22', padHex: 0xA81A1D },
-    { helm: 0x1B5BB8, stripe: 0xF0C024, sleeve: 0xE6B522, pad: '#1B5BB8', padHex: 0x184896 },
-    { helm: 0x18723A, stripe: 0xF0D042, sleeve: 0x18723A, pad: '#18723A', padHex: 0x145C2E },
-    { helm: 0x6A2299, stripe: 0xF5EFE6, sleeve: 0x6A2299, pad: '#6A2299', padHex: 0x5B1C84 }
-  ];
-  const ct = COATS[idx % 4], sk = SILKS[idx % 4];
+  const hCol = horseHex || HORSE_SWATCHES[idx % 4];
+  const jCol = jockeyHex || JOCKEY_SWATCHES[idx % 4];
+  const lum = hexLum(hCol);
+  const ct = {
+    b: hCol,
+    d: shadeHex(hCol, -0.44),
+    h: shadeHex(hCol, 0.28),
+    tail: lum > 175 ? '#D8D0C0' : lum > 125 ? '#E8D2A6' : '#18100B',
+    tailHi: lum > 175 ? '#F6F4EE' : lum > 125 ? '#FCF2D6' : '#3D2B1F',
+    leg: parseInt(shadeHex(hCol, -0.35).slice(1), 16),
+    sock: lum < 190
+  };
+  const jInt = parseInt(jCol.slice(1), 16);
+  const sk = {
+    helm: jInt,
+    stripe: hexLum(jCol) > 175 ? 0x1A2028 : 0xF8F6EE,
+    sleeve: jInt,
+    pad: jCol,
+    padHex: jInt
+  };
   const coatMat = new THREE.MeshStandardMaterial({ map: makeCoatTex(ct.b, ct.d, ct.h), roughness: 0.26, metalness: 0.08 });
   const legMat = new THREE.MeshStandardMaterial({ color: ct.leg, roughness: 0.40, metalness: 0.06 });
   const sockMat = new THREE.MeshStandardMaterial({ color: 0xECE8DE, roughness: 0.55 });
@@ -1622,7 +1676,7 @@ function makeHorseMesh(idx, num) {
   bodyRoot.add(jockey);
 
   const breechMat = new THREE.MeshStandardMaterial({ color: 0xF0F1EB, roughness: 0.54 });
-  const silkMat = new THREE.MeshStandardMaterial({ map: makeSilkTex(idx % 4), roughness: 0.44 });
+  const silkMat = new THREE.MeshStandardMaterial({ map: makeSilkTex(idx % 4, jCol), roughness: 0.44 });
   const sleeveMat = new THREE.MeshStandardMaterial({ color: sk.sleeve, roughness: 0.44 });
   const helmMat = new THREE.MeshStandardMaterial({ color: sk.helm, roughness: 0.16, metalness: 0.18 });
   const stripeMat = new THREE.MeshStandardMaterial({ color: sk.stripe, roughness: 0.25 });
@@ -2193,6 +2247,12 @@ function mountHorse3D(el) {
   let winShown = null;
   let winElapsed = 0;
   let winMsg = '';
+  // Side-View Broadcast Replay state (tracks recorded s.rhist from starting gate to photo-finish!)
+  let repActive = false;
+  let repTime = 0;
+  let repCamZ = 4;
+  let repPostWin = 0;
+  let repFlashed = false;
   const computeCamZ = (leadPos) => Math.min(TRACK_LEN + 13.0, (leadPos + 4.85) * STEP);
   let camZ = computeCamZ(roundCamPos);
 
@@ -2200,7 +2260,7 @@ function mountHorse3D(el) {
   const laneSigns = [];
   const horses = s.players.map((_, i) => {
     const lx = (i - (n - 1) / 2) * LANE;
-    const hm = makeHorseMesh(i, s.nums[i]);
+    const hm = makeHorseMesh(i, s.nums[i], s.hcols?.[i], s.jcols?.[i]);
     hm.position.set(lx, 0, s.pos[i] * STEP);
     hm.userData.idx = i;
     scene.add(hm);
@@ -2241,6 +2301,23 @@ function mountHorse3D(el) {
       winMsg = '';
       finMarquee.drawStatic();
       flashes.forEach((f) => { f.visible = false; });
+    }
+    // Start or exit 3D Side-View Broadcast Replay!
+    if (s.replay && !repActive) {
+      repActive = true;
+      repTime = 0;
+      repPostWin = 0;
+      repFlashed = false;
+      repCamZ = 3.5;
+      horses.forEach((hm) => { hm.position.z = 0; });
+      laneSigns.forEach((ls) => { ls.mesh.visible = false; });
+      flashes.forEach((f) => { f.visible = false; });
+    } else if (!s.replay && repActive) {
+      repActive = false;
+      laneSigns.forEach((ls) => { ls.mesh.visible = true; });
+      if (s.win3d != null) {
+        horses.forEach((hm, i) => { hm.position.z = i === s.win3d ? (TRACK_LEN + 1.0) : (TRACK_LEN + 0.25); });
+      }
     }
     // Advance smart camera zoom when a full round completes (turn wraps back to first racer), or if Undo rolls back!
     const liveMax = Math.max(...s.pos);
@@ -2310,15 +2387,55 @@ function mountHorse3D(el) {
 
     const isWin = s.win3d != null;
     if (isWin) winElapsed += dt;
+    // Build smooth side-view replay timeline if active!
+    const hist = (s.rhist && s.rhist.length > 1) ? s.rhist : [s.players.map(() => 0), s.pos];
+    const totalSteps = hist.length - 1;
+    const stepDur = Math.max(0.16, Math.min(0.42, 7.2 / Math.max(1, totalSteps)));
+    const gateHold = 0.45;
+    let repFinishedRun = false;
+    if (repActive) {
+      // Dramatic slow-motion during the final sprint right before the finish line!
+      const raceProgress = Math.max(0, (repTime - gateHold) / Math.max(0.1, totalSteps * stepDur));
+      const timeScale = (raceProgress > 0.86 && raceProgress < 1.02) ? 0.55 : 1.0;
+      repTime += dt * timeScale;
+      if (repTime >= gateHold + totalSteps * stepDur) {
+        repFinishedRun = true;
+        repPostWin += dt;
+        if (!repFlashed) { repFlashed = true; triggerPhotoFlash(); }
+      }
+    }
     horses.forEach((hm, i) => {
-      let diff, speed;
-      if (isWin) {
-        // After a horse wins, every remaining horse gallops in at the SAME constant pace so they finish in exact rank order!
+      let diff = 0, speed = 0;
+      if (repActive) {
+        if (repTime < gateHold) {
+          hm.position.z = 0; diff = 0; speed = 0;
+        } else if (!repFinishedRun) {
+          const f = (repTime - gateHold) / stepDur;
+          const k0 = Math.min(totalSteps - 1, Math.floor(f));
+          const k1 = Math.min(totalSteps, k0 + 1);
+          const frac = Math.max(0, Math.min(1, f - k0));
+          // Smooth ease between recorded steps
+          const sm = frac * frac * (3 - 2 * frac);
+          const desiredZ = (hist[k0][i] + (hist[k1][i] - hist[k0][i]) * sm) * STEP;
+          diff = desiredZ - hm.position.z;
+          hm.position.z += diff * Math.min(1, dt * 14);
+          speed = Math.abs(diff) * 4.2 + (hist[k1][i] !== hist[k0][i] ? 1.2 : 0);
+        } else {
+          // Photo-finish stretch: trailing horses gallop home at same constant pace!
+          const finZ = i === s.win3d ? (TRACK_LEN + 1.0) : (TRACK_LEN + 0.25);
+          diff = finZ - hm.position.z;
+          if (diff > 0.04) {
+            hm.position.z += Math.min(diff, 9.6 * dt);
+            speed = Math.max(0.9, diff * 0.45);
+          } else {
+            speed = 0;
+          }
+        }
+      } else if (isWin) {
         const finZ = i === s.win3d ? (TRACK_LEN + 1.0) : (TRACK_LEN + 0.25);
         diff = finZ - hm.position.z;
         if (diff > 0.04) {
-          const stepDist = Math.min(diff, 9.6 * dt);
-          hm.position.z += stepDist;
+          hm.position.z += Math.min(diff, 9.6 * dt);
           speed = Math.max(0.9, diff * 0.45);
         } else {
           speed = 0;
@@ -2332,7 +2449,7 @@ function mountHorse3D(el) {
       if (hm.position.z > maxHorseZ) maxHorseZ = hm.position.z;
 
       const ud = hm.userData;
-      const doorTarget = (s.pos[i] > 0 || hm.position.z > 0.35) ? 1.48 : 0;
+      const doorTarget = (repActive ? hm.position.z > 0.25 : (s.pos[i] > 0 || hm.position.z > 0.35)) ? 1.48 : 0;
       stallDoors[i].forEach(({ piv, side }) => {
         piv.rotation.y += (side * doorTarget - piv.rotation.y) * Math.min(1, dt * 7);
       });
@@ -2390,21 +2507,32 @@ function mountHorse3D(el) {
     // Smart Round-Zoom Camera:
     // Stays locked during each round ~4 positions ahead of the round's lead horse, smoothly glides forward after each round
     // (on win, frames the finish line + open sky cleanly so the victory banner plane, flashes, and finishing horses shine!)
-    const desiredCamZ = isWin
-      ? (TRACK_LEN + 18.4)
-      : Math.min(TRACK_LEN + 16.5, Math.max(computeCamZ(roundCamPos), maxHorseZ + 4.4 * STEP));
-    camZ += (desiredCamZ - camZ) * Math.min(1, dt * 3.6);
-    const camY = isWin ? 5.15 : 4.55;
-    camera.position.set(0, camY, camZ);
-    camera.lookAt(0, isWin ? 1.85 : 1.65, camZ - 19.0);
+    if (repActive) {
+      // Thrilling TV Rail-Cam Side View from -X side: horses charge dramatically LEFT-TO-RIGHT toward the FINISH line!
+      const leadTargetZ = Math.max(2.5, Math.min(TRACK_LEN - 2.4, maxHorseZ + 1.0));
+      repCamZ += (leadTargetZ - repCamZ) * Math.min(1, dt * 5.2);
+      const railX = -(tw / 2 + 4.35);
+      camera.position.set(railX, 3.15, repCamZ - 1.2);
+      camera.lookAt(1.6, 1.55, repCamZ + 1.4);
+      sun.position.set(-24, 38, repCamZ + 14);
+      sun.target.position.set(0, 0, repCamZ);
+      // Automatically return to finish-line victory celebration once the side-view replay finishes!
+      if (repPostWin > 3.2) { s.replay = false; draw(); }
+    } else {
+      const desiredCamZ = isWin
+        ? (TRACK_LEN + 18.4)
+        : Math.min(TRACK_LEN + 16.5, Math.max(computeCamZ(roundCamPos), maxHorseZ + 4.4 * STEP));
+      camZ += (desiredCamZ - camZ) * Math.min(1, dt * 3.6);
+      const camY = isWin ? 5.15 : 4.55;
+      camera.position.set(0, camY, camZ);
+      camera.lookAt(0, isWin ? 1.85 : 1.65, camZ - 19.0);
 
-    // Elevated clickable lane nameplates: always comfortably up on the turf clear of the bottom screen edge!
-    const plateZ = camZ - (isWin ? 9.75 : 8.75);
-    laneSigns.forEach((ls) => { ls.mesh.position.z = plateZ; });
+      const plateZ = camZ - (isWin ? 9.75 : 8.75);
+      laneSigns.forEach((ls) => { ls.mesh.position.z = plateZ; });
 
-    // Move shadow camera with the smart zoom so close-up shadows stay razor-sharp!
-    sun.position.set(-24, 38, camZ + 8);
-    sun.target.position.set(0, 0, camZ - 14);
+      sun.position.set(-24, 38, camZ + 8);
+      sun.target.position.set(0, 0, camZ - 14);
+    }
 
     for (let c = 0; c < clodCount; c++) {
       const cl = clods[c];
@@ -2457,7 +2585,7 @@ function mountHorse3D(el) {
     });
 
     // Victory Camera Flashes & Banner-Towing Airplane animation!
-    if (isWin) {
+    if (isWin && (!repActive || repFinishedRun)) {
       flashes.forEach((fl, fi) => {
         const ud = fl.userData;
         const cycle = (winElapsed + ud.nextT) % (fi < 2 ? 0.52 : 1.15);
@@ -2486,7 +2614,7 @@ function mountHorse3D(el) {
 const begin = () => {
   if (s.game === 'x01') return start501();
   s.players = shuffle(s.players);   // every game but 501 throws in a random order
-  if (s.game === 'race') { s.nums = []; s.opts = []; dealNumbers(); s.screen = 'choose'; }
+  if (s.game === 'race') { s.nums = []; s.opts = []; s.hcols = s.players.map((_, i) => HORSE_SWATCHES[i % 4]); s.jcols = s.players.map((_, i) => JOCKEY_SWATCHES[i % 4]); dealNumbers(); s.screen = 'choose'; }
   else if (s.game === 'killer') { dealKiller(); s.screen = 'assign'; }
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
@@ -2526,7 +2654,7 @@ const act = {
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
     if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; s.champ = null; clean(); s.screen = 'board'; }
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.extra = t.extra ?? s.extra; s.pts = t.pts; s.turn = t.turn; s.champ = null; s.taps = []; s.darts = []; s.kind = 1; s.screen = 'chart'; }
-    else { s.from = s.pos; s.pos = t.pos; s.places = t.places; s.turn = t.turn; s.win3d = null; s.darts = []; s.screen = 'track'; }
+    else { s.pos = t.pos; s.places = t.places; s.turn = t.turn; s.win3d = null; s.replay = false; if (s.rhist && t.rlen) s.rhist = s.rhist.slice(0, t.rlen); s.screen = 'track'; }
   },
   again: () => { if (s.game === 'x01') rotate(); begin(); },
   // 501
@@ -2534,36 +2662,26 @@ const act = {
   unshot: () => { s.shots.pop(); s.kind = 1; },
   endturn: endTurn,
   // Horse Race
+  hcol: (c) => { const i = s.nums.length; s.hcols = s.hcols || s.players.map((_, k) => HORSE_SWATCHES[k % 4]); s.hcols[i] = c; },
+  jcol: (c) => { const i = s.nums.length; s.jcols = s.jcols || s.players.map((_, k) => JOCKEY_SWATCHES[k % 4]); s.jcols[i] = c; },
   choose: (n) => { s.nums = [...s.nums, Number(n)]; if (s.nums.length === s.players.length) s.screen = 'draw'; else dealNumbers(); },
   unchoose: () => { if (s.nums.length) { s.nums = s.nums.slice(0, -1); s.screen = 'choose'; } else s.screen = 'pick'; },
   repick: () => { s.screen = 'pick'; },
   race: startRace,
-  h3dtoggle: () => { s.h3d = !s.h3d; if (!s.h3d) { stopHorse3D(); if (s.win3d != null) { s.win3d = null; s.screen = 'results'; } } },
-  h3dagain: () => { startRace(); stopHorse3D(); },
-  darts: () => { s.screen = 'hits'; s.darts = []; },
-  hit: (a) => { if (!turnFull()) s.darts.push(a.split('x').map(Number)); },
-  miss: () => { if (!turnFull()) s.darts.push([-1, 0]); },
-  undart: () => { s.darts.pop(); },
-  track: () => { s.screen = 'track'; s.darts = []; s.from = null; },
-  move: moveHorses,
+  h3dagain: () => { stopHorse3D(); s.win3d = null; s.replay = false; begin(); },
+  h3dreplay: () => { if (s.win3d != null) s.replay = !s.replay; },
   qhorse: (i) => {
-    i = Number(i); if (s.places.includes(i) || (s.h3d && s.win3d != null)) return;
-    s.log.push({ pos: [...s.pos], places: [...s.places], turn: s.turn });
-    s.from = [...s.pos];
+    i = Number(i); if (s.win3d != null || s.replay) return;
+    s.rhist = s.rhist || [s.players.map(() => 0)];
+    s.log.push({ pos: [...s.pos], places: [...s.places], turn: s.turn, rlen: s.rhist.length });
     s.pos = s.pos.map((v, k) => k === i ? (i === s.turn ? Math.min(TRACK, v + 1) : Math.max(0, v - 1)) : v);
+    s.rhist.push([...s.pos]);
     collect(s.turn, ['S' + s.nums[i]], s.pos[s.turn] === TRACK);
     if (s.pos[s.turn] === TRACK) {
-      if (s.h3d) {
-        const rest = s.players.map((_, k) => k).filter((k) => k !== s.turn).sort((a, b) => s.pos[b] - s.pos[a]);
-        s.places = [s.turn, ...rest];
-        s.win3d = s.turn;
-        closeRecord(s.turn);
-        return;
-      }
-      s.places = [...s.places, s.turn];
-      const racing = s.players.map((_, k) => k).filter((k) => !s.places.includes(k));
-      if (racing.length === 0 || (racing.length === 1 && s.players.length > 1)) { s.places = [...s.places, ...racing]; closeRecord(s.places[0]); s.screen = 'results'; return; }
-      do s.turn = (s.turn + 1) % s.players.length; while (s.places.includes(s.turn));
+      const rest = s.players.map((_, k) => k).filter((k) => k !== s.turn).sort((a, b) => s.pos[b] - s.pos[a]);
+      s.places = [s.turn, ...rest];
+      s.win3d = s.turn;
+      closeRecord(s.turn);
     }
   },
   missall: () => { s.darts = []; if (s.game === 'race') moveHorses(); else saveDarts(); },
@@ -3265,8 +3383,8 @@ function killerScreen() {
 }
 
 /* ================= screens ================= */
-const h3dHud = () => `${btn('leave', 'Menu', 'line')}${undoBtn()}${btn('h3dtoggle', '2D Mode', 'line')}${s.win3d != null ? btn('h3dagain', '&#x21BB; Play again', 'yellow') : btn('missall', 'Next player', 'yellow')}`;
-const h3dWin = () => '';
+const h3dHud = () => `${btn('leave', 'Menu', 'line')}${undoBtn()}${s.win3d != null ? btn('h3dreplay', s.replay ? '&#x23F9; Exit replay' : '&#x25B6; Show replay', 'line') : ''}${s.win3d != null ? btn('h3dagain', '&#x21BB; Play again', 'yellow') : btn('missall', 'Next player', 'yellow')}`;
+const h3dWin = () => s.replay ? '<div class="h3drepbadge"><i></i>REPLAY</div>' : '';
 const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
@@ -3309,47 +3427,30 @@ const screens = {
 
   win: () => finale({ names: [nm(s.turn)], line: `wins 501!<br>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left`, again: 'Play again', graph: true }),
 
-  /* ----- Horse Race ----- */
+  /* ----- Horse Race (3D) ----- */
   choose: () => {
     const i = s.nums.length;
-    return `<div class="bar mid1"><h1>${nm(i)}, pick your number</h1></div>
-      <div class="cards">${s.opts[i].map((n) => btn('choose:' + n, `<b>${n}</b>`, '', `aria-label="${n}"`)).join('')}</div>
+    const hc = (s.hcols && s.hcols[i]) || HORSE_SWATCHES[i % 4];
+    const jc = (s.jcols && s.jcols[i]) || JOCKEY_SWATCHES[i % 4];
+    const swRow = (actName, list, cur) => list.map((c) => `<button type="button" class="sw ${cur.toLowerCase() === c.toLowerCase() ? 'on' : ''}" data-a="${actName}:${c}" style="background:${c}" aria-label="${c}"></button>`).join('')
+      + `<label class="cwheel" title="Custom color"><input type="color" data-c="${actName}" value="${cur}"></label>`;
+    return `<div class="bar mid1"><h1>${nm(i)}, pick your horse &amp; number</h1></div>
+      <div class="hpick">
+        <div class="hprev">
+          <div class="hsvgbox">${horsePreviewSvg(hc, jc, '?')}</div>
+          <div class="cpick"><span>Horse</span><div class="sws">${swRow('hcol', HORSE_SWATCHES, hc)}</div></div>
+          <div class="cpick"><span>Jockey</span><div class="sws">${swRow('jcol', JOCKEY_SWATCHES, jc)}</div></div>
+        </div>
+        <div class="hnums">${s.opts[i].map((n) => btn('choose:' + n, `<b>${n}</b><small>Tap to pick</small>`, '', `aria-label="Pick number ${n}"`)).join('')}</div>
+      </div>
       <div class="foot">${btn('unchoose', 'Back', 'line undo')}</div>`;
   },
 
   draw: () => `<div class="bar mid1"><h1>Ready to race</h1></div>
-    <div class="cards">${s.players.map((_, i) => `<div><b>${s.nums[i]}</b><span>${nm(i)}<small>Throws ${nth(i + 1)}</small></span></div>`).join('')}</div>
+    <div class="cards">${s.players.map((_, i) => `<div style="flex-direction:column;gap:calc(var(--u)*8)"><div class="drawsvg">${horsePreviewSvg(s.hcols?.[i] || HORSE_SWATCHES[i % 4], s.jcols?.[i] || JOCKEY_SWATCHES[i % 4], s.nums[i])}</div><b>${s.nums[i]}</b><span>${nm(i)}<small>Throws ${nth(i + 1)}</small></span></div>`).join('')}</div>
     <div class="foot half">${btn('unchoose', 'Back', 'line undo')}${btn('race', 'Start race', 'white')}</div>`,
 
-  track: () => {
-    if (s.h3d) return `<div class="h3dwrap"><div id="h3dcanvas"></div><div class="h3dflash"></div><div class="h3dhud">${h3dHud()}</div><div id="h3dwinbox">${h3dWin()}</div></div>`;
-    const best = Math.max(...s.pos), lead = (i) => s.places.length ? s.places[0] === i : best > 0 && s.pos[i] === best;
-    return `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}${btn('h3dtoggle', '3D Mode', 'yellow undo')}</div><div class="other"><b class="hit">Hit ${s.nums[s.turn]}</b></div></div>
-    <div class="lanes">${s.players.map((_, i) => {
-      const place = s.places.indexOf(i);
-      return `<div class="lane ${i === s.turn ? 'on' : ''} ${lead(i) ? 'lead' : ''}" role="button" tabindex="0" data-a="qhorse:${i}" style="--p:${(s.from || s.pos)[i] / TRACK};cursor:pointer" data-p="${s.pos[i] / TRACK}" aria-label="${i === s.turn ? 'Move forward' : 'Knock back'} ${nm(i)}"><b class="n">${s.nums[i]}</b><span class="who">${nm(i)}</span>
-        <div class="run"><i></i>${horse()}</div><b class="at">${place >= 0 ? nth(place + 1) : s.pos[i]}</b></div>`;
-    }).join('')}</div>
-    <div class="foot half">${btn('missall', 'Next player', 'line undo')}${btn('darts', 'Enter darts', 'white')}</div>`;
-  },
-
-  hits: () => {
-    const now = afterDarts(), full = turnFull(), home = now[s.turn] === TRACK;
-    const label = ([h, n]) => h < 0 ? 'Miss' : `${['', '', 'D', 'T'][n]}${s.nums[h]}`;
-    return `<div class="bar"><h1>${nm(s.turn)} <em>${s.nums[s.turn]}</em></h1>${slots(label, full)}</div>
-      <div class="cols">${s.players.map((_, i) => {
-        const me = i === s.turn, done = s.places.includes(i), moved = now[i] !== s.pos[i];
-        return `<div class="col ${me ? 'me' : done ? 'done' : ''}"><div class="head"><b>${s.nums[i]}</b><span>${nm(i)}<small>${done ? 'Finished' : moved ? `${s.pos[i]} → ${now[i]}` : 'On ' + now[i]}</small></span></div>
-          ${[1, 2, 3].map((n) => btn(`hit:${i}x${n}`, `<b>${me ? '+' : '−'}${n}</b>${['', 'Single', 'Double', 'Triple'][n]}`, me ? 'yellow' : '', off(done || full) + ` aria-label="${['', 'Single', 'Double', 'Triple'][n]} ${s.nums[i]}, ${nm(i)} ${me ? 'forward' : 'back'} ${n}"`)).join('')}</div>`;
-      }).join('')}</div>
-      <div class="foot three slim">${btn('track', 'Back', 'line undo')}${btn('miss', 'Miss', 'line undo', off(full))}${btn('undart', 'Undo dart', 'line undo', off(!s.darts.length))}</div>
-      <div class="foot">${btn('move', home ? nm(s.turn) + ' finishes!' : s.darts.length ? 'Move horses' : 'All missed', home ? 'yellow' : 'white')}</div>`;
-  },
-
-  results: () => finale({
-    art: horse(), names: [nm(s.places[0])], line: s.players.length > 1 ? 'wins the race!' : `home in ${s.log.length} turn${s.log.length === 1 ? '' : 's'}!`,
-    rest: s.places.slice(1).map((p, k) => [k + 2, nm(p)]), again: 'Race again'
-  }),
+  track: () => `<div class="h3dwrap"><div id="h3dcanvas"></div><div class="h3dflash"></div><div class="h3dhud">${h3dHud()}</div><div id="h3dwinbox">${h3dWin()}</div></div>`,
 
   /* ----- Clean Sweep and Cricket ----- */
   order: () => `<div class="bar mid1"><h1>${s.game === 'pie' ? 'Form a pie queue' : 'Throwing order'}</h1></div>
@@ -3533,7 +3634,7 @@ let cheered = false;                                         // one show for eac
 let spoken = '';
 function draw() {
   const focus = document.activeElement?.dataset?.a;
-  if (s.screen === 'track' && s.h3d && h3d && h3d.n === s.players.length && document.getElementById('h3dcanvas')) {
+  if (s.screen === 'track' && h3d && h3d.n === s.players.length && document.getElementById('h3dcanvas')) {
     const hud = app.querySelector('.h3dhud');
     if (hud) hud.innerHTML = h3dHud();
     const wb = document.getElementById('h3dwinbox');
@@ -3546,12 +3647,7 @@ function draw() {
   if (focus) app.querySelector(`[data-a="${focus}"]`)?.focus({ preventScroll: true });
   if (s.screen === 'graph') (s.look === 'added' ? addGraph : raceGraph)(app.querySelector('.plot svg'), graphData());
   if (s.screen === 'assign') runDeal(app.querySelector('.kboard')); else cancelAnimationFrame(dealAnim);
-  if (s.screen === 'track' && s.h3d) { const el = document.getElementById('h3dcanvas'); if (el) mountHorse3D(el); } else stopHorse3D();
-  if (s.screen === 'track' && !s.h3d) { // start from the old positions, then let the horses run
-    app.offsetWidth;
-    app.querySelectorAll('.lane').forEach((l) => l.style.setProperty('--p', l.dataset.p));
-    s.from = null;
-  }
+  if (s.screen === 'track') { const el = document.getElementById('h3dcanvas'); if (el) mountHorse3D(el); } else stopHorse3D();
   if (!ENDINGS.includes(s.screen)) { if (show) dark(); if (s.screen !== 'graph') cheered = false; }
   else if (!cheered) { cheered = true; fireworks(SHAPES[s.game]); }
   const line = SPEAK[s.screen]?.() || '';
@@ -3562,6 +3658,14 @@ app.addEventListener('click', (e) => {
   if (!b || b.disabled) return;
   const [a, arg] = b.dataset.a.split(':');
   act[a](arg); draw();
+});
+app.addEventListener('input', (e) => {
+  const inp = e.target.closest('input[data-c]');
+  if (!inp) return;
+  act[inp.dataset.c](inp.value);
+  const i = s.nums.length;
+  const box = app.querySelector('.hsvgbox');
+  if (box) box.innerHTML = horsePreviewSvg(s.hcols?.[i], s.jcols?.[i], '?');
 });
 
 app.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g[data-a]')) { e.preventDefault(); const [a, arg] = e.target.closest('g[data-a]').dataset.a.split(':'); act[a](arg); draw(); } });
