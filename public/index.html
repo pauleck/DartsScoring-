@@ -71,11 +71,11 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .bar .ver{flex:none}.bar h1{font-size:calc(var(--u)*84);white-space:nowrap}
 .bar>button{height:calc(var(--u)*90);padding:0 calc(var(--u)*24);font-size:calc(var(--u)*36);white-space:nowrap}
 .games,.people{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:calc(var(--u)*24)}
-.games{grid-template-columns:repeat(3,minmax(0,1fr))}
+.games{grid-template-columns:repeat(4,minmax(0,1fr))}
 .games button{gap:calc(var(--u)*14);border-radius:calc(var(--u)*24)}
-.games svg{flex:none;width:calc(var(--u)*128);height:calc(var(--u)*128)}
-.games span{font-size:calc(var(--u)*34);font-weight:500;white-space:nowrap;line-height:1.1}
-.games b{display:block;margin-bottom:calc(var(--u)*6);font-size:calc(var(--u)*64);line-height:.95}
+.games svg{flex:none;width:calc(var(--u)*112);height:calc(var(--u)*112)}
+.games span{text-align:center;font-size:calc(var(--u)*30);font-weight:500;white-space:nowrap;line-height:1.1}
+.games b{display:block;margin-bottom:calc(var(--u)*6);font-size:calc(var(--u)*50);line-height:.95;white-space:normal}
 .people button{font-size:calc(var(--u)*110)}
 .people small{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*40);font-weight:600}
 .ask{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*28)}
@@ -270,6 +270,16 @@ button:disabled .new{background:var(--yel)}
 .kleft .kgo{height:calc(var(--u)*120);font-size:calc(var(--u)*42)}
 @keyframes kflash{0%,100%{opacity:1}50%{opacity:.35}}
 .kfl{animation:kflash 1s ease-in-out infinite}
+/* ---------- Snakes and Ladders ---------- */
+.sboard text{pointer-events:none}
+.ksn .kp span{font-size:calc(var(--u)*34)}.ksn .kp b{font-size:calc(var(--u)*44)}.ksn .kp{max-height:calc(var(--u)*64)}
+.ksn .kplayers{gap:calc(var(--u)*6)}.ksn .kleft{gap:calc(var(--u)*10)}
+.sdice{flex:none;width:calc(var(--u)*236);height:calc(var(--u)*236);align-self:center}
+.sdice [data-a]{cursor:pointer;outline:none}.sdice [data-a]:active path,.sdice [data-a]:active rect{filter:brightness(1.4)}.sdice [data-a]:focus-visible path{stroke:#6FB7FF}
+.sdice.full{opacity:.45}
+.ksn .kstat{font-size:calc(var(--u)*34)}.ksn .kstat small{font-size:calc(var(--u)*24);margin-top:calc(var(--u)*4)}
+.ksn .kgo{height:calc(var(--u)*84)}
+.i-snakes .sn{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:s1 4s ease-in-out infinite both}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -332,7 +342,7 @@ button:disabled .new{background:var(--yel)}
 .spin .slice{animation:whirl 1.5s cubic-bezier(.15,.6,.25,1) both}@keyframes whirl{from{transform:rotate(-900deg)}}
 .spin .in{animation:light .3s 1.35s both}@keyframes light{from{fill:#8E9499;font-size:62px}}
 .serve{animation:serve .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes serve{from{transform:scale(.2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
+@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
 :root{--u:min(100vh / 1194,100vw / 834)}
@@ -349,7 +359,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '7.12', BUILT = 'Dec 28, 2026, 3:10 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '8.0', BUILT = 'Dec 29, 2026, 12:46 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -360,7 +370,8 @@ const GAMES = {
   sweep: { name: 'Clean Sweep', sub: '1 to 4 players', min: 1, max: 4, ready: true },
   cricket: { name: 'Cricket', sub: '2 to 4 players', min: 2, max: 4, ready: true },
   pie: { name: 'Pie', sub: '1 to 4 pie eaters<br>Baked in Wigan', min: 1, max: 4, ready: true },
-  killer: { name: 'Killer', sub: '2 to 4 players<br>Last one standing', min: 2, max: 4, ready: true }
+  killer: { name: 'Killer', sub: '2 to 4 players<br>Last one standing', min: 2, max: 4, ready: true },
+  snakes: { name: 'Snakes & Ladders', sub: '2 to 4 players<br>Darts are the dice', min: 2, max: 4, ready: true }
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
 const NO_FINISH = [169, 168, 166, 165, 163, 162, 159];           // under 170 but not possible in 3 darts
@@ -706,6 +717,46 @@ const lastGain = (i) => {                                  // hits on this playe
   return null;
 };
 
+/* ================= Snakes and Ladders rules =================
+   Inspired by Flight Club. The dartboard is the dice: every dart is a roll by the ring it lands in, from the middle out:
+   inner bull 6, outer bull 5, inner single 4, triple 3, outer single 2, double 1, miss 0. Number on the dart does not matter.
+   Three darts a turn, each one moves the token. A ladder carries you up, a snake slides you down. Reach square 64 and you win.
+   After SNL_ROUNDS rounds the player furthest along wins; if that is a tie everyone plays another round.
+   s.pos[player] is the square (0 = not started), s.sdarts is this turn's rolls as zone ids. */
+const SNL_END = 64, SNL_ROUNDS = 6;
+const LADDERS = { 3: 18, 7: 14, 13: 58, 25: 41, 35: 56, 45: 64 }, SNAKES = { 16: 5, 30: 9, 42: 1, 53: 33, 60: 49, 62: 20 };
+const SNL_NAMES = { 42: 'Monty the Python', 62: 'Big Mamba', 53: 'Jake the Snake', 13: 'Stairway to Heaven' };
+const ZONES = [['bull', 'Inner bull', 6], ['obull', 'Outer bull', 5], ['in', 'Inner single', 4], ['tri', 'Triple', 3], ['out', 'Outer single', 2], ['dbl', 'Double', 1], ['miss', 'Miss', 0]];
+const zoneOf = (id) => ZONES.find((z) => z[0] === id);
+function snlNow() {
+  const pos = [...s.pos], t = s.turn, events = []; let won = null;
+  for (const id of s.sdarts) {
+    if (won !== null) break;
+    const roll = zoneOf(id)[2], from = pos[t]; let to = Math.min(SNL_END, from + roll), jump = null;
+    if (to < SNL_END) { const j = LADDERS[to] ?? SNAKES[to]; if (j !== undefined) { jump = { from: to, to: j, up: j > to }; to = j; } }
+    pos[t] = to; events.push({ id, roll, from, jump, to });
+    if (to >= SNL_END) won = t;
+  }
+  return { pos, events, won, over: won !== null || s.sdarts.length >= 3 };
+}
+function startSnakes() {
+  s.pos = s.players.map(() => 0); s.turn = 0; s.round = 1; s.sdarts = []; s.log = []; s.champ = null; s.reached = false;
+  s.screen = 'snakes'; newRecord();
+}
+function saveSnakes() {
+  const now = snlNow(), n = s.players.length;
+  s.log.push({ pos: s.pos, turn: s.turn, round: s.round });
+  collect(s.turn, s.sdarts.map((id) => zoneOf(id)[1]), now.won !== null);
+  s.pos = now.pos; s.sdarts = [];
+  const win = (i, reached) => { s.champ = i; s.reached = reached; closeRecord(i); s.screen = 'swin'; };
+  if (now.won !== null) return win(now.won, true);
+  s.turn = (s.turn + 1) % n;
+  if (s.turn === 0) {
+    if (s.round >= SNL_ROUNDS) { const best = Math.max(...s.pos), lead = s.pos.map((_, i) => i).filter((i) => s.pos[i] === best); if (lead.length === 1) return win(lead[0], false); }
+    s.round++;
+  }
+}
+
 /* ================= button actions ================= */
 const begin = () => {
   if (s.game === 'x01') return start501();
@@ -715,7 +766,7 @@ const begin = () => {
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
 };
-const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : startMarks();
+const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
   // menu and picking players
@@ -741,6 +792,7 @@ const act = {
     const t = s.log.pop(); if (!t) return;
     uncollect();
     if (s.game === 'killer') { s.arm = t.arm; s.lives = t.lives; s.out = t.out; s.turn = t.turn; s.round = t.round; s.champ = null; s.kdarts = []; s.kind = 1; s.screen = 'killer'; return; }
+    if (s.game === 'snakes') { s.pos = t.pos; s.turn = t.turn; s.round = t.round; s.champ = null; s.sdarts = []; s.screen = 'snakes'; return; }
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
     if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; s.champ = null; clean(); s.screen = 'board'; }
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.extra = t.extra ?? s.extra; s.pts = t.pts; s.turn = t.turn; s.champ = null; s.taps = []; s.darts = []; s.kind = 1; s.screen = 'chart'; }
@@ -784,6 +836,10 @@ const act = {
   bite: (d) => { if (s.bites.length < 3) s.bites.push(d); },
   unbite: () => { s.bites.pop(); },
   eat: savePie,
+  // Snakes and Ladders
+  sroll: (id) => { if (!snlNow().over) s.sdarts.push(id); },
+  unsdart: () => { s.sdarts.pop(); },
+  ssave: saveSnakes,
   // Killer
   kstart: startKiller,
   khit: (a) => { const i = Number(a.split('-')[0]); if (canHitPlayer(killerNow(), i)) s.kdarts.push([i, 1]); },
@@ -823,6 +879,7 @@ const ICON = {
     <g class="kdart2" stroke-linecap="round" stroke-linejoin="round"><path d="M86 14L14 86" stroke="currentColor" stroke-width="6"/><path d="M88 12L70 16L78 22L84 30Z" fill="currentColor" stroke="currentColor" stroke-width="3"/><path d="M12 88L21 83L17 79Z" fill="currentColor"/></g>
     <g class="khead" transform="translate(18 17)"><path d="${SKULL_PATH}" fill="currentColor" stroke="var(--tile)" stroke-width="5" paint-order="stroke"/><circle cx="23" cy="29" r="5.5" fill="var(--tile)"/><circle cx="41" cy="29" r="5.5" fill="var(--tile)"/><path d="M32 35l-3.5 6.5h7Z" fill="var(--tile)"/></g></svg>`
 };
+ICON.snakes = '<svg class="i-snakes" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M16 88L16 14M38 88L38 14"/><path d="M16 74H38M16 56H38M16 38H38M16 22H38" stroke-width="5"/></g><g><path class="sn" pathLength="1" stroke-width="9" d="M82 10C58 22 96 36 70 48C46 60 92 74 64 90"/></g><circle cx="82" cy="10" r="7" fill="currentColor"/></svg>';
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
 const topBar = (right) => `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div><div class="other">${right}</div></div>`;
 
@@ -1131,6 +1188,57 @@ function runDeal(svg) {
   dealAnim = requestAnimationFrame(tick);
 }
 
+/* ----- Snakes and Ladders drawing: an 8x8 board, 1 at the bottom left and snaking up to 64 at the top, a start strip underneath ----- */
+function sqXY(n) { const r = Math.floor((n - 1) / 8); let c = (n - 1) % 8; if (r % 2) c = 7 - c; return [c * 100 + 50, (7 - r) * 100 + 50]; }
+function snakeD(a, b) {
+  const [x1, y1] = sqXY(a), [x2, y2] = sqXY(b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, px = -uy, py = ux, N = Math.max(14, Math.round(len / 10));
+  return Array.from({ length: N + 1 }, (_, i) => { const t = i / N, o = 24 * Math.min(1, t * 4) * Math.sin(t * len / 54 * Math.PI); return (i ? 'L' : 'M') + (x1 + dx * t + px * o).toFixed(1) + ' ' + (y1 + dy * t + py * o).toFixed(1); }).join('');
+}
+function snakesBoard(now) {
+  const t = s.turn;
+  const cells = Array.from({ length: 64 }, (_, k) => {
+    const n = k + 1, [x, y] = sqXY(n), r = Math.floor(k / 8), c = (n - 1) % 8, goal = n === SNL_END;
+    return `<rect x="${x - 50}" y="${y - 50}" width="100" height="100" fill="${goal ? '#FFD500' : (r + (r % 2 ? 7 - c : c)) % 2 ? '#FBF6DC' : '#F2E36B'}" stroke="#C9B84A" stroke-width="2"/>`;
+  }).join('');
+  const ladders = Object.entries(LADDERS).map(([a, b]) => {
+    const [x1, y1] = sqXY(+a), [x2, y2] = sqXY(+b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), px = -dy / len * 13, py = dx / len * 13, rungs = Math.floor(len / 30);
+    return `<g stroke-linecap="round"><path d="M${x1 + px} ${y1 + py}L${x2 + px} ${y2 + py}M${x1 - px} ${y1 - py}L${x2 - px} ${y2 - py}" stroke="#E8445A" stroke-width="7"/>${Array.from({ length: rungs }, (_, i) => { const f = (i + .5) / rungs; return `<path d="M${x1 + dx * f + px} ${y1 + dy * f + py}L${x1 + dx * f - px} ${y1 + dy * f - py}" stroke="#F5A524" stroke-width="6"/>`; }).join('')}</g>`;
+  }).join('');
+  const snakes = Object.entries(SNAKES).map(([a, b]) => {
+    const [x, y] = sqXY(+a), d = snakeD(+a, +b);
+    return `<path d="${d}" fill="none" stroke="#0E5C52" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#25BBA6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="15" fill="#25BBA6" stroke="#0E5C52" stroke-width="4"/><circle cx="${x - 5}" cy="${y - 4}" r="3.5" fill="#fff"/><circle cx="${x + 5}" cy="${y - 4}" r="3.5" fill="#fff"/><circle cx="${x - 5}" cy="${y - 4}" r="1.6" fill="#0A0A0A"/><circle cx="${x + 5}" cy="${y - 4}" r="1.6" fill="#0A0A0A"/>`;
+  }).join('');
+  const nums = Array.from({ length: 64 }, (_, k) => { const n = k + 1, [x, y] = sqXY(n); return `<text x="${x - 44}" y="${y - 26}" font-size="25" font-weight="700" fill="#6B5A12" stroke="#FFFBE6" stroke-width="5" paint-order="stroke">${n}</text>`; }).join('');
+  const names = Object.entries(SNL_NAMES).map(([n, label]) => { const [x, y] = sqXY(+n); return `<text x="${x}" y="${y + 42}" text-anchor="middle" font-size="19" font-weight="700" fill="#3B1E6E" stroke="#fff" stroke-width="5" paint-order="stroke">${label}</text>`; }).join('');
+  const goal = (() => { const [x, y] = sqXY(SNL_END); return `<text x="${x}" y="${y + 20}" text-anchor="middle" font-size="22" font-weight="700" fill="#3B1E6E">FINISH</text>`; })();
+  const start = '<rect x="4" y="812" width="392" height="58" rx="10" fill="#FBF6DC" stroke="#C9B84A" stroke-width="3"/><text x="18" y="850" font-size="28" font-weight="700" fill="#6B5A12">START HERE ➜</text>';
+  const spots = [[-17, -15], [17, -15], [-17, 17], [17, 17]];
+  const tokens = s.players.map((_, i) => {
+    const p = now.pos[i], on = i === t && now.won === null, [bx, by] = p ? sqXY(p) : [252 + i * 40, 841], [ox, oy] = p ? spots[i] : [0, 0];
+    return `<g class="${on ? 'kpopin' : ''}"><circle cx="${bx + ox}" cy="${by + oy}" r="${on ? 19 : 16}" fill="${KCOL[s.players[i]]}" stroke="${on ? '#0A0A0A' : '#0A0A0A'}" stroke-width="${on ? 5 : 3.5}"/>${on ? `<circle cx="${bx + ox}" cy="${by + oy}" r="${on ? 24 : 0}" fill="none" stroke="#FF2D87" stroke-width="3.5"/>` : ''}<text x="${bx + ox}" y="${by + oy + 7}" text-anchor="middle" font-size="19" font-weight="700" fill="#0A0A0A">${nm(i)[0]}</text></g>`;
+  }).join('');
+  return `<svg class="kboard sboard" viewBox="-6 -6 812 882" role="img" aria-label="Snakes and ladders board">${cells}${ladders}${snakes}${nums}${goal}${names}${start}${tokens}</svg>`;
+}
+// The dartboard as dice: tap the ring the dart landed in. Tapping outside the board is a miss.
+function diceBoard(over) {
+  const R = [0, 32, 64, 100, 136, 168, 198], fills = ['#E0312B', '#1FA04B', '#EFE6CF', '#E0312B', '#EFE6CF', '#1FA04B'], inks = ['#fff', '#fff', '#0A0A0A', '#fff', '#0A0A0A', '#fff'];
+  const ring = (r0, r1) => r0 ? `M${r1} 0A${r1} ${r1} 0 1 1 ${-r1} 0A${r1} ${r1} 0 1 1 ${r1} 0ZM${r0} 0A${r0} ${r0} 0 1 0 ${-r0} 0A${r0} ${r0} 0 1 0 ${r0} 0Z` : `M${r1} 0A${r1} ${r1} 0 1 1 ${-r1} 0A${r1} ${r1} 0 1 1 ${r1} 0Z`;
+  const tap = (id, name) => over ? 'aria-disabled="true"' : `role="button" tabindex="0" data-a="sroll:${id}" aria-label="${name}"`;
+  const zones = ZONES.slice(0, 6).map(([id, name, roll], i) => `<g ${tap(id, name + ', ' + roll)}><path d="${ring(R[i], R[i + 1])}" fill="${fills[i]}" fill-rule="evenodd" stroke="#0A0A0A" stroke-width="3"/><text x="0" y="${-(R[i] + R[i + 1]) / 2 + 13}" text-anchor="middle" font-size="${i ? 38 : 42}" font-weight="700" fill="${inks[i]}">${roll}</text></g>`).join('');
+  return `<svg class="sdice${over ? ' full' : ''}" viewBox="-210 -210 420 420" role="group" aria-label="Tap the ring your dart landed in"><g ${tap('miss', 'Miss, 0')}><rect x="-210" y="-210" width="420" height="420" rx="26" fill="#1E2123"/><text x="-196" y="-176" font-size="34" font-weight="700" fill="#B4B8BC">MISS</text></g>${zones}</svg>`;
+}
+function snakesScreen() {
+  const now = snlNow(), t = s.turn, n = s.players.length, next = (t + 1) % n, ev = now.events.at(-1);
+  const hot = now.won !== null || !!ev?.jump;
+  const say2 = now.won !== null ? nm(t) + ' wins!' : ev ? (ev.roll ? `Rolled ${ev.roll}` : 'Missed') + (ev.jump ? (ev.jump.up ? ' · Ladder up to ' : ' · Snake down to ') + ev.jump.to : ev.roll ? ' → ' + ev.to : '') : `${nm(t)} is up`;
+  const round = s.round > SNL_ROUNDS ? 'Tie-break round' : `Round ${s.round} of ${SNL_ROUNDS}`;
+  const rows = s.players.map((_, i) => kRow(i, now.pos[i] || '–', i === t && now.won === null ? ' on' : '', '')).join('');
+  const status = `${diceBoard(now.over)}<p class="kstat${hot ? ' hot' : ''}">${say2}<small>${round} · dart ${Math.min(3, s.sdarts.length + 1)} of 3</small></p>`;
+  const top = btn('leave', 'Menu', 'line') + (s.sdarts.length ? btn('unsdart', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length)));
+  const go = now.won !== null ? nm(t) + ' wins!' : 'Next: ' + nm(next);
+  return `<div class="kbox kfull ksn">${kLeft(top, rows, status, btn('ssave', go, hot || now.over ? 'yellow kgo' : 'white kgo'))}${snakesBoard(now)}</div>`;
+}
+
 // One left column for picking numbers and for playing: top buttons, a card per player, a status line, a big button
 const kLeft = (top, rows, status, bottom) => `<div class="kleft"><div class="kpair">${top}</div><div class="kplayers">${rows}</div>${status}${bottom}</div>`;
 const kRow = (i, num, cls = '', extra = '', id = '') => `<div class="kp${cls}" ${id} style="--c:${KCOL[s.players[i]]}"${extra}><span>${nm(i)}</span><b ${id ? `id="kn${i}"` : ''}>${num}</b></div>`;
@@ -1308,6 +1416,13 @@ const screens = {
     return `<div class="kbox kfull">${kLeft(btn('repick', 'Back', 'line') + btn('krules', 'Rules', 'line'), rows, status, btn('kstart', 'Start game', 'white kgo'))}${killerBoard(true)}</div>`;
   },
 
+  snakes: snakesScreen,
+
+  swin: () => {
+    const c = s.champ, rest = s.players.map((_, i) => i).filter((i) => i !== c).sort((a, b) => s.pos[b] - s.pos[a]).map((i) => [1 + s.pos.filter((v) => v > s.pos[i]).length + (s.pos[i] === s.pos[c] ? 0 : 0), nm(i), `square ${s.pos[i]}`]);
+    return finale({ art: ICON.snakes, names: [nm(c)], line: s.reached ? 'reached the finish!' : `leads after ${Math.min(s.round, SNL_ROUNDS)} rounds<br>on square ${s.pos[c]}`, rest, again: 'Play again' });
+  },
+
   krules: () => `<div class="tombwrap"><div class="tomb">${skull()}<h1>HOW TO PLAY KILLER</h1>
       <p>Hit your assigned number 3 times<br>to become a Killer</p>${BONES}
       <p>Then hit other players' numbers<br>to try and knock 'em out</p>${BONES}
@@ -1386,7 +1501,7 @@ function fireworks(shape) {
   }
   show = requestAnimationFrame(frame);
 }
-const ENDINGS = ['win', 'results', 'over', 'kwin'];
+const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let spoken = '';
