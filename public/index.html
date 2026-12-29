@@ -71,11 +71,22 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .bar .ver{flex:none}.bar h1{font-size:calc(var(--u)*84);white-space:nowrap}
 .bar>button{height:calc(var(--u)*90);padding:0 calc(var(--u)*24);font-size:calc(var(--u)*36);white-space:nowrap}
 .games,.people{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:calc(var(--u)*24)}
-.games{grid-template-columns:repeat(4,minmax(0,1fr))}
-.games button{gap:calc(var(--u)*14);border-radius:calc(var(--u)*24)}
-.games svg{flex:none;width:calc(var(--u)*112);height:calc(var(--u)*112)}
-.games span{text-align:center;font-size:calc(var(--u)*30);font-weight:500;white-space:nowrap;line-height:1.1}
-.games b{display:block;margin-bottom:calc(var(--u)*6);font-size:calc(var(--u)*50);line-height:.95;white-space:normal}
+.games{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:calc(var(--u)*26);padding:calc(var(--u)*6) calc(var(--u)*4) calc(var(--u)*14);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.games::-webkit-scrollbar{height:calc(var(--u)*10)}.games::-webkit-scrollbar-thumb{background:#3A3F45;border-radius:99px}
+.games button{flex:0 0 calc((100% - calc(var(--u)*52)) / 3);scroll-snap-align:start;gap:calc(var(--u)*22);border-radius:calc(var(--u)*30);padding:calc(var(--u)*24) calc(var(--u)*18);border:calc(var(--u)*5) solid transparent;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.games button:hover{transform:translateY(calc(var(--u)*-6))}
+.games svg{flex:none;width:calc(var(--u)*196);height:calc(var(--u)*196)}
+.games span{text-align:center;font-size:calc(var(--u)*32);font-weight:600;line-height:1.15;color:rgba(255,255,255,.92)}
+.games b{display:block;margin-bottom:calc(var(--u)*8);font-size:calc(var(--u)*60);line-height:.95;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.3)}
+.games button[data-a="game:x01"]{background:linear-gradient(160deg,#1F4E79,#0E2A47);border-color:#4DA6FF;color:#FFD54F}
+.games button[data-a="game:race"]{background:linear-gradient(160deg,#1D6B4B,#0D3D2A);border-color:#3DDC6B;color:#FFE066}
+.games button[data-a="game:sweep"]{background:linear-gradient(160deg,#6E388E,#3C1B52);border-color:#C77DFF;color:#72EFDD}
+.games button[data-a="game:cricket"]{background:linear-gradient(160deg,#1B5E20,#0D3311);border-color:#69F0AE;color:#FFF59D}
+.games button[data-a="game:pie"]{background:linear-gradient(160deg,#B24B16,#6E2B08);border-color:#FFB74D;color:#FFF8E1;--tile:#8E3B10}
+.games button[data-a="game:killer"]{background:linear-gradient(160deg,#8C1628,#4A0A14);border-color:#FF5C77;color:#FFD54F;--tile:#6B101E}
+.games button[data-a="game:snakes"]{background:linear-gradient(160deg,#0E6E64,#063D37);border-color:#2EC4B6;color:#FFE66D}
+.games button[data-a="game:limbo"]{background:linear-gradient(160deg,#B83E76,#6E2144);border-color:#FF99C8;color:#7CE0FF}
+.games button[data-a="game:shrink"]{background:linear-gradient(160deg,#C87D0A,#7A4904);border-color:#FFD500;color:#FF4D4D}
 .people button{font-size:calc(var(--u)*110)}
 .people small{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*40);font-weight:600}
 .ask{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*28)}
@@ -415,7 +426,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '10.0', BUILT = 'Dec 29, 2026, 2:07 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '10.1', BUILT = 'Dec 29, 2026, 2:15 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
