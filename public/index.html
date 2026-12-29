@@ -516,7 +516,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '13.4', BUILT = 'Dec 29, 2026, 3:32 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '13.5', BUILT = 'Dec 29, 2026, 3:38 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1002,18 +1002,24 @@ function makeLabelSprite(num, name, active) {
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
   sp.scale.set(2.8, 1.2, 1); return sp;
 }
-function makeHorseMesh(color) {
+function makeHorseMesh(color, silkColor) {
   const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color, roughness: .55, metalness: .1 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x261810, roughness: .8 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(.85, .75, 1.9), mat); body.position.set(0, 1.35, 0); body.castShadow = true; g.add(body);
-  const neck = new THREE.Mesh(new THREE.BoxGeometry(.46, 1.05, .52), mat); neck.position.set(0, 1.95, .78); neck.rotation.x = .38; g.add(neck);
-  const head = new THREE.Mesh(new THREE.BoxGeometry(.44, .44, .82), mat); head.position.set(0, 2.38, 1.15); head.rotation.x = .18; g.add(head);
-  const earL = new THREE.Mesh(new THREE.ConeGeometry(.1, .28, 4), mat); earL.position.set(-.14, 2.66, .95); g.add(earL);
-  const earR = earL.clone(); earR.position.x = .14; g.add(earR);
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(.18, .9, .22), dark); tail.position.set(0, 1.25, -1.02); tail.rotation.x = -.32; g.add(tail);
-  const legPos = [[-.28, .68, .68], [.28, .68, .68], [-.28, .68, -.68], [.28, .68, -.68]];
-  const legs = legPos.map(([x, y, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.22, 1.1, .22), mat); l.position.set(x, y, z); l.castShadow = true; g.add(l); return l; });
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: .42, metalness: .08 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x22140C, roughness: .75 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.46, 1.15, 8, 14), mat); body.rotation.x = Math.PI / 2; body.position.set(0, 1.38, 0); body.castShadow = true; g.add(body);
+  const chest = new THREE.Mesh(new THREE.SphereGeometry(.48, 12, 10), mat); chest.position.set(0, 1.44, .65); g.add(chest);
+  const neck = new THREE.Mesh(new THREE.CapsuleGeometry(.24, .75, 6, 10), mat); neck.position.set(0, 1.98, .86); neck.rotation.x = .38; g.add(neck);
+  const head = new THREE.Mesh(new THREE.CapsuleGeometry(.21, .44, 6, 10), mat); head.position.set(0, 2.42, 1.16); head.rotation.x = 1.25; g.add(head);
+  const earL = new THREE.Mesh(new THREE.ConeGeometry(.09, .26, 6), mat); earL.position.set(-.13, 2.66, .98); g.add(earL);
+  const earR = earL.clone(); earR.position.x = .13; g.add(earR);
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(.16, 1.05, 8), dark); tail.position.set(0, 1.15, -1.08); tail.rotation.x = -.32; g.add(tail);
+  // Saddle + colorful jockey wearing racing silks & helmet
+  const saddle = new THREE.Mesh(new THREE.BoxGeometry(.78, .18, .66), new THREE.MeshStandardMaterial({ color: silkColor })); saddle.position.set(0, 1.78, 0); g.add(saddle);
+  const jTorso = new THREE.Mesh(new THREE.CapsuleGeometry(.24, .42, 6, 10), new THREE.MeshStandardMaterial({ color: silkColor })); jTorso.position.set(0, 2.25, -.05); jTorso.rotation.x = .32; g.add(jTorso);
+  const jPants = new THREE.Mesh(new THREE.BoxGeometry(.44, .36, .42), new THREE.MeshStandardMaterial({ color: 0xF5F5F5 })); jPants.position.set(0, 1.92, -.12); g.add(jPants);
+  const jHead = new THREE.Mesh(new THREE.SphereGeometry(.2, 10, 8), new THREE.MeshStandardMaterial({ color: silkColor })); jHead.position.set(0, 2.68, .08); g.add(jHead);
+  const legPos = [[-.26, .66, .66], [.26, .66, .66], [-.26, .66, -.66], [.26, .66, -.66]];
+  const legs = legPos.map(([x, y, z]) => { const l = new THREE.Mesh(new THREE.CapsuleGeometry(.1, .88, 4, 8), mat); l.position.set(x, y, z); l.castShadow = true; g.add(l); return l; });
   g.userData = { mat, legs, tail }; return g;
 }
 function mountHorse3D(el) {
@@ -1022,7 +1028,16 @@ function mountHorse3D(el) {
   const W = el.clientWidth || 1194, H = el.clientHeight || 790, STEP = 3.2, LANE = 3.1;
   const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H); renderer.shadowMap.enabled = true;
   el.innerHTML = ''; el.appendChild(renderer.domElement);
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x69B4F2); scene.fog = new THREE.Fog(0x9ED0F8, 36, 130);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x88C2EE); scene.fog = new THREE.Fog(0xE8D8C8, 48, 150);
+  // Warm sky gradient dome & distant tree line
+  const skyC = document.createElement('canvas'); skyC.width = 4; skyC.height = 256; const skyG = skyC.getContext('2d');
+  const grad = skyG.createLinearGradient(0, 0, 0, 256); grad.addColorStop(0, '#2A6BB8'); grad.addColorStop(.55, '#86C2EE'); grad.addColorStop(.82, '#F7DEC2'); grad.addColorStop(1, '#F2C69B');
+  skyG.fillStyle = grad; skyG.fillRect(0, 0, 4, 256);
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(180, 16, 16), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(skyC), side: THREE.BackSide })));
+  for (let tx = -44; tx <= 44; tx += 5.5) {
+    const tree = new THREE.Mesh(new THREE.SphereGeometry(3.2 + Math.random() * 1.4, 8, 8), new THREE.MeshStandardMaterial({ color: Math.random() > .5 ? 0x2B5B29 : 0x3A6E32, roughness: 1 }));
+    tree.position.set(tx, 2.6, TRACK * STEP + 16 + Math.random() * 5); scene.add(tree);
+  }
   const camera = new THREE.PerspectiveCamera(58, W / H, .1, 260);
   scene.add(new THREE.AmbientLight(0xffffff, .75));
   const sun = new THREE.DirectionalLight(0xFFF3CC, 1.15); sun.position.set(22, 42, -10); sun.castShadow = true; scene.add(sun);
@@ -1098,9 +1113,10 @@ function mountHorse3D(el) {
 
   // Horses + full-lane clickable hitboxes & painted lane labels
   const laneHits = [];
+  const silks = [0xD32F2F, 0x1976D2, 0x2E7D32, 0x7B1FA2];
   const horses = s.players.map((_, i) => {
     const lx = (i - (n - 1) / 2) * LANE;
-    const hm = makeHorseMesh(i === s.turn ? 0xFFD500 : [0x8D5524, 0x3E2723, 0xC68642, 0x6D4C41][i % 4]);
+    const hm = makeHorseMesh(i === s.turn ? 0xFFD500 : [0x8D5524, 0x3E2723, 0xC68642, 0x6D4C41][i % 4], silks[i % 4]);
     hm.position.set(lx, 0, s.pos[i] * STEP);
     hm.userData.idx = i;
     scene.add(hm);
