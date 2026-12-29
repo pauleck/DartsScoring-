@@ -453,7 +453,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '10.9', BUILT = 'Dec 29, 2026, 2:31 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '10.10', BUILT = 'Dec 29, 2026, 2:31 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1292,10 +1292,10 @@ function shrinkBoard(start, size, spinKey) {
   const wedges = RING.map((n, i) => {
     const off2 = (i - start + 20) % 20, inY = off2 < size, d = i * 18;
     const [tx, ty] = polar(0, 0, 148, d).split(' ');
-    return `<path d="${wedge(0, 0, 18, 166, d - 9, d + 9)}" fill="${inY ? '#FFD919' : '#C92B2B'}" stroke="${inY ? '#FFF59D' : '#7A1616'}" stroke-width="${inY ? 2.5 : 1.5}"/>
+    return `<g role="button" tabindex="0" data-a="zhit:${inY ? 1 : 0}" style="cursor:pointer" aria-label="${inY ? 'Yellow +1' : 'Red miss'} ${n}"><path d="${wedge(0, 0, 18, 166, d - 9, d + 9)}" fill="${inY ? '#FFD919' : '#C92B2B'}" stroke="${inY ? '#FFF59D' : '#7A1616'}" stroke-width="${inY ? 2.5 : 1.5}"/>
       <path d="${wedge(0, 0, 92, 110, d - 9, d + 9)}" fill="${inY ? '#F0C000' : '#A81E1E'}" stroke="#2C0E0E" stroke-width="1"/>
       <path d="${wedge(0, 0, 152, 166, d - 9, d + 9)}" fill="${inY ? '#FFE047' : '#A81E1E'}" stroke="#2C0E0E" stroke-width="1"/>
-      <text x="${tx}" y="${+ty + 6}" text-anchor="middle" font-size="14" font-weight="700" fill="${inY ? '#5A3A00' : '#F4D8D8'}">${n}</text>`;
+      <text x="${tx}" y="${+ty + 6}" text-anchor="middle" font-size="14" font-weight="700" fill="${inY ? '#5A3A00' : '#F4D8D8'}" style="pointer-events:none">${n}</text></g>`;
   }).join('');
   return `<svg class="zboard" viewBox="-200 -200 400 400" role="img" aria-label="${size} yellow slices">
     <defs><radialGradient id="zGold" cx="50%" cy="50%" r="50%"><stop offset="70%" stop-color="#B87A14"/><stop offset="92%" stop-color="#FFD86B"/><stop offset="100%" stop-color="#5E3A08"/></radialGradient></defs>
