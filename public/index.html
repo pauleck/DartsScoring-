@@ -517,7 +517,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '14.0', BUILT = 'Dec 29, 2026, 4:32 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '14.1', BUILT = 'Dec 29, 2026, 4:34 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1581,6 +1581,10 @@ function makeHorseMesh(idx, num) {
   const peak = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.145, 0.028, 10, 1, false, -0.9, 1.8), leatherMat);
   peak.position.set(0, 0.81, 0.29); peak.rotation.x = 0.18; jockey.add(peak);
 
+  // Generous invisible tap target wrapping the horse + jockey so quick taps anywhere on/around the horse always register!
+  const horseTap = new THREE.Mesh(new THREE.BoxGeometry(1.45, 2.85, 2.45), new THREE.MeshBasicMaterial({ visible: false }));
+  horseTap.position.set(0, 1.45, 0.05); bodyRoot.add(horseTap);
+
   g.userData = { bodyRoot, neckGrp, tailGrp, legs, jockey, coatMat, padMat, basePad: sk.padHex, baseHeadYaw };
   return g;
 }
@@ -2140,29 +2144,31 @@ function mountHorse3D(el) {
   }
   syncState();
 
-  // 100% Exact Click/Tap Hit-Testing (works cleanly at every smart-zoom distance!)
+  // 100% Exact Click/Tap Hit-Testing anywhere on a horse, its nameplate, or anywhere along its lane!
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
   const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const hitPt = new THREE.Vector3();
   const onDown = (e) => {
+    if (e.cancelable) e.preventDefault();
     const r = renderer.domElement.getBoundingClientRect();
     ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
     ray.setFromCamera(ptr, camera);
     let idx = -1;
-    const direct = ray.intersectObjects([...laneSigns.map((ls) => ls.mesh), ...horses], true);
+    const direct = ray.intersectObjects([...horses, ...laneSigns.map((ls) => ls.mesh)], true);
     if (direct.length) {
       let o = direct[0].object;
       while (o && o.userData.idx === undefined) o = o.parent;
       if (o && o.userData.idx !== undefined) idx = o.userData.idx;
     } else if (ray.ray.intersectPlane(groundPlane, hitPt)) {
-      if (hitPt.z >= -3 && hitPt.z <= TRACK_LEN + 5.0) {
+      if (hitPt.z >= -10 && hitPt.z <= TRACK_LEN + 16) {
         const cand = Math.floor(hitPt.x / LANE + n / 2);
         if (cand >= 0 && cand < n) idx = cand;
       }
     }
     if (idx >= 0 && idx < n) { act.qhorse(idx); draw(); }
   };
+  renderer.domElement.style.cursor = 'pointer';
   renderer.domElement.addEventListener('pointerdown', onDown);
   const onResize = () => {
     const w = el.clientWidth || 1194, h = el.clientHeight || 790;
@@ -3152,7 +3158,7 @@ const screens = {
     return `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}${btn('h3dtoggle', '3D Mode', 'yellow undo')}</div><div class="other"><b class="hit">Hit ${s.nums[s.turn]}</b></div></div>
     <div class="lanes">${s.players.map((_, i) => {
       const place = s.places.indexOf(i);
-      return `<div class="lane ${i === s.turn ? 'on' : ''} ${lead(i) ? 'lead' : ''}" style="--p:${(s.from || s.pos)[i] / TRACK}" data-p="${s.pos[i] / TRACK}"><b class="n" role="button" tabindex="0" data-a="qhorse:${i}" style="pointer-events:auto;cursor:pointer" aria-label="${i === s.turn ? 'Move forward' : 'Knock back'} ${nm(i)}">${s.nums[i]}</b><span class="who">${nm(i)}</span>
+      return `<div class="lane ${i === s.turn ? 'on' : ''} ${lead(i) ? 'lead' : ''}" role="button" tabindex="0" data-a="qhorse:${i}" style="--p:${(s.from || s.pos)[i] / TRACK};cursor:pointer" data-p="${s.pos[i] / TRACK}" aria-label="${i === s.turn ? 'Move forward' : 'Knock back'} ${nm(i)}"><b class="n">${s.nums[i]}</b><span class="who">${nm(i)}</span>
         <div class="run"><i></i>${horse()}</div><b class="at">${place >= 0 ? nth(place + 1) : s.pos[i]}</b></div>`;
     }).join('')}</div>
     <div class="foot half">${btn('missall', 'Next player', 'line undo')}${btn('darts', 'Enter darts', 'white')}</div>`;
