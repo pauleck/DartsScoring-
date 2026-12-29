@@ -510,7 +510,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.26', BUILT = 'Dec 29, 2026, 3:12 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.27', BUILT = 'Dec 29, 2026, 3:14 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1804,7 +1804,7 @@ const screens = {
       return `<div class="lane ${i === s.turn ? 'on' : ''} ${lead(i) ? 'lead' : ''}" style="--p:${(s.from || s.pos)[i] / TRACK}" data-p="${s.pos[i] / TRACK}"><b class="n" role="button" tabindex="0" data-a="qhorse:${i}" style="pointer-events:auto;cursor:pointer" aria-label="${i === s.turn ? 'Move forward' : 'Knock back'} ${nm(i)}">${s.nums[i]}</b><span class="who">${nm(i)}</span>
         <div class="run"><i></i>${horse()}</div><b class="at">${place >= 0 ? nth(place + 1) : s.pos[i]}</b></div>`;
     }).join('')}</div>
-    <div class="foot half">${btn('missall', 'Next: ' + nm((s.turn + 1) % s.players.length) + ' →', 'line undo')}${btn('darts', 'Enter darts', 'white')}</div>`;
+    <div class="foot half">${btn('missall', 'Next player', 'line undo')}${btn('darts', 'Enter darts', 'white')}</div>`;
   },
 
   hits: () => {
