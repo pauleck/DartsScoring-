@@ -425,6 +425,13 @@ button:disabled .new{background:var(--yel)}
 .ptoks{display:flex;flex-wrap:wrap;gap:calc(var(--u)*6);justify-content:center}
 .ptok{width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*24);font-weight:700;color:#0A0A0A;border:calc(var(--u)*3) solid #fff}
 .pierbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*12);height:calc(var(--u)*96)}.pierbtns button{font-size:calc(var(--u)*36);font-weight:700}
+.gtile{position:relative;flex:0 0 calc((100% - calc(var(--u)*52)) / 3);scroll-snap-align:start;display:flex}
+.gtile>button:first-child{flex:1;width:100%}
+.ginfo{position:absolute;left:calc(var(--u)*18);bottom:calc(var(--u)*18);z-index:2;width:calc(var(--u)*58);height:calc(var(--u)*58);border-radius:50%;background:rgba(0,0,0,.55);border:calc(var(--u)*3) solid rgba(255,255,255,.85);color:#fff;font-size:calc(var(--u)*34);font-weight:700;font-style:italic;line-height:1;display:flex;align-items:center;justify-content:center}
+.ginfo:active{transform:scale(.92)}
+.infocard{flex:1;min-height:0;background:#181B1E;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*26);padding:calc(var(--u)*32);display:flex;align-items:center;gap:calc(var(--u)*36)}
+.infoicon{width:calc(var(--u)*240);height:calc(var(--u)*240);flex:none;display:flex;align-items:center;justify-content:center}.infoicon svg{width:100%;height:100%}
+.infocard ul{margin:0;padding-left:calc(var(--u)*36);display:flex;flex-direction:column;gap:calc(var(--u)*20);font-size:calc(var(--u)*42);line-height:1.2;color:#fff}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -504,7 +511,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.1', BUILT = 'Dec 29, 2026, 2:38 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.2', BUILT = 'Dec 29, 2026, 2:39 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1054,6 +1061,21 @@ function pierStep(n) {
   s.turn = (s.turn + 1) % s.players.length;
 }
 
+const RULES = {
+  x01: ['2 players · Start at 501', 'Subtract each 3-dart turn from your score.', 'Must finish on exactly 0 with a Double or Bull.', 'Going below 0 or leaving 1 is a bust (turn resets).'],
+  race: ['1 to 4 players · First to 20', 'Each player picks a unique number (1–20).', 'Hit your number to gallop forward (+1/+2/+3).', 'Hit an opponent\'s number to knock them back (−1/−2/−3).'],
+  sweep: ['1 to 4 players · Hit 1–20 three times', 'Singles count 1, Doubles 2, Triples 3.', 'Completed numbers show struck out on your board.', 'First player to finish all 20 numbers wins!'],
+  cricket: ['2 to 4 players · Numbers 15–20 & Bull', 'Three hits close a number for you.', 'Extra hits on a closed number score points until locked by 2 players.', 'Highest score when all 7 numbers are locked wins.'],
+  pie: ['1 to 4 players · First to 200', 'Each round a random 5-number pie is served.', 'Middle = 5, beside = 4, outer = 3 (Doubles ×2, Triples ×3).', 'Highest score after the final round wins!'],
+  killer: ['2 to 4 players · Last one standing', 'Each player is dealt a spaced-out number on the board.', 'Tap your own slice once per hit; 3 points makes you a Killer.', 'Killers knock points off others. Drop below 0 and you\'re out!'],
+  snakes: ['2 to 4 players · 6 rounds or Square 64', 'The dartboard is your dice: Inner bull 6, Outer 5, Inner single 4, Triple 3, Outer single 2, Double 1, Miss 0.', 'Ladders carry you up; snakes slide you down.', 'Reach 64 or be furthest ahead after 6 rounds to win!'],
+  limbo: ['2 to 4 players · 3 lives each', 'The bar starts at 60.', 'Score strictly LOWER than the bar to survive and lower it.', 'Hit or go over the bar to lose a life and reset to 60. Miss adds +25!'],
+  shrink: ['2 to 4 players · 6 rounds', 'Each round the yellow zone shrinks: 10 → 8 → 6 → 4 → 2 → 1 slices.', 'Yellow rotates randomly after each round.', 'Tap yellow (+1) or red (0) directly on the board. Highest score wins!'],
+  volcano: ['2 to 4 players · 3 lives each', 'Pressure starts at 0 / 10.', 'Each turn add +1, +2, or +3 pressure (or Cool −1).', 'Push the volcano to 10+ and it ERUPTS — you lose a life!'],
+  starship: ['2 to 4 players · Race to 100 Light-Years', 'Tap Boost (+10), Warp (+20), Shield (blocks next Meteor), Meteor (−10), or Miss.', 'First ship to 100 Light-Years wins!'],
+  latics: ['2 to 4 players · 5-round penalty shootout', 'Wigan Athletic style! 5 kicks each at the goal.', 'Top Bins +2 · Goal +1 · Saved/Post 0 · Over Bar 0.', 'Highest score after 5 rounds lifts the cup!'],
+  pier: ['2 to 4 players · Orwell\'s 1937 journey', 'Start at The Tripe Shop and race to Wigan Pier!', '6 stops: Tripe Shop, Mill Cobbles, Down the Pit, Slag Heaps, Leeds-Liverpool Canal, Wigan Pier.', 'Coal Face +1 · Double Shift +2 · Express Barge +3 · Cobbles 0.']
+};
 /* ================= button actions ================= */
 const begin = () => {
   if (s.game === 'x01') return start501();
@@ -1080,6 +1102,7 @@ const act = {
   nobody: () => { s.players = []; },
   go: () => { stayAwake(); begin(); },
   menu: () => { s.screen = 'menu'; s.log = []; backup(); },
+  info: (id) => { s.infoid = id; s.screen = 'info'; },
   stats: () => { s.spick = s.spick || [0]; s.screen = 'stats'; },
   spick: (i) => { i = Number(i); const cur = s.spick || []; if (cur.includes(i)) s.spick = cur.filter((x) => x !== i); else if (cur.length < 2) s.spick = [...cur, i]; else s.spick = [cur[1], i]; },
   online: () => { s.screen = 'online'; },
@@ -1883,8 +1906,9 @@ function killerScreen() {
 /* ================= screens ================= */
 const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
-    <div class="games">${Object.entries(GAMES).map(([id, g]) => btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))).join('')}</div>`,
+    <div class="games">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
 
+  info: () => { const g = GAMES[s.infoid], list = RULES[s.infoid] || []; return `<div class="bar"><h1>How to play: ${g.name}</h1>${btn('menu', 'Menu', 'line')}</div><div class="infocard"><div class="infoicon">${ICON[s.infoid]}</div><ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul></div><div class="foot half">${btn('menu', 'Back', 'line undo')}${btn('game:' + s.infoid, 'Play ' + g.name, 'yellow')}</div>`; },
   stats: statsScreen,
   online: () => `<div class="bar mid1"><h1>Online backup</h1></div>
     <label for="pass" class="passlabel">Family passcode</label>
