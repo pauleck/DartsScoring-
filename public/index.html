@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Darts">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <style>
 /* Every size is a multiple of --u, so the 1194x834 design scales to any screen. */
 :root{color-scheme:dark;--u:min(100vw / 1194,100vh / 834);--ink:#fff;--bg:#0A0A0A;--key:#26292C;--yel:#FFD500;--grn:#3DDC6B;--mut:#B4B8BC}
@@ -431,6 +432,11 @@ button:disabled .new{background:var(--yel)}
 .infocard{flex:1;min-height:0;background:#181B1E;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*26);padding:calc(var(--u)*32);display:flex;align-items:center;gap:calc(var(--u)*36)}
 .infoicon{width:calc(var(--u)*240);height:calc(var(--u)*240);flex:none;display:flex;align-items:center;justify-content:center}.infoicon svg{width:100%;height:100%}
 .infocard ul{margin:0;padding-left:calc(var(--u)*36);display:flex;flex-direction:column;gap:calc(var(--u)*20);font-size:calc(var(--u)*42);line-height:1.2;color:#fff}
+.h3dwrap{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);overflow:hidden;background:#69B4F2}
+#h3dcanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.h3dhud{position:absolute;top:calc(var(--u)*18);left:calc(var(--u)*20);right:calc(var(--u)*20);display:flex;justify-content:space-between;gap:calc(var(--u)*12);pointer-events:none;z-index:10}
+.h3dhud button{pointer-events:auto;height:calc(var(--u)*72);padding:0 calc(var(--u)*24);font-size:calc(var(--u)*34);background:rgba(10,12,15,.72);backdrop-filter:blur(6px)}
+.h3dhud .yellow{background:var(--yel);color:#0A0A0A}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -510,7 +516,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.30', BUILT = 'Dec 29, 2026, 3:18 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '13.0', BUILT = 'Dec 29, 2026, 3:27 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -968,6 +974,163 @@ function saveShrink() {
   s.zstart = Math.floor(Math.random() * 20); s.zspin++;
 }
 
+/* ================= Experimental 3D Horse Race (Three.js) ================= */
+let h3d = null;
+function stopHorse3D() {
+  if (!h3d) return;
+  cancelAnimationFrame(h3d.raf);
+  window.removeEventListener('resize', h3d.onResize);
+  h3d.renderer.domElement.removeEventListener('pointerdown', h3d.onDown);
+  h3d.renderer.dispose();
+  h3d = null;
+}
+function makeTurfTex() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#2B7A31' : '#338C39'; g.fillRect(0, i * 64, 512, 64); }
+  for (let i = 0; i < 1600; i++) { g.fillStyle = Math.random() > .5 ? 'rgba(20,60,20,.25)' : 'rgba(120,210,90,.18)'; g.fillRect(Math.random() * 512, Math.random() * 512, 3, 5); }
+  for (let i = 0; i < 18; i++) { g.fillStyle = 'rgba(101,67,33,.45)'; g.beginPath(); g.ellipse(Math.random() * 512, Math.random() * 512, 10 + Math.random() * 24, 6 + Math.random() * 14, Math.random() * 3, 0, Math.PI * 2); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 14); return t;
+}
+function makeLabelSprite(num, name, active) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 112;
+  const g = c.getContext('2d');
+  g.fillStyle = active ? '#FFD500' : 'rgba(10,12,15,.84)'; g.strokeStyle = active ? '#fff' : '#FFD500'; g.lineWidth = 6;
+  g.beginPath(); g.roundRect(10, 10, 236, 92, 22); g.fill(); g.stroke();
+  g.fillStyle = active ? '#0A0A0A' : '#fff'; g.font = '700 44px sans-serif'; g.textAlign = 'center';
+  g.fillText(`${num} · ${name}`, 128, 70);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+  sp.scale.set(2.8, 1.2, 1); return sp;
+}
+function makeHorseMesh(color) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: .55, metalness: .1 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x261810, roughness: .8 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(.85, .75, 1.9), mat); body.position.set(0, 1.35, 0); body.castShadow = true; g.add(body);
+  const neck = new THREE.Mesh(new THREE.BoxGeometry(.46, 1.05, .52), mat); neck.position.set(0, 1.95, .78); neck.rotation.x = .38; g.add(neck);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(.44, .44, .82), mat); head.position.set(0, 2.38, 1.15); head.rotation.x = .18; g.add(head);
+  const earL = new THREE.Mesh(new THREE.ConeGeometry(.1, .28, 4), mat); earL.position.set(-.14, 2.66, .95); g.add(earL);
+  const earR = earL.clone(); earR.position.x = .14; g.add(earR);
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(.18, .9, .22), dark); tail.position.set(0, 1.25, -1.02); tail.rotation.x = -.32; g.add(tail);
+  const legPos = [[-.28, .68, .68], [.28, .68, .68], [-.28, .68, -.68], [.28, .68, -.68]];
+  const legs = legPos.map(([x, y, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.22, 1.1, .22), mat); l.position.set(x, y, z); l.castShadow = true; g.add(l); return l; });
+  g.userData = { mat, legs, tail }; return g;
+}
+function mountHorse3D(el) {
+  stopHorse3D();
+  if (!window.THREE) { el.innerHTML = '<div style="color:#fff;padding:40px;font-size:32px;text-align:center">3D library loading… check internet connection and tap 2D / 3D again.</div>'; return; }
+  const W = el.clientWidth || 1194, H = el.clientHeight || 790, STEP = 3.2, LANE = 3.1;
+  const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H); renderer.shadowMap.enabled = true;
+  el.innerHTML = ''; el.appendChild(renderer.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x69B4F2); scene.fog = new THREE.Fog(0x9ED0F8, 36, 130);
+  const camera = new THREE.PerspectiveCamera(58, W / H, .1, 260);
+  scene.add(new THREE.AmbientLight(0xffffff, .75));
+  const sun = new THREE.DirectionalLight(0xFFF3CC, 1.15); sun.position.set(22, 42, -10); sun.castShadow = true; scene.add(sun);
+
+  const n = s.players.length, tw = n * LANE + 4;
+  const turf = new THREE.Mesh(new THREE.PlaneGeometry(tw, TRACK * STEP + 36), new THREE.MeshStandardMaterial({ map: makeTurfTex(), roughness: .95 }));
+  turf.rotation.x = -Math.PI / 2; turf.position.set(0, 0, TRACK * STEP / 2); turf.receiveShadow = true; scene.add(turf);
+
+  // Outer grass & white wooden rails
+  const outer = new THREE.Mesh(new THREE.PlaneGeometry(240, 260), new THREE.MeshStandardMaterial({ color: 0x205A24, roughness: 1 }));
+  outer.rotation.x = -Math.PI / 2; outer.position.set(0, -.05, TRACK * STEP / 2); scene.add(outer);
+  const railMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF });
+  for (let i = 0; i <= n; i++) {
+    const lx = (i - n / 2) * LANE;
+    const line = new THREE.Mesh(new THREE.PlaneGeometry(.16, TRACK * STEP + 6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .65 }));
+    line.rotation.x = -Math.PI / 2; line.position.set(lx, .02, TRACK * STEP / 2); scene.add(line);
+  }
+  [-tw / 2, tw / 2].forEach((rx) => {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(.22, .22, TRACK * STEP + 20), railMat); rail.position.set(rx, .95, TRACK * STEP / 2); scene.add(rail);
+  });
+
+  // Checkered finish line gantry
+  const fc = document.createElement('canvas'); fc.width = 128; fc.height = 128; const fg = fc.getContext('2d');
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { fg.fillStyle = (x + y) % 2 ? '#111' : '#fff'; fg.fillRect(x * 32, y * 32, 32, 32); }
+  const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(n * 2, 1);
+  const fline = new THREE.Mesh(new THREE.PlaneGeometry(tw, 2.2), new THREE.MeshBasicMaterial({ map: ft }));
+  fline.rotation.x = -Math.PI / 2; fline.position.set(0, .03, TRACK * STEP); scene.add(fline);
+  const postL = new THREE.Mesh(new THREE.BoxGeometry(.6, 7, .6), railMat); postL.position.set(-tw / 2, 3.5, TRACK * STEP); scene.add(postL);
+  const postR = postL.clone(); postR.position.x = tw / 2; scene.add(postR);
+  const banner = new THREE.Mesh(new THREE.BoxGeometry(tw + 1.2, 1.3, .5), new THREE.MeshStandardMaterial({ color: 0xFFD500 })); banner.position.set(0, 6.8, TRACK * STEP); scene.add(banner);
+
+  // Animated crowds on both sides
+  const crowd = []; const cCols = [0xFF5252, 0x448AFF, 0xFFD740, 0x69F0AE, 0xE040FB, 0xFFFFFF];
+  [-1, 1].forEach((side) => {
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(5, 3.2, TRACK * STEP + 14), new THREE.MeshStandardMaterial({ color: 0x3A3F45 }));
+    stand.position.set(side * (tw / 2 + 4.5), 1.4, TRACK * STEP / 2); scene.add(stand);
+    for (let z = 0; z < TRACK * STEP; z += 2.6) {
+      const sp = new THREE.Mesh(new THREE.BoxGeometry(.85, 1.35, .85), new THREE.MeshStandardMaterial({ color: cCols[Math.floor(Math.random() * cCols.length)] }));
+      sp.position.set(side * (tw / 2 + 3.2 + Math.random() * 2.4), 3.3, z); sp.userData.ph = Math.random() * 6.28; scene.add(sp); crowd.push(sp);
+    }
+  });
+
+  // Clouds, Blimp, Plane, Birds
+  const clouds = [];
+  for (let i = 0; i < 14; i++) {
+    const cg = new THREE.Group(); const cm = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .88 });
+    for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(2.2 + Math.random() * 1.4, 8, 8), cm); b.position.set(k * 2.2 - 2.2, Math.random() * .8, 0); cg.add(b); }
+    cg.position.set((Math.random() - .5) * 90, 22 + Math.random() * 12, Math.random() * (TRACK * STEP + 40)); scene.add(cg); clouds.push(cg);
+  }
+  const blimp = new THREE.Group();
+  const bb = new THREE.Mesh(new THREE.SphereGeometry(3.5, 14, 10), new THREE.MeshStandardMaterial({ color: 0xFF5252 })); bb.scale.set(1, .8, 2.2); blimp.add(bb);
+  blimp.position.set(-22, 20, TRACK * STEP * .5); scene.add(blimp);
+  const plane = new THREE.Mesh(new THREE.ConeGeometry(1.1, 4.5, 6), new THREE.MeshStandardMaterial({ color: 0xFFFFFF })); plane.rotation.x = Math.PI / 2; plane.position.set(22, 26, 10); scene.add(plane);
+  const birds = Array.from({ length: 8 }, (_, i) => { const bm = new THREE.Mesh(new THREE.BoxGeometry(1.2, .12, .4), new THREE.MeshBasicMaterial({ color: 0x1A1A1A })); bm.position.set((Math.random() - .5) * 40, 14 + Math.random() * 8, i * 10); scene.add(bm); return bm; });
+
+  // Horses + clickable raycast targets
+  const horses = s.players.map((_, i) => {
+    const hm = makeHorseMesh(i === s.turn ? 0xFFD500 : [0x8D5524, 0x3E2723, 0xC68642, 0x6D4C41][i % 4]);
+    hm.position.set((i - (n - 1) / 2) * LANE, 0, s.pos[i] * STEP);
+    const lbl = makeLabelSprite(s.nums[i], nm(i), i === s.turn); lbl.position.set(0, 3.6, 0); hm.add(lbl);
+    hm.userData.idx = i; hm.userData.lbl = lbl;
+    scene.add(hm); return hm;
+  });
+
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  const onDown = (e) => {
+    const r = renderer.domElement.getBoundingClientRect();
+    ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1; ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(ptr, camera);
+    const hits = ray.intersectObjects(horses, true);
+    if (!hits.length) return;
+    let o = hits[0].object; while (o && o.userData.idx === undefined) o = o.parent;
+    if (o && o.userData.idx !== undefined) { act.qhorse(o.userData.idx); draw(); }
+  };
+  renderer.domElement.addEventListener('pointerdown', onDown);
+  const onResize = () => { const w = el.clientWidth || 1194, h = el.clientHeight || 790; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); };
+  window.addEventListener('resize', onResize);
+
+  const clock = new THREE.Clock(); let camZ = -10;
+  function tick() {
+    if (!h3d) return;
+    const t = clock.getElapsedTime();
+    let minZ = Infinity;
+    horses.forEach((hm, i) => {
+      const targetZ = s.pos[i] * STEP; hm.position.z += (targetZ - hm.position.z) * .09;
+      if (hm.position.z < minZ) minZ = hm.position.z;
+      const spd = i === s.turn ? 14 : 9;
+      hm.position.y = Math.abs(Math.sin(t * spd + i)) * .22;
+      hm.userData.legs.forEach((l, li) => { l.rotation.x = Math.sin(t * spd + (li % 2 ? 0 : Math.PI) + (li < 2 ? 0 : 1.1)) * .62; });
+      hm.userData.tail.rotation.x = -.32 + Math.sin(t * 7 + i) * .25;
+      const isAct = i === s.turn, isLead = s.pos[i] === Math.max(...s.pos) && s.pos[i] > 0;
+      hm.userData.mat.color.setHex(isAct ? 0xFFD500 : isLead ? 0x3DDC6B : [0x8D5524, 0x3E2723, 0xC68642, 0x6D4C41][i % 4]);
+    });
+    camZ += (minZ - 11.5 - camZ) * .07;
+    camera.position.set(0, 7.6, camZ);
+    camera.lookAt(0, 1.8, camZ + 22);
+    crowd.forEach((sp) => { sp.position.y = 3.25 + Math.abs(Math.sin(t * 5 + sp.userData.ph)) * .45; });
+    clouds.forEach((c) => { c.position.x += .02; if (c.position.x > 55) c.position.x = -55; });
+    blimp.position.z = (TRACK * STEP * .5) + Math.sin(t * .18) * 18;
+    plane.position.set(Math.sin(t * .35) * 28, 25, TRACK * STEP * .4 + Math.cos(t * .35) * 22); plane.rotation.z = Math.sin(t * .35) * .2;
+    birds.forEach((b, i) => { b.position.x += Math.sin(t + i) * .05; b.rotation.z = Math.sin(t * 9 + i) * .45; });
+    renderer.render(scene, camera);
+    h3d.raf = requestAnimationFrame(tick);
+  }
+  h3d = { renderer, onResize, onDown, raf: 0 };
+  tick();
+}
+
 /* ================= button actions ================= */
 const begin = () => {
   if (s.game === 'x01') return start501();
@@ -1024,6 +1187,7 @@ const act = {
   unchoose: () => { if (s.nums.length) { s.nums = s.nums.slice(0, -1); s.screen = 'choose'; } else s.screen = 'pick'; },
   repick: () => { s.screen = 'pick'; },
   race: startRace,
+  h3dtoggle: () => { s.h3d = !s.h3d; if (!s.h3d) stopHorse3D(); },
   darts: () => { s.screen = 'hits'; s.darts = []; },
   hit: (a) => { if (!turnFull()) s.darts.push(a.split('x').map(Number)); },
   miss: () => { if (!turnFull()) s.darts.push([-1, 0]); },
@@ -1797,8 +1961,9 @@ const screens = {
     <div class="foot half">${btn('unchoose', 'Back', 'line undo')}${btn('race', 'Start race', 'white')}</div>`,
 
   track: () => {
+    if (s.h3d) return `<div class="h3dwrap"><div id="h3dcanvas"></div><div class="h3dhud">${btn('leave', 'Menu', 'line')}${undoBtn()}${btn('h3dtoggle', '2D Mode', 'line')}${btn('missall', 'Next player', 'yellow')}</div></div>`;
     const best = Math.max(...s.pos), lead = (i) => s.places.length ? s.places[0] === i : best > 0 && s.pos[i] === best;
-    return `${topBar(`<b class="hit">Hit ${s.nums[s.turn]}</b>`)}
+    return `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}${btn('h3dtoggle', '3D Mode', 'yellow undo')}</div><div class="other"><b class="hit">Hit ${s.nums[s.turn]}</b></div></div>`
     <div class="lanes">${s.players.map((_, i) => {
       const place = s.places.indexOf(i);
       return `<div class="lane ${i === s.turn ? 'on' : ''} ${lead(i) ? 'lead' : ''}" style="--p:${(s.from || s.pos)[i] / TRACK}" data-p="${s.pos[i] / TRACK}"><b class="n" role="button" tabindex="0" data-a="qhorse:${i}" style="pointer-events:auto;cursor:pointer" aria-label="${i === s.turn ? 'Move forward' : 'Knock back'} ${nm(i)}">${s.nums[i]}</b><span class="who">${nm(i)}</span>
@@ -2012,7 +2177,8 @@ function draw() {
   if (focus) app.querySelector(`[data-a="${focus}"]`)?.focus({ preventScroll: true });
   if (s.screen === 'graph') (s.look === 'added' ? addGraph : raceGraph)(app.querySelector('.plot svg'), graphData());
   if (s.screen === 'assign') runDeal(app.querySelector('.kboard')); else cancelAnimationFrame(dealAnim);
-  if (s.screen === 'track') { // start from the old positions, then let the horses run
+  if (s.screen === 'track' && s.h3d) { const el = document.getElementById('h3dcanvas'); if (el) mountHorse3D(el); } else stopHorse3D();
+  if (s.screen === 'track' && !s.h3d) { // start from the old positions, then let the horses run
     app.offsetWidth;
     app.querySelectorAll('.lane').forEach((l) => l.style.setProperty('--p', l.dataset.p));
     s.from = null;
