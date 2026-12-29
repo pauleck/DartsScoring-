@@ -517,7 +517,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '13.8', BUILT = 'Dec 29, 2026, 4:18 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '13.9', BUILT = 'Dec 29, 2026, 4:23 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1423,15 +1423,28 @@ function makeHorseMesh(idx) {
     mf.rotation.x = -0.68; neckGrp.add(mf);
   }
 
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.165, 12, 10), coatMat);
-  skull.scale.set(0.78, 0.88, 1.18); skull.position.set(0, 0.90, 0.48); neckGrp.add(skull);
-  const muzzle = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 0.38, 10), coatMat);
-  muzzle.position.set(0, 0.75, 0.66); muzzle.rotation.x = 1.98; muzzle.scale.set(0.84, 1, 0.92); neckGrp.add(muzzle);
-  const earL = new THREE.Mesh(new THREE.ConeGeometry(0.044, 0.19, 7), coatMat);
-  earL.position.set(0.09, 1.07, 0.42); earL.rotation.set(-0.12, 0, -0.16); neckGrp.add(earL);
-  const earR = earL.clone(); earR.position.x = -0.09; earR.rotation.z = 0.16; neckGrp.add(earR);
-  const bridle = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.013, 6, 12), leatherMat);
-  bridle.position.set(0, 0.76, 0.62); bridle.rotation.x = 0.45; neckGrp.add(bridle);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.175, 14, 12), coatMat);
+  skull.scale.set(0.80, 0.90, 1.20); skull.position.set(0, 0.90, 0.48); neckGrp.add(skull);
+  const muzzle = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.138, 0.40, 12), coatMat);
+  muzzle.position.set(0, 0.74, 0.68); muzzle.rotation.x = 1.98; muzzle.scale.set(0.84, 1, 0.92); neckGrp.add(muzzle);
+  // Subtle white forehead blaze on Bay & Chestnut horses + glossy dark eyes + noseband & reins
+  if (idx % 2 === 0) {
+    const blaze = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.24, 0.04), new THREE.MeshStandardMaterial({ color: 0xF2EFE8, roughness: 0.7 }));
+    blaze.position.set(0, 0.84, 0.64); blaze.rotation.x = 0.44; neckGrp.add(blaze);
+  }
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x0B0908, roughness: 0.12, metalness: 0.25 });
+  [-1, 1].forEach((es) => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), eyeMat);
+    eye.position.set(es * 0.118, 0.91, 0.56); neckGrp.add(eye);
+  });
+  const earL = new THREE.Mesh(new THREE.ConeGeometry(0.046, 0.20, 7), coatMat);
+  earL.position.set(0.095, 1.08, 0.42); earL.rotation.set(-0.12, 0, -0.16); neckGrp.add(earL);
+  const earR = earL.clone(); earR.position.x = -0.095; earR.rotation.z = 0.16; neckGrp.add(earR);
+  const bridle = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.014, 6, 12), leatherMat);
+  bridle.position.set(0, 0.75, 0.64); bridle.rotation.x = 0.45; neckGrp.add(bridle);
+  const cheekL = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.34, 6), leatherMat);
+  cheekL.position.set(0.10, 0.84, 0.56); cheekL.rotation.x = 0.42; neckGrp.add(cheekL);
+  const cheekR = cheekL.clone(); cheekR.position.x = -0.10; neckGrp.add(cheekR);
 
   // Seamless flowing multi-strand tail tucked naturally into the croup!
   const tailGrp = new THREE.Group();
@@ -1511,8 +1524,12 @@ function makeHorseMesh(idx) {
   jNeck.position.set(0, 0.68, 0.16); jockey.add(jNeck);
   const helm = new THREE.Mesh(new THREE.SphereGeometry(0.145, 16, 12), helmMat);
   helm.scale.set(0.95, 1.02, 1.06); helm.position.set(0, 0.79, 0.19); helm.castShadow = true; jockey.add(helm);
-  const peak = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.135, 0.028, 10, 1, false, -0.9, 1.8), leatherMat);
-  peak.position.set(0, 0.77, 0.30); peak.rotation.x = 0.25; jockey.add(peak);
+  const jFace = new THREE.Mesh(new THREE.SphereGeometry(0.128, 12, 10), skinMat);
+  jFace.position.set(0, 0.74, 0.21); jockey.add(jFace);
+  const goggles = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.055, 0.05), new THREE.MeshStandardMaterial({ color: 0x161B24, roughness: 0.14, metalness: 0.6 }));
+  goggles.position.set(0, 0.76, 0.32); jockey.add(goggles);
+  const peak = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.14, 0.028, 10, 1, false, -0.9, 1.8), leatherMat);
+  peak.position.set(0, 0.81, 0.28); peak.rotation.x = 0.18; jockey.add(peak);
 
   g.userData = { bodyRoot, neckGrp, tailGrp, legs, jockey, coatMat, padMat, basePad: sk.pad, baseHeadYaw };
   return g;
@@ -1604,34 +1621,38 @@ function mountHorse3D(el) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x5292D4);
-  scene.fog = new THREE.Fog(0xD4DFEA, 92, 245);
+  scene.fog = new THREE.Fog(0xD4DFEA, 96, 250);
 
-  // Photorealistic sky dome with rich sunlit cumulus clouds
+  // Photorealistic sky dome rotated so sun glow sits behind the approaching track
   const skyDome = new THREE.Mesh(
     new THREE.SphereGeometry(225, 36, 22),
     new THREE.MeshBasicMaterial({ map: makeSkyTex(), side: THREE.BackSide, fog: false })
   );
+  skyDome.rotation.y = Math.PI;
   scene.add(skyDome);
 
-  // Warm golden-hour sunlight & bounce
-  const hemi = new THREE.HemisphereLight(0xC6E2FC, 0x808056, 1.02);
+  // Warm golden-hour lighting illuminating the front of the oncoming horses & jockeys!
+  const hemi = new THREE.HemisphereLight(0xC6E2FC, 0x808056, 1.04);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xFFEAC2, 2.10);
-  sun.position.set(28, 42, 20);
+  const sun = new THREE.DirectionalLight(0xFFEAC2, 2.12);
+  sun.position.set(-26, 40, TRACK_LEN + 24);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.near = 4; sun.shadow.camera.far = 160;
+  sun.shadow.camera.near = 4; sun.shadow.camera.far = 165;
   sun.shadow.camera.left = -32; sun.shadow.camera.right = 32;
-  sun.shadow.camera.top = 54; sun.shadow.camera.bottom = -34;
+  sun.shadow.camera.top = 56; sun.shadow.camera.bottom = -34;
   sun.shadow.bias = -0.0005;
   scene.add(sun);
-  sun.target.position.set(0, 0, TRACK_LEN * 0.48);
+  sun.target.position.set(0, 0, TRACK_LEN * 0.45);
   scene.add(sun.target);
   const rim = new THREE.DirectionalLight(0xC8E2FF, 0.56);
-  rim.position.set(-24, 20, -22);
+  rim.position.set(24, 20, -18);
   scene.add(rim);
 
   const camera = new THREE.PerspectiveCamera(46, W / H, 0.15, 295);
+  // Fixed finish-line broadcast camera looking back down the stretch so horses charge straight TOWARD us!
+  camera.position.set(0, 5.15, TRACK_LEN + 11.8);
+  camera.lookAt(0, 1.95, TRACK_LEN - 24);
 
   const n = s.players.length;
   const gateW = n * LANE;
@@ -1640,11 +1661,11 @@ function mountHorse3D(el) {
   // Main racecourse turf & wide outer meadow
   const turfTex = makeTurfTex(aniso);
   const turf = new THREE.Mesh(
-    new THREE.PlaneGeometry(tw + 26, TRACK_LEN + 86),
+    new THREE.PlaneGeometry(tw + 26, TRACK_LEN + 96),
     new THREE.MeshStandardMaterial({ map: turfTex, roughness: 0.90 })
   );
   turf.rotation.x = -Math.PI / 2;
-  turf.position.set(0, 0, TRACK_LEN / 2 + 12);
+  turf.position.set(0, 0, TRACK_LEN / 2 - 8);
   turf.receiveShadow = true;
   scene.add(turf);
 
@@ -1653,10 +1674,10 @@ function mountHorse3D(el) {
     new THREE.MeshStandardMaterial({ color: 0x456C2C, roughness: 0.98 })
   );
   outerMeadow.rotation.x = -Math.PI / 2;
-  outerMeadow.position.set(0, -0.06, TRACK_LEN / 2 + 20);
+  outerMeadow.position.set(0, -0.06, TRACK_LEN / 2 - 12);
   scene.add(outerMeadow);
 
-  // Hoof-trampled sandy dirt floor under starting stalls
+  // Hoof-trampled sandy dirt pad inside the distant starting gate
   const dirtPad = new THREE.Mesh(
     new THREE.PlaneGeometry(gateW + 0.9, 4.4),
     new THREE.MeshStandardMaterial({ map: makeDirtTex(aniso), roughness: 0.95 })
@@ -1666,13 +1687,13 @@ function mountHorse3D(el) {
   dirtPad.receiveShadow = true;
   scene.add(dirtPad);
 
-  // Crisp painted white lane divider lines
+  // Crisp painted white lane divider lines running from starting gate to finish line
   const lineMat = new THREE.MeshStandardMaterial({ color: 0xEEF0E8, roughness: 0.82, transparent: true, opacity: 0.82 });
   for (let i = 0; i <= n; i++) {
     const lx = (i - n / 2) * LANE;
-    const ln = new THREE.Mesh(new THREE.PlaneGeometry(0.11, TRACK_LEN + 2), lineMat);
+    const ln = new THREE.Mesh(new THREE.PlaneGeometry(0.11, TRACK_LEN + 4), lineMat);
     ln.rotation.x = -Math.PI / 2;
-    ln.position.set(lx, 0.02, TRACK_LEN / 2 + 1);
+    ln.position.set(lx, 0.02, TRACK_LEN / 2 + 0.5);
     ln.receiveShadow = true;
     scene.add(ln);
   }
@@ -1681,14 +1702,14 @@ function mountHorse3D(el) {
   const railMat = new THREE.MeshStandardMaterial({ color: 0xF2F3EE, roughness: 0.38, metalness: 0.04 });
   const railXs = [-tw / 2, tw / 2, -(tw / 2 + 5.4), tw / 2 + 5.4];
   railXs.forEach((rx) => {
-    const topBar = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, TRACK_LEN + 38, 8), railMat);
+    const topBar = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, TRACK_LEN + 42, 8), railMat);
     topBar.rotation.x = Math.PI / 2;
-    topBar.position.set(rx, 0.92, TRACK_LEN / 2 + 6);
+    topBar.position.set(rx, 0.92, TRACK_LEN / 2 - 2);
     topBar.castShadow = true;
     scene.add(topBar);
   });
   const postZs = [];
-  for (let pz = -12; pz <= TRACK_LEN + 22; pz += 3.5) postZs.push(pz);
+  for (let pz = -14; pz <= TRACK_LEN + 16; pz += 3.5) postZs.push(pz);
   const postMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.048, 0.054, 0.98, 6), railMat, railXs.length * postZs.length);
   postMesh.castShadow = true;
   const dummy = new THREE.Object3D();
@@ -1699,34 +1720,33 @@ function mountHorse3D(el) {
   }));
   scene.add(postMesh);
 
-  // Starting Gate: Raised Plush Crimson Overhead Beam, Brushed Steel Partitions, Swinging Front Doors
+  // Starting Gate at the far end (z = 0) with Plush Red Beam, Steel Stalls & Swinging Doors opening toward us!
   const steelMat = new THREE.MeshStandardMaterial({ map: makeSteelTex(), metalness: 0.45, roughness: 0.46 });
   const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x626870, metalness: 0.58, roughness: 0.38 });
-  const padRedMat = new THREE.MeshStandardMaterial({ color: 0xA81616, roughness: 0.46, metalness: 0.06 });
+  const padRedMat = new THREE.MeshStandardMaterial({ color: 0xB81818, roughness: 0.46, metalness: 0.06 });
 
   const gateGrp = new THREE.Group();
   scene.add(gateGrp);
-  const beamCore = new THREE.Mesh(new THREE.BoxGeometry(gateW + 0.8, 0.56, 0.58), padRedMat);
-  beamCore.position.set(0, 3.58, -0.35); beamCore.castShadow = true; gateGrp.add(beamCore);
-  const beamCyl1 = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, gateW + 0.8, 14), padRedMat);
-  beamCyl1.rotation.z = Math.PI / 2; beamCyl1.position.set(0, 3.58, -0.60); gateGrp.add(beamCyl1);
-  const beamCyl2 = beamCyl1.clone(); beamCyl2.position.z = -0.10; gateGrp.add(beamCyl2);
+  const beamCore = new THREE.Mesh(new THREE.BoxGeometry(gateW + 1.0, 0.72, 0.65), padRedMat);
+  beamCore.position.set(0, 3.68, 1.95); beamCore.castShadow = true; gateGrp.add(beamCore);
+  const beamCyl1 = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, gateW + 1.0, 14), padRedMat);
+  beamCyl1.rotation.z = Math.PI / 2; beamCyl1.position.set(0, 3.68, 1.66); gateGrp.add(beamCyl1);
+  const beamCyl2 = beamCyl1.clone(); beamCyl2.position.z = 2.24; gateGrp.add(beamCyl2);
 
   for (let i = 0; i <= n; i++) {
     const gx = (i - n / 2) * LANE;
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.30, 2.95), steelMat);
-    wall.position.set(gx, 1.65, 0.55); wall.castShadow = true; wall.receiveShadow = true; gateGrp.add(wall);
-    const rearPost = new THREE.Mesh(new THREE.BoxGeometry(0.20, 3.40, 0.20), darkSteelMat);
-    rearPost.position.set(gx, 1.70, -0.92); gateGrp.add(rearPost);
-    const frontPost = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.32, 0.16), darkSteelMat);
-    frontPost.position.set(gx, 1.66, 2.02); gateGrp.add(frontPost);
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.40, 3.0), steelMat);
+    wall.position.set(gx, 1.70, 0.55); wall.castShadow = true; wall.receiveShadow = true; gateGrp.add(wall);
+    const frontPost = new THREE.Mesh(new THREE.BoxGeometry(0.22, 3.55, 0.22), darkSteelMat);
+    frontPost.position.set(gx, 1.77, 2.02); gateGrp.add(frontPost);
   }
-  const kickBar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, gateW + 0.2, 10), steelMat);
-  kickBar.rotation.z = Math.PI / 2; kickBar.position.set(0, 0.64, -0.84); gateGrp.add(kickBar);
+  const backBar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, gateW + 0.2, 10), steelMat);
+  backBar.rotation.z = Math.PI / 2; backBar.position.set(0, 0.72, -0.84); gateGrp.add(backBar);
 
+  // Tubular steel stall doors swinging OPEN toward the finish line as each horse breaks out!
   const stallDoors = [];
   for (let i = 0; i < n; i++) {
-    const lx = ((n - 1) / 2 - i) * LANE;
+    const lx = (i - (n - 1) / 2) * LANE;
     const pair = [];
     [-1, 1].forEach((side) => {
       const piv = new THREE.Group();
@@ -1745,28 +1765,28 @@ function mountHorse3D(el) {
     stallDoors.push(pair);
   }
 
-  // Architectural Finish Gantry & Checkered Line
+  // Foreground Checkered Finish Line & Tall Framing FINISH Gantry!
   const fc = document.createElement('canvas'); fc.width = 128; fc.height = 128; const fg = fc.getContext('2d');
   for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { fg.fillStyle = (x + y) % 2 ? '#181A1E' : '#F0F1EC'; fg.fillRect(x * 32, y * 32, 32, 32); }
   const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace; ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(n * 2, 1); ft.anisotropy = aniso;
-  const fline = new THREE.Mesh(new THREE.PlaneGeometry(tw, 2.0), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.85 }));
+  const fline = new THREE.Mesh(new THREE.PlaneGeometry(tw, 1.8), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.85 }));
   fline.rotation.x = -Math.PI / 2; fline.position.set(0, 0.024, TRACK_LEN); scene.add(fline);
 
   const concreteMat = new THREE.MeshStandardMaterial({ color: 0xE2DFD6, roughness: 0.68 });
-  const pillarL = new THREE.Mesh(new THREE.BoxGeometry(0.72, 7.0, 0.72), concreteMat);
-  pillarL.position.set(-tw / 2 - 0.45, 3.5, TRACK_LEN); pillarL.castShadow = true; scene.add(pillarL);
-  const pillarR = pillarL.clone(); pillarR.position.x = tw / 2 + 0.45; scene.add(pillarR);
+  const pillarL = new THREE.Mesh(new THREE.BoxGeometry(0.56, 8.0, 0.56), concreteMat);
+  pillarL.position.set(-tw / 2 - 0.48, 4.0, TRACK_LEN - 0.6); pillarL.castShadow = true; scene.add(pillarL);
+  const pillarR = pillarL.clone(); pillarR.position.x = tw / 2 + 0.48; scene.add(pillarR);
 
   const finTex = makeFinishBannerTex(); finTex.anisotropy = aniso;
   const finSideMat = new THREE.MeshStandardMaterial({ color: 0xCED2D6, roughness: 0.58 });
   const finFaceMat = new THREE.MeshStandardMaterial({ map: finTex, roughness: 0.46 });
   const banner = new THREE.Mesh(
-    new THREE.BoxGeometry(tw + 2.5, 1.82, 0.64),
+    new THREE.BoxGeometry(tw + 2.2, 1.15, 0.52),
     [finSideMat, finSideMat, finSideMat, finSideMat, finFaceMat, finFaceMat]
   );
-  banner.position.set(0, 6.45, TRACK_LEN); banner.castShadow = true; scene.add(banner);
+  banner.position.set(0, 7.55, TRACK_LEN - 0.6); banner.castShadow = true; scene.add(banner);
 
-  // Monumental Sunlit Multi-Tiered Grandstands + ~4,800 Packed Spectators (Lush seamless sea of fans!)
+  // Monumental Sunlit Multi-Tiered Grandstands flanking the stretch + ~4,500 Packed Spectators
   const standConcrete = new THREE.MeshStandardMaterial({ color: 0xE2DBD0, roughness: 0.74 });
   const soffitMat = new THREE.MeshStandardMaterial({ color: 0x7E7568, roughness: 0.86 });
   const roofTopMat = new THREE.MeshStandardMaterial({ color: 0x64605A, roughness: 0.70 });
@@ -1775,71 +1795,66 @@ function mountHorse3D(el) {
 
   const specCoords = [];
   const standLen = TRACK_LEN + 34;
-  const standCenterZ = TRACK_LEN / 2 - 2;
+  const standCenterZ = TRACK_LEN / 2 + 2;
 
   [-1, 1].forEach((side) => {
     const baseX = side * (tw / 2 + 6.0);
-    // Low trackside stadium retaining barrier
     const wall = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.78, standLen), standConcrete);
     wall.position.set(baseX, 0.39, standCenterZ); scene.add(wall);
 
-    // Lower Bowl Sloped Seating Deck (seamless crowd tapestry underneath!)
     const lowerDeck = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.45, standLen), crowdSlopeMat);
     lowerDeck.position.set(baseX + side * 5.8, 3.65, standCenterZ);
     lowerDeck.rotation.z = side * 0.44;
     scene.add(lowerDeck);
 
-    // Upper Tier 1 Cantilevered Balcony
     const fascia1 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.76, standLen * 0.90), standConcrete);
-    fascia1.position.set(baseX + side * 8.6, 7.85, standCenterZ - 5); scene.add(fascia1);
+    fascia1.position.set(baseX + side * 8.6, 7.85, standCenterZ + 4); scene.add(fascia1);
     const soffit1 = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.36, standLen * 0.90), soffitMat);
-    soffit1.position.set(baseX + side * 12.8, 7.45, standCenterZ - 5); scene.add(soffit1);
+    soffit1.position.set(baseX + side * 12.8, 7.45, standCenterZ + 4); scene.add(soffit1);
     const upperDeck1 = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.42, standLen * 0.90), crowdSlopeMat);
-    upperDeck1.position.set(baseX + side * 12.6, 9.45, standCenterZ - 5);
+    upperDeck1.position.set(baseX + side * 12.6, 9.45, standCenterZ + 4);
     upperDeck1.rotation.z = side * 0.36; scene.add(upperDeck1);
 
-    // Upper Tier 2 Balcony + Sweeping Stadium Roof
     const fascia2 = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.72, standLen * 0.84), standConcrete);
-    fascia2.position.set(baseX + side * 10.2, 11.55, standCenterZ - 7); scene.add(fascia2);
+    fascia2.position.set(baseX + side * 10.2, 11.55, standCenterZ + 6); scene.add(fascia2);
     const upperDeck2 = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.42, standLen * 0.84), crowdSlopeMat);
-    upperDeck2.position.set(baseX + side * 13.8, 12.95, standCenterZ - 7);
+    upperDeck2.position.set(baseX + side * 13.8, 12.95, standCenterZ + 6);
     upperDeck2.rotation.z = side * 0.32; scene.add(upperDeck2);
 
     const roof = new THREE.Mesh(new THREE.BoxGeometry(14.2, 0.48, standLen * 0.88), roofTopMat);
-    roof.position.set(baseX + side * 14.0, 15.0, standCenterZ - 6);
+    roof.position.set(baseX + side * 14.0, 15.0, standCenterZ + 5);
     roof.rotation.z = side * 0.10; scene.add(roof);
     const roofRim = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.65, standLen * 0.88), standConcrete);
-    roofRim.position.set(baseX + side * 7.1, 14.35, standCenterZ - 6); scene.add(roofRim);
+    roofRim.position.set(baseX + side * 7.1, 14.35, standCenterZ + 5); scene.add(roofRim);
 
     const backWall = new THREE.Mesh(new THREE.BoxGeometry(0.8, 15.5, standLen * 0.94), soffitMat);
-    backWall.position.set(baseX + side * 18.4, 7.75, standCenterZ - 4); scene.add(backWall);
+    backWall.position.set(baseX + side * 18.4, 7.75, standCenterZ + 4); scene.add(backWall);
 
-    for (let pz = -14; pz <= TRACK_LEN + 8; pz += 10) {
+    for (let pz = -6; pz <= TRACK_LEN + 14; pz += 10) {
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.22, 14.2, 8), standConcrete);
       col.position.set(baseX + side * 15.6, 7.1, pz); scene.add(col);
     }
 
-    // Ultra-dense spectators: trackside standing fans + 14 packed lower bowl rows + 4 upper tier 1 + 3 upper tier 2!
     let sd = side > 0 ? 101 : 202;
     const rn = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
     for (let row = 0; row < 14; row++) {
       const rx = baseX + side * (0.55 + row * 0.76);
       const ry = 1.12 + row * 0.365;
-      for (let z = -14; z < TRACK_LEN + 10; z += 0.72 + rn() * 0.28) {
+      for (let z = -8; z < TRACK_LEN + 14; z += 0.72 + rn() * 0.28) {
         specCoords.push({ x: rx + (rn() - 0.5) * 0.26, y: ry, z, ph: rn() * 6.28, sc: 0.92 + rn() * 0.22 });
       }
     }
     for (let row = 0; row < 4; row++) {
       const rx = baseX + side * (9.3 + row * 1.05);
       const ry = 8.45 + row * 0.42;
-      for (let z = -14; z < TRACK_LEN - 2; z += 1.05 + rn() * 0.38) {
+      for (let z = 0; z < TRACK_LEN + 14; z += 1.05 + rn() * 0.38) {
         specCoords.push({ x: rx + (rn() - 0.5) * 0.26, y: ry, z, ph: rn() * 6.28, sc: 0.88 + rn() * 0.22 });
       }
     }
     for (let row = 0; row < 3; row++) {
       const rx = baseX + side * (10.9 + row * 1.10);
       const ry = 12.1 + row * 0.38;
-      for (let z = -14; z < TRACK_LEN - 6; z += 1.25 + rn() * 0.45) {
+      for (let z = 4; z < TRACK_LEN + 14; z += 1.25 + rn() * 0.45) {
         specCoords.push({ x: rx + (rn() - 0.5) * 0.26, y: ry, z, ph: rn() * 6.28, sc: 0.86 + rn() * 0.20 });
       }
     }
@@ -1865,12 +1880,12 @@ function mountHorse3D(el) {
   scene.add(specBodyMesh);
   scene.add(specHeadMesh);
 
-  // Photorealistic Leafy Woodland Treeline beyond Finish Line (procedural oak-canopy foliage billboards, ZERO geometric spheres!)
+  // Lush Leafy Oak Woodland Treeline behind the distant starting gate (negative Z)
   const hedgeBase = new THREE.Mesh(
     new THREE.BoxGeometry(200, 1.8, 22),
     new THREE.MeshStandardMaterial({ color: 0x26431B, roughness: 0.96 })
   );
-  hedgeBase.position.set(0, 0.8, TRACK_LEN + 36);
+  hedgeBase.position.set(0, 0.8, -32);
   scene.add(hedgeBase);
 
   const treeMats = [11, 29, 53].map((sd) => new THREE.MeshStandardMaterial({
@@ -1882,8 +1897,8 @@ function mountHorse3D(el) {
   for (let i = 0; i < 86; i++) {
     const tx = (i / 85 - 0.5) * 165 + (trnd() - 0.5) * 2.5;
     const nearCenter = Math.abs(tx) < 14;
-    const tz = TRACK_LEN + (nearCenter ? 30 : 22) + trnd() * 28;
-    const th = (nearCenter ? 4.4 : 8.5) + trnd() * (nearCenter ? 2.6 : 5.8);
+    const tz = -(nearCenter ? 24 : 16) - trnd() * 28;
+    const th = (nearCenter ? 5.0 : 8.8) + trnd() * (nearCenter ? 2.6 : 5.8);
     const twd = th * (0.88 + trnd() * 0.28);
     const mat = treeMats[i % 3];
     const m1 = new THREE.Mesh(treePlaneGeo, mat);
@@ -1893,25 +1908,27 @@ function mountHorse3D(el) {
     scene.add(m1);
     const m2 = new THREE.Mesh(treePlaneGeo, mat);
     m2.scale.set(twd * 0.92, th * 0.95, 1);
-    m2.position.set(tx + (trnd() - 0.5) * 1.2, th * 0.44, tz + 1.2);
+    m2.position.set(tx + (trnd() - 0.5) * 1.2, th * 0.44, tz - 1.2);
     m2.rotation.y = Math.PI * 0.42 + (trnd() - 0.5) * 0.3;
     scene.add(m2);
   }
 
-  // Foreground Trackside Broadcast TV Cameramen framing left & right edges
+  // Foreground Finish-Line Broadcast TV Cameramen facing down the track toward oncoming horses!
   const camManL = makeCameraman(1);
-  camManL.position.set(gateW / 2 + 1.12, 0, -3.25);
+  camManL.position.set(-(gateW / 2 + 1.15), 0, TRACK_LEN + 3.15);
+  camManL.rotation.y = Math.PI;
   scene.add(camManL);
   const camManR = makeCameraman(-1);
-  camManR.position.set(-(gateW / 2 + 1.12), 0, -3.25);
+  camManR.position.set(gateW / 2 + 1.15, 0, TRACK_LEN + 3.15);
+  camManR.rotation.y = Math.PI;
   scene.add(camManR);
 
-  // Drifting Fluffy Sunlit Volumetric Cumulus Clouds right in the visible forward sky!
+  // Scattered Fluffy Sunlit Cumulus Clouds in the forward sky behind the starting gate
   const cloudTex = makeCloudSpriteTex();
   const clouds = [];
   const cloudLayout = [
-    [26, 25, 112, 24, 10], [6, 22, 122, 20, 8.5], [-24, 24, 116, 22, 9],
-    [-42, 18, 124, 19, 8], [42, 19, 120, 22, 9], [-4, 16, 132, 18, 7.5], [16, 17, 128, 17, 7]
+    [-26, 25, -52, 24, 10], [-6, 22, -62, 20, 8.5], [24, 24, -56, 22, 9],
+    [42, 18, -64, 19, 8], [-42, 19, -60, 22, 9], [4, 16, -72, 18, 7.5], [-16, 17, -68, 17, 7]
   ];
   cloudLayout.forEach(([cx, cy, cz, sx, sy]) => {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, transparent: true, opacity: 0.74, depthWrite: false, fog: false }));
@@ -1920,7 +1937,7 @@ function mountHorse3D(el) {
     scene.add(sp); clouds.push(sp);
   });
 
-  // Red Hot Air Balloon floating cleanly in open blue sky below "2D Mode" button
+  // Red Hot Air Balloon floating cleanly in upper-right sky
   const balloon = new THREE.Group();
   const bPts = [
     new THREE.Vector2(0.01, 3.2), new THREE.Vector2(1.4, 2.95), new THREE.Vector2(2.35, 2.15),
@@ -1935,8 +1952,8 @@ function mountHorse3D(el) {
     const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 1.08, 4), new THREE.MeshBasicMaterial({ color: 0x2C2420, fog: false }));
     rope.position.set(rx, -3.12, rz); balloon.add(rope);
   });
-  balloon.position.set(-8.6, 15.8, TRACK_LEN * 0.98);
-  balloon.scale.setScalar(0.74);
+  balloon.position.set(9.2, 12.6, -10);
+  balloon.scale.setScalar(0.76);
   scene.add(balloon);
 
   // Subtle High-Altitude Airplane
@@ -1945,7 +1962,7 @@ function mountHorse3D(el) {
   const fuse = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 2.6, 6, 10), pMat); fuse.rotation.x = Math.PI / 2; plane.add(fuse);
   const wings = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.08, 0.58), pMat); wings.position.z = 0.2; plane.add(wings);
   const tailFin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.68, 0.48), pMat); tailFin.position.set(0, 0.36, -1.2); plane.add(tailFin);
-  plane.position.set(28, 34, TRACK_LEN * 0.55);
+  plane.position.set(-28, 34, 10);
   scene.add(plane);
 
   // Graceful Flapping V-Winged Birds
@@ -1955,42 +1972,35 @@ function mountHorse3D(el) {
     const wL = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.12), bm); wL.position.x = 0.21;
     const wR = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.12), bm); wR.position.x = -0.21;
     bg.add(wL); bg.add(wR);
-    bg.position.set((i - 2.5) * 10, 17 + (i % 3) * 3.0, 24 + i * 9);
+    bg.position.set((i - 2.5) * 10, 17 + (i % 3) * 3.0, 20 - i * 8);
     bg.userData = { wL, wR, baseX: bg.position.x };
     scene.add(bg); return bg;
   });
 
-  // Turf Clod Particles kicked up when horses gallop
+  // Turf Clod Particles kicked up behind galloping horses
   const clodCount = 60;
   const clodMesh = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.075, 0), new THREE.MeshStandardMaterial({ color: 0x453220, roughness: 1 }), clodCount);
   const clods = Array.from({ length: clodCount }, () => ({ x: 0, y: -10, z: 0, vx: 0, vy: 0, vz: 0, life: 0 }));
   scene.add(clodMesh);
   let nextClod = 0;
 
-  // Horses, Ground Metallic Lane Nameplates & Full-Lane Clickable Hitboxes
-  const laneHits = [];
+  // Horses (left-to-right matches finish-line camera: -X is LEFT, +X is RIGHT) + Fixed Foreground Lane Nameplates!
   const laneSigns = [];
   const horses = s.players.map((_, i) => {
-    const lx = ((n - 1) / 2 - i) * LANE;
+    const lx = (i - (n - 1) / 2) * LANE;
     const hm = makeHorseMesh(i);
     hm.position.set(lx, 0, s.pos[i] * STEP);
     hm.userData.idx = i;
     scene.add(hm);
 
     const signMat = new THREE.MeshStandardMaterial({ map: makePlateTex(s.nums[i], nm(i), i === s.turn), roughness: 0.36, metalness: 0.26 });
-    const sign = new THREE.Mesh(new THREE.BoxGeometry(LANE - 0.18, 0.08, 0.98), signMat);
-    sign.rotation.y = Math.PI;
-    sign.position.set(lx, 0.05, -1.52);
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(LANE - 0.18, 0.08, 1.02), signMat);
+    sign.rotation.y = 0;
+    sign.position.set(lx, 0.05, TRACK_LEN + 1.52);
     sign.receiveShadow = true;
     sign.userData.idx = i;
     scene.add(sign);
     laneSigns.push({ mesh: sign, mat: signMat, active: i === s.turn });
-
-    const hit = new THREE.Mesh(new THREE.BoxGeometry(LANE - 0.06, 6.5, TRACK_LEN + 24), new THREE.MeshBasicMaterial({ visible: false }));
-    hit.position.set(lx, 2.8, TRACK_LEN / 2);
-    hit.userData.idx = i;
-    scene.add(hit);
-    laneHits.push(hit);
     return hm;
   });
 
@@ -2011,17 +2021,30 @@ function mountHorse3D(el) {
   }
   syncState();
 
+  // 100% Exact Click/Tap Hit-Testing:
+  // 1) Direct hit on lane nameplate or horse mesh, OR
+  // 2) Exact intersection on the flat ground plane y=0 mapped directly to lane index (ZERO tall boxes stealing adjacent lane clicks!)
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const hitPt = new THREE.Vector3();
   const onDown = (e) => {
     const r = renderer.domElement.getBoundingClientRect();
     ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
     ray.setFromCamera(ptr, camera);
-    const hits = ray.intersectObjects([...laneHits, ...laneSigns.map((ls) => ls.mesh), ...horses], true);
-    if (!hits.length) return;
-    let o = hits[0].object;
-    while (o && o.userData.idx === undefined) o = o.parent;
-    if (o && o.userData.idx !== undefined) { act.qhorse(o.userData.idx); draw(); }
+    let idx = -1;
+    const direct = ray.intersectObjects([...laneSigns.map((ls) => ls.mesh), ...horses], true);
+    if (direct.length) {
+      let o = direct[0].object;
+      while (o && o.userData.idx === undefined) o = o.parent;
+      if (o && o.userData.idx !== undefined) idx = o.userData.idx;
+    } else if (ray.ray.intersectPlane(groundPlane, hitPt)) {
+      if (hitPt.z >= -3 && hitPt.z <= TRACK_LEN + 3.5) {
+        const cand = Math.floor(hitPt.x / LANE + n / 2);
+        if (cand >= 0 && cand < n) idx = cand;
+      }
+    }
+    if (idx >= 0 && idx < n) { act.qhorse(idx); draw(); }
   };
   renderer.domElement.addEventListener('pointerdown', onDown);
   const onResize = () => {
@@ -2031,8 +2054,6 @@ function mountHorse3D(el) {
   window.addEventListener('resize', onResize);
 
   const clock = new THREE.Clock();
-  camera.position.set(0, 5.15, -11.8);
-  camera.lookAt(0, 1.95, 24);
 
   function tick() {
     if (!h3d) return;
@@ -2076,7 +2097,6 @@ function mountHorse3D(el) {
           cl.life = 0.65;
         }
       } else if (s.pos[i] > 0) {
-        // Energetic mid-race ready canter/prancing while waiting for next dart on the track!
         const cPh = t * 6.5 + i * 1.9;
         ud.bodyRoot.position.y = Math.abs(Math.sin(cPh)) * 0.06;
         ud.bodyRoot.rotation.x = Math.sin(cPh) * 0.02;
@@ -2091,7 +2111,6 @@ function mountHorse3D(el) {
         ud.tailGrp.rotation.x = -0.10 + Math.sin(cPh) * 0.10;
         ud.tailGrp.rotation.z = Math.sin(t * 2.2 + i) * 0.12;
       } else {
-        // Calm, lifelike idle breathing & swishing tail in the starting gate
         ud.bodyRoot.position.y = Math.sin(t * 2.2 + i * 1.7) * 0.016;
         ud.bodyRoot.rotation.x *= 0.88;
         ud.neckGrp.rotation.x = Math.sin(t * 1.5 + i * 2.1) * 0.04;
@@ -2138,11 +2157,11 @@ function mountHorse3D(el) {
     specHeadMesh.instanceMatrix.needsUpdate = true;
 
     clouds.forEach((cl) => { cl.position.x += dt * 0.35; if (cl.position.x > 72) cl.position.x = -72; });
-    balloon.position.y = 15.8 + Math.sin(t * 0.45) * 0.55;
-    balloon.position.x = -8.6 + Math.sin(t * 0.18) * 1.1;
+    balloon.position.y = 12.6 + Math.sin(t * 0.45) * 0.55;
+    balloon.position.x = 9.2 + Math.sin(t * 0.18) * 1.1;
     balloon.rotation.y = t * 0.08;
     const pAng = t * 0.16;
-    plane.position.set(Math.sin(pAng) * 42, 33, TRACK_LEN * 0.55 + Math.cos(pAng) * 34);
+    plane.position.set(Math.sin(pAng) * 42, 33, TRACK_LEN * 0.3 + Math.cos(pAng) * 34);
     plane.rotation.y = pAng + Math.PI / 2;
     plane.rotation.z = 0.16;
     birds.forEach((b, i) => {
