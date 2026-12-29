@@ -345,7 +345,7 @@ button:disabled .new{background:var(--yel)}
 .lright .keys button:disabled{opacity:.48;box-shadow:none}
 .lright .keys .w{font-size:calc(var(--u)*36);line-height:1.05;background:linear-gradient(180deg,#9E4A74 0%,#7B3057 100%);color:#FFF8FA;border-color:rgba(255,255,255,.28);box-shadow:0 calc(var(--u)*4) 0 rgba(94,26,62,.30)}
 .lright .keys .bull25{font-size:calc(var(--u)*60);background:linear-gradient(180deg,#25B59F 0%,#168A7B 100%);color:#fff;border-color:rgba(255,255,255,.32);box-shadow:0 calc(var(--u)*4) 0 rgba(14,96,86,.32)}
-.lright .keys .bull50{font-size:calc(var(--u)*56);background:linear-gradient(180deg,#F04664 0%,#C42042 100%);color:#fff;border-color:rgba(255,255,255,.32);box-shadow:0 calc(var(--u)*4) 0 rgba(148,18,46,.32)}
+.lright .keys .bull50{font-size:calc(var(--u)*60);background:linear-gradient(180deg,#F04664 0%,#C42042 100%);color:#fff;border-color:rgba(255,255,255,.32);box-shadow:0 calc(var(--u)*4) 0 rgba(148,18,46,.32)}
 .lright .lgo{height:calc(var(--u)*92);font-size:calc(var(--u)*46);border-radius:calc(var(--u)*18);background:rgba(255,255,255,.52);color:#7E3658;border:calc(var(--u)*2.5) solid rgba(255,255,255,.65);box-shadow:none}
 .lright .lgo.safe{background:linear-gradient(180deg,#FFDC52 0%,#F2B016 100%);color:#4A1A06;border-color:#FFF2A8;box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(186,112,12,.30)}
 .lright .lgo.bust{background:linear-gradient(180deg,#F2385A 0%,#BE1638 100%);color:#fff;border-color:#FF8FA3;box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(186,20,56,.34)}
@@ -569,7 +569,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.2', BUILT = 'Dec 29, 2026, 6:14 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.3', BUILT = 'Dec 29, 2026, 6:15 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -3447,7 +3447,7 @@ function limboScreen() {
   }).join('');
   const kinds = [1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', `aria-pressed="${s.kind === n}"`)).join('');
   const keys = Array.from({ length: 20 }, (_, i) => btn(`lshot:${m}${i + 1}`, i + 1, '', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
-    + btn('lshot:Miss', `Miss<br>+${LIMBO_MISS}`, 'w', lock) + btn('lshot:S25', '25', 'bull25', lock) + btn('lshot:Bull', 'Bull 50', 'bull50', lock);
+    + btn('lshot:Miss', `Miss<br>+${LIMBO_MISS}`, 'w', lock) + btn('lshot:S25', '25', 'bull25', lock) + btn('lshot:Bull', '50', 'bull50', lock + ' aria-label="Bull 50"');
   const dartPills = [0, 1, 2].map((idx) => {
     const d = s.lshots[idx];
     const lbl = d === undefined ? `Dart ${idx + 1}` : d === 'Miss' ? `+${LIMBO_MISS}` : short(d);
