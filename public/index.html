@@ -82,7 +82,8 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .games button[data-a="game:race"]{background:linear-gradient(160deg,#1D6B4B,#0D3D2A);border-color:#3DDC6B;color:#FFE066}
 .games button[data-a="game:sweep"]{background:linear-gradient(160deg,#6E388E,#3C1B52);border-color:#C77DFF;color:#72EFDD}
 .games button[data-a="game:cricket"]{background:linear-gradient(160deg,#1B5E20,#0D3311);border-color:#69F0AE;color:#FFF59D}
-.games button[data-a="game:pie"]{background:repeating-linear-gradient(90deg,#0057B8 0 38px,#003E85 38px 76px);border-color:#FFFFFF;color:#FFFFFF;--tile:#004A9E}
+.games button[data-a="game:pie"]{background:repeating-linear-gradient(90deg,#0057B8 0 38px,#003E85 38px 76px);border-color:#FFFFFF;color:#C87D28}
+.games button[data-a="game:pie"] .i-pie{--tile:#004A9E}
 .games button[data-a="game:killer"]{background:linear-gradient(160deg,#8C1628,#4A0A14);border-color:#FF5C77;color:#FFD54F;--tile:#6B101E}
 .games button[data-a="game:snakes"]{background:linear-gradient(160deg,#0E6E64,#063D37);border-color:#2EC4B6;color:#FFE66D}
 .games button[data-a="game:limbo"]{background:linear-gradient(160deg,#B83E76,#6E2144);border-color:#FF99C8;color:#7CE0FF}
@@ -509,7 +510,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.3', BUILT = 'Dec 29, 2026, 2:40 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.4', BUILT = 'Dec 29, 2026, 2:40 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
