@@ -504,7 +504,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.18', BUILT = 'Dec 29, 2026, 2:59 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.19', BUILT = 'Dec 29, 2026, 2:59 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1809,8 +1809,8 @@ const screens = {
     const foot = `<div class="foot four">${btn('view:target', 'Dartboard', 'line undo')}${btn('view:sweepall', 'Boards', 'line undo')}${btn('view:graph', 'Graph', 'line undo')}${btn('missall', 'Miss all', 'line undo')}${btn('marks', 'Enter darts', 'white')}</div>`;
     if (SWEEP_LOOK === 'board') return `<div class="boardview">${dartboard(mine)}<div class="panel">
       <div class="who3"><h1>${nm(s.turn)}</h1><b class="need">${goal() - sum(mine)} to go</b></div>
-      <div class="pair">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div>${standings()}
-      <div class="pair">${btn('view:graph', 'Graph', 'line undo')}${btn('missall', 'Miss all', 'line undo')}</div>${btn('marks', 'Enter darts', 'white go3')}</div></div>`;
+      <div class="pair trio">${btn('leave', 'Menu', 'line undo')}${btn('view:graph', 'Graph', 'line undo')}${undoBtn()}</div>${standings()}
+      <div class="pair">${btn('missall', 'Miss all', 'line undo')}${btn('marks', 'Enter darts', 'white go3')}</div></div></div>`;
     return `${topBar(`<b class="hit">${goal() - sum(mine)} to go</b>`)}
       <div class="sweep"><div class="grid20">${mine.map((v, k) => `<div class="${v === 3 ? 'shut' : 'need'}"><b>${k + 1}</b>${pips(v)}</div>`).join('')}</div>
       ${standings()}</div>${foot}`;
