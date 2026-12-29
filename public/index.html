@@ -505,7 +505,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.21', BUILT = 'Dec 29, 2026, 3:02 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.22', BUILT = 'Dec 29, 2026, 3:05 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -2023,6 +2023,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && s.
 window.addEventListener('online', backup);
 let gzoom = 1;
 app.addEventListener('wheel', (e) => { const svg = e.target.closest('.plot')?.querySelector('svg'); if (!svg) return; e.preventDefault(); gzoom = Math.max(1, Math.min(3, gzoom + (e.deltaY < 0 ? .2 : -.2))); svg.style.transform = `scale(${gzoom.toFixed(2)})`; }, { passive: false });
+app.addEventListener('dblclick', (e) => { const svg = e.target.closest('.plot')?.querySelector('svg'); if (!svg) return; gzoom = gzoom > 1.1 ? 1 : 2; svg.style.transform = `scale(${gzoom.toFixed(2)})`; });
 
 const boot = (d) => { if (d && d.v === 2) s = d; draw(); };
 const hot = window.claude?.hot;
