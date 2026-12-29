@@ -347,6 +347,24 @@ button:disabled .new{background:var(--yel)}
 .zbtns .zhit{height:calc(var(--u)*84);font-size:calc(var(--u)*40)}.zbtns .zmenu{height:calc(var(--u)*56);font-size:calc(var(--u)*28)}
 .i-shrink .zslice{transform-box:view-box;transform-origin:50px 50px;animation:zicon 4s ease-in-out infinite}
 @keyframes zicon{0%,100%{transform:rotate(0)}50%{transform:rotate(180deg)}}
+/* ---------- Stats ---------- */
+.stpick{display:flex;gap:calc(var(--u)*10);height:calc(var(--u)*76)}
+.stpick button{height:100%;padding:0 calc(var(--u)*26);font-size:calc(var(--u)*36);border-radius:calc(var(--u)*16)}
+.stempty{flex:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*48);color:var(--mut)}
+.stone{flex:1;min-height:0;display:grid;grid-template-columns:calc(var(--u)*310) 1fr calc(var(--u)*330);gap:calc(var(--u)*20);align-items:stretch}
+.stcard{background:#181B1E;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*22);padding:calc(var(--u)*24);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*10)}
+.stRingWrap .stRing{width:calc(var(--u)*200);height:calc(var(--u)*200)}.stRingWrap strong{font-size:calc(var(--u)*42)}.stRingWrap small{font-size:calc(var(--u)*30);color:var(--mut)}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*16)}
+.stgrid .stcard b{font-size:calc(var(--u)*84);line-height:.9;color:var(--yel)}.stgrid .stcard span{font-size:calc(var(--u)*32);color:var(--mut)}
+.stBars{align-items:stretch;gap:calc(var(--u)*18)}.stBars h3,.stH2H h3{margin:0;font-size:calc(var(--u)*36);color:var(--mut);text-align:center}
+.stb{display:grid;grid-template-columns:calc(var(--u)*70) 1fr calc(var(--u)*56);align-items:center;gap:calc(var(--u)*12);font-size:calc(var(--u)*34)}
+.stb i{height:calc(var(--u)*28);border-radius:99px;background:#26292C;overflow:hidden;display:block}.stb em{display:block;height:100%;background:#4DA6FF;border-radius:99px}.stb em.o{background:#FF9F2E}.stb em.g{background:#FFD500}
+.sttwo{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*20)}
+.stH2H{flex:none;align-items:stretch;gap:calc(var(--u)*16)}
+.sthrow{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--u)*52)}.sthrow span{color:var(--mut);font-size:calc(var(--u)*34)}
+.stbar2{height:calc(var(--u)*32);border-radius:99px;background:#FF5C93;overflow:hidden}.stbar2 i{display:block;height:100%;background:#389BFF;border-radius:99px}
+.stList{flex:1;align-items:stretch;gap:calc(var(--u)*14)}
+.stcmp{display:grid;grid-template-columns:1fr calc(var(--u)*260) 1fr;align-items:center;font-size:calc(var(--u)*48);text-align:center}.stcmp span{font-size:calc(var(--u)*32);color:var(--mut)}.stcmp b.lead{color:var(--grn)}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -426,7 +444,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '10.2', BUILT = 'Dec 29, 2026, 2:16 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '10.3', BUILT = 'Dec 29, 2026, 2:18 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -910,6 +928,9 @@ const act = {
   nobody: () => { s.players = []; },
   go: () => { stayAwake(); begin(); },
   menu: () => { s.screen = 'menu'; s.log = []; backup(); },
+  stats: () => { s.spick = s.spick || [0]; s.screen = 'stats'; },
+  spick: (i) => { i = Number(i); const cur = s.spick || []; if (cur.includes(i)) s.spick = cur.filter((x) => x !== i); else if (cur.length < 2) s.spick = [...cur, i]; else s.spick = [cur[1], i]; },
+  stats: statsScreen,
   online: () => { s.screen = 'online'; },
   passcode: () => { const v = document.getElementById('pass').value.trim(); if (!v) return; keep(PASS, v); online.problem = ''; online.total = null; backup(); },
   leave: () => { s.back = s.screen; s.screen = 'leave'; },
@@ -1289,6 +1310,93 @@ function shrinkScreen() {
     </div></div>`;
 }
 
+/* ================= 501 Stats ================= */
+function load501() {
+  const out = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(STORE)) { const g = JSON.parse(localStorage.getItem(k)); if (g && g.game === '501' && g.turns && g.turns.length) out.push(g); }
+    }
+  } catch { /* storage blocked */ }
+  return out;
+}
+function player501(games, name) {
+  let played = 0, wins = 0, darts = 0, scored = 0, best = 0, t60 = 0, t100 = 0, t180 = 0;
+  for (const g of games) {
+    const idx = g.players.indexOf(name);
+    if (idx < 0) continue;
+    played++;
+    if (g.winner === name) wins++;
+    for (const tn of g.turns) {
+      if (tn.p !== idx) continue;
+      const ds = tn.darts || [];
+      darts += ds.length;
+      if (tn.bust) continue;
+      const pts = ds.reduce((a, d) => a + val(d), 0);
+      scored += pts;
+      if (pts > best) best = pts;
+      if (pts === 180) t180++; else if (pts >= 100) t100++; else if (pts >= 60) t60++;
+    }
+  }
+  return { name, played, wins, darts, avg: darts ? (scored / darts * 3) : 0, rate: played ? Math.round(wins / played * 100) : 0, best, t60, t100, t180 };
+}
+function h2h501(games, a, b) {
+  let played = 0, wa = 0, wb = 0;
+  for (const g of games) {
+    if (g.players.includes(a) && g.players.includes(b)) {
+      played++;
+      if (g.winner === a) wa++; else if (g.winner === b) wb++;
+    }
+  }
+  return { played, wa, wb };
+}
+function statsScreen() {
+  const games = load501(), pick = s.spick || [0];
+  const pills = FAMILY.map((name, i) => btn('spick:' + i, name, pick.includes(i) ? 'yellow' : 'line', `aria-pressed="${pick.includes(i)}"`)).join('');
+  let body = '';
+  if (!pick.length) {
+    body = '<div class="stempty">Pick 1 player for stats, or 2 players to compare head-to-head.</div>';
+  } else if (pick.length === 1) {
+    const p = player501(games, FAMILY[pick[0]]);
+    const r = 56, c = 2 * Math.PI * r, off = c * (1 - p.rate / 100);
+    const maxB = Math.max(1, p.t60, p.t100, p.t180);
+    body = !p.played ? `<div class="stempty">No 501 games saved for ${p.name} yet.</div>` : `<div class="stone">
+      <div class="stcard stRingWrap">
+        <svg viewBox="0 0 140 140" class="stRing"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#26292C" stroke-width="14"/>
+        <circle cx="70" cy="70" r="${r}" fill="none" stroke="#3DDC6B" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 70 70)"/>
+        <text x="70" y="76" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">${p.rate}%</text></svg>
+        <strong>Win Rate</strong><small>${p.wins} of ${p.played} games</small></div>
+      <div class="stgrid">
+        <div class="stcard"><b>${p.avg.toFixed(1)}</b><span>3-Dart Avg</span></div>
+        <div class="stcard"><b>${p.best}</b><span>Best Turn</span></div>
+        <div class="stcard"><b>${p.darts}</b><span>Total Darts</span></div>
+        <div class="stcard"><b>${p.wins}</b><span>Wins</span></div>
+      </div>
+      <div class="stcard stBars"><h3>Power Turns</h3>
+        <div class="stb"><span>60+</span><i><em style="width:${p.t60 / maxB * 100}%"></em></i><b>${p.t60}</b></div>
+        <div class="stb"><span>100+</span><i><em class="o" style="width:${p.t100 / maxB * 100}%"></em></i><b>${p.t100}</b></div>
+        <div class="stb"><span>180</span><i><em class="g" style="width:${p.t180 / maxB * 100}%"></em></i><b>${p.t180}</b></div>
+      </div></div>`;
+  } else {
+    const a = player501(games, FAMILY[pick[0]]), b = player501(games, FAMILY[pick[1]]), h = h2h501(games, a.name, b.name);
+    const pctA = h.played ? Math.round(h.wa / h.played * 100) : 50;
+    const cmp = (label, va, vb, fmt = (x) => x) => `<div class="stcmp"><b class="${va > vb ? 'lead' : ''}">${fmt(va)}</b><span>${label}</span><b class="${vb > va ? 'lead' : ''}">${fmt(vb)}</b></div>`;
+    body = `<div class="sttwo">
+      <div class="stcard stH2H"><h3>Head-to-Head (${h.played} match${h.played === 1 ? '' : 'es'})</h3>
+        <div class="sthrow"><strong>${a.name} ${h.wa}</strong><span>vs</span><strong>${h.wb} ${b.name}</strong></div>
+        <div class="stbar2"><i style="width:${pctA}%"></i></div></div>
+      <div class="stcard stList">
+        ${cmp('3-Dart Avg', a.avg, b.avg, (x) => x.toFixed(1))}
+        ${cmp('Win Rate', a.rate, b.rate, (x) => x + '%')}
+        ${cmp('Best Turn', a.best, b.best)}
+        ${cmp('100+ Turns', a.t100 + a.t180, b.t100 + b.t180)}
+        ${cmp('Games Played', a.played, b.played)}
+      </div></div>`;
+  }
+  return `<div class="bar"><h1>501 Stats</h1><div class="stpick">${pills}</div>${btn('menu', 'Menu', 'white')}</div>${body}`;
+}
+
 /* ================= screens ================= *//* ================= screens ================= */
 const polar = (cx, cy, rad, deg) => { const a = (deg - 90) * Math.PI / 180; return (cx + rad * Math.cos(a)).toFixed(1) + ' ' + (cy + rad * Math.sin(a)).toFixed(1); };
 const wedge = (cx, cy, a, b, from, to) => `M${polar(cx, cy, a, from)}L${polar(cx, cy, b, from)}A${b} ${b} 0 0 1 ${polar(cx, cy, b, to)}L${polar(cx, cy, a, to)}A${a} ${a} 0 0 0 ${polar(cx, cy, a, from)}Z`;
@@ -1547,7 +1655,7 @@ function killerScreen() {
 
 /* ================= screens ================= */
 const screens = {
-  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
+  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g]) => btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))).join('')}</div>`,
 
   online: () => `<div class="bar mid1"><h1>Online backup</h1></div>
