@@ -403,35 +403,6 @@ button:disabled .new{background:var(--yel)}
 .sship{position:absolute;top:50%;transform:translateY(-50%);font-size:calc(var(--u)*42);transition:left .35s cubic-bezier(.2,.9,.3,1)}
 .shbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*12);height:calc(var(--u)*104)}
 .shbtns button{font-size:calc(var(--u)*34);font-weight:700}.shb1{background:#0091EA}.shb2{background:#D500F9}.shb3{background:#00C853}.shb4{background:#FF3D00}
-/* ---------- Latics Shootout & Road to Wigan Pier ---------- */
-.games button[data-a="game:latics"]{background:repeating-linear-gradient(90deg,#0057B8 0 38px,#003E85 38px 76px);border-color:#F5C400;color:#FFFFFF}
-.games button[data-a="game:pier"]{background:linear-gradient(160deg,#4A3728,#1F1814);border-color:#D9A043;color:#F5DEB3}
-.i-lat .lball{transform-box:fill-box;transform-origin:center;animation:lspin 4s linear infinite}
-@keyframes lspin{to{transform:rotate(360deg)}}
-.i-pier .psmoke{animation:vrise 2.2s ease-out infinite}
-.latscene{flex:1;min-height:0;margin:calc(var(--u)*-32);padding:calc(var(--u)*24);display:flex;flex-direction:column;gap:calc(var(--u)*16);background:repeating-linear-gradient(90deg,#004B9C 0 calc(var(--u)*90),#003C7D calc(var(--u)*90) calc(var(--u)*180))}
-.lathead{font-size:calc(var(--u)*48);font-weight:700;color:#F5C400;text-shadow:0 2px 6px rgba(0,0,0,.5)}
-.latlist{display:flex;flex-direction:column;gap:calc(var(--u)*10)}
-.latrow{display:grid;grid-template-columns:calc(var(--u)*180) 1fr calc(var(--u)*80);align-items:center;padding:calc(var(--u)*12) calc(var(--u)*18);border-radius:calc(var(--u)*16);background:rgba(255,255,255,.12);border:calc(var(--u)*3) solid rgba(255,255,255,.25);font-size:calc(var(--u)*38);font-weight:700}
-.latrow.on{background:#fff;color:#003C7D;border-color:#F5C400}.latrow b{text-align:right;font-size:calc(var(--u)*48);color:#F5C400}.latrow.on b{color:#0057B8}
-.latgoal{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*14);padding:calc(var(--u)*18);border-radius:calc(var(--u)*22);background:rgba(10,30,10,.45);border:calc(var(--u)*6) solid #FFFFFF}
-.latgoal button{font-size:calc(var(--u)*44);font-weight:700;border-radius:calc(var(--u)*18)}
-.lg1{background:#F5C400;color:#003C7D}.lg2{background:#FFFFFF;color:#003C7D}.lg3{background:#1F3A5F;color:#fff}.lg4{background:#8E1B1B;color:#fff}
-.pierscene{flex:1;min-height:0;margin:calc(var(--u)*-32);padding:calc(var(--u)*24);display:flex;flex-direction:column;gap:calc(var(--u)*14);background:linear-gradient(180deg,#2C2623 0%,#4E3D31 60%,#1B262C 100%)}
-.pierhead{font-size:calc(var(--u)*46);font-weight:700;color:#D9A043}.piermsg{text-align:center;font-size:calc(var(--u)*34);color:#F5DEB3}
-.piertrack{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*10);align-items:stretch}
-.pstop{background:rgba(255,255,255,.08);border:calc(var(--u)*3) solid #8C6D46;border-radius:calc(var(--u)*16);padding:calc(var(--u)*12) calc(var(--u)*8);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
-.pstop.end{border-color:#F5C400;background:rgba(245,196,0,.18)}.pstop strong{font-size:calc(var(--u)*26);color:#F5DEB3}
-.ptoks{display:flex;flex-wrap:wrap;gap:calc(var(--u)*6);justify-content:center}
-.ptok{width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*24);font-weight:700;color:#0A0A0A;border:calc(var(--u)*3) solid #fff}
-.pierbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*12);height:calc(var(--u)*96)}.pierbtns button{font-size:calc(var(--u)*36);font-weight:700}
-.gtile{position:relative;flex:0 0 calc((100% - calc(var(--u)*52)) / 3);scroll-snap-align:start;display:flex}
-.gtile>button:first-child{flex:1;width:100%}
-.ginfo{position:absolute;left:calc(var(--u)*18);bottom:calc(var(--u)*18);z-index:2;width:calc(var(--u)*58);height:calc(var(--u)*58);border-radius:50%;background:rgba(0,0,0,.55);border:calc(var(--u)*3) solid rgba(255,255,255,.85);color:#fff;font-size:calc(var(--u)*34);font-weight:700;font-style:italic;line-height:1;display:flex;align-items:center;justify-content:center}
-.ginfo:active{transform:scale(.92)}
-.infocard{flex:1;min-height:0;background:#181B1E;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*26);padding:calc(var(--u)*32);display:flex;align-items:center;gap:calc(var(--u)*36)}
-.infoicon{width:calc(var(--u)*240);height:calc(var(--u)*240);flex:none;display:flex;align-items:center;justify-content:center}.infoicon svg{width:100%;height:100%}
-.infocard ul{margin:0;padding-left:calc(var(--u)*36);display:flex;flex-direction:column;gap:calc(var(--u)*20);font-size:calc(var(--u)*42);line-height:1.2;color:#fff}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -494,7 +465,7 @@ button:disabled .new{background:var(--yel)}
 .spin .slice{animation:whirl 1.5s cubic-bezier(.15,.6,.25,1) both}@keyframes whirl{from{transform:rotate(-900deg)}}
 .spin .in{animation:light .3s 1.35s both}@keyframes light{from{fill:#8E9499;font-size:62px}}
 .serve{animation:serve .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes serve{from{transform:scale(.2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.i-limbo *,.i-shrink *,.i-lat *,.i-pier *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
+@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.i-limbo *,.i-shrink *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
 :root{--u:min(100vh / 1194,100vw / 834)}
@@ -511,7 +482,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.6', BUILT = 'Dec 29, 2026, 2:43 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.7', BUILT = 'Dec 29, 2026, 2:45 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -525,9 +496,7 @@ const GAMES = {
   killer: { name: 'Killer', sub: '2 to 4 players<br>Last one standing', min: 2, max: 4, ready: true },
   snakes: { name: 'Snakes & Ladders', sub: '2 to 4 players<br>Darts are the dice', min: 2, max: 4, ready: true },
   limbo: { name: 'Limbo', sub: '2 to 4 players<br>Stay under the bar', min: 2, max: 4, ready: true },
-  shrink: { name: 'Shrink Zone', sub: '2 to 4 players<br>Yellow shrinks each round', min: 2, max: 4, ready: true },
-  latics: { name: 'Latics Shootout', sub: '2 to 4 players<br>Wigan Athletic penalties', min: 2, max: 4, ready: true },
-  pier: { name: 'Road to Wigan Pier', sub: '2 to 4 players<br>Orwell\'s 1937 journey', min: 2, max: 4, ready: true }
+  shrink: { name: 'Shrink Zone', sub: '2 to 4 players<br>Yellow shrinks each round', min: 2, max: 4, ready: true }
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
 const NO_FINISH = [169, 168, 166, 165, 163, 162, 159];           // under 170 but not possible in 3 darts
@@ -971,62 +940,6 @@ function saveShrink() {
   }
 }
 
-/* ================= Latics Shootout rules (Wigan Athletic) =================
-   5-round English football penalty shootout. 2 to 4 players.
-   Each kick: Top Bins (+2), Goal (+1), Saved / Post (0), Blaze Over (0).
-   Highest score after 5 rounds lifts the cup. */
-const LAT_ROUNDS = 5;
-function startLatics() {
-  s.pts = s.players.map(() => 0); s.kicks = s.players.map(() => []); s.turn = 0; s.round = 1;
-  s.log = []; s.champ = null; s.tied = null; s.screen = 'latics'; newRecord();
-}
-function latKick(v, label) {
-  s.log.push({ pts: [...s.pts], kicks: s.kicks.map((k) => [...k]), turn: s.turn, round: s.round });
-  s.pts[s.turn] += v; s.kicks[s.turn].push(v ? (v === 2 ? '🔥' : '⚽') : '✕');
-  collect(s.turn, [label], false);
-  s.turn = (s.turn + 1) % s.players.length;
-  if (s.turn === 0) {
-    if (s.round >= LAT_ROUNDS) {
-      const best = Math.max(...s.pts), top = s.pts.map((_, i) => i).filter((i) => s.pts[i] === best);
-      if (top.length > 1) { s.tied = top; s.champ = top[0]; s.rec.tied = top.map(nm); closeRecord(null); }
-      else { s.champ = top[0]; closeRecord(s.champ); }
-      s.screen = 'latwin'; return;
-    }
-    s.round++;
-  }
-}
-
-/* ================= Road to Wigan Pier rules (George Orwell, 1937) =================
-   Race across 6 historic stops from Orwell's book:
-   Tripe Shop -> Mill Cobbles -> Down the Pit -> Slag Heaps -> Leeds-Liverpool Canal -> Wigan Pier! */
-const PIER_STOPS = ['The Tripe Shop', 'Mill Cobbles', 'Down the Pit', 'The Slag Heaps', 'Leeds-Liverpool Canal', 'Wigan Pier!'];
-function startPier() {
-  s.ppos = s.players.map(() => 0); s.pmsg = 'Start at the Tripe Shop'; s.turn = 0; s.log = []; s.champ = null;
-  s.screen = 'pier'; newRecord();
-}
-function pierStep(n) {
-  s.log.push({ ppos: [...s.ppos], pmsg: s.pmsg, turn: s.turn });
-  const t = s.turn;
-  s.ppos[t] = Math.min(PIER_STOPS.length - 1, s.ppos[t] + n);
-  s.pmsg = n ? nm(t) + ' reached ' + PIER_STOPS[s.ppos[t]] : nm(t) + ' held up on the cobbles';
-  collect(t, [n ? '+' + n : 'Miss'], s.ppos[t] >= PIER_STOPS.length - 1);
-  if (s.ppos[t] >= PIER_STOPS.length - 1) { s.champ = t; closeRecord(t); s.screen = 'pwin'; return; }
-  s.turn = (s.turn + 1) % s.players.length;
-}
-
-const RULES = {
-  x01: ['2 players · Start at 501', 'Subtract each 3-dart turn from your score.', 'Must finish on exactly 0 with a Double or Bull.', 'Going below 0 or leaving 1 is a bust (turn resets).'],
-  race: ['1 to 4 players · First to 20', 'Each player picks a unique number (1–20).', 'Hit your number to gallop forward (+1/+2/+3).', 'Hit an opponent\'s number to knock them back (−1/−2/−3).'],
-  sweep: ['1 to 4 players · Hit 1–20 three times', 'Singles count 1, Doubles 2, Triples 3.', 'Completed numbers show struck out on your board.', 'First player to finish all 20 numbers wins!'],
-  cricket: ['2 to 4 players · Numbers 15–20 & Bull', 'Three hits close a number for you.', 'Extra hits on a closed number score points until locked by 2 players.', 'Highest score when all 7 numbers are locked wins.'],
-  pie: ['1 to 4 players · First to 200', 'Each round a random 5-number pie is served.', 'Middle = 5, beside = 4, outer = 3 (Doubles ×2, Triples ×3).', 'Highest score after the final round wins!'],
-  killer: ['2 to 4 players · Last one standing', 'Each player is dealt a spaced-out number on the board.', 'Tap your own slice once per hit; 3 points makes you a Killer.', 'Killers knock points off others. Drop below 0 and you\'re out!'],
-  snakes: ['2 to 4 players · 6 rounds or Square 64', 'The dartboard is your dice: Inner bull 6, Outer 5, Inner single 4, Triple 3, Outer single 2, Double 1, Miss 0.', 'Ladders carry you up; snakes slide you down.', 'Reach 64 or be furthest ahead after 6 rounds to win!'],
-  limbo: ['2 to 4 players · 3 lives each', 'The bar starts at 60.', 'Score strictly LOWER than the bar to survive and lower it.', 'Hit or go over the bar to lose a life and reset to 60. Miss adds +25!'],
-  shrink: ['2 to 4 players · 6 rounds', 'Each round the yellow zone shrinks: 10 → 8 → 6 → 4 → 2 → 1 slices.', 'Yellow rotates randomly after each round.', 'Tap yellow (+1) or red (0) directly on the board. Highest score wins!'],
-  latics: ['2 to 4 players · 5-round penalty shootout', 'Wigan Athletic style! 5 kicks each at the goal.', 'Top Bins +2 · Goal +1 · Saved/Post 0 · Over Bar 0.', 'Highest score after 5 rounds lifts the cup!'],
-  pier: ['2 to 4 players · Orwell\'s 1937 journey', 'Start at The Tripe Shop and race to Wigan Pier!', '6 stops: Tripe Shop, Mill Cobbles, Down the Pit, Slag Heaps, Leeds-Liverpool Canal, Wigan Pier.', 'Coal Face +1 · Double Shift +2 · Express Barge +3 · Cobbles 0.']
-};
 /* ================= button actions ================= */
 const begin = () => {
   if (s.game === 'x01') return start501();
@@ -1036,7 +949,7 @@ const begin = () => {
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
 };
-const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'latics' ? startLatics() : s.game === 'pier' ? startPier() : startMarks();
+const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
   // menu and picking players
@@ -1065,8 +978,6 @@ const act = {
     const t = s.log.pop(); if (!t) return;
     uncollect();
     if (s.game === 'killer') { s.arm = t.arm; s.lives = t.lives; s.out = t.out; s.turn = t.turn; s.round = t.round; s.champ = null; s.kdarts = []; s.kind = 1; s.screen = 'killer'; return; }
-    if (s.game === 'latics') { s.pts = t.pts; s.kicks = t.kicks; s.turn = t.turn; s.round = t.round; s.champ = s.tied = null; s.screen = 'latics'; return; }
-    if (s.game === 'pier') { s.ppos = t.ppos; s.pmsg = t.pmsg; s.turn = t.turn; s.champ = null; s.screen = 'pier'; return; }
     if (s.game === 'shrink') { s.pts = t.pts; s.turn = t.turn; s.round = t.round; s.zstart = t.zstart; s.zdarts = []; s.champ = s.tied = null; s.screen = 'shrink'; return; }
     if (s.game === 'limbo') { s.lives = t.lives; s.bar = t.bar; s.turn = t.turn; s.champ = null; s.lshots = []; s.kind = 1; s.screen = 'limbo'; return; }
     if (s.game === 'snakes') { s.pos = t.pos; s.turn = t.turn; s.round = t.round; s.champ = null; s.sdarts = []; s.screen = 'snakes'; return; }
@@ -1113,9 +1024,6 @@ const act = {
   bite: (d) => { if (s.bites.length < 3) s.bites.push(d); },
   unbite: () => { s.bites.pop(); },
   eat: savePie,
-  // Latics & Wigan Pier
-  lkick: (a) => { const [v, lbl] = a.split('-'); latKick(Number(v), lbl); },
-  pstep: (n) => pierStep(Number(n)),
   // Shrink Zone
   zhit: (v) => { if (!shrinkNow().over) s.zdarts.push(Number(v)); },
   unzhit: () => { s.zdarts.pop(); },
@@ -1167,8 +1075,6 @@ const ICON = {
 ICON.snakes = '<svg class="i-snakes" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="#E04352" stroke-width="6" stroke-linecap="round"><path d="M16 88L16 14M38 88L38 14"/><path d="M16 74H38M16 56H38M16 38H38M16 22H38" stroke-width="5"/></g><g><path class="sn" pathLength="1" stroke="#0F5A50" stroke-width="14" d="M82 10C58 22 96 36 70 48C46 60 92 74 64 90"/><path class="sn" pathLength="1" stroke="#22A896" stroke-width="9" d="M82 10C58 22 96 36 70 48C46 60 92 74 64 90"/></g><circle cx="82" cy="10" r="8" fill="#22A896" stroke="#0F5A50" stroke-width="2.5"/><circle cx="79" cy="8" r="2" fill="#fff"/><circle cx="85" cy="8" r="2" fill="#fff"/></svg>';
 ICON.limbo = '<svg class="i-limbo" aria-hidden="true" viewBox="0 0 100 100"><path d="M24 90L24 38L34 38L36 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><path d="M12 90C12 72 16 62 24 62L32 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><circle cx="24" cy="74" r="3.5" fill="#C47824"/><circle cx="29" cy="52" r="2.8" fill="#C47824"/><path d="M24 38C24 28 36 26 42 32C44 36 38 40 30 38Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.2"/><ellipse cx="40" cy="34" rx="4.5" ry="3.5" fill="#DCEAF4" stroke="#5A3E14" stroke-width="1.5"/><circle cx="33" cy="31" r="1.8" fill="#0A0A0A"/><g transform="translate(29,22) rotate(-14)"><rect x="-6" y="-8" width="12" height="10" fill="#1E7AD6" stroke="#10447A" stroke-width="1.5"/><rect x="-9" y="1" width="18" height="3.5" rx="1.5" fill="#2A93F5"/></g><line class="lbar" x1="20" y1="58" x2="90" y2="58" stroke="#7CE0FF" stroke-width="7" stroke-linecap="round"/><line x1="82" y1="88" x2="82" y2="30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><text x="60" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">LIMBO</text></svg>';
 ICON.shrink = '<svg class="i-shrink" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#C4231E" stroke="#0A0A0A" stroke-width="6"/><path class="zslice" d="M50 50L50 8A42 42 0 0 1 92 50Z" fill="#FFD500"/><circle cx="50" cy="50" r="9" fill="#0A0A0A"/></svg>';
-ICON.latics = '<svg class="i-lat" aria-hidden="true" viewBox="0 0 100 100"><path d="M50 8L86 22V50C86 72 68 86 50 94C32 86 14 72 14 50V22Z" fill="#0057B8" stroke="#FFFFFF" stroke-width="5"/><path d="M50 12L50 90M32 18V82M68 18V82" stroke="#FFFFFF" stroke-width="8" opacity=".28"/><circle class="lball" cx="50" cy="54" r="18" fill="#FFFFFF" stroke="#003E85" stroke-width="3"/><path d="M36 28L42 20L50 28L58 20L64 28Z" fill="#F5C400"/></svg>';
-ICON.pier = '<svg class="i-pier" aria-hidden="true" viewBox="0 0 100 100"><rect x="10" y="64" width="80" height="10" fill="#8B5A2B" rx="2"/><rect x="18" y="74" width="8" height="18" fill="#5A3A1E"/><rect x="46" y="74" width="8" height="18" fill="#5A3A1E"/><rect x="74" y="74" width="8" height="18" fill="#5A3A1E"/><path class="pwave" d="M8 86Q24 80 40 86T72 86T96 86" fill="none" stroke="#6FB7FF" stroke-width="4"/><rect x="26" y="28" width="14" height="36" fill="#3E352F"/><path class="psmoke" d="M33 26Q26 16 34 8" fill="none" stroke="#D9A043" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="34" r="10" fill="#F5C400" opacity=".85"/></svg>';
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
 const topBar = (right) => `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div><div class="other">${right}</div></div>`;
 
@@ -1527,37 +1433,6 @@ function statsScreen() {
       </div></div>`;
   }
   return `<div class="bar"><h1>501 Stats</h1><div class="stpick">${pills}</div>${btn('menu', 'Menu', 'white')}</div>${body}`;
-}
-
-function laticsScreen() {
-  const t = s.turn;
-  const rows = s.players.map((_, i) => `<div class="latrow${i === t ? ' on' : ''}"><span>${nm(i)}</span><span>${s.kicks[i].join(' ')}</span><b>${s.pts[i]}</b></div>`).join('');
-  return `<div class="latscene">
-    <div class="vtop">${btn('leave', 'Menu', 'line')}<div class="lathead">LATICS SHOOTOUT · RD ${s.round}/${LAT_ROUNDS}</div>${btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
-    <div class="latlist">${rows}</div>
-    <div class="latgoal">
-      ${btn('lkick:2-TopBins', 'TOP BINS +2', 'lg1')}
-      ${btn('lkick:1-Goal', 'GOAL +1', 'lg2')}
-      ${btn('lkick:0-Saved', 'SAVED / POST 0', 'lg3')}
-      ${btn('lkick:0-Over', 'OVER BAR 0', 'lg4')}
-    </div></div>`;
-}
-function pierScreen() {
-  const t = s.turn;
-  const stops = PIER_STOPS.map((name, idx) => {
-    const toks = s.players.map((_, i) => s.ppos[i] === idx ? `<span class="ptok" style="background:${KCOL[s.players[i]]}">${nm(i).slice(0,2).toUpperCase()}</span>` : '').join('');
-    return `<div class="pstop${idx === PIER_STOPS.length - 1 ? ' end' : ''}"><strong>${name}</strong><div class="ptoks">${toks}</div></div>`;
-  }).join('');
-  return `<div class="pierscene">
-    <div class="vtop">${btn('leave', 'Menu', 'line')}<div class="pierhead">ROAD TO WIGAN PIER · ${nm(t)} UP</div>${btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
-    <div class="piermsg">${s.pmsg}</div>
-    <div class="piertrack">${stops}</div>
-    <div class="pierbtns">
-      ${btn('pstep:1', 'Coal Face +1', 'yellow')}
-      ${btn('pstep:2', 'Double Shift +2', 'white')}
-      ${btn('pstep:3', 'Express Barge +3', 'shb1')}
-      ${btn('pstep:0', 'Cobbles 0', 'line')}
-    </div></div>`;
 }
 
 /* ================= screens ================= *//* ================= screens ================= */
@@ -1997,10 +1872,6 @@ const screens = {
     return finale({ art: ICON.shrink, names: first.map(nm), line: first.length > 1 ? `tie with ${pts} pts!` : `wins with ${pts} pts!`, rest, again: 'Play again' });
   },
 
-  latics: laticsScreen,
-  latwin: () => { const first = s.tied || [s.champ], pts = s.pts[s.champ]; return finale({ art: ICON.latics, names: first.map(nm), line: first.length > 1 ? `draw on ${pts} pts!` : `lifts the cup with ${pts}!`, rest: s.players.map((_, i) => i).filter((i) => !first.includes(i)).sort((a, b) => s.pts[b] - s.pts[a]).map((i, k) => [first.length + 1 + k, nm(i), s.pts[i] + ' pts']), again: 'Play again' }); },
-  pier: pierScreen,
-  pwin: () => finale({ art: ICON.pier, names: [nm(s.champ)], line: 'reached Wigan Pier!', rest: s.players.map((_, i) => i).filter((i) => i !== s.champ).sort((a, b) => s.ppos[b] - s.ppos[a]).map((i, k) => [k + 2, nm(i), PIER_STOPS[s.ppos[i]]]), again: 'Play again' }),
   krules: () => `<div class="tombwrap"><div class="tomb">${skull()}<h1>HOW TO PLAY KILLER</h1>
       <p>Hit your assigned number 3 times<br>to become a Killer</p>${BONES}
       <p>Then hit other players' numbers<br>to try and knock 'em out</p>${BONES}
@@ -2079,7 +1950,7 @@ function fireworks(shape) {
   }
   show = requestAnimationFrame(frame);
 }
-const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'latwin', 'pwin'];
+const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let spoken = '';
