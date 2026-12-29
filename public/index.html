@@ -510,7 +510,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.28', BUILT = 'Dec 29, 2026, 3:17 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.29', BUILT = 'Dec 29, 2026, 3:17 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1543,7 +1543,7 @@ function pieBoard() {
     <div class="tools">${btn('leave', 'Menu', 'line')}${s.bites.length ? btn('unbite', 'Undo', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:graph', 'Graph', 'line')}</div>
     <div class="togo"><span>Round ${r + 1}</span>${extra ? '<b>Tie-break!</b>' : best >= PIE_GOAL && !won ? '<b>Finish the round</b>' : `<span>Race to ${PIE_GOAL}</span>`}</div>
     <div class="eaters">${now.map((v, i) => `<div class="${i === t ? 'on' : ''} ${v === best && v && !solo ? 'lead' : ''}" role="img" aria-label="${nm(i)}, ${v} of ${PIE_GOAL}"><i style="width:${Math.min(100, v / PIE_GOAL * 100)}%"></i><span>${nm(i)}</span><b>${v}</b></div>`).join('')}</div>
-    ${btn('bite:Miss', 'Miss', 'nopie', off(full))}${btn('eat', go, 'eat ' + ((won && (full || champ === t)) || got === 45 ? 'yellow' : 'white'))}</div></div>`;
+    ${btn('eat', go, 'eat ' + ((won && (full || champ === t)) || got === 45 ? 'yellow' : 'white'))}</div></div>`;
 }
 
 /* Circular Killer board (Flight Club layout): unassigned slices stay dark; each player's slice has 3 concentric segments
