@@ -438,6 +438,15 @@ button:disabled .new{background:var(--yel)}
 .h3dhud button{pointer-events:auto;height:calc(var(--u)*68);padding:0 calc(var(--u)*28);border-radius:calc(var(--u)*18);font-size:calc(var(--u)*32);font-weight:700;background:rgba(18,24,34,.72);border:calc(var(--u)*2) solid rgba(255,255,255,.22);color:#F4F7FA;backdrop-filter:blur(8px);box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.35)}
 .h3dhud button:disabled{opacity:.58;color:#B8C2CE}
 .h3dhud .yellow{background:#F4C626;border-color:#FFE27A;color:#0E1116;box-shadow:0 calc(var(--u)*4) calc(var(--u)*18) rgba(0,0,0,.38)}
+.h3dflash{position:absolute;inset:0;pointer-events:none;z-index:8;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,252,235,.45));opacity:0;transition:opacity .28s ease-out}
+.h3dflash.pop{opacity:.78;transition:none}
+.h3dwin{position:absolute;top:calc(var(--u)*96);left:50%;transform:translateX(-50%);z-index:9;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*8);padding:calc(var(--u)*14) calc(var(--u)*38);border-radius:calc(var(--u)*24);background:linear-gradient(180deg,rgba(16,22,34,.86),rgba(10,14,22,.92));border:calc(var(--u)*3) solid #F6C82E;box-shadow:0 calc(var(--u)*12) calc(var(--u)*34) rgba(0,0,0,.55),0 0 calc(var(--u)*28) rgba(246,200,46,.32);animation:h3dpop .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes h3dpop{from{opacity:0;transform:translate(-50%,calc(var(--u)*-24)) scale(.82)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.h3dwin-top{display:flex;align-items:center;gap:calc(var(--u)*14)}
+.h3dwin-top svg{width:calc(var(--u)*52);height:calc(var(--u)*52);flex:none;filter:drop-shadow(0 2px 6px rgba(246,200,46,.5))}
+.h3dwin-title{font-size:calc(var(--u)*50);font-weight:900;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(180deg,#FFF3B0 0%,#F8C828 58%,#D9930B 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.h3dwin-pod{display:flex;gap:calc(var(--u)*18);font-size:calc(var(--u)*24);font-weight:700;color:#DCE4EE}
+.h3dwin-pod b{color:#F8C828}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -517,7 +526,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '14.1', BUILT = 'Dec 29, 2026, 4:34 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '14.2', BUILT = 'Dec 29, 2026, 4:46 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -673,7 +682,7 @@ function dealNumbers() {
   const free = Array.from({ length: 20 }, (_, i) => i + 1).filter((n) => !s.nums.includes(n));
   s.opts = [...s.opts.slice(0, s.nums.length), shuffle(free).slice(0, 3).sort((x, y) => x - y)];
 }
-function startRace() { s.pos = s.players.map(() => 0); s.places = []; s.turn = 0; s.log = []; s.darts = []; s.from = null; s.screen = 'track'; newRecord(); }
+function startRace() { s.pos = s.players.map(() => 0); s.places = []; s.turn = 0; s.log = []; s.darts = []; s.from = null; s.win3d = null; s.screen = 'track'; newRecord(); }
 // Where every horse would be after the darts tapped so far. A dart is [horse, steps]; horse -1 is a miss.
 function afterDarts() {
   const pos = [...s.pos];
@@ -686,7 +695,17 @@ function moveHorses() {
   s.from = s.pos; s.pos = afterDarts();
   collect(s.turn, s.darts.map(([h, n]) => h < 0 ? 'Miss' : ['', 'S', 'D', 'T'][n] + s.nums[h]), s.pos[s.turn] === TRACK);
   s.darts = [];
-  if (s.pos[s.turn] === TRACK) s.places = [...s.places, s.turn];
+  if (s.pos[s.turn] === TRACK) {
+    if (s.h3d && s.win3d == null) {
+      const rest = s.players.map((_, k) => k).filter((k) => k !== s.turn).sort((a, b) => s.pos[b] - s.pos[a]);
+      s.places = [s.turn, ...rest];
+      s.win3d = s.turn;
+      closeRecord(s.turn);
+      s.screen = 'track';
+      return;
+    }
+    s.places = [...s.places, s.turn];
+  }
   const racing = s.players.map((_, i) => i).filter((i) => !s.places.includes(i));
   // Ends when all but one horse is home. A solo race ends when that horse is home.
   if (racing.length === 0 || (racing.length === 1 && s.players.length > 1)) { s.places = [...s.places, ...racing]; closeRecord(s.places[0]); s.screen = 'results'; return; }
@@ -1384,6 +1403,44 @@ function makeBalloonTex() {
   return t;
 }
 
+function makeFlashTex() {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const g = c.getContext('2d');
+  const rg = g.createRadialGradient(64, 64, 2, 64, 64, 60);
+  rg.addColorStop(0.0, 'rgba(255,255,255,1)');
+  rg.addColorStop(0.22, 'rgba(255,252,235,0.92)');
+  rg.addColorStop(0.55, 'rgba(220,238,255,0.35)');
+  rg.addColorStop(1.0, 'rgba(255,255,255,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+  // Crisp 4-point photographic lens starburst rays
+  g.fillStyle = 'rgba(255,255,255,0.88)';
+  g.beginPath(); g.moveTo(64, 4); g.lineTo(68, 60); g.lineTo(124, 64); g.lineTo(68, 68); g.lineTo(64, 124); g.lineTo(60, 68); g.lineTo(4, 64); g.lineTo(60, 60); g.closePath(); g.fill();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeWinBannerTex(winnerName) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 192;
+  const g = c.getContext('2d');
+  // Rich sunlit cream-and-gold victory banner with crimson trim
+  const bg = g.createLinearGradient(0, 0, 0, 192);
+  bg.addColorStop(0, '#FFF8DF'); bg.addColorStop(1, '#F6E2A2');
+  g.fillStyle = bg; g.fillRect(0, 0, 1024, 192);
+  g.fillStyle = '#C41E22';
+  g.fillRect(0, 0, 1024, 18); g.fillRect(0, 174, 1024, 18);
+  g.fillStyle = '#E8B018';
+  g.fillRect(0, 18, 1024, 7); g.fillRect(0, 167, 1024, 7);
+  // Swallowtail notch feel on trailing left edge
+  g.fillStyle = '#181C26';
+  g.font = '900 96px "Arial Black", Impact, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('★  ' + winnerName.toUpperCase() + ' WINS!  ★', 512, 100);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function makeHorseMesh(idx, num) {
   const g = new THREE.Group();
   const COATS = [
@@ -2071,6 +2128,52 @@ function mountHorse3D(el) {
   plane.position.set(-28, 34, 10);
   scene.add(plane);
 
+  // Victory Banner-Towing Airplane (flies across the sky towing "<PLAYER> WINS!" when a horse wins!)
+  const winPlane = new THREE.Group();
+  const wpRed = new THREE.MeshStandardMaterial({ color: 0xD62828, roughness: 0.34, metalness: 0.22, fog: false });
+  const wpWhite = new THREE.MeshStandardMaterial({ color: 0xF8F9FA, roughness: 0.32, metalness: 0.18, fog: false });
+  const wpDark = new THREE.MeshStandardMaterial({ color: 0x22262C, roughness: 0.4, fog: false });
+  // Nose points toward +X (flies left-to-right across the finish-line sky!)
+  const wpFuse = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, 2.5, 8, 12), wpWhite);
+  wpFuse.rotation.z = Math.PI / 2; winPlane.add(wpFuse);
+  const wpStripe = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.18, 0.76), wpRed); winPlane.add(wpStripe);
+  const wpWing = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.10, 4.8), wpRed); wpWing.position.set(0.3, 0.32, 0); winPlane.add(wpWing);
+  const wpTail = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.92, 0.10), wpRed); wpTail.position.set(-1.35, 0.46, 0); winPlane.add(wpTail);
+  const wpHStab = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, 1.85), wpWhite); wpHStab.position.set(-1.38, 0.15, 0); winPlane.add(wpHStab);
+  const wpProp = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.35, 0.14), wpDark); wpProp.position.set(1.68, 0, 0); winPlane.add(wpProp);
+  const towRope = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.8, 5), wpDark);
+  towRope.rotation.z = Math.PI / 2; towRope.position.set(-2.9, 0, 0); winPlane.add(towRope);
+  const winBanGeo = new THREE.PlaneGeometry(14.5, 2.55, 24, 1);
+  const winBanMat = new THREE.MeshBasicMaterial({ map: makeWinBannerTex('WINNER'), side: THREE.DoubleSide, fog: false });
+  const winBanMesh = new THREE.Mesh(winBanGeo, winBanMat);
+  winBanMesh.position.set(-11.4, 0, 0);
+  winPlane.add(winBanMesh);
+  winPlane.position.set(-36, 13.8, 4);
+  winPlane.visible = false;
+  scene.add(winPlane);
+
+  // Photographic Camera Flashes across both Grandstands + Foreground Broadcast TV Cameras!
+  const flashTex = makeFlashTex();
+  const flashes = [];
+  for (let i = 0; i < 34; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: flashTex, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    let fx, fy, fz;
+    if (i < 2) {
+      // Foreground broadcast cameraman lens flashes!
+      const side = i === 0 ? -1 : 1;
+      fx = side * (gateW / 2 + 1.0); fy = 1.92; fz = TRACK_LEN + 2.35;
+    } else {
+      const pick = specCoords[(i * 137) % specCoords.length];
+      fx = pick.x; fy = pick.y + 0.55; fz = pick.z;
+    }
+    sp.position.set(fx, fy, fz);
+    sp.scale.set(0.01, 0.01, 1);
+    sp.visible = false;
+    sp.userData = { nextT: (i * 0.07) % 1.0, dur: 0.16 + (i % 3) * 0.04, maxS: i < 2 ? 4.6 : (2.4 + (i % 4) * 0.65) };
+    scene.add(sp);
+    flashes.push(sp);
+  }
+
   // Graceful Flapping V-Winged Birds
   const birds = Array.from({ length: 6 }, (_, i) => {
     const bg = new THREE.Group();
@@ -2095,10 +2198,12 @@ function mountHorse3D(el) {
   // smoothly advancing after each full round finishes!
   let roundCamPos = Math.max(...s.pos);
   let lastTurn = s.turn;
-  const computeCamZ = (leadPos) => Math.min(TRACK_LEN + 11.4, (leadPos + 4.45) * STEP);
+  let winShown = null;
+  let winElapsed = 0;
+  const computeCamZ = (leadPos) => Math.min(TRACK_LEN + 13.0, (leadPos + 4.85) * STEP);
   let camZ = computeCamZ(roundCamPos);
 
-  // Horses (left-to-right matches finish-line head-on camera) + Sleek Clickable Ground Nameplates!
+  // Horses (left-to-right matches finish-line head-on camera) + Elevated Clickable Ground Nameplates!
   const laneSigns = [];
   const horses = s.players.map((_, i) => {
     const lx = (i - (n - 1) / 2) * LANE;
@@ -2110,7 +2215,7 @@ function mountHorse3D(el) {
     const signMat = new THREE.MeshStandardMaterial({ map: makePlateTex(s.nums[i], nm(i), i === s.turn, s.pos[i] / TRACK), roughness: 0.34, metalness: 0.28 });
     const sign = new THREE.Mesh(new THREE.BoxGeometry(LANE - 0.18, 0.08, 1.02), signMat);
     sign.rotation.y = 0;
-    sign.position.set(lx, 0.05, camZ - 7.35);
+    sign.position.set(lx, 0.05, camZ - 8.75);
     sign.receiveShadow = true;
     sign.userData.idx = i;
     scene.add(sign);
@@ -2118,7 +2223,30 @@ function mountHorse3D(el) {
     return hm;
   });
 
+  function triggerPhotoFlash() {
+    const fl = document.querySelector('.h3dflash');
+    if (!fl) return;
+    fl.classList.add('pop');
+    setTimeout(() => fl.classList.remove('pop'), 55);
+    setTimeout(() => { fl.classList.add('pop'); setTimeout(() => fl.classList.remove('pop'), 55); }, 210);
+  }
   function syncState() {
+    if (s.win3d != null && winShown !== s.win3d) {
+      winShown = s.win3d;
+      winElapsed = 0;
+      const oldBan = winBanMat.map;
+      winBanMat.map = makeWinBannerTex(nm(s.win3d));
+      winBanMat.needsUpdate = true;
+      if (oldBan) oldBan.dispose();
+      winPlane.position.set(-22, 13.6, 4);
+      winPlane.visible = true;
+      triggerPhotoFlash();
+    } else if (s.win3d == null && winShown !== null) {
+      winShown = null;
+      winElapsed = 0;
+      winPlane.visible = false;
+      flashes.forEach((f) => { f.visible = false; });
+    }
     // Advance smart camera zoom when a full round completes (turn wraps back to first racer), or if Undo rolls back!
     const liveMax = Math.max(...s.pos);
     if (s.turn !== lastTurn) {
@@ -2185,12 +2313,28 @@ function mountHorse3D(el) {
     const t = clock.elapsedTime;
     let maxHorseZ = 0;
 
+    const isWin = s.win3d != null;
+    if (isWin) winElapsed += dt;
     horses.forEach((hm, i) => {
-      const targetZ = s.pos[i] * STEP;
-      const diff = targetZ - hm.position.z;
-      hm.position.z += diff * Math.min(1, dt * 4.6);
+      let diff, speed;
+      if (isWin) {
+        // After a horse wins, every remaining horse gallops in at the SAME constant pace so they finish in exact rank order!
+        const finZ = i === s.win3d ? (TRACK_LEN + 1.0) : (TRACK_LEN + 0.25);
+        diff = finZ - hm.position.z;
+        if (diff > 0.04) {
+          const stepDist = Math.min(diff, 9.6 * dt);
+          hm.position.z += stepDist;
+          speed = Math.max(0.9, diff * 0.45);
+        } else {
+          speed = 0;
+        }
+      } else {
+        const targetZ = s.pos[i] * STEP;
+        diff = targetZ - hm.position.z;
+        hm.position.z += diff * Math.min(1, dt * 4.6);
+        speed = Math.abs(diff);
+      }
       if (hm.position.z > maxHorseZ) maxHorseZ = hm.position.z;
-      const speed = Math.abs(diff);
 
       const ud = hm.userData;
       const doorTarget = (s.pos[i] > 0 || hm.position.z > 0.35) ? 1.48 : 0;
@@ -2250,14 +2394,16 @@ function mountHorse3D(el) {
 
     // Smart Round-Zoom Camera:
     // Stays locked during each round ~4 positions ahead of the round's lead horse, smoothly glides forward after each round
-    // (always keeping at least 4 positions of clear turf ahead of the leading horse so hooves never overlap the nameplates!)
-    const desiredCamZ = Math.min(TRACK_LEN + 11.4, Math.max(computeCamZ(roundCamPos), maxHorseZ + 4.0 * STEP));
+    // (on win, frames the finish line + open sky cleanly so the victory banner plane, flashes, and finishing horses shine!)
+    const desiredCamZ = isWin
+      ? (TRACK_LEN + 13.0)
+      : Math.min(TRACK_LEN + 13.0, Math.max(computeCamZ(roundCamPos), maxHorseZ + 4.4 * STEP));
     camZ += (desiredCamZ - camZ) * Math.min(1, dt * 3.8);
-    camera.position.set(0, 4.55, camZ);
-    camera.lookAt(0, 1.65, camZ - 17.5);
+    camera.position.set(0, isWin ? 4.68 : 4.55, camZ);
+    camera.lookAt(0, isWin ? 1.72 : 1.65, camZ - 18.5);
 
-    // Keep all 4 clickable lane nameplates anchored cleanly along the bottom edge, always clear of hooves!
-    const plateZ = camZ - 7.35;
+    // Elevated clickable lane nameplates: lifted nicely up onto the turf with plenty of margin from the bottom screen edge!
+    const plateZ = camZ - 8.75;
     laneSigns.forEach((ls) => { ls.mesh.position.z = plateZ; });
 
     // Move shadow camera with the smart zoom so close-up shadows stay razor-sharp!
@@ -2282,9 +2428,11 @@ function mountHorse3D(el) {
     clodMesh.instanceMatrix.needsUpdate = true;
 
     const slice = Math.floor(t * 20) % 5;
+    const cheerAmp = isWin ? 0.28 : 0.14;
+    const cheerSpd = isWin ? 6.2 : 3.8;
     for (let i = slice; i < specCount; i += 5) {
       const sp = specCoords[i];
-      const bob = Math.abs(Math.sin(t * 3.8 + sp.ph)) * 0.14;
+      const bob = Math.abs(Math.sin(t * cheerSpd + sp.ph)) * cheerAmp;
       dummy.position.set(sp.x, sp.y + bob, sp.z);
       dummy.rotation.set(0, 0, 0);
       dummy.scale.set(sp.sc, sp.sc, sp.sc);
@@ -2315,6 +2463,36 @@ function mountHorse3D(el) {
       b.userData.wL.rotation.z = flap;
       b.userData.wR.rotation.z = -flap;
     });
+
+    // Victory Camera Flashes & Banner-Towing Airplane animation!
+    if (isWin) {
+      flashes.forEach((fl, fi) => {
+        const ud = fl.userData;
+        const cycle = (winElapsed + ud.nextT) % (fi < 2 ? 0.52 : 1.15);
+        if (cycle < ud.dur) {
+          fl.visible = true;
+          const p = Math.sin((cycle / ud.dur) * Math.PI);
+          const sc = ud.maxS * (0.25 + p * 0.95);
+          fl.scale.set(sc, sc, 1);
+          fl.material.opacity = Math.min(1, p * 1.25);
+        } else {
+          fl.visible = false;
+        }
+      });
+      // Fly victory plane smoothly left-to-right across the open blue sky right below the trophy card & above the trees!
+      winPlane.visible = true;
+      const flyX = -14 + ((winElapsed * 8.2) % 72);
+      winPlane.position.set(flyX, 9.6 + Math.sin(t * 2.1) * 0.28, 12);
+      winPlane.rotation.z = Math.cos(t * 2.1) * 0.04;
+      wpProp.rotation.x = t * 42;
+      const bPos = winBanGeo.attributes.position;
+      for (let vi = 0; vi < bPos.count; vi++) {
+        const bx = bPos.getX(vi);
+        const tailFactor = Math.max(0, (7.25 - bx) / 14.5);
+        bPos.setZ(vi, Math.sin(bx * 0.72 + t * 9.5) * 0.42 * tailFactor);
+      }
+      bPos.needsUpdate = true;
+    }
 
     renderer.render(scene, camera);
     h3d.raf = requestAnimationFrame(tick);
@@ -2367,7 +2545,7 @@ const act = {
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
     if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; s.champ = null; clean(); s.screen = 'board'; }
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.extra = t.extra ?? s.extra; s.pts = t.pts; s.turn = t.turn; s.champ = null; s.taps = []; s.darts = []; s.kind = 1; s.screen = 'chart'; }
-    else { s.from = s.pos; s.pos = t.pos; s.places = t.places; s.turn = t.turn; s.darts = []; s.screen = 'track'; }
+    else { s.from = s.pos; s.pos = t.pos; s.places = t.places; s.turn = t.turn; s.win3d = null; s.darts = []; s.screen = 'track'; }
   },
   again: () => { if (s.game === 'x01') rotate(); begin(); },
   // 501
@@ -2379,7 +2557,8 @@ const act = {
   unchoose: () => { if (s.nums.length) { s.nums = s.nums.slice(0, -1); s.screen = 'choose'; } else s.screen = 'pick'; },
   repick: () => { s.screen = 'pick'; },
   race: startRace,
-  h3dtoggle: () => { s.h3d = !s.h3d; if (!s.h3d) stopHorse3D(); },
+  h3dtoggle: () => { s.h3d = !s.h3d; if (!s.h3d) { stopHorse3D(); if (s.win3d != null) { s.win3d = null; s.screen = 'results'; } } },
+  h3dagain: () => { startRace(); stopHorse3D(); },
   darts: () => { s.screen = 'hits'; s.darts = []; },
   hit: (a) => { if (!turnFull()) s.darts.push(a.split('x').map(Number)); },
   miss: () => { if (!turnFull()) s.darts.push([-1, 0]); },
@@ -2387,12 +2566,19 @@ const act = {
   track: () => { s.screen = 'track'; s.darts = []; s.from = null; },
   move: moveHorses,
   qhorse: (i) => {
-    i = Number(i); if (s.places.includes(i)) return;
+    i = Number(i); if (s.places.includes(i) || (s.h3d && s.win3d != null)) return;
     s.log.push({ pos: [...s.pos], places: [...s.places], turn: s.turn });
     s.from = [...s.pos];
     s.pos = s.pos.map((v, k) => k === i ? (i === s.turn ? Math.min(TRACK, v + 1) : Math.max(0, v - 1)) : v);
     collect(s.turn, ['S' + s.nums[i]], s.pos[s.turn] === TRACK);
     if (s.pos[s.turn] === TRACK) {
+      if (s.h3d) {
+        const rest = s.players.map((_, k) => k).filter((k) => k !== s.turn).sort((a, b) => s.pos[b] - s.pos[a]);
+        s.places = [s.turn, ...rest];
+        s.win3d = s.turn;
+        closeRecord(s.turn);
+        return;
+      }
       s.places = [...s.places, s.turn];
       const racing = s.players.map((_, k) => k).filter((k) => !s.places.includes(k));
       if (racing.length === 0 || (racing.length === 1 && s.players.length > 1)) { s.places = [...s.places, ...racing]; closeRecord(s.places[0]); s.screen = 'results'; return; }
@@ -3098,6 +3284,13 @@ function killerScreen() {
 }
 
 /* ================= screens ================= */
+const h3dHud = () => `${btn('leave', 'Menu', 'line')}${undoBtn()}${btn('h3dtoggle', '2D Mode', 'line')}${s.win3d != null ? btn('h3dagain', '&#x21BB; Play again', 'yellow') : btn('missall', 'Next player', 'yellow')}`;
+const h3dWin = () => {
+  if (s.win3d == null) return '';
+  const trophy = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#F8C828" d="M18 8h28v16c0 9-6 16-14 17v9h10v6H22v-6h10v-9c-8-1-14-8-14-17V8Z"/><path fill="none" stroke="#FFE680" stroke-width="4" d="M18 14H9c0 10 4 16 11 16M46 14h9c0 10-4 16-11 16"/></svg>';
+  const pod = s.places.map((p, k) => `<span><b>${nth(k + 1)}</b> ${nm(p)}</span>`).join('');
+  return `<div class="h3dwin"><div class="h3dwin-top">${trophy}<div class="h3dwin-title">${nm(s.win3d)} wins!</div></div><div class="h3dwin-pod">${pod}</div></div>`;
+};
 const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
@@ -3153,7 +3346,7 @@ const screens = {
     <div class="foot half">${btn('unchoose', 'Back', 'line undo')}${btn('race', 'Start race', 'white')}</div>`,
 
   track: () => {
-    if (s.h3d) return `<div class="h3dwrap"><div id="h3dcanvas"></div><div class="h3dhud">${btn('leave', 'Menu', 'line')}${undoBtn()}${btn('h3dtoggle', '2D Mode', 'line')}${btn('missall', 'Next player', 'yellow')}</div></div>`;
+    if (s.h3d) return `<div class="h3dwrap"><div id="h3dcanvas"></div><div class="h3dflash"></div><div class="h3dhud">${h3dHud()}</div><div id="h3dwinbox">${h3dWin()}</div></div>`;
     const best = Math.max(...s.pos), lead = (i) => s.places.length ? s.places[0] === i : best > 0 && s.pos[i] === best;
     return `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}${btn('h3dtoggle', '3D Mode', 'yellow undo')}</div><div class="other"><b class="hit">Hit ${s.nums[s.turn]}</b></div></div>
     <div class="lanes">${s.players.map((_, i) => {
@@ -3366,7 +3559,9 @@ function draw() {
   const focus = document.activeElement?.dataset?.a;
   if (s.screen === 'track' && s.h3d && h3d && h3d.n === s.players.length && document.getElementById('h3dcanvas')) {
     const hud = app.querySelector('.h3dhud');
-    if (hud) hud.innerHTML = `${btn('leave', 'Menu', 'line')}${undoBtn()}${btn('h3dtoggle', '2D Mode', 'line')}${btn('missall', 'Next player', 'yellow')}`;
+    if (hud) hud.innerHTML = h3dHud();
+    const wb = document.getElementById('h3dwinbox');
+    if (wb) wb.innerHTML = h3dWin();
     h3d.sync();
     return;
   }
