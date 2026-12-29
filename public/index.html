@@ -510,7 +510,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.27', BUILT = 'Dec 29, 2026, 3:14 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.28', BUILT = 'Dec 29, 2026, 3:17 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1394,7 +1394,7 @@ function shrinkScreen() {
       <div class="zcard"><div class="zbadge">UP NOW</div><div class="zavatar">${nm(t).slice(0,2).toUpperCase()}</div><h2>${nm(t)}</h2><div class="zscore">${now.pts}</div><div class="zgems">${gems}</div><div class="zplist">${boardPts}</div></div>
       <div class="zcenter">${boardHtml}${pop}<div class="zsize">${size} yellow slice${size === 1 ? '' : 's'}</div></div>
       <div class="zside"><div class="znext"><div class="zbadge">UP NEXT</div><strong>${nm(next)}</strong><small>${s.pts[next]} pts</small></div>
-        <div class="zbtns">${btn('zhit:1', 'Yellow +1', 'yellow zhit', off(now.over))}${btn('zhit:0', 'Miss', 'line', off(now.over))}${s.zdarts.length ? btn('unzhit', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('zsave', now.over ? 'Next: ' + nm(next) : 'Save turn', now.over ? 'yellow' : 'white')}${btn('leave', 'Menu', 'line zmenu')}</div></div>
+        <div class="zbtns">${btn('zhit:1', 'Yellow +1', 'yellow zhit', off(now.over))}${s.zdarts.length ? btn('unzhit', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('zsave', now.over ? 'Next: ' + nm(next) : 'Next player', now.over ? 'yellow' : 'white')}${btn('leave', 'Menu', 'line zmenu')}</div></div>
     </div></div>`;
 }
 
