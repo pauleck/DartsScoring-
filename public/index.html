@@ -309,15 +309,15 @@ button:disabled .new{background:var(--yel)}
 .i-snakes .df1{animation-delay:0s}.i-snakes .df2{animation-delay:-.46s}.i-snakes .df3{animation-delay:-.93s}.i-snakes .df4{animation-delay:-1.4s}.i-snakes .df5{animation-delay:-1.86s}.i-snakes .df6{animation-delay:-2.33s}
 @keyframes dface{0%,16.6%{opacity:1}16.7%,100%{opacity:0}}
 /* ---------- Limbo ---------- */
-.lbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*18)}
-.lleft{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.lbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*14)}
+.lleft{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
+.lleft .kpair{height:calc(var(--u)*58)}.lleft .kpair button{height:100%;font-size:calc(var(--u)*30)}
 .lplayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:calc(var(--u)*8)}
-.lp{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*8) calc(var(--u)*12);border-radius:calc(var(--u)*14);background:#1E2123;border-left:calc(var(--u)*8) solid var(--c);font-weight:700}
-.lp span{font-size:calc(var(--u)*30);color:#fff}.lp b{font-size:calc(var(--u)*28);color:#FF5C93;letter-spacing:.04em}
+.lp{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*6) calc(var(--u)*12);border-radius:calc(var(--u)*14);background:#1E2123;border-left:calc(var(--u)*8) solid var(--c);font-weight:700}
+.lp span{font-size:calc(var(--u)*28);color:#fff}.lp b{font-size:calc(var(--u)*26);color:#FF5C93;letter-spacing:.04em}
 .lp.on{background:#3D3500;outline:calc(var(--u)*3) solid var(--yel)}.lp.on span{color:var(--yel)}.lp.dead{opacity:.38;text-decoration:line-through}
-.lsvg{flex:1;min-height:0;width:100%}
-.lleft .kstat{flex:none;font-size:calc(var(--u)*36);line-height:1.05;color:var(--yel);text-align:center}.lleft .kstat.hot{color:#FF6B7A}.lleft .kstat small{display:block;font-size:calc(var(--u)*26);color:var(--mut)}
-.lright{width:calc(var(--u)*520);flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.lsvg{flex:1;min-height:0;width:100%;height:100%}
+.lright{width:calc(var(--u)*460);flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
 .lright .lgo{height:calc(var(--u)*88);font-size:calc(var(--u)*42)}
 .i-limbo .lbar{animation:lbar 3s ease-in-out infinite}
 @keyframes lbar{0%,100%{transform:translateY(-8px)}50%{transform:translateY(16px)}}
@@ -504,7 +504,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.16', BUILT = 'Dec 29, 2026, 2:53 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.17', BUILT = 'Dec 29, 2026, 2:55 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1332,7 +1332,7 @@ function limboScreen() {
   const status = now.busted ? `Over ${s.bar}! −1 life` : now.under ? `Safe! New bar: ${now.scored}` : `Beat ${s.bar}`;
   const go = now.busted ? 'Lose a life' : now.under ? 'Set bar to ' + now.scored : 'Save ' + now.scored;
   return `<div class="lbox"><div class="lleft"><div class="kpair">${btn('leave', 'Menu', 'line')}${s.lshots.length ? btn('unlshot', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
-    <div class="lplayers">${rows}</div>${limboArt(s.bar, now.scored, now.busted)}<p class="kstat${now.busted ? ' hot' : ''}">${status}<small>${s.lshots.map((d) => d === 'Miss' ? 'Miss(+25)' : short(d)).join(' · ') || '3 darts'}</small></p></div>
+    <div class="lplayers">${rows}</div>${limboArt(s.bar, now.scored, now.busted)}</div>
     <div class="lright"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${btn('lsave', go, now.busted || now.under ? 'yellow lgo' : 'white lgo', off(!now.over))}</div></div>`;
 }
 
