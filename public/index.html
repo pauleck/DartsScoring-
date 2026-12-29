@@ -440,7 +440,7 @@ button:disabled .new{background:var(--yel)}
 .h3dhud .yellow{background:#F4C626;border-color:#FFE27A;color:#0E1116;box-shadow:0 calc(var(--u)*4) calc(var(--u)*18) rgba(0,0,0,.38)}
 .h3dflash{position:absolute;inset:0;pointer-events:none;z-index:8;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,252,235,.45));opacity:0;transition:opacity .28s ease-out}
 .h3dflash.pop{opacity:.78;transition:none}
-.h3dwin{position:absolute;top:calc(var(--u)*96);left:50%;transform:translateX(-50%);z-index:9;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*8);padding:calc(var(--u)*14) calc(var(--u)*38);border-radius:calc(var(--u)*24);background:linear-gradient(180deg,rgba(16,22,34,.86),rgba(10,14,22,.92));border:calc(var(--u)*3) solid #F6C82E;box-shadow:0 calc(var(--u)*12) calc(var(--u)*34) rgba(0,0,0,.55),0 0 calc(var(--u)*28) rgba(246,200,46,.32);animation:h3dpop .45s cubic-bezier(.2,1.3,.4,1) both}
+.h3dwin{position:absolute;top:calc(var(--u)*84);left:50%;transform:translateX(-50%);z-index:9;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*6);padding:calc(var(--u)*10) calc(var(--u)*34);border-radius:calc(var(--u)*22);background:linear-gradient(180deg,rgba(16,22,34,.86),rgba(10,14,22,.92));border:calc(var(--u)*3) solid #F6C82E;box-shadow:0 calc(var(--u)*12) calc(var(--u)*34) rgba(0,0,0,.55),0 0 calc(var(--u)*28) rgba(246,200,46,.32);animation:h3dpop .45s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes h3dpop{from{opacity:0;transform:translate(-50%,calc(var(--u)*-24)) scale(.82)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 .h3dwin-top{display:flex;align-items:center;gap:calc(var(--u)*14)}
 .h3dwin-top svg{width:calc(var(--u)*52);height:calc(var(--u)*52);flex:none;filter:drop-shadow(0 2px 6px rgba(246,200,46,.5))}
@@ -526,7 +526,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '14.2', BUILT = 'Dec 29, 2026, 4:46 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '14.3', BUILT = 'Dec 29, 2026, 4:47 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -2479,10 +2479,10 @@ function mountHorse3D(el) {
           fl.visible = false;
         }
       });
-      // Fly victory plane smoothly left-to-right across the open blue sky right below the trophy card & above the trees!
+      // Fly victory plane smoothly left-to-right right through the open sky band below the trophy card & above the starting gate!
       winPlane.visible = true;
       const flyX = -14 + ((winElapsed * 8.2) % 72);
-      winPlane.position.set(flyX, 9.6 + Math.sin(t * 2.1) * 0.28, 12);
+      winPlane.position.set(flyX, 5.8 + Math.sin(t * 2.1) * 0.22, 12);
       winPlane.rotation.z = Math.cos(t * 2.1) * 0.04;
       wpProp.rotation.x = t * 42;
       const bPos = winBanGeo.attributes.position;
