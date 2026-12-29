@@ -359,7 +359,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '8.0', BUILT = 'Dec 29, 2026, 12:46 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '8.1', BUILT = 'Dec 29, 2026, 1:27 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -724,7 +724,7 @@ const lastGain = (i) => {                                  // hits on this playe
    After SNL_ROUNDS rounds the player furthest along wins; if that is a tie everyone plays another round.
    s.pos[player] is the square (0 = not started), s.sdarts is this turn's rolls as zone ids. */
 const SNL_END = 64, SNL_ROUNDS = 6;
-const LADDERS = { 3: 18, 7: 14, 13: 58, 25: 41, 35: 56, 45: 64 }, SNAKES = { 16: 5, 30: 9, 42: 1, 53: 33, 60: 49, 62: 20 };
+const LADDERS = { 3: 18, 7: 14, 13: 58, 25: 46, 35: 56, 45: 64 }, SNAKES = { 16: 5, 30: 9, 42: 1, 53: 33, 60: 49, 62: 20 };
 const SNL_NAMES = { 42: 'Monty the Python', 62: 'Big Mamba', 53: 'Jake the Snake', 13: 'Stairway to Heaven' };
 const ZONES = [['bull', 'Inner bull', 6], ['obull', 'Outer bull', 5], ['in', 'Inner single', 4], ['tri', 'Triple', 3], ['out', 'Outer single', 2], ['dbl', 'Double', 1], ['miss', 'Miss', 0]];
 const zoneOf = (id) => ZONES.find((z) => z[0] === id);
@@ -1188,37 +1188,76 @@ function runDeal(svg) {
   dealAnim = requestAnimationFrame(tick);
 }
 
-/* ----- Snakes and Ladders drawing: an 8x8 board, 1 at the bottom left and snaking up to 64 at the top, a start strip underneath ----- */
-function sqXY(n) { const r = Math.floor((n - 1) / 8); let c = (n - 1) % 8; if (r % 2) c = 7 - c; return [c * 100 + 50, (7 - r) * 100 + 50]; }
+/* ----- Snakes and Ladders drawing: Flight Club 13x6 board with 3x2 center panel ----- */
+const SNL_POS = {
+  1:[5,2],2:[5,3],3:[5,4],4:[5,5],5:[5,6],6:[5,7],7:[5,8],8:[5,9],9:[5,10],10:[5,11],11:[5,12],
+  12:[4,12],13:[4,10],14:[4,9],15:[4,8],16:[4,7],17:[4,6],18:[4,5],19:[4,4],20:[4,3],21:[4,2],22:[4,1],23:[4,0],
+  24:[3,0],25:[3,1],26:[3,2],27:[3,3],28:[3,4],29:[3,8],30:[3,9],31:[3,10],32:[3,11],33:[3,12],
+  34:[2,12],35:[2,11],36:[2,10],37:[2,9],38:[2,8],39:[2,4],40:[2,3],41:[2,2],42:[2,1],
+  43:[1,0],44:[1,1],45:[1,2],46:[1,3],47:[1,4],48:[1,5],49:[1,6],50:[1,7],51:[1,8],52:[1,9],53:[1,11],54:[1,12],
+  55:[0,12],56:[0,11],57:[0,10],58:[0,9],59:[0,8],60:[0,7],61:[0,6],62:[0,4],63:[0,3],64:[0,2]
+};
+function sqXY(n) {
+  const [r, c] = SNL_POS[n];
+  return [c * 100 + 50, r * 100 + 50];
+}
 function snakeD(a, b) {
-  const [x1, y1] = sqXY(a), [x2, y2] = sqXY(b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, px = -uy, py = ux, N = Math.max(14, Math.round(len / 10));
-  return Array.from({ length: N + 1 }, (_, i) => { const t = i / N, o = 24 * Math.min(1, t * 4) * Math.sin(t * len / 54 * Math.PI); return (i ? 'L' : 'M') + (x1 + dx * t + px * o).toFixed(1) + ' ' + (y1 + dy * t + py * o).toFixed(1); }).join('');
+  const [x1, y1] = sqXY(a), [x2, y2] = sqXY(b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, px = -uy, py = ux, N = Math.max(16, Math.round(len / 12));
+  const amp = Math.min(26, Math.max(14, len / 14)), waves = Math.max(2, Math.round(len / 140));
+  return Array.from({ length: N + 1 }, (_, i) => { const t = i / N, o = amp * Math.sin(t * waves * Math.PI); return (i ? 'L' : 'M') + (x1 + dx * t + px * o).toFixed(1) + ' ' + (y1 + dy * t + py * o).toFixed(1); }).join('');
 }
 function snakesBoard(now) {
   const t = s.turn;
-  const cells = Array.from({ length: 64 }, (_, k) => {
-    const n = k + 1, [x, y] = sqXY(n), r = Math.floor(k / 8), c = (n - 1) % 8, goal = n === SNL_END;
-    return `<rect x="${x - 50}" y="${y - 50}" width="100" height="100" fill="${goal ? '#FFD500' : (r + (r % 2 ? 7 - c : c)) % 2 ? '#FBF6DC' : '#F2E36B'}" stroke="#C9B84A" stroke-width="2"/>`;
+  const cells = Object.entries(SNL_POS).map(([k, [r, c]]) => {
+    const n = +k, w = (n === 13 || n === 62) ? 200 : 100;
+    const alt = (r + c) % 2 === 0;
+    const fill = n === 13 || n === 62 ? '#F6F3F9' : alt ? '#EFE467' : '#F4F1EA';
+    return `<rect x="${c * 100}" y="${r * 100}" width="${w}" height="100" fill="${fill}" stroke="#C9B84A" stroke-width="2"/>`;
   }).join('');
+  const labels = `<rect x="0" y="500" width="200" height="100" fill="#FBF6DC" stroke="#C9B84A" stroke-width="2"/>
+    <text x="58" y="544" text-anchor="middle" font-size="24" font-weight="700" fill="#6B5A12">START</text>
+    <text x="58" y="572" text-anchor="middle" font-size="24" font-weight="700" fill="#6B5A12">HERE</text>
+    <path d="M108 550H174M162 538L176 550L162 562" fill="none" stroke="#C9A82E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="0" y="200" width="100" height="100" fill="#F6F3F9" stroke="#C9B84A" stroke-width="2"/>
+    <text x="50" y="242" text-anchor="middle" font-size="18" font-weight="700" fill="#3B1E6E">MONTY</text>
+    <text x="50" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#5A3A8A">PYTHON</text>
+    <rect x="1000" y="100" width="100" height="100" fill="#F6F3F9" stroke="#C9B84A" stroke-width="2"/>
+    <text x="1050" y="142" text-anchor="middle" font-size="18" font-weight="700" fill="#3B1E6E">JAKE</text>
+    <text x="1050" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#5A3A8A">SNAKE</text>
+    <rect x="0" y="0" width="200" height="100" fill="#F6F3F9" stroke="#C9B84A" stroke-width="2"/>
+    <text x="100" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#C9A82E">CHAMPION</text>
+    <text x="100" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#6B5A12">FINISH 64</text>
+    <text x="1116" y="442" text-anchor="middle" font-size="20" font-weight="700" fill="#9E2A5C">STAIRWAY</text>
+    <text x="1116" y="468" text-anchor="middle" font-size="20" font-weight="700" fill="#9E2A5C">TO HEAVEN</text>
+    <text x="514" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#3B1E6E">BIG MAMBA</text>`;
+  const roundDots = Array.from({ length: SNL_ROUNDS }, (_, i) => `<circle cx="${626 + i * 24}" cy="228" r="7" fill="${i < s.round ? '#D8A6FF' : 'none'}" stroke="#D8A6FF" stroke-width="2.5"/>`).join('');
+  const center = `<rect x="500" y="200" width="300" height="200" rx="6" fill="#4B1D4A" stroke="#2D102E" stroke-width="4"/>
+    <text x="610" y="234" text-anchor="end" font-size="18" font-weight="700" fill="#E8D8F2">ROUND</text>${roundDots}
+    <circle cx="650" cy="306" r="56" fill="#7D3E84" stroke="#B67EC2" stroke-width="2"/>
+    <circle cx="650" cy="306" r="39" fill="none" stroke="#B67EC2" stroke-width="1.5"/>
+    <circle cx="650" cy="306" r="22" fill="none" stroke="#B67EC2" stroke-width="1.5"/>
+    <circle cx="650" cy="306" r="9" fill="#9B59A6" stroke="#B67EC2" stroke-width="1.5"/>
+    <text x="650" y="384" text-anchor="middle" font-size="20" font-weight="700" fill="#F2E8F7">SNAKES &amp; LADDERS</text>`;
   const ladders = Object.entries(LADDERS).map(([a, b]) => {
-    const [x1, y1] = sqXY(+a), [x2, y2] = sqXY(+b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), px = -dy / len * 13, py = dx / len * 13, rungs = Math.floor(len / 30);
-    return `<g stroke-linecap="round"><path d="M${x1 + px} ${y1 + py}L${x2 + px} ${y2 + py}M${x1 - px} ${y1 - py}L${x2 - px} ${y2 - py}" stroke="#E8445A" stroke-width="7"/>${Array.from({ length: rungs }, (_, i) => { const f = (i + .5) / rungs; return `<path d="M${x1 + dx * f + px} ${y1 + dy * f + py}L${x1 + dx * f - px} ${y1 + dy * f - py}" stroke="#F5A524" stroke-width="6"/>`; }).join('')}</g>`;
+    const [x1, y1] = sqXY(+a), [x2, y2] = sqXY(+b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), px = -dy / len * 11, py = dx / len * 11, rungs = Math.max(3, Math.floor(len / 28));
+    return `<g stroke-linecap="round"><path d="M${x1 + px} ${y1 + py}L${x2 + px} ${y2 + py}M${x1 - px} ${y1 - py}L${x2 - px} ${y2 - py}" stroke="#E04352" stroke-width="6"/>${Array.from({ length: rungs }, (_, i) => { const f = (i + .5) / rungs; return `<path d="M${x1 + dx * f + px} ${y1 + dy * f + py}L${x1 + dx * f - px} ${y1 + dy * f - py}" stroke="#E04352" stroke-width="5"/>`; }).join('')}</g>`;
   }).join('');
   const snakes = Object.entries(SNAKES).map(([a, b]) => {
     const [x, y] = sqXY(+a), d = snakeD(+a, +b);
-    return `<path d="${d}" fill="none" stroke="#0E5C52" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#25BBA6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="15" fill="#25BBA6" stroke="#0E5C52" stroke-width="4"/><circle cx="${x - 5}" cy="${y - 4}" r="3.5" fill="#fff"/><circle cx="${x + 5}" cy="${y - 4}" r="3.5" fill="#fff"/><circle cx="${x - 5}" cy="${y - 4}" r="1.6" fill="#0A0A0A"/><circle cx="${x + 5}" cy="${y - 4}" r="1.6" fill="#0A0A0A"/>`;
+    return `<path d="${d}" fill="none" stroke="#0F5A50" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#22A896" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="13" fill="#22A896" stroke="#0F5A50" stroke-width="3.5"/><circle cx="${x - 4.5}" cy="${y - 3.5}" r="3" fill="#fff"/><circle cx="${x + 4.5}" cy="${y - 3.5}" r="3" fill="#fff"/><circle cx="${x - 4.5}" cy="${y - 3.5}" r="1.4" fill="#0A0A0A"/><circle cx="${x + 4.5}" cy="${y - 3.5}" r="1.4" fill="#0A0A0A"/>`;
   }).join('');
-  const nums = Array.from({ length: 64 }, (_, k) => { const n = k + 1, [x, y] = sqXY(n); return `<text x="${x - 44}" y="${y - 26}" font-size="25" font-weight="700" fill="#6B5A12" stroke="#FFFBE6" stroke-width="5" paint-order="stroke">${n}</text>`; }).join('');
-  const names = Object.entries(SNL_NAMES).map(([n, label]) => { const [x, y] = sqXY(+n); return `<text x="${x}" y="${y + 42}" text-anchor="middle" font-size="19" font-weight="700" fill="#3B1E6E" stroke="#fff" stroke-width="5" paint-order="stroke">${label}</text>`; }).join('');
-  const goal = (() => { const [x, y] = sqXY(SNL_END); return `<text x="${x}" y="${y + 20}" text-anchor="middle" font-size="22" font-weight="700" fill="#3B1E6E">FINISH</text>`; })();
-  const start = '<rect x="4" y="812" width="392" height="58" rx="10" fill="#FBF6DC" stroke="#C9B84A" stroke-width="3"/><text x="18" y="850" font-size="28" font-weight="700" fill="#6B5A12">START HERE ➜</text>';
-  const spots = [[-17, -15], [17, -15], [-17, 17], [17, 17]];
+  const nums = Object.entries(SNL_POS).map(([k, [r, c]]) => {
+    const n = +k, x = c * 100 + 10, y = r * 100 + 30;
+    return `<text x="${x}" y="${y}" font-size="26" font-weight="700" fill="#5A4A10" stroke="#FFFBE6" stroke-width="4" paint-order="stroke">${n}</text>`;
+  }).join('');
+  const spots = [[-16, -14], [16, -14], [-16, 16], [16, 16]];
   const tokens = s.players.map((_, i) => {
-    const p = now.pos[i], on = i === t && now.won === null, [bx, by] = p ? sqXY(p) : [252 + i * 40, 841], [ox, oy] = p ? spots[i] : [0, 0];
-    return `<g class="${on ? 'kpopin' : ''}"><circle cx="${bx + ox}" cy="${by + oy}" r="${on ? 19 : 16}" fill="${KCOL[s.players[i]]}" stroke="${on ? '#0A0A0A' : '#0A0A0A'}" stroke-width="${on ? 5 : 3.5}"/>${on ? `<circle cx="${bx + ox}" cy="${by + oy}" r="${on ? 24 : 0}" fill="none" stroke="#FF2D87" stroke-width="3.5"/>` : ''}<text x="${bx + ox}" y="${by + oy + 7}" text-anchor="middle" font-size="19" font-weight="700" fill="#0A0A0A">${nm(i)[0]}</text></g>`;
+    const p = now.pos[i], on = i === t && now.won === null, [bx, by] = p ? sqXY(p) : [46 + i * 36, 550], [ox, oy] = p ? spots[i] : [0, 0];
+    return `<g class="${on ? 'kpopin' : ''}"><circle cx="${bx + ox}" cy="${by + oy}" r="${on ? 19 : 16}" fill="${KCOL[s.players[i]]}" stroke="#0A0A0A" stroke-width="${on ? 5 : 3.5}"/>${on ? `<circle cx="${bx + ox}" cy="${by + oy}" r="24" fill="none" stroke="#FF2D87" stroke-width="3.5"/>` : ''}<text x="${bx + ox}" y="${by + oy + 7}" text-anchor="middle" font-size="18" font-weight="700" fill="#0A0A0A">${nm(i)[0]}</text></g>`;
   }).join('');
-  return `<svg class="kboard sboard" viewBox="-6 -6 812 882" role="img" aria-label="Snakes and ladders board">${cells}${ladders}${snakes}${nums}${goal}${names}${start}${tokens}</svg>`;
+  return `<svg class="kboard sboard" viewBox="-6 -6 1312 612" role="img" aria-label="Snakes and ladders board">${cells}${labels}${center}${ladders}${snakes}${nums}${tokens}</svg>`;
 }
+
 // The dartboard as dice: tap the ring the dart landed in. Tapping outside the board is a miss.
 function diceBoard(over) {
   const R = [0, 32, 64, 100, 136, 168, 198], fills = ['#E0312B', '#1FA04B', '#EFE6CF', '#E0312B', '#EFE6CF', '#1FA04B'], inks = ['#fff', '#fff', '#0A0A0A', '#fff', '#0A0A0A', '#fff'];
