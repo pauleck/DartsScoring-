@@ -429,16 +429,16 @@ button:disabled .new{background:var(--yel)}
 .h3drepbadge{position:absolute;top:calc(var(--u)*100);left:calc(var(--u)*24);z-index:10;pointer-events:none;display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*22);border-radius:calc(var(--u)*14);background:rgba(16,20,28,.82);border:calc(var(--u)*2) solid rgba(255,255,255,.28);color:#fff;font-size:calc(var(--u)*28);font-weight:800;letter-spacing:.08em}
 .h3drepbadge i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:#FF3B30;display:block;animation:repblink 1s ease-in-out infinite}
 @keyframes repblink{0%,100%{opacity:1}50%{opacity:.25}}
-.hpick{flex:1;min-height:0;display:flex;gap:calc(var(--u)*24)}
-.hprev{flex:1.25;min-width:0;background:#161A1E;border:calc(var(--u)*3) solid #2C3238;border-radius:calc(var(--u)*26);padding:calc(var(--u)*18) calc(var(--u)*24);display:flex;flex-direction:column;gap:calc(var(--u)*14)}
+.hpick{flex:1;min-height:0;display:flex;gap:calc(var(--u)*22)}
+.hprev{flex:1.28;min-width:0;overflow:hidden;background:#161A1E;border:calc(var(--u)*3) solid #2C3238;border-radius:calc(var(--u)*26);padding:calc(var(--u)*16) calc(var(--u)*20);display:flex;flex-direction:column;gap:calc(var(--u)*12)}
 .hsvgbox{flex:1;min-height:0;border-radius:calc(var(--u)*18);background:linear-gradient(180deg,#3D82CA 0%,#89BEEA 54%,#4E7E32 54%,#3D6824 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;border:calc(var(--u)*2) solid rgba(255,255,255,.16)}
 .hsvgbox svg{width:92%;height:96%;filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*10) rgba(0,0,0,.35))}
-.cpick{display:flex;align-items:center;gap:calc(var(--u)*12)}
-.cpick span{width:calc(var(--u)*112);flex:none;font-size:calc(var(--u)*30);font-weight:700;color:#DCE2E8}
-.sws{flex:1;display:flex;align-items:center;gap:calc(var(--u)*10);flex-wrap:nowrap}
-.sw{width:calc(var(--u)*52);height:calc(var(--u)*52);padding:0;border-radius:50%;border:calc(var(--u)*3) solid rgba(255,255,255,.32);flex:none}
-.sw.on{border-color:#FFD500;box-shadow:0 0 0 calc(var(--u)*3) #FFD500;transform:scale(1.1)}
-.cwheel{width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:50%;border:calc(var(--u)*3) solid rgba(255,255,255,.55);padding:0;background:conic-gradient(red,yellow,lime,aqua,blue,magenta,red);overflow:hidden;position:relative;flex:none;cursor:pointer}
+.cpick{display:flex;align-items:center;gap:calc(var(--u)*10);min-width:0}
+.cpick span{width:calc(var(--u)*96);flex:none;font-size:calc(var(--u)*28);font-weight:700;color:#DCE2E8}
+.sws{flex:1;min-width:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:center;gap:calc(var(--u)*8)}
+.sw{width:100%;aspect-ratio:1;height:auto;max-width:calc(var(--u)*48);padding:0;border-radius:50%;border:calc(var(--u)*3) solid rgba(255,255,255,.32);justify-self:center}
+.sw.on{border-color:#FFD500;box-shadow:0 0 0 calc(var(--u)*2) #FFD500;transform:scale(1.08)}
+.cwheel{width:100%;aspect-ratio:1;height:auto;max-width:calc(var(--u)*48);border-radius:50%;border:calc(var(--u)*3) solid rgba(255,255,255,.55);padding:0;background:conic-gradient(red,yellow,lime,aqua,blue,magenta,red);overflow:hidden;position:relative;justify-self:center;cursor:pointer}
 .cwheel input{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);opacity:0;cursor:pointer}
 .hnums{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--u)*18)}
 .hnums button{background:var(--btn);border:calc(var(--u)*3) solid #383F47;border-radius:calc(var(--u)*24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4)}
@@ -525,7 +525,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '15.0', BUILT = 'Dec 29, 2026, 4:58 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '15.1', BUILT = 'Dec 29, 2026, 5:12 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -676,10 +676,10 @@ const shuffle = (list) => {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 };
-// Three random numbers for the next player to choose from. Only numbers already taken are left out.
+// Four random numbers for the next player to choose from. Only numbers already taken are left out.
 function dealNumbers() {
   const free = Array.from({ length: 20 }, (_, i) => i + 1).filter((n) => !s.nums.includes(n));
-  s.opts = [...s.opts.slice(0, s.nums.length), shuffle(free).slice(0, 3).sort((x, y) => x - y)];
+  s.opts = [...s.opts.slice(0, s.nums.length), shuffle(free).slice(0, 4).sort((x, y) => x - y)];
 }
 const HORSE_SWATCHES = ['#6E3216', '#C89454', '#251B18', '#B86F2E', '#D8D6CE', '#B89048', '#8F4A42', '#263854'];
 const JOCKEY_SWATCHES = ['#C41E22', '#1B5BB8', '#18723A', '#6A2299', '#E6B522', '#D81B60', '#00897B', '#EF6C00'];
@@ -2664,6 +2664,15 @@ const act = {
   // Horse Race
   hcol: (c) => { const i = s.nums.length; s.hcols = s.hcols || s.players.map((_, k) => HORSE_SWATCHES[k % 4]); s.hcols[i] = c; },
   jcol: (c) => { const i = s.nums.length; s.jcols = s.jcols || s.players.map((_, k) => JOCKEY_SWATCHES[k % 4]); s.jcols[i] = c; },
+  hrand: () => {
+    const i = s.nums.length;
+    s.hcols = s.hcols || s.players.map((_, k) => HORSE_SWATCHES[k % 4]);
+    s.jcols = s.jcols || s.players.map((_, k) => JOCKEY_SWATCHES[k % 4]);
+    const hPool = HORSE_SWATCHES.filter((c) => c !== s.hcols[i]);
+    const jPool = JOCKEY_SWATCHES.filter((c) => c !== s.jcols[i]);
+    s.hcols[i] = hPool[Math.floor(Math.random() * hPool.length)];
+    s.jcols[i] = jPool[Math.floor(Math.random() * jPool.length)];
+  },
   choose: (n) => { s.nums = [...s.nums, Number(n)]; if (s.nums.length === s.players.length) s.screen = 'draw'; else dealNumbers(); },
   unchoose: () => { if (s.nums.length) { s.nums = s.nums.slice(0, -1); s.screen = 'choose'; } else s.screen = 'pick'; },
   repick: () => { s.screen = 'pick'; },
@@ -3443,7 +3452,7 @@ const screens = {
         </div>
         <div class="hnums">${s.opts[i].map((n) => btn('choose:' + n, `<b>${n}</b><small>Tap to pick</small>`, '', `aria-label="Pick number ${n}"`)).join('')}</div>
       </div>
-      <div class="foot">${btn('unchoose', 'Back', 'line undo')}</div>`;
+      <div class="foot half">${btn('unchoose', 'Back', 'line undo')}${btn('hrand', '&#x1F3B2; Random', 'yellow')}</div>`;
   },
 
   draw: () => `<div class="bar mid1"><h1>Ready to race</h1></div>
