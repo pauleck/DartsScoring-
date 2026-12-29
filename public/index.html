@@ -295,9 +295,19 @@ button:disabled .new{background:var(--yel)}
 .sdice.full{opacity:.45}
 .ksn{gap:calc(var(--u)*10)}.ksn .kstat{font-size:calc(var(--u)*32)}.ksn .kstat small{font-size:calc(var(--u)*24);margin-top:calc(var(--u)*4)}
 .ksn .kgo{height:calc(var(--u)*84)}
+.i-snakes{perspective:240px}
 .i-snakes .sn{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.i-snakes .sdie{transform-box:fill-box;transform-origin:center;animation:droll 2.6s ease-in-out infinite}
-@keyframes droll{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(6px,-10px) rotate(120deg)}50%{transform:translate(0,4px) rotate(240deg)}75%{transform:translate(-6px,-6px) rotate(320deg)}100%{transform:translate(0,0) rotate(360deg)}}
+.i-snakes .sdie{transform-box:fill-box;transform-origin:center;animation:droll3d 2.8s cubic-bezier(.25,.6,.35,1) infinite}
+@keyframes droll3d{
+  0%{transform:translate(-18px,-12px) scale(.82) rotateX(0deg) rotateY(0deg) rotateZ(0deg)}
+  25%{transform:translate(2px,6px) scale(1.08) rotateX(180deg) rotateY(140deg) rotateZ(90deg)}
+  50%{transform:translate(16px,-10px) scale(.92) rotateX(360deg) rotateY(320deg) rotateZ(180deg)}
+  75%{transform:translate(-2px,8px) scale(1.05) rotateX(520deg) rotateY(480deg) rotateZ(270deg)}
+  100%{transform:translate(-18px,-12px) scale(.82) rotateX(720deg) rotateY(720deg) rotateZ(360deg)}
+}
+.i-snakes .df{opacity:0;animation:dface 2.8s steps(1,end) infinite}
+.i-snakes .df1{animation-delay:0s}.i-snakes .df2{animation-delay:-.46s}.i-snakes .df3{animation-delay:-.93s}.i-snakes .df4{animation-delay:-1.4s}.i-snakes .df5{animation-delay:-1.86s}.i-snakes .df6{animation-delay:-2.33s}
+@keyframes dface{0%,16.6%{opacity:1}16.7%,100%{opacity:0}}
 /* ---------- Limbo ---------- */
 .lbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*18)}
 .lleft{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*10)}
@@ -494,7 +504,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.15', BUILT = 'Dec 29, 2026, 2:52 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.16', BUILT = 'Dec 29, 2026, 2:53 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1084,7 +1094,7 @@ const ICON = {
     <g class="kdart2" stroke-linecap="round" stroke-linejoin="round"><path d="M86 14L14 86" stroke="currentColor" stroke-width="6"/><path d="M88 12L70 16L78 22L84 30Z" fill="currentColor" stroke="currentColor" stroke-width="3"/><path d="M12 88L21 83L17 79Z" fill="currentColor"/></g>
     <g class="khead" transform="translate(18 17)"><path d="${SKULL_PATH}" fill="currentColor" stroke="var(--tile)" stroke-width="5" paint-order="stroke"/><circle cx="23" cy="29" r="5.5" fill="var(--tile)"/><circle cx="41" cy="29" r="5.5" fill="var(--tile)"/><path d="M32 35l-3.5 6.5h7Z" fill="var(--tile)"/></g></svg>`
 };
-ICON.snakes = '<svg class="i-snakes" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="#E04352" stroke-width="6" stroke-linecap="round"><path d="M12 88L12 14M32 88L32 14"/><path d="M12 74H32M12 56H32M12 38H32M12 22H32" stroke-width="5"/></g><g><path class="sn" stroke="#0F5A50" stroke-width="14" d="M84 12C62 24 96 38 72 50C50 62 92 74 66 90"/><path class="sn" stroke="#22A896" stroke-width="9" d="M84 12C62 24 96 38 72 50C50 62 92 74 66 90"/></g><circle cx="84" cy="12" r="8" fill="#22A896" stroke="#0F5A50" stroke-width="2.5"/><circle cx="81" cy="10" r="2" fill="#fff"/><circle cx="87" cy="10" r="2" fill="#fff"/><g class="sdie"><rect x="37" y="42" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#2E1E0A" stroke-width="2.5"/><circle cx="44" cy="49" r="2.3" fill="#2E1E0A"/><circle cx="56" cy="49" r="2.3" fill="#2E1E0A"/><circle cx="50" cy="55" r="2.3" fill="#2E1E0A"/><circle cx="44" cy="61" r="2.3" fill="#2E1E0A"/><circle cx="56" cy="61" r="2.3" fill="#2E1E0A"/></g></svg>';
+ICON.snakes = '<svg class="i-snakes" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="#E04352" stroke-width="6" stroke-linecap="round"><path d="M12 88L12 14M32 88L32 14"/><path d="M12 74H32M12 56H32M12 38H32M12 22H32" stroke-width="5"/></g><g><path class="sn" stroke="#0F5A50" stroke-width="14" d="M84 12C62 24 96 38 72 50C50 62 92 74 66 90"/><path class="sn" stroke="#22A896" stroke-width="9" d="M84 12C62 24 96 38 72 50C50 62 92 74 66 90"/></g><circle cx="84" cy="12" r="8" fill="#22A896" stroke="#0F5A50" stroke-width="2.5"/><circle cx="81" cy="10" r="2" fill="#fff"/><circle cx="87" cy="10" r="2" fill="#fff"/><g class="sdie"><rect x="37" y="42" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#2E1E0A" stroke-width="2.5"/><g fill="#2E1E0A"><g class="df df1"><circle cx="50" cy="55" r="2.6"/></g><g class="df df2"><circle cx="44" cy="49" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df3"><circle cx="44" cy="49" r="2.3"/><circle cx="50" cy="55" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df4"><circle cx="44" cy="49" r="2.3"/><circle cx="56" cy="49" r="2.3"/><circle cx="44" cy="61" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df5"><circle cx="44" cy="49" r="2.3"/><circle cx="56" cy="49" r="2.3"/><circle cx="50" cy="55" r="2.3"/><circle cx="44" cy="61" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df6"><circle cx="44" cy="48" r="2.2"/><circle cx="56" cy="48" r="2.2"/><circle cx="44" cy="55" r="2.2"/><circle cx="56" cy="55" r="2.2"/><circle cx="44" cy="62" r="2.2"/><circle cx="56" cy="62" r="2.2"/></g></g></g></svg>';
 ICON.limbo = '<svg class="i-limbo" aria-hidden="true" viewBox="0 0 100 100"><path d="M24 90L24 38L34 38L36 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><path d="M12 90C12 72 16 62 24 62L32 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><circle cx="24" cy="74" r="3.5" fill="#C47824"/><circle cx="29" cy="52" r="2.8" fill="#C47824"/><path d="M24 38C24 28 36 26 42 32C44 36 38 40 30 38Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.2"/><ellipse cx="40" cy="34" rx="4.5" ry="3.5" fill="#DCEAF4" stroke="#5A3E14" stroke-width="1.5"/><circle cx="33" cy="31" r="1.8" fill="#0A0A0A"/><g transform="translate(29,22) rotate(-14)"><rect x="-6" y="-8" width="12" height="10" fill="#1E7AD6" stroke="#10447A" stroke-width="1.5"/><rect x="-9" y="1" width="18" height="3.5" rx="1.5" fill="#2A93F5"/></g><line class="lbar" x1="20" y1="58" x2="90" y2="58" stroke="#7CE0FF" stroke-width="7" stroke-linecap="round"/><line x1="82" y1="88" x2="82" y2="30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><text x="60" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">LIMBO</text></svg>';
 ICON.shrink = '<svg class="i-shrink" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#C4231E" stroke="#0A0A0A" stroke-width="6"/><path class="zslice" d="M50 50L50 8A42 42 0 0 1 92 50Z" fill="#FFD500"/><circle cx="50" cy="50" r="9" fill="#0A0A0A"/></svg>';
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
