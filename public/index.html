@@ -516,7 +516,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '13.1', BUILT = 'Dec 29, 2026, 3:27 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '13.2', BUILT = 'Dec 29, 2026, 3:28 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1963,7 +1963,7 @@ const screens = {
   track: () => {
     if (s.h3d) return `<div class="h3dwrap"><div id="h3dcanvas"></div><div class="h3dhud">${btn('leave', 'Menu', 'line')}${undoBtn()}${btn('h3dtoggle', '2D Mode', 'line')}${btn('missall', 'Next player', 'yellow')}</div></div>`;
     const best = Math.max(...s.pos), lead = (i) => s.places.length ? s.places[0] === i : best > 0 && s.pos[i] === best;
-    return `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}${btn('h3dtoggle', '3D Mode', 'yellow undo')}</div><div class="other"><b class="hit">Hit ${s.nums[s.turn]}</b></div></div>`
+    return `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}${btn('h3dtoggle', '3D Mode', 'yellow undo')}</div><div class="other"><b class="hit">Hit ${s.nums[s.turn]}</b></div></div>
     <div class="lanes">${s.players.map((_, i) => {
       const place = s.places.indexOf(i);
       return `<div class="lane ${i === s.turn ? 'on' : ''} ${lead(i) ? 'lead' : ''}" style="--p:${(s.from || s.pos)[i] / TRACK}" data-p="${s.pos[i] / TRACK}"><b class="n" role="button" tabindex="0" data-a="qhorse:${i}" style="pointer-events:auto;cursor:pointer" aria-label="${i === s.turn ? 'Move forward' : 'Knock back'} ${nm(i)}">${s.nums[i]}</b><span class="who">${nm(i)}</span>
