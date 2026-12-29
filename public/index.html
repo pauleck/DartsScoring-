@@ -305,7 +305,7 @@ button:disabled .new{background:var(--yel)}
 .i-limbo .lbar{animation:lbar 3s ease-in-out infinite}
 @keyframes lbar{0%,100%{transform:translateY(-8px)}50%{transform:translateY(16px)}}
 /* ---------- Shrink Zone (fancy temple theme) ---------- */
-.zscene{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border-radius:calc(var(--u)*22);overflow:hidden;padding:calc(var(--u)*18) calc(var(--u)*24);background:linear-gradient(180deg,#5C74B8 0%,#9CB7D9 52%,#D8E7D2 74%,#62C94E 100%)}
+.zscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-32);display:flex;flex-direction:column;border-radius:0;overflow:hidden;padding:calc(var(--u)*18) calc(var(--u)*24);background:linear-gradient(180deg,#5C74B8 0%,#9CB7D9 52%,#D8E7D2 74%,#62C94E 100%)}
 .zbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .zsun{position:absolute;top:14%;left:50%;width:calc(var(--u)*360);height:calc(var(--u)*360);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,244,180,.75) 0%,rgba(255,244,180,0) 70%)}
 .zmnt{position:absolute;bottom:20%;width:calc(var(--u)*520);height:calc(var(--u)*300);background:#4B638E;clip-path:polygon(0 100%,35% 18%,56% 52%,78% 12%,100% 100%);opacity:.48}
@@ -332,6 +332,8 @@ button:disabled .new{background:var(--yel)}
 .zgems{display:flex;gap:calc(var(--u)*10)}
 .zgem{width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.14);border:calc(var(--u)*3) solid #FF8A95;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*28);font-weight:700;color:#fff}
 .zgem.hit{background:#FFD54F;border-color:#fff;color:#5A1216;animation:chalk .3s ease-out}.zgem.miss{opacity:.45}
+.zplist{width:100%;display:flex;flex-direction:column;gap:calc(var(--u)*4);margin-top:calc(var(--u)*4)}
+.zpl{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*3) calc(var(--u)*10);border-radius:calc(var(--u)*8);background:rgba(0,0,0,.28);font-size:calc(var(--u)*24);color:rgba(255,255,255,.88)}.zpl.on{background:rgba(255,213,79,.28);color:#FFD54F;font-weight:700}.zpl b{color:#76FF03}
 .zcenter{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .zboard{max-width:100%;max-height:calc(var(--u)*500);filter:drop-shadow(0 calc(var(--u)*14) calc(var(--u)*28) rgba(0,0,0,.5))}
 .zwheel{transform-box:fill-box;transform-origin:center;animation:zspin .9s cubic-bezier(.15,.85,.25,1) both}
@@ -444,7 +446,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '10.6', BUILT = 'Dec 29, 2026, 2:22 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '10.7', BUILT = 'Dec 29, 2026, 2:25 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -898,8 +900,8 @@ function saveShrink() {
       s.screen = 'zwin'; return;
     }
     s.round++;
+    s.zstart = Math.floor(Math.random() * 20); s.zspin++;
   }
-  s.zstart = Math.floor(Math.random() * 20); s.zspin++;
 }
 
 /* ================= button actions ================= */
@@ -1298,11 +1300,12 @@ function shrinkScreen() {
   const lanterns = SHRINK_SIZES.map((_, i) => `<span class="zlan${i + 1 === s.round ? ' on' : i + 1 < s.round ? ' done' : ''}"><i></i></span>`).join('');
   const gems = [0, 1, 2].map((i) => { const d = s.zdarts[i]; return `<span class="zgem${d === 1 ? ' hit' : d === 0 ? ' miss' : ''}">${d === 1 ? '+1' : d === 0 ? '✕' : ''}</span>`; }).join('');
   const pop = s.zdarts.at(-1) === 1 ? '<span class="zpop">+1!</span>' : '';
+  const boardPts = s.players.map((_, i) => `<div class="zpl${i === t ? ' on' : ''}"><span>${nm(i)}</span><b>${i === t ? now.pts : s.pts[i]}</b></div>`).join('');
   return `<div class="zscene">
     <div class="zbg" aria-hidden="true"><div class="zsun"></div><div class="zmnt m1"></div><div class="zmnt m2"></div><div class="zpagoda"></div><div class="zgrass"></div><div class="zswing l1"></div><div class="zswing l2"></div></div>
     <div class="ztop"><div class="zround"><span>ROUNDS</span><div>${lanterns}</div></div></div>
     <div class="zmid">
-      <div class="zcard"><div class="zbadge">UP NOW</div><div class="zavatar">${nm(t).slice(0,2).toUpperCase()}</div><h2>${nm(t)}</h2><div class="zscore">${now.pts}</div><div class="zgems">${gems}</div></div>
+      <div class="zcard"><div class="zbadge">UP NOW</div><div class="zavatar">${nm(t).slice(0,2).toUpperCase()}</div><h2>${nm(t)}</h2><div class="zscore">${now.pts}</div><div class="zgems">${gems}</div><div class="zplist">${boardPts}</div></div>
       <div class="zcenter">${shrinkBoard(s.zstart, size, s.zspin)}${pop}<div class="zsize">${size} yellow slice${size === 1 ? '' : 's'}</div></div>
       <div class="zside"><div class="znext"><div class="zbadge">UP NEXT</div><strong>${nm(next)}</strong><small>${s.pts[next]} pts</small></div>
         <div class="zbtns">${btn('zhit:1', 'Yellow +1', 'yellow zhit', off(now.over))}${btn('zhit:0', 'Miss', 'line', off(now.over))}${s.zdarts.length ? btn('unzhit', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('zsave', now.over ? 'Next: ' + nm(next) : 'Save turn', now.over ? 'yellow' : 'white')}${btn('leave', 'Menu', 'line zmenu')}</div></div>
