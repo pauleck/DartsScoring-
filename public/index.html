@@ -20,7 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
 body{display:flex;align-items:center;font:600 16px/1 'Barlow Condensed','Arial Narrow',sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#app{width:100%;height:100vh;height:100dvh;max-height:calc(var(--u)*1000);padding:calc(var(--u)*32);display:flex;flex-direction:column;gap:calc(var(--u)*20)}
+#app{width:100%;height:100vh;height:100dvh;padding:calc(var(--u)*24) calc(var(--u)*28);display:flex;flex-direction:column;gap:calc(var(--u)*18)}
 h1,p{margin:0}
 .name,.other,.mid,.win{pointer-events:none} /* huge text must never catch taps meant for buttons */
 button{font:inherit;font-weight:700;color:var(--ink);background:var(--key);border:0;border-radius:calc(var(--u)*20);padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -71,11 +71,11 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .bar .ver{flex:none}.bar h1{font-size:calc(var(--u)*84);white-space:nowrap}
 .bar>button{height:calc(var(--u)*90);padding:0 calc(var(--u)*24);font-size:calc(var(--u)*36);white-space:nowrap}
 .games,.people{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:calc(var(--u)*24)}
-.games{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:calc(var(--u)*26);padding:calc(var(--u)*6) calc(var(--u)*4) calc(var(--u)*14);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.games{display:flex;flex-direction:row;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:calc(var(--u)*26);padding:calc(var(--u)*4) calc(var(--u)*4) calc(var(--u)*10);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .games::-webkit-scrollbar{height:calc(var(--u)*10)}.games::-webkit-scrollbar-thumb{background:#3A3F45;border-radius:99px}
 .games button{flex:0 0 calc((100% - calc(var(--u)*52)) / 3);scroll-snap-align:start;gap:calc(var(--u)*12);border-radius:calc(var(--u)*30);padding:calc(var(--u)*18) calc(var(--u)*14) calc(var(--u)*20);border:calc(var(--u)*5) solid transparent;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
 .games button:hover{transform:translateY(calc(var(--u)*-6))}
-.games svg{flex:1 1 auto;min-height:0;width:92%;max-height:calc(var(--u)*390)}
+.games svg{flex:1 1 auto;min-height:0;width:92%;height:100%;max-height:none}
 .games span{text-align:center;font-size:calc(var(--u)*32);font-weight:600;line-height:1.15;color:rgba(255,255,255,.92)}
 .games b{display:block;margin-bottom:calc(var(--u)*8);font-size:calc(var(--u)*60);line-height:.95;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.3)}
 .games button[data-a="game:x01"]{background:linear-gradient(160deg,#1F4E79,#0E2A47);border-color:#4DA6FF;color:#FFD54F}
@@ -504,7 +504,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.0', BUILT = 'Dec 29, 2026, 2:37 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.1', BUILT = 'Dec 29, 2026, 2:38 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
