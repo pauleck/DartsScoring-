@@ -302,16 +302,53 @@ button:disabled .new{background:var(--yel)}
 .i-snakes .df1{animation-delay:0s}.i-snakes .df2{animation-delay:-.46s}.i-snakes .df3{animation-delay:-.93s}.i-snakes .df4{animation-delay:-1.4s}.i-snakes .df5{animation-delay:-1.86s}.i-snakes .df6{animation-delay:-2.33s}
 @keyframes dface{0%,16.6%{opacity:1}16.7%,100%{opacity:0}}
 /* ---------- Limbo ---------- */
-.lbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*14)}
-.lleft{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
-.lleft .kpair{height:calc(var(--u)*58)}.lleft .kpair button{height:100%;font-size:calc(var(--u)*30)}
-.lplayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:calc(var(--u)*8)}
-.lp{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*6) calc(var(--u)*12);border-radius:calc(var(--u)*14);background:#1E2123;border-left:calc(var(--u)*8) solid var(--c);font-weight:700}
-.lp span{font-size:calc(var(--u)*28);color:#fff}.lp b{font-size:calc(var(--u)*26);color:#FF5C93;letter-spacing:.04em}
-.lp.on{background:#3D3500;outline:calc(var(--u)*3) solid var(--yel)}.lp.on span{color:var(--yel)}.lp.dead{opacity:.38;text-decoration:line-through}
+.lscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*18) calc(var(--u)*22);display:flex;gap:calc(var(--u)*18);overflow:hidden;background:linear-gradient(155deg,#EA7AA3 0%,#F3A0BC 36%,#F8C2C5 70%,#FCE2D5 100%)}
+.lscene::before,.lscene::after{content:'';position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.lscene::before{width:calc(var(--u)*560);height:calc(var(--u)*560);top:calc(var(--u)*-180);left:calc(var(--u)*-120);background:radial-gradient(circle,rgba(255,244,214,.42) 0%,rgba(255,244,214,0) 70%)}
+.lscene::after{width:calc(var(--u)*640);height:calc(var(--u)*640);bottom:calc(var(--u)*-220);right:calc(var(--u)*-100);background:radial-gradient(circle,rgba(232,72,134,.28) 0%,rgba(232,72,134,0) 70%)}
+.lleft,.lright{position:relative;z-index:1}
+.lleft{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.lleft .kpair{height:calc(var(--u)*56);gap:calc(var(--u)*10)}
+.lleft .kpair button{height:100%;font-size:calc(var(--u)*30);border-radius:calc(var(--u)*16);background:rgba(255,251,253,.78);color:#5E183B;border:calc(var(--u)*2.5) solid rgba(196,64,116,.28);box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) rgba(138,32,78,.12)}
+.lleft .kpair button:disabled{opacity:.42;box-shadow:none}
+.lplayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:calc(var(--u)*10)}
+.lp{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*5);padding:calc(var(--u)*9) calc(var(--u)*8) calc(var(--u)*10);border-radius:calc(var(--u)*20);background:rgba(255,252,253,.60);border:calc(var(--u)*3) solid rgba(255,255,255,.72);box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(154,42,88,.11);transition:transform .2s,box-shadow .2s}
+.lp .lphead{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);max-width:100%}
+.lp .lpdot{width:calc(var(--u)*12);height:calc(var(--u)*12);border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 calc(var(--u)*2) rgba(255,255,255,.85)}
+.lp span{font-size:calc(var(--u)*32);font-weight:700;color:#541535;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1}
+.lp .lhearts{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6)}
+.lp .lheart{width:calc(var(--u)*30);height:calc(var(--u)*28);display:block;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*3) rgba(190,24,80,.26))}
+.lp .lheart.lost{filter:none;opacity:.55}
+.lp.on{background:#FFFDFB;border-color:#D42068;box-shadow:0 0 0 calc(var(--u)*2) rgba(255,216,74,.85),0 calc(var(--u)*8) calc(var(--u)*22) rgba(190,24,88,.28);transform:translateY(calc(var(--u)*-2))}
+.lp.on span{color:#9E0F4E}
+.lp.on::before{content:'UP';position:absolute;top:calc(var(--u)*-8);right:calc(var(--u)*10);padding:calc(var(--u)*2) calc(var(--u)*9);border-radius:99px;background:linear-gradient(180deg,#FFD94A,#F2B016);color:#4A1A06;font-size:calc(var(--u)*17);font-weight:700;letter-spacing:.06em;box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(154,42,88,.24)}
+.lp.dead{background:rgba(255,244,248,.34);border-color:rgba(255,255,255,.4);box-shadow:none;opacity:.62}
+.lp.dead span{color:#7C4660;text-decoration:line-through}
+.lp .lout{font-size:calc(var(--u)*20);font-weight:700;letter-spacing:.08em;color:#8E3B5E;background:rgba(168,54,100,.14);padding:calc(var(--u)*3) calc(var(--u)*12);border-radius:99px}
+.lstage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*6);padding:calc(var(--u)*10) calc(var(--u)*12) calc(var(--u)*12);border-radius:calc(var(--u)*26);background:linear-gradient(180deg,rgba(255,228,238,.48) 0%,rgba(255,241,238,.62) 55%,rgba(255,248,238,.78) 100%);border:calc(var(--u)*3) solid rgba(255,255,255,.72);box-shadow:inset 0 0 0 calc(var(--u)*8) rgba(255,255,255,.16),0 calc(var(--u)*10) calc(var(--u)*28) rgba(154,42,88,.14)}
 .lsvg{flex:1;min-height:0;width:100%;height:100%}
-.lright{width:calc(var(--u)*460);flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
-.lright .lgo{height:calc(var(--u)*88);font-size:calc(var(--u)*42)}
+.ldarts{flex:none;display:flex;align-items:center;gap:calc(var(--u)*8);height:calc(var(--u)*48)}
+.ldpill{flex:1;height:100%;display:flex;align-items:center;justify-content:center;border-radius:calc(var(--u)*14);background:rgba(255,255,255,.45);border:calc(var(--u)*2) solid rgba(196,64,116,.22);font-size:calc(var(--u)*26);font-weight:700;color:#8C3D60}
+.ldpill.got{background:#FFFDFB;color:#541535;border-color:#D42068;font-size:calc(var(--u)*30)}
+.ldpill.next{background:rgba(255,250,232,.86);border-color:#E5A812;color:#7A4B00}
+.ldstat{flex:1.45;height:100%;display:flex;align-items:center;justify-content:center;border-radius:calc(var(--u)*14);background:rgba(130,28,74,.12);color:#5A1537;font-size:calc(var(--u)*26);font-weight:700;padding:0 calc(var(--u)*10);white-space:nowrap}
+.ldstat.safe{background:rgba(24,158,136,.18);color:#0E5F54}
+.ldstat.bust{background:rgba(224,38,76,.20);color:#9B0E2C}
+.lright{width:calc(var(--u)*468);flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*10);padding:calc(var(--u)*12);border-radius:calc(var(--u)*26);background:rgba(255,246,249,.36);border:calc(var(--u)*2.5) solid rgba(255,255,255,.58);box-shadow:0 calc(var(--u)*10) calc(var(--u)*28) rgba(154,42,88,.12)}
+.lright .kinds3{height:calc(var(--u)*76);gap:calc(var(--u)*8)}
+.lright .kinds3 button{font-size:calc(var(--u)*42);border-radius:calc(var(--u)*16);background:rgba(255,252,253,.80);color:#6A1E44;border:calc(var(--u)*2.5) solid rgba(196,64,116,.24);box-shadow:0 calc(var(--u)*3) 0 rgba(168,52,98,.14)}
+.lright .kinds3 button.yellow{background:linear-gradient(180deg,#E6357B 0%,#BD1B5E 100%);color:#fff;border-color:#FF8FB9;box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(189,27,94,.34)}
+.lright .keys{gap:calc(var(--u)*8)}
+.lright .keys button{font-size:calc(var(--u)*52);border-radius:calc(var(--u)*16);background:linear-gradient(180deg,#FFFFFF 0%,#FFF2F6 100%);color:#4E1231;border:calc(var(--u)*2) solid rgba(206,82,130,.24);box-shadow:0 calc(var(--u)*4) 0 rgba(176,56,104,.18)}
+.lright.lk2 .keys button:not(.w):not(.bull25):not(.bull50){background:linear-gradient(180deg,#FFF8FB 0%,#FFE1EE 100%);border-color:rgba(214,42,110,.45)}
+.lright.lk3 .keys button:not(.w):not(.bull25):not(.bull50){background:linear-gradient(180deg,#FFFDF5 0%,#FFEAC4 100%);border-color:rgba(226,144,24,.55);color:#5A2208}
+.lright .keys button:disabled{opacity:.48;box-shadow:none}
+.lright .keys .w{font-size:calc(var(--u)*32);line-height:1.05;background:linear-gradient(180deg,#9E4A74 0%,#7B3057 100%);color:#FFF8FA;border-color:rgba(255,255,255,.28);box-shadow:0 calc(var(--u)*4) 0 rgba(94,26,62,.30)}
+.lright .keys .bull25{background:linear-gradient(180deg,#25B59F 0%,#168A7B 100%);color:#fff;border-color:rgba(255,255,255,.32);box-shadow:0 calc(var(--u)*4) 0 rgba(14,96,86,.32)}
+.lright .keys .bull50{background:linear-gradient(180deg,#F04664 0%,#C42042 100%);color:#fff;border-color:rgba(255,255,255,.32);box-shadow:0 calc(var(--u)*4) 0 rgba(148,18,46,.32)}
+.lright .lgo{height:calc(var(--u)*86);font-size:calc(var(--u)*42);border-radius:calc(var(--u)*18);background:rgba(255,255,255,.52);color:#7E3658;border:calc(var(--u)*2.5) solid rgba(255,255,255,.65);box-shadow:none}
+.lright .lgo.safe{background:linear-gradient(180deg,#FFDC52 0%,#F2B016 100%);color:#4A1A06;border-color:#FFF2A8;box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(186,112,12,.30)}
+.lright .lgo.bust{background:linear-gradient(180deg,#F2385A 0%,#BE1638 100%);color:#fff;border-color:#FF8FA3;box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(186,20,56,.34)}
 .i-limbo .lbar{animation:lbar 3s ease-in-out infinite}
 @keyframes lbar{0%,100%{transform:translateY(-8px)}50%{transform:translateY(16px)}}
 /* ---------- Shrink Zone (fancy temple theme) ---------- */
@@ -532,7 +569,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.0', BUILT = 'Dec 29, 2026, 5:52 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.1', BUILT = 'Dec 29, 2026, 6:11 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -3329,15 +3366,15 @@ function cricketBoard() {
 }
 
 function limboArt(target, scored, busted) {
-  const yOf = (v) => 332 - Math.min(LIMBO_START, Math.max(0, v)) / LIMBO_START * 224;
+  const yOf = (v) => 330 - Math.min(LIMBO_START, Math.max(0, v)) / LIMBO_START * 222;
   const ty = yOf(target), sy = yOf(scored);
-  const pegs = [132, 166, 200, 234, 268, 302].map((y) => `<rect x="136" y="${y}" width="18" height="9" rx="2" fill="#8B5A2B" stroke="#4A2E14" stroke-width="1.4"/>`).join('');
+  const pegs = [132, 166, 200, 234, 268, 302].map((y) => `<rect x="136" y="${y}" width="18" height="9" rx="3" fill="#8B5A2B" stroke="#4A2E14" stroke-width="1.4"/>`).join('');
   const giraffe = (hat) => `
     <path d="M98 346 C70 356 44 352 40 326 C38 310 48 298 58 292 C50 296 44 308 46 322 C50 342 74 344 98 334 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
     <path d="M58 292 C48 286 44 276 50 268 C58 274 64 282 58 292 Z" fill="#4A2A14"/>
     <path d="M138 68 C126 112 114 166 106 218 L120 220 C128 168 138 118 148 74 Z" fill="#4A2A14"/>
     <path d="M96 348 C96 296 104 252 118 214 L144 66 L160 68 L156 206 C174 226 184 268 184 348 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M156 206 C140 218 128 242 132 276 C136 308 158 330 184 348 L154 348 C142 320 130 290 128 258 C126 232 138 212 156 206 Z" fill="url(#gBelly)" opacity=".85"/>
+    <path d="M156 206 C140 218 128 242 132 276 C136 308 158 330 184 348 L154 348 C142 320 130 290 128 258 C126 232 138 212 156 206 Z" fill="url(#gBelly)" opacity=".88"/>
     <path d="M108 348 C100 324 102 296 118 276 C130 262 150 268 154 292 C158 318 142 338 118 348 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
     <path d="M140 216 L152 346 L168 346 L164 216 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
     <path d="M168 348 L184 348 L182 338 L166 338 Z" fill="#2C3036"/>
@@ -3349,66 +3386,83 @@ function limboArt(target, scored, busted) {
     <path d="M116 318 C126 314 134 324 130 336 C122 342 112 334 116 318 Z" fill="#C47824"/>
     ${pegs}
     <path d="M144 68 C144 48 162 38 178 46 C190 52 198 62 196 72 C192 80 176 80 162 76 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
-    <ellipse cx="190" cy="68" rx="12" ry="9" fill="#DCEAF4" stroke="#5A3E14" stroke-width="2"/>
+    <ellipse cx="190" cy="68" rx="12" ry="9" fill="#FCE8EE" stroke="#5A3E14" stroke-width="2"/>
+    <ellipse cx="176" cy="69" rx="5.5" ry="3.2" fill="#F285A8" opacity=".55"/>
     <ellipse cx="139" cy="54" rx="10" ry="6" transform="rotate(-24 139 54)" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2"/>
-    <circle cx="170" cy="56" r="4.5" fill="#fff" stroke="#3A2810" stroke-width="1.2"/>
-    <circle cx="171.5" cy="56" r="2.2" fill="#0A0A0A"/>
-    ${hat ? `<g transform="translate(154,32) rotate(-14)"><path d="M-12 20 L-10 -2 L18 -4 L16 18 Z" fill="#1E7AD6" stroke="#10447A" stroke-width="2"/><rect x="-18" y="16" width="40" height="7" rx="3.5" fill="#2A93F5" stroke="#10447A" stroke-width="2"/><rect x="-10" y="10" width="27" height="5" fill="#0F4C8C"/></g>`
-      : `<g transform="translate(154,40) rotate(12)"><path d="M0 0 C-10 -10 -16 2 -4 6 C-14 10 -8 18 0 8 C8 18 14 10 4 6 C16 2 10 -10 0 0 Z" fill="#9B59B6" stroke="#5B2C6F" stroke-width="1.8"/><circle cx="0" cy="4" r="3.5" fill="#D291EC"/></g>`}`;
+    <circle cx="170" cy="56" r="4.8" fill="#fff" stroke="#3A2810" stroke-width="1.2"/>
+    <circle cx="171.6" cy="56" r="2.4" fill="#181210"/>
+    <circle cx="172.6" cy="54.8" r=".9" fill="#fff"/>
+    ${hat ? `<g transform="translate(154,32) rotate(-14)"><path d="M-12 20 L-10 -2 L18 -4 L16 18 Z" fill="#237BD8" stroke="#10447A" stroke-width="2"/><rect x="-18" y="16" width="40" height="7" rx="3.5" fill="#3299F8" stroke="#10447A" stroke-width="2"/><rect x="-10" y="10" width="27" height="5" fill="#FFD447"/></g>`
+      : `<g transform="translate(154,40) rotate(12)"><path d="M0 0 C-10 -10 -16 2 -4 6 C-14 10 -8 18 0 8 C8 18 14 10 4 6 C16 2 10 -10 0 0 Z" fill="#A64EC9" stroke="#5B2072" stroke-width="1.8"/><circle cx="0" cy="4" r="3.6" fill="#F5B8FF"/></g>`}`;
   const pole = (y, col, cap, num, glow) => `
-    <g>
-      ${glow ? `<line x1="120" y1="${y}" x2="460" y2="${y}" stroke="${col}" stroke-width="14" opacity=".32" stroke-linecap="round"/>` : ''}
-      <line x1="120" y1="${y}" x2="460" y2="${y}" stroke="${col}" stroke-width="8" stroke-linecap="round"/>
+    <g filter="url(#lShad)">
+      ${glow ? `<line x1="120" y1="${y}" x2="460" y2="${y}" stroke="${col}" stroke-width="16" opacity=".28" stroke-linecap="round"/>` : ''}
+      <line x1="120" y1="${y}" x2="460" y2="${y}" stroke="${col}" stroke-width="8.5" stroke-linecap="round"/>
       <path d="M126 ${y - 6} L148 ${y - 6} L148 ${y + 6} L126 ${y + 6} Z" fill="#fff" stroke="${cap}" stroke-width="1.5"/>
       <path d="M132 ${y - 6} L136 ${y + 6} M140 ${y - 6} L144 ${y + 6}" stroke="${col}" stroke-width="3"/>
       <path d="M432 ${y - 6} L454 ${y - 6} L454 ${y + 6} L432 ${y + 6} Z" fill="#fff" stroke="${cap}" stroke-width="1.5"/>
       <path d="M438 ${y - 6} L442 ${y + 6} M446 ${y - 6} L450 ${y + 6}" stroke="${col}" stroke-width="3"/>
-      <polygon points="112,${y} 126,${y - 6} 126,${y + 6}" fill="${col}"/>
-      <polygon points="468,${y} 454,${y - 6} 454,${y + 6}" fill="${col}"/>
-    </g>
-    <g>
-      <circle cx="${glow ? 356 : 224}" cy="${y}" r="26" fill="${col}" stroke="#fff" stroke-width="3.5"/>
-      <text x="${glow ? 356 : 224}" y="${y + 10}" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">${num}</text>
+      <polygon points="112,${y} 126,${y - 6.5} 126,${y + 6.5}" fill="${col}"/>
+      <polygon points="468,${y} 454,${y - 6.5} 454,${y + 6.5}" fill="${col}"/>
+      <circle cx="${glow ? 356 : 224}" cy="${y}" r="27" fill="${col}" stroke="#fff" stroke-width="4"/>
+      <text x="${glow ? 356 : 224}" y="${y + 10}" text-anchor="middle" font-size="31" font-weight="700" fill="#fff">${num}</text>
     </g>`;
-  const curCol = busted ? '#FF3B30' : '#2BB8F6';
-  return `<svg class="lsvg" viewBox="0 0 580 390" role="img" aria-label="Target ${target}, scored ${scored}">
+  const curCol = busted ? '#E62448' : '#1AA9D9';
+  return `<svg class="lsvg" viewBox="20 18 540 356" role="img" aria-label="Target ${target}, scored ${scored}">
     <defs>
-      <linearGradient id="lBg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#F29CB6"/><stop offset="55%" stop-color="#F3C0BF"/><stop offset="100%" stop-color="#F6DFD2"/>
-      </linearGradient>
       <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#F5CA3A"/><stop offset="100%" stop-color="#E8F060"/>
+        <stop offset="0%" stop-color="#F8CE3E"/><stop offset="100%" stop-color="#EBF264"/>
       </linearGradient>
       <linearGradient id="gBelly" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#FFFBE0"/><stop offset="100%" stop-color="#C8E6E8"/>
+        <stop offset="0%" stop-color="#FFFBE4"/><stop offset="100%" stop-color="#D4F0EE"/>
       </linearGradient>
+      <filter id="lShad" x="-8%" y="-20%" width="116%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#7A1E46" flood-opacity=".22"/></filter>
     </defs>
-    <rect width="580" height="390" rx="18" fill="url(#lBg)"/>
-    <rect x="10" y="10" width="560" height="370" rx="12" fill="none" stroke="#8C485F" stroke-width="1.5" stroke-dasharray="3 4" opacity=".55"/>
-    <ellipse cx="290" cy="352" rx="220" ry="9" fill="#B67B7B" opacity=".28"/>
-    <g transform="translate(0,0)">${giraffe(true)}</g>
-    <g transform="translate(580,0) scale(-1,1)">${giraffe(false)}</g>
-    ${pole(ty, '#D93B76', '#8F1E49', target, false)}
-    ${pole(sy, curCol, '#146E96', scored, true)}
-    <text x="290" y="374" text-anchor="middle" font-size="16" font-weight="700" fill="#6E3348" letter-spacing="2">| LIMBO |</text>
+    <!-- Soft pastel sunset sun & dreamy clouds -->
+    <circle cx="290" cy="96" r="64" fill="#FFF7DA" opacity=".55"/>
+    <g fill="#FFFFFF" opacity=".48">
+      <ellipse cx="98" cy="70" rx="50" ry="16"/><ellipse cx="124" cy="61" rx="30" ry="14"/>
+      <ellipse cx="478" cy="78" rx="48" ry="15"/><ellipse cx="452" cy="69" rx="28" ry="13"/>
+    </g>
+    <ellipse cx="290" cy="350" rx="236" ry="12" fill="#C46B84" opacity=".24"/>
+    <g transform="translate(0,-2)">${giraffe(true)}</g>
+    <g transform="translate(580,-2) scale(-1,1)">${giraffe(false)}</g>
+    ${pole(ty, '#D8276B', '#8F1545', target, false)}
+    ${pole(sy, curCol, busted ? '#90102A' : '#0E6B8E', scored, true)}
+    <text x="290" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#7D3050" letter-spacing="4" opacity=".78">LIMBO</text>
   </svg>`;
 }
 
 function limboScreen() {
   const now = limboNow(), t = s.turn, m = ' SDT'[s.kind], lock = off(now.over);
+  const heartSvg = (full) => full
+    ? '<svg class="lheart" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28.2C14.8 27.2 2 18.4 2 9.8 2 4.9 5.8 1.5 10.2 1.5c2.6 0 4.7 1.3 5.8 3.2 1.1-1.9 3.2-3.2 5.8-3.2C26.2 1.5 30 4.9 30 9.8c0 8.6-12.8 17.4-14 18.4Z" fill="#E82462" stroke="#9C0E3E" stroke-width="1.8"/><path d="M7.8 8.2c.6-2.1 2.4-3.3 4.4-3.1" fill="none" stroke="#FFC2D6" stroke-width="2.4" stroke-linecap="round"/></svg>'
+    : '<svg class="lheart lost" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28.2C14.8 27.2 2 18.4 2 9.8 2 4.9 5.8 1.5 10.2 1.5c2.6 0 4.7 1.3 5.8 3.2 1.1-1.9 3.2-3.2 5.8-3.2C26.2 1.5 30 4.9 30 9.8c0 8.6-12.8 17.4-14 18.4Z" fill="rgba(168,56,98,.12)" stroke="#B8567E" stroke-width="2" stroke-dasharray="3.2 2.4"/></svg>';
   const rows = s.players.map((_, i) => {
     const dead = s.lives[i] === 0, on = i === t && !dead;
-    const hearts = [0, 1, 2].map((k) => k < s.lives[i] ? '♥' : '♡').join('');
-    return `<div class="lp${on ? ' on' : ''}${dead ? ' dead' : ''}" style="--c:${KCOL[s.players[i]]}"><span>${nm(i)}</span><b>${hearts}</b></div>`;
+    const hearts = dead
+      ? '<span class="lout">OUT</span>'
+      : `<div class="lhearts" aria-label="${s.lives[i]} of 3 lives">${[0, 1, 2].map((k) => heartSvg(k < s.lives[i])).join('')}</div>`;
+    return `<div class="lp${on ? ' on' : ''}${dead ? ' dead' : ''}" style="--c:${KCOL[s.players[i]]}"><div class="lphead"><i class="lpdot"></i><span>${nm(i)}</span></div>${hearts}</div>`;
   }).join('');
   const kinds = [1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', `aria-pressed="${s.kind === n}"`)).join('');
   const keys = Array.from({ length: 20 }, (_, i) => btn(`lshot:${m}${i + 1}`, i + 1, '', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
-    + btn('lshot:Miss', `Miss +${LIMBO_MISS}`, 'w', lock) + btn('lshot:S25', '25', 'bull25', lock) + btn('lshot:Bull', 'Bull 50', 'bull50', lock);
-  const status = now.busted ? `Over ${s.bar}! −1 life` : now.under ? `Safe! New bar: ${now.scored}` : `Beat ${s.bar}`;
-  const go = now.busted ? 'Lose a life' : now.under ? 'Set bar to ' + now.scored : 'Save ' + now.scored;
-  return `<div class="lbox"><div class="lleft"><div class="kpair">${btn('leave', 'Menu', 'line')}${s.lshots.length ? btn('unlshot', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
-    <div class="lplayers">${rows}</div>${limboArt(s.bar, now.scored, now.busted)}</div>
-    <div class="lright"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${btn('lsave', go, now.busted || now.under ? 'yellow lgo' : 'white lgo', off(!now.over))}</div></div>`;
+    + btn('lshot:Miss', `Miss<br>+${LIMBO_MISS}`, 'w', lock) + btn('lshot:S25', '25', 'bull25', lock) + btn('lshot:Bull', 'Bull 50', 'bull50', lock);
+  const dartPills = [0, 1, 2].map((idx) => {
+    const d = s.lshots[idx];
+    const lbl = d === undefined ? `Dart ${idx + 1}` : d === 'Miss' ? `+${LIMBO_MISS}` : short(d);
+    const cls = d !== undefined ? 'got' : (!now.over && idx === s.lshots.length ? 'next' : '');
+    return `<div class="ldpill ${cls}">${lbl}</div>`;
+  }).join('');
+  const statTxt = now.busted ? `Over ${s.bar}! −1 life` : now.under ? `Safe! New bar: ${now.scored}` : `Stay under ${s.bar}`;
+  const statCls = now.busted ? 'bust' : now.under ? 'safe' : '';
+  const leftDarts = 3 - s.lshots.length;
+  const go = now.busted ? 'Lose a life' : now.under ? `Set bar to ${now.scored}` : `${leftDarts} dart${leftDarts === 1 ? '' : 's'} left`;
+  const goCls = now.busted ? 'lgo bust' : now.under ? 'lgo safe' : 'lgo';
+  return `<div class="lscene"><div class="lleft"><div class="kpair">${btn('leave', 'Menu', 'line')}${s.lshots.length ? btn('unlshot', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
+    <div class="lplayers">${rows}</div>
+    <div class="lstage">${limboArt(s.bar, now.scored, now.busted)}<div class="ldarts">${dartPills}<div class="ldstat ${statCls}">${statTxt}</div></div></div></div>
+    <div class="lright lk${s.kind}"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${btn('lsave', go, goCls, off(!now.over))}</div></div>`;
 }
 
 function shrinkBoard(start, size, spinKey) {
