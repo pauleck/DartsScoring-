@@ -293,6 +293,49 @@ button:disabled .new{background:var(--yel)}
 .lright .lgo{height:calc(var(--u)*88);font-size:calc(var(--u)*42)}
 .i-limbo .lbar{animation:lbar 3s ease-in-out infinite}
 @keyframes lbar{0%,100%{transform:translateY(-8px)}50%{transform:translateY(16px)}}
+/* ---------- Shrink Zone (fancy temple theme) ---------- */
+.zscene{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border-radius:calc(var(--u)*22);overflow:hidden;padding:calc(var(--u)*18) calc(var(--u)*24);background:linear-gradient(180deg,#5C74B8 0%,#9CB7D9 52%,#D8E7D2 74%,#62C94E 100%)}
+.zbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.zsun{position:absolute;top:14%;left:50%;width:calc(var(--u)*360);height:calc(var(--u)*360);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,244,180,.75) 0%,rgba(255,244,180,0) 70%)}
+.zmnt{position:absolute;bottom:20%;width:calc(var(--u)*520);height:calc(var(--u)*300);background:#4B638E;clip-path:polygon(0 100%,35% 18%,56% 52%,78% 12%,100% 100%);opacity:.48}
+.zmnt.m1{left:-6%}.zmnt.m2{right:-8%;transform:scaleX(-1);opacity:.38}
+.zpagoda{position:absolute;bottom:22%;left:50%;width:calc(var(--u)*520);height:calc(var(--u)*260);transform:translateX(-50%);background:#7A1F26;clip-path:polygon(8% 100%,8% 58%,0 54%,16% 36%,18% 18%,50% 0,82% 18%,84% 36%,100% 54%,92% 58%,92% 100%);opacity:.68;border-bottom:calc(var(--u)*8) solid #D9A026}
+.zgrass{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,#72DB4C 0%,#3FA832 100%)}
+.zswing{position:absolute;top:calc(var(--u)*-6);width:calc(var(--u)*56);height:calc(var(--u)*72);border-radius:42%;background:radial-gradient(circle at 35% 35%,#FF5A4E,#B81818);border:calc(var(--u)*4) solid #FFD54F;transform-origin:50% 0;animation:zsway 3.6s ease-in-out infinite;box-shadow:0 calc(var(--u)*8) calc(var(--u)*22) rgba(255,80,40,.55)}
+.zswing.l1{left:calc(var(--u)*260)}.zswing.l2{right:calc(var(--u)*260);animation-delay:-1.8s}
+@keyframes zsway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.ztop{position:relative;z-index:1;display:flex;justify-content:center;margin-bottom:calc(var(--u)*8)}
+.zround{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*6);text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.zround span{font-size:calc(var(--u)*26);letter-spacing:.12em;color:#FFF59D;font-weight:700}
+.zround>div{display:flex;gap:calc(var(--u)*12)}
+.zlan{width:calc(var(--u)*26);height:calc(var(--u)*40);border-radius:calc(var(--u)*8);background:#5A3820;border:calc(var(--u)*3) solid #C89B2B;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.zlan i{width:calc(var(--u)*10);height:calc(var(--u)*20);border-radius:9px;background:#3A2010}
+.zlan.done{background:#B86B1A}.zlan.done i{background:#FFD54F}
+.zlan.on{transform:scale(1.22);background:#FFD54F;box-shadow:0 0 calc(var(--u)*18) #FFD54F}.zlan.on i{background:#fff}
+.zmid{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:center;gap:calc(var(--u)*20)}
+.zcard{width:calc(var(--u)*240);padding:calc(var(--u)*16);border-radius:calc(var(--u)*18);background:linear-gradient(180deg,#A61D2D,#78101C);border:calc(var(--u)*6) solid #FFD54F;box-shadow:0 calc(var(--u)*12) calc(var(--u)*26) rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*10)}
+.zbadge{padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:99px;background:#FFD54F;color:#5A1216;font-size:calc(var(--u)*22);font-weight:700;letter-spacing:.06em}
+.zavatar{width:calc(var(--u)*86);height:calc(var(--u)*86);border-radius:50%;background:radial-gradient(circle,#7E57C2,#4527A0);border:calc(var(--u)*4) solid #FFD54F;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*40);font-weight:700;color:#76FF03}
+.zcard h2{margin:0;font-size:calc(var(--u)*42);color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.zscore{font-size:calc(var(--u)*92);line-height:.88;color:#76FF03;font-weight:700;text-shadow:0 0 calc(var(--u)*16) rgba(118,255,3,.55)}
+.zgems{display:flex;gap:calc(var(--u)*10)}
+.zgem{width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.14);border:calc(var(--u)*3) solid #FF8A95;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*28);font-weight:700;color:#fff}
+.zgem.hit{background:#FFD54F;border-color:#fff;color:#5A1216;animation:chalk .3s ease-out}.zgem.miss{opacity:.45}
+.zcenter{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.zboard{max-width:100%;max-height:calc(var(--u)*500);filter:drop-shadow(0 calc(var(--u)*14) calc(var(--u)*28) rgba(0,0,0,.5))}
+.zwheel{transform-box:fill-box;transform-origin:center;animation:zspin .9s cubic-bezier(.15,.85,.25,1) both}
+@keyframes zspin{from{transform:rotate(-540deg)}}
+.zsize{margin-top:calc(var(--u)*6);padding:calc(var(--u)*4) calc(var(--u)*16);border-radius:99px;background:rgba(0,0,0,.55);color:#FFD54F;font-size:calc(var(--u)*28);font-weight:700}
+.zpop{position:absolute;top:16%;font-size:calc(var(--u)*88);font-weight:700;color:#FFF59D;text-shadow:0 0 calc(var(--u)*22) #FFD500,0 4px 8px #000;pointer-events:none;animation:zpop .75s ease-out both}
+@keyframes zpop{0%{transform:scale(.4) translateY(20px);opacity:0}35%{transform:scale(1.2) translateY(-10px);opacity:1}100%{transform:scale(1) translateY(-48px);opacity:0}}
+.zside{width:calc(var(--u)*240);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.znext{padding:calc(var(--u)*12);border-radius:calc(var(--u)*16);background:rgba(120,16,28,.88);border:calc(var(--u)*4) solid #FFD54F;text-align:center;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*4)}
+.znext strong{font-size:calc(var(--u)*36);color:#fff}.znext small{font-size:calc(var(--u)*24);color:#FFD54F}
+.zbtns{display:flex;flex-direction:column;gap:calc(var(--u)*8)}
+.zbtns button{height:calc(var(--u)*68);font-size:calc(var(--u)*34);border-radius:calc(var(--u)*16)}
+.zbtns .zhit{height:calc(var(--u)*84);font-size:calc(var(--u)*40)}.zbtns .zmenu{height:calc(var(--u)*56);font-size:calc(var(--u)*28)}
+.i-shrink .zslice{transform-box:view-box;transform-origin:50px 50px;animation:zicon 4s ease-in-out infinite}
+@keyframes zicon{0%,100%{transform:rotate(0)}50%{transform:rotate(180deg)}}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -355,7 +398,7 @@ button:disabled .new{background:var(--yel)}
 .spin .slice{animation:whirl 1.5s cubic-bezier(.15,.6,.25,1) both}@keyframes whirl{from{transform:rotate(-900deg)}}
 .spin .in{animation:light .3s 1.35s both}@keyframes light{from{fill:#8E9499;font-size:62px}}
 .serve{animation:serve .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes serve{from{transform:scale(.2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.i-limbo *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
+@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.i-limbo *,.i-shrink *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
 :root{--u:min(100vh / 1194,100vw / 834)}
@@ -372,7 +415,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '9.3', BUILT = 'Dec 29, 2026, 2:02 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '10.0', BUILT = 'Dec 29, 2026, 2:07 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -385,7 +428,8 @@ const GAMES = {
   pie: { name: 'Pie', sub: '1 to 4 pie eaters<br>Baked in Wigan', min: 1, max: 4, ready: true },
   killer: { name: 'Killer', sub: '2 to 4 players<br>Last one standing', min: 2, max: 4, ready: true },
   snakes: { name: 'Snakes & Ladders', sub: '2 to 4 players<br>Darts are the dice', min: 2, max: 4, ready: true },
-  limbo: { name: 'Limbo', sub: '2 to 4 players<br>Stay under the bar', min: 2, max: 4, ready: true }
+  limbo: { name: 'Limbo', sub: '2 to 4 players<br>Stay under the bar', min: 2, max: 4, ready: true },
+  shrink: { name: 'Shrink Zone', sub: '2 to 4 players<br>Yellow shrinks each round', min: 2, max: 4, ready: true }
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
 const NO_FINISH = [169, 168, 166, 165, 163, 162, 159];           // under 170 but not possible in 3 darts
@@ -798,6 +842,37 @@ function saveLimbo() {
   do s.turn = (s.turn + 1) % s.players.length; while (s.lives[s.turn] === 0);
 }
 
+/* ================= Shrink Zone rules =================
+   6 rounds. Each round the yellow pie shrinks: 10, 8, 6, 4, 2, 1 slices.
+   Each turn the yellow zone spins to a random spot on the board. 3 darts per turn.
+   1 point for each dart in the yellow zone, 0 for a miss. Highest score after 6 rounds wins. */
+const SHRINK_SIZES = [10, 8, 6, 4, 2, 1];
+function startShrink() {
+  s.pts = s.players.map(() => 0); s.turn = 0; s.round = 1; s.zdarts = []; s.zstart = Math.floor(Math.random() * 20);
+  s.zspin = 1; s.log = []; s.champ = null; s.tied = null; s.screen = 'shrink'; newRecord();
+}
+function shrinkNow() {
+  const hits = s.zdarts.filter((x) => x === 1).length;
+  return { hits, pts: s.pts[s.turn] + hits, over: s.zdarts.length >= 3 };
+}
+function saveShrink() {
+  const now = shrinkNow(), n = s.players.length;
+  s.log.push({ pts: [...s.pts], turn: s.turn, round: s.round, zstart: s.zstart });
+  collect(s.turn, s.zdarts.map((x) => x ? 'Yellow' : 'Miss'), false, false, { size: SHRINK_SIZES[s.round - 1] });
+  s.pts = s.pts.map((v, i) => i === s.turn ? now.pts : v); s.zdarts = [];
+  s.turn = (s.turn + 1) % n;
+  if (s.turn === 0) {
+    if (s.round >= SHRINK_SIZES.length) {
+      const best = Math.max(...s.pts), top = s.pts.map((_, i) => i).filter((i) => s.pts[i] === best);
+      if (top.length > 1) { s.tied = top; s.champ = top[0]; s.rec.tied = top.map(nm); closeRecord(null); }
+      else { s.champ = top[0]; closeRecord(s.champ); }
+      s.screen = 'zwin'; return;
+    }
+    s.round++;
+  }
+  s.zstart = Math.floor(Math.random() * 20); s.zspin++;
+}
+
 /* ================= button actions ================= */
 const begin = () => {
   if (s.game === 'x01') return start501();
@@ -807,7 +882,7 @@ const begin = () => {
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
 };
-const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : startMarks();
+const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
   // menu and picking players
@@ -833,6 +908,7 @@ const act = {
     const t = s.log.pop(); if (!t) return;
     uncollect();
     if (s.game === 'killer') { s.arm = t.arm; s.lives = t.lives; s.out = t.out; s.turn = t.turn; s.round = t.round; s.champ = null; s.kdarts = []; s.kind = 1; s.screen = 'killer'; return; }
+    if (s.game === 'shrink') { s.pts = t.pts; s.turn = t.turn; s.round = t.round; s.zstart = t.zstart; s.zdarts = []; s.champ = s.tied = null; s.screen = 'shrink'; return; }
     if (s.game === 'limbo') { s.lives = t.lives; s.bar = t.bar; s.turn = t.turn; s.champ = null; s.lshots = []; s.kind = 1; s.screen = 'limbo'; return; }
     if (s.game === 'snakes') { s.pos = t.pos; s.turn = t.turn; s.round = t.round; s.champ = null; s.sdarts = []; s.screen = 'snakes'; return; }
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
@@ -878,6 +954,10 @@ const act = {
   bite: (d) => { if (s.bites.length < 3) s.bites.push(d); },
   unbite: () => { s.bites.pop(); },
   eat: savePie,
+  // Shrink Zone
+  zhit: (v) => { if (!shrinkNow().over) s.zdarts.push(Number(v)); },
+  unzhit: () => { s.zdarts.pop(); },
+  zsave: saveShrink,
   // Limbo
   lshot: (d) => { if (!limboNow().over) { s.lshots.push(d); s.kind = 1; } },
   unlshot: () => { s.lshots.pop(); s.kind = 1; },
@@ -927,6 +1007,7 @@ const ICON = {
 };
 ICON.snakes = '<svg class="i-snakes" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M16 88L16 14M38 88L38 14"/><path d="M16 74H38M16 56H38M16 38H38M16 22H38" stroke-width="5"/></g><g><path class="sn" pathLength="1" stroke-width="9" d="M82 10C58 22 96 36 70 48C46 60 92 74 64 90"/></g><circle cx="82" cy="10" r="7" fill="currentColor"/></svg>';
 ICON.limbo = '<svg class="i-limbo" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M18 86V14M82 86V14"/><path class="lbar" d="M12 42H88" stroke-width="8"/></g><text x="50" y="76" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">LIMBO</text></svg>';
+ICON.shrink = '<svg class="i-shrink" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#C4231E" stroke="#0A0A0A" stroke-width="6"/><path class="zslice" d="M50 50L50 8A42 42 0 0 1 92 50Z" fill="#FFD500"/><circle cx="50" cy="50" r="9" fill="#0A0A0A"/></svg>';
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
 const topBar = (right) => `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div><div class="other">${right}</div></div>`;
 
@@ -1164,6 +1245,37 @@ function limboScreen() {
   return `<div class="lbox"><div class="lleft"><div class="kpair">${btn('leave', 'Menu', 'line')}${s.lshots.length ? btn('unlshot', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
     <div class="lplayers">${rows}</div>${limboArt(s.bar, now.scored, now.busted)}<p class="kstat${now.busted ? ' hot' : ''}">${status}<small>${s.lshots.map((d) => d === 'Miss' ? 'Miss(+25)' : short(d)).join(' · ') || '3 darts'}</small></p></div>
     <div class="lright"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${btn('lsave', go, now.busted || now.under ? 'yellow lgo' : 'white lgo', off(!now.over))}</div></div>`;
+}
+
+function shrinkBoard(start, size, spinKey) {
+  const wedges = RING.map((n, i) => {
+    const off2 = (i - start + 20) % 20, inY = off2 < size, d = i * 18;
+    const [tx, ty] = polar(0, 0, 148, d).split(' ');
+    return `<path d="${wedge(0, 0, 18, 166, d - 9, d + 9)}" fill="${inY ? '#FFD919' : '#C92B2B'}" stroke="${inY ? '#FFF59D' : '#7A1616'}" stroke-width="${inY ? 2.5 : 1.5}"/>
+      <path d="${wedge(0, 0, 92, 110, d - 9, d + 9)}" fill="${inY ? '#F0C000' : '#A81E1E'}" stroke="#2C0E0E" stroke-width="1"/>
+      <path d="${wedge(0, 0, 152, 166, d - 9, d + 9)}" fill="${inY ? '#FFE047' : '#A81E1E'}" stroke="#2C0E0E" stroke-width="1"/>
+      <text x="${tx}" y="${+ty + 6}" text-anchor="middle" font-size="14" font-weight="700" fill="${inY ? '#5A3A00' : '#F4D8D8'}">${n}</text>`;
+  }).join('');
+  return `<svg class="zboard" viewBox="-200 -200 400 400" role="img" aria-label="${size} yellow slices">
+    <defs><radialGradient id="zGold" cx="50%" cy="50%" r="50%"><stop offset="70%" stop-color="#B87A14"/><stop offset="92%" stop-color="#FFD86B"/><stop offset="100%" stop-color="#5E3A08"/></radialGradient></defs>
+    <circle r="192" fill="url(#zGold)" stroke="#3B2304" stroke-width="4"/>
+    <circle r="174" fill="#1F0B0B" stroke="#FFD500" stroke-width="3"/>
+    <g class="zwheel" data-k="${spinKey}">${wedges}<circle r="18" fill="#8C5B0E" stroke="#FFD86B" stroke-width="3"/><circle r="8" fill="#FFD500"/></g></svg>`;
+}
+function shrinkScreen() {
+  const now = shrinkNow(), t = s.turn, n = s.players.length, next = (t + 1) % n, size = SHRINK_SIZES[s.round - 1];
+  const lanterns = SHRINK_SIZES.map((_, i) => `<span class="zlan${i + 1 === s.round ? ' on' : i + 1 < s.round ? ' done' : ''}"><i></i></span>`).join('');
+  const gems = [0, 1, 2].map((i) => { const d = s.zdarts[i]; return `<span class="zgem${d === 1 ? ' hit' : d === 0 ? ' miss' : ''}">${d === 1 ? '+1' : d === 0 ? '✕' : ''}</span>`; }).join('');
+  const pop = s.zdarts.at(-1) === 1 ? '<span class="zpop">+1!</span>' : '';
+  return `<div class="zscene">
+    <div class="zbg" aria-hidden="true"><div class="zsun"></div><div class="zmnt m1"></div><div class="zmnt m2"></div><div class="zpagoda"></div><div class="zgrass"></div><div class="zswing l1"></div><div class="zswing l2"></div></div>
+    <div class="ztop"><div class="zround"><span>ROUNDS</span><div>${lanterns}</div></div></div>
+    <div class="zmid">
+      <div class="zcard"><div class="zbadge">UP NOW</div><div class="zavatar">${nm(t).slice(0,2).toUpperCase()}</div><h2>${nm(t)}</h2><div class="zscore">${now.pts}</div><div class="zgems">${gems}</div></div>
+      <div class="zcenter">${shrinkBoard(s.zstart, size, s.zspin)}${pop}<div class="zsize">${size} yellow slice${size === 1 ? '' : 's'}</div></div>
+      <div class="zside"><div class="znext"><div class="zbadge">UP NEXT</div><strong>${nm(next)}</strong><small>${s.pts[next]} pts</small></div>
+        <div class="zbtns">${btn('zhit:1', 'Yellow +1', 'yellow zhit', off(now.over))}${btn('zhit:0', 'Miss', 'line', off(now.over))}${s.zdarts.length ? btn('unzhit', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('zsave', now.over ? 'Next: ' + nm(next) : 'Save turn', now.over ? 'yellow' : 'white')}${btn('leave', 'Menu', 'line zmenu')}</div></div>
+    </div></div>`;
 }
 
 /* ================= screens ================= *//* ================= screens ================= */
@@ -1592,6 +1704,14 @@ const screens = {
     return finale({ art: ICON.limbo, names: [nm(c)], line: 'last player standing!<br>' + s.lives[c] + (s.lives[c] === 1 ? ' life' : ' lives') + ' left', rest, again: 'Play again' });
   },
 
+  shrink: shrinkScreen,
+
+  zwin: () => {
+    const first = s.tied || [s.champ], pts = s.pts[s.champ];
+    const rest = s.players.map((_, i) => i).filter((i) => !first.includes(i)).sort((a, b) => s.pts[b] - s.pts[a]).map((i, k) => [first.length + 1 + k, nm(i), s.pts[i] + ' pts']);
+    return finale({ art: ICON.shrink, names: first.map(nm), line: first.length > 1 ? `tie with ${pts} pts!` : `wins with ${pts} pts!`, rest, again: 'Play again' });
+  },
+
   krules: () => `<div class="tombwrap"><div class="tomb">${skull()}<h1>HOW TO PLAY KILLER</h1>
       <p>Hit your assigned number 3 times<br>to become a Killer</p>${BONES}
       <p>Then hit other players' numbers<br>to try and knock 'em out</p>${BONES}
@@ -1670,7 +1790,7 @@ function fireworks(shape) {
   }
   show = requestAnimationFrame(frame);
 }
-const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin'];
+const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let spoken = '';
