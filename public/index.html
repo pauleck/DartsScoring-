@@ -180,7 +180,7 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .panel .race4>div{min-height:0;max-height:calc(var(--u)*110);gap:calc(var(--u)*6);font-size:calc(var(--u)*46);line-height:.86}
 .panel .race4 .sub{height:calc(var(--u)*26);font-size:calc(var(--u)*32)}.panel .race4 small{font-size:calc(var(--u)*28)}
 .who3{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}.who3 h1{font-size:calc(var(--u)*92)}.who3 b{font-size:calc(var(--u)*56)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*14)}.pair button{height:calc(var(--u)*76);font-size:calc(var(--u)*44)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*14)}.pair.trio{grid-template-columns:1fr 1fr 1fr}.pair button{height:calc(var(--u)*76);font-size:calc(var(--u)*44)}
 .go3{height:calc(var(--u)*104);font-size:calc(var(--u)*60)}
 .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*26);font-size:calc(var(--u)*46)}
 .side h1{font-size:calc(var(--u)*110)}.side .need{font-size:calc(var(--u)*84);margin-bottom:calc(var(--u)*30)}
@@ -504,7 +504,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.17', BUILT = 'Dec 29, 2026, 2:55 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.18', BUILT = 'Dec 29, 2026, 2:59 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
