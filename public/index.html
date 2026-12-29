@@ -466,8 +466,13 @@ button:disabled .new{background:var(--yel)}
 .h3dhud .yellow{background:#F4C626;border-color:#FFE27A;color:#0E1116;box-shadow:0 calc(var(--u)*4) calc(var(--u)*18) rgba(0,0,0,.38)}
 .h3dflash{position:absolute;inset:0;pointer-events:none;z-index:8;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,252,235,.45));opacity:0;transition:opacity .28s ease-out}
 .h3dflash.pop{opacity:.78;transition:none}
-.h3drepbadge{position:absolute;top:calc(var(--u)*100);left:calc(var(--u)*24);z-index:10;pointer-events:none;display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*22);border-radius:calc(var(--u)*14);background:rgba(16,20,28,.82);border:calc(var(--u)*2) solid rgba(255,255,255,.28);color:#fff;font-size:calc(var(--u)*28);font-weight:800;letter-spacing:.08em}
-.h3drepbadge i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:#FF3B30;display:block;animation:repblink 1s ease-in-out infinite}
+.h3drepbadge{position:absolute;top:calc(var(--u)*98);left:calc(var(--u)*22);z-index:10;pointer-events:none;display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*10) calc(var(--u)*20);border-radius:calc(var(--u)*16);background:rgba(12,16,24,.78);border:calc(var(--u)*2) solid rgba(255,255,255,.26);color:#fff;font-size:calc(var(--u)*26);font-weight:800;letter-spacing:.06em;backdrop-filter:blur(8px)}
+.h3drepbadge i{width:calc(var(--u)*14);height:calc(var(--u)*14);border-radius:50%;background:#FF3B30;display:block;animation:repblink 1s ease-in-out infinite}
+.h3dreptime{color:#F4C626;font-variant-numeric:tabular-nums;margin-left:calc(var(--u)*4)}
+.h3drepord{display:flex;align-items:center;gap:calc(var(--u)*10);margin-left:calc(var(--u)*6);padding-left:calc(var(--u)*14);border-left:calc(var(--u)*2) solid rgba(255,255,255,.22);font-size:calc(var(--u)*24);font-weight:700;letter-spacing:.02em}
+.h3drepord span{display:inline-flex;align-items:center;gap:calc(var(--u)*5);color:#DCE4EE}
+.h3drepord span:first-child{color:#F8D23A}
+.h3drepord em{width:calc(var(--u)*12);height:calc(var(--u)*12);border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.65)}
 @keyframes repblink{0%,100%{opacity:1}50%{opacity:.25}}
 .hpick{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .hprev{flex:1.18;min-width:0;overflow:hidden;background:#161A1E;border:calc(var(--u)*3) solid #2C3238;border-radius:calc(var(--u)*26);padding:calc(var(--u)*16) calc(var(--u)*20);display:flex;flex-direction:column;gap:calc(var(--u)*12)}
@@ -569,7 +574,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.3', BUILT = 'Dec 29, 2026, 6:15 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.4', BUILT = 'Dec 29, 2026, 6:21 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -875,14 +880,18 @@ function startRace() {
   s.pos = s.players.map(() => 0);
   s.tDelta = s.players.map(() => 0);
   s.rhist = [s.players.map(() => 0)];
+  s.rrounds = [s.players.map(() => 0)];
   s.places = []; s.turn = 0; s.log = []; s.win3d = null; s.replay = false;
   s.screen = 'track'; newRecord();
 }
 function moveHorses() {
   if (s.win3d != null) return;
-  s.log.push({ pos: [...s.pos], tDelta: [...(s.tDelta || s.players.map(() => 0))], places: [...s.places], turn: s.turn, rlen: (s.rhist || []).length });
+  s.rrounds = s.rrounds || [s.players.map(() => 0)];
+  s.log.push({ pos: [...s.pos], tDelta: [...(s.tDelta || s.players.map(() => 0))], places: [...s.places], turn: s.turn, rlen: (s.rhist || []).length, rrlen: s.rrounds.length });
   collect(s.turn, [], false);
-  s.turn = (s.turn + 1) % s.players.length;
+  const nextTurn = (s.turn + 1) % s.players.length;
+  s.turn = nextTurn;
+  if (nextTurn === 0) s.rrounds.push([...s.pos]);
   s.tDelta = s.players.map(() => 0);
   s.screen = 'track';
 }
@@ -2533,12 +2542,126 @@ function mountHorse3D(el) {
   let winShown = null;
   let winElapsed = 0;
   let winMsg = '';
-  // Side-View Broadcast Replay state (tracks recorded s.rhist from starting gate to photo-finish!)
+  // Smooth 20-Second Monotone Forward-Only Replay Spline (built from round-by-round standings, zero backward moves!)
+  const REPLAY_GATE_HOLD = 0.65;
+  const REPLAY_RACE_DUR = 18.2;
   let repActive = false;
   let repTime = 0;
-  let repCamZ = 4;
   let repPostWin = 0;
   let repFlashed = false;
+  let repSpline = null;
+  let repHudTick = 0;
+  let repEndVel = [];
+
+  function buildReplayCurves() {
+    const src = (s.rrounds && s.rrounds.length > 1) ? s.rrounds.map((r) => [...r]) : [s.players.map(() => 0), [...s.pos]];
+    const lastR = src[src.length - 1];
+    if (lastR.some((v, k) => v !== s.pos[k])) src.push([...s.pos]);
+    // Deduplicate identical consecutive snapshots (e.g. a round where nobody scored)
+    const raw = [src[0]];
+    for (let k = 1; k < src.length; k++) {
+      if (src[k].some((v, i) => v !== raw[raw.length - 1][i]) || k === src.length - 1) raw.push(src[k]);
+    }
+    // If very short (1 round), add 2 intermediate keyframes so the 20s race still builds exciting drama
+    if (raw.length === 2) {
+      const fin = raw[1];
+      const mid1 = fin.map((v, i) => Math.max(0, v * 0.34 + ((i % 2) ? 1.2 : -0.6)));
+      const mid2 = fin.map((v, i) => Math.max(0, v * 0.68 + ((i % 2) ? -0.5 : 0.9)));
+      raw.splice(1, 0, mid1, mid2);
+    }
+    const M = raw.length - 1;
+    const places = (s.places && s.places.length === n)
+      ? s.places
+      : s.players.map((_, i) => i).sort((a, b) => s.pos[b] - s.pos[a]);
+
+    // Determine largest inter-horse deficit across rounds so gaps stay dramatic & catchable
+    let maxGap = 1;
+    for (let k = 1; k <= M; k++) {
+      const ld = Math.max(...raw[k]);
+      for (let i = 0; i < n; i++) maxGap = Math.max(maxGap, ld - raw[k][i]);
+    }
+    const gapScale = Math.min(0.68, (TRACK * 0.42) / maxGap);
+
+    // Build target track steps P[k][i] for k = 0..M
+    const P = Array.from({ length: M + 1 }, () => new Array(n).fill(0));
+    for (let k = 1; k < M; k++) {
+      const ldRaw = Math.max(...raw[k]);
+      const ldTarget = Math.pow(k / M, 0.92) * TRACK;
+      for (let i = 0; i < n; i++) {
+        const gap = Math.max(0, ldRaw - raw[k][i]);
+        P[k][i] = Math.max(0.2, Math.min(ldTarget, ldTarget - gap * gapScale));
+      }
+    }
+    // Exact final positions preserving real finish order (winner hits TRACK, pack right behind!)
+    let prevFin = TRACK + 0.45;
+    places.forEach((idx, rank) => {
+      if (rank === 0) {
+        P[M][idx] = TRACK;
+        prevFin = TRACK;
+      } else {
+        const def = Math.max(0, TRACK - raw[M][idx]);
+        const target = TRACK - Math.max(rank * 0.52, Math.min(5.2, def * 0.42));
+        const val = Math.max(TRACK - 6.8, Math.min(prevFin - 0.36, target));
+        P[M][idx] = val;
+        prevFin = val;
+      }
+    });
+
+    // Enforce strict forward-only progress (nobody EVER runs backwards; slower horses visibly get caught & passed!)
+    const minStep = Math.max(0.25, (TRACK / M) * 0.26);
+    for (let i = 0; i < n; i++) {
+      for (let k = 1; k < M; k++) {
+        P[k][i] = Math.max(P[k][i], P[k - 1][i] + minStep);
+      }
+      for (let k = M - 1; k >= 1; k--) {
+        P[k][i] = Math.min(P[k][i], P[k + 1][i] - minStep * 0.45);
+      }
+      for (let k = 1; k < M; k++) {
+        if (P[k][i] <= P[k - 1][i] + 0.08) P[k][i] = P[k - 1][i] + 0.08;
+      }
+    }
+
+    // Fritsch-Carlson monotone cubic Hermite slopes per horse (guaranteed smooth & strictly non-decreasing!)
+    const h = 1 / M;
+    const curves = [];
+    for (let i = 0; i < n; i++) {
+      const y = P.map((row) => row[i] * STEP);
+      const d = [];
+      for (let k = 0; k < M; k++) d.push((y[k + 1] - y[k]) / h);
+      const m = new Array(M + 1).fill(0);
+      m[0] = d[0] * 0.62;
+      m[M] = d[M - 1];
+      for (let k = 1; k < M; k++) {
+        if (d[k - 1] <= 0 || d[k] <= 0) m[k] = 0;
+        else m[k] = 2 / (1 / d[k - 1] + 1 / d[k]);
+      }
+      // Clamp slopes for strict monotonicity
+      for (let k = 0; k < M; k++) {
+        if (d[k] <= 0) { m[k] = m[k + 1] = 0; }
+        else {
+          const a = m[k] / d[k], b = m[k + 1] / d[k];
+          const sq = a * a + b * b;
+          if (sq > 9) { const tau = 3 / Math.sqrt(sq); m[k] = tau * a * d[k]; m[k + 1] = tau * b * d[k]; }
+        }
+      }
+      curves.push({ y, m });
+    }
+
+    return {
+      evalAt(i, u) {
+        const uu = Math.max(0, Math.min(1, u));
+        const seg = Math.min(M - 1, Math.floor(uu * M));
+        const s0 = uu * M - seg;
+        const s2 = s0 * s0, s3 = s2 * s0;
+        const c = curves[i];
+        const y0 = c.y[seg], y1 = c.y[seg + 1], m0 = c.m[seg] * h, m1 = c.m[seg + 1] * h;
+        const z = (2 * s3 - 3 * s2 + 1) * y0 + (s3 - 2 * s2 + s0) * m0 + (-2 * s3 + 3 * s2) * y1 + (s3 - s2) * m1;
+        const dzds = (6 * s2 - 6 * s0) * y0 + (3 * s2 - 4 * s0 + 1) * m0 + (-6 * s2 + 6 * s0) * y1 + (3 * s2 - 2 * s0) * m1;
+        const vel = Math.max(0, (dzds * M) / REPLAY_RACE_DUR);
+        return { z, vel };
+      }
+    };
+  }
   const computeCamZ = (leadPos) => Math.min(TRACK_LEN + 13.0, (leadPos + 4.85) * STEP);
   let camZ = computeCamZ(roundCamPos);
 
@@ -2604,19 +2727,27 @@ function mountHorse3D(el) {
       winMsg = '';
       finMarquee.drawStatic();
     }
-    // Start or exit 3D Side-View Broadcast Replay!
+    // Start or exit Smooth 20s Aerial Drone Replay!
     if (s.replay && !repActive) {
       repActive = true;
       repTime = 0;
       repPostWin = 0;
       repFlashed = false;
-      repCamZ = 3.5;
+      repHudTick = 1;
+      repSpline = buildReplayCurves();
+      repEndVel = s.players.map(() => 6.0);
+      camera.fov = 56; camera.updateProjectionMatrix();
       horses.forEach((hm) => { hm.position.z = 0; });
       laneSigns.forEach((ls) => { ls.mesh.visible = false; });
+      skyPlane.visible = false;
+      finMarquee.drawStatic();
       flashes.forEach((f) => { f.visible = false; });
     } else if (!s.replay && repActive) {
       repActive = false;
+      repSpline = null;
+      camera.fov = 46; camera.updateProjectionMatrix();
       laneSigns.forEach((ls) => { ls.mesh.visible = true; });
+      skyPlane.visible = true;
       if (s.win3d != null) {
         horses.forEach((hm, i) => { hm.position.z = i === s.win3d ? (TRACK_LEN + 1.0) : (TRACK_LEN + 0.25); });
       }
@@ -2729,18 +2860,16 @@ function mountHorse3D(el) {
 
     const isWin = s.win3d != null;
     if (isWin) winElapsed += dt;
-    // Build smooth side-view replay timeline if active!
-    const hist = (s.rhist && s.rhist.length > 1) ? s.rhist : [s.players.map(() => 0), s.pos];
-    const totalSteps = hist.length - 1;
-    const stepDur = Math.max(0.16, Math.min(0.42, 7.2 / Math.max(1, totalSteps)));
-    const gateHold = 0.45;
+    // Advance smooth ~20-second forward-only drone replay timeline!
     let repFinishedRun = false;
-    if (repActive) {
-      // Dramatic slow-motion during the final sprint right before the finish line!
-      const raceProgress = Math.max(0, (repTime - gateHold) / Math.max(0.1, totalSteps * stepDur));
-      const timeScale = (raceProgress > 0.86 && raceProgress < 1.02) ? 0.55 : 1.0;
+    let repU = 0;
+    if (repActive && repSpline) {
+      const rawU = Math.max(0, (repTime - REPLAY_GATE_HOLD) / REPLAY_RACE_DUR);
+      // Gentle dramatic broadcast slow-motion on the final lunge to the wire!
+      const timeScale = (rawU > 0.91 && rawU < 1.01) ? 0.72 : 1.0;
       repTime += dt * timeScale;
-      if (repTime >= gateHold + totalSteps * stepDur) {
+      repU = Math.max(0, Math.min(1, (repTime - REPLAY_GATE_HOLD) / REPLAY_RACE_DUR));
+      if (repTime >= REPLAY_GATE_HOLD + REPLAY_RACE_DUR) {
         repFinishedRun = true;
         repPostWin += dt;
         if (!repFlashed) { repFlashed = true; triggerPhotoFlash(); }
@@ -2748,27 +2877,24 @@ function mountHorse3D(el) {
     }
     horses.forEach((hm, i) => {
       let diff = 0, speed = 0;
-      if (repActive) {
-        if (repTime < gateHold) {
+      if (repActive && repSpline) {
+        if (repTime < REPLAY_GATE_HOLD) {
           hm.position.z = 0; diff = 0; speed = 0;
         } else if (!repFinishedRun) {
-          const f = (repTime - gateHold) / stepDur;
-          const k0 = Math.min(totalSteps - 1, Math.floor(f));
-          const k1 = Math.min(totalSteps, k0 + 1);
-          const frac = Math.max(0, Math.min(1, f - k0));
-          // Smooth ease between recorded steps
-          const sm = frac * frac * (3 - 2 * frac);
-          const desiredZ = (hist[k0][i] + (hist[k1][i] - hist[k0][i]) * sm) * STEP;
-          diff = desiredZ - hm.position.z;
-          hm.position.z += diff * Math.min(1, dt * 14);
-          speed = Math.abs(diff) * 4.2 + (hist[k1][i] !== hist[k0][i] ? 1.2 : 0);
+          const sample = repSpline.evalAt(i, repU);
+          diff = Math.max(0, sample.z - hm.position.z);
+          hm.position.z = sample.z;
+          repEndVel[i] = Math.max(3.2, sample.vel);
+          // Scale gallop intensity smoothly with real forward velocity (surging horses gallop harder!)
+          speed = Math.max(0.45, sample.vel * 0.34);
         } else {
-          // Photo-finish stretch: trailing horses gallop home at same constant pace!
-          const finZ = i === s.win3d ? (TRACK_LEN + 1.0) : (TRACK_LEN + 0.25);
+          // Photo-finish coast: winner & trailing horses thunder cleanly across the checkered wire!
+          const finZ = i === s.win3d ? (TRACK_LEN + 2.4) : (TRACK_LEN + 1.2);
           diff = finZ - hm.position.z;
           if (diff > 0.04) {
-            hm.position.z += Math.min(diff, 9.6 * dt);
-            speed = Math.max(0.9, diff * 0.45);
+            const coastV = Math.max(5.5, Math.min(10.5, repEndVel[i] * 1.45));
+            hm.position.z += Math.min(diff, coastV * dt);
+            speed = Math.max(0.85, coastV * 0.22);
           } else {
             speed = 0;
           }
@@ -2846,20 +2972,47 @@ function mountHorse3D(el) {
       }
     });
 
-    // Smart Round-Zoom Camera + 5-Second Idle Cinematic Orbit around the Racetrack!
+    // Smart Round-Zoom Camera + 5-Second Idle Cinematic Orbit + Epic Aerial Drone Replay!
     const avgHorseZ = horses.reduce((a, h) => a + h.position.z, 0) / Math.max(1, horses.length);
     if (repActive) {
       idleTime = 0; orbitBlend = 0; orbitAngle = 0;
-      // Thrilling TV Rail-Cam Side View from -X side: horses charge dramatically LEFT-TO-RIGHT toward the FINISH line!
-      const leadTargetZ = Math.max(2.5, Math.min(TRACK_LEN - 2.4, maxHorseZ + 1.0));
-      repCamZ += (leadTargetZ - repCamZ) * Math.min(1, dt * 5.2);
-      const railX = -(tw / 2 + 4.35);
-      camera.position.set(railX, 3.15, repCamZ - 1.2);
-      camera.lookAt(1.6, 1.55, repCamZ + 1.4);
-      sun.position.set(-24, 38, repCamZ + 14);
-      sun.target.position.set(0, 0, repCamZ);
-      // Automatically return to finish-line victory celebration once the side-view replay finishes!
-      if (repPostWin > 3.2) { s.replay = false; draw(); }
+      // Choreographed 20s Aerial Drone View showing the ENTIRE sunlit racetrack & swooping into the photo-finish!
+      const p = Math.min(1, repU);
+      const swoop = Math.max(0, Math.min(1, (p - 0.74) / 0.26));
+      const smSwoop = swoop * swoop * (3 - 2 * swoop);
+      const postDrift = Math.min(1, repPostWin / 3.0);
+      // Wide elevated drone coordinates cleanly inside & above the grandstand roof showing the ENTIRE racetrack!
+      const wideX = -19.2 - Math.sin(p * Math.PI) * 0.9;
+      const wideY = 25.0 + Math.sin(p * Math.PI) * 1.6;
+      const wideZ = 22.0 + p * 12.0;
+      const finX = -11.5 + postDrift * 3.5;
+      const finY = 10.6 - postDrift * 1.2;
+      const finZ = TRACK_LEN + 16.5 + postDrift * 2.0;
+      const cx = wideX + (finX - wideX) * smSwoop;
+      const cy = wideY + (finY - wideY) * smSwoop;
+      const cz = wideZ + (finZ - wideZ) * smSwoop;
+      const lookZ = (26.5 + (avgHorseZ - 26.5) * 0.25) * (1 - smSwoop) + (TRACK_LEN - 2.5) * smSwoop;
+      const lookY = 1.6 + smSwoop * 0.8;
+      camera.position.set(cx, cy, cz);
+      camera.lookAt(0, lookY, lookZ);
+      sun.position.set(-24, 42, lookZ + 12);
+      sun.target.position.set(0, 0, lookZ);
+
+      // Update live drone race clock & dynamic running order badge!
+      repHudTick += dt;
+      if (repHudTick >= 0.1) {
+        repHudTick = 0;
+        const rt = Math.max(0, repTime - REPLAY_GATE_HOLD);
+        const tEl = document.getElementById('h3dreptime');
+        if (tEl) tEl.textContent = '00:' + (rt < 10 ? '0' : '') + rt.toFixed(1);
+        const oEl = document.getElementById('h3drepord');
+        if (oEl) {
+          const order = horses.map((hm, idx) => ({ idx, z: hm.position.z })).sort((a, b) => b.z - a.z);
+          oEl.innerHTML = order.map((o, rk) => `<span><em style="background:${s.jcols?.[o.idx] || JOCKEY_SWATCHES[o.idx % 4]}"></em>${nth(rk + 1).toUpperCase()} ${nm(o.idx)}</span>`).join('');
+        }
+      }
+      // Return to victory finish-line celebration smoothly after the pack crosses the wire!
+      if (repPostWin > 3.6) { s.replay = false; draw(); }
     } else {
       const desiredCamZ = isWin
         ? (TRACK_LEN + 18.4)
@@ -3076,7 +3229,7 @@ const act = {
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
     if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; s.champ = null; clean(); s.screen = 'board'; }
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.extra = t.extra ?? s.extra; s.pts = t.pts; s.turn = t.turn; s.champ = null; s.taps = []; s.darts = []; s.kind = 1; s.screen = 'chart'; }
-    else { s.pos = t.pos; s.tDelta = t.tDelta || s.players.map(() => 0); s.places = t.places; s.turn = t.turn; s.win3d = null; s.replay = false; if (s.rhist && t.rlen) s.rhist = s.rhist.slice(0, t.rlen); s.screen = 'track'; }
+    else { s.pos = t.pos; s.tDelta = t.tDelta || s.players.map(() => 0); s.places = t.places; s.turn = t.turn; s.win3d = null; s.replay = false; if (s.rhist && t.rlen) s.rhist = s.rhist.slice(0, t.rlen); if (s.rrounds && t.rrlen) s.rrounds = s.rrounds.slice(0, t.rrlen); s.screen = 'track'; }
   },
   again: () => { if (s.game === 'x01') rotate(); begin(); },
   // 501
@@ -3111,8 +3264,9 @@ const act = {
   qhorse: (i) => {
     i = Number(i); if (s.win3d != null || s.replay) return;
     s.rhist = s.rhist || [s.players.map(() => 0)];
+    s.rrounds = s.rrounds || [s.players.map(() => 0)];
     s.tDelta = s.tDelta || s.players.map(() => 0);
-    s.log.push({ pos: [...s.pos], tDelta: [...s.tDelta], places: [...s.places], turn: s.turn, rlen: s.rhist.length });
+    s.log.push({ pos: [...s.pos], tDelta: [...s.tDelta], places: [...s.places], turn: s.turn, rlen: s.rhist.length, rrlen: s.rrounds.length });
     const prev = s.pos[i];
     const next = i === s.turn ? Math.min(TRACK, prev + 1) : Math.max(0, prev - 1);
     const delta = next - prev;
@@ -3121,6 +3275,7 @@ const act = {
     s.rhist.push([...s.pos]);
     collect(s.turn, ['S' + s.nums[i]], s.pos[s.turn] === TRACK);
     if (s.pos[s.turn] === TRACK) {
+      s.rrounds.push([...s.pos]);
       const rest = s.players.map((_, k) => k).filter((k) => k !== s.turn).sort((a, b) => s.pos[b] - s.pos[a]);
       s.places = [s.turn, ...rest];
       s.win3d = s.turn;
@@ -3846,7 +4001,7 @@ const h3dHud = () => {
   const nextNm = s.players.length > 1 ? nm((s.turn + 1) % s.players.length) : nm(s.turn);
   return `<div class="hl">${btn('leave', 'Menu', 'line')}</div><div class="hc">${undoBtn()}</div><div class="hr">${s.win3d != null ? btn('h3dreplay', s.replay ? '&#x23F9; Exit replay' : '&#x25B6; Show replay', 'line') : ''}${s.win3d != null ? btn('h3dagain', '&#x21BB; Play again', 'yellow') : btn('missall', 'Next: ' + nextNm, 'yellow')}</div>`;
 };
-const h3dWin = () => s.replay ? '<div class="h3drepbadge"><i></i>REPLAY</div>' : '';
+const h3dWin = () => s.replay ? '<div class="h3drepbadge"><i></i>DRONE REPLAY <span id="h3dreptime" class="h3dreptime">00:00.0</span><div id="h3drepord" class="h3drepord"></div></div>' : '';
 const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
