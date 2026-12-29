@@ -1,9 +1,12 @@
 // The website itself is served from public/. Only /api/* reaches this code.
 //   PUT /api/games/:id   store one match (sending it again replaces it; no turns deletes it)
 //   GET /api/status      how many matches and darts are stored
+//   GET /api/colors      saved Horse Race coat & jockey colors per player
+//   PUT /api/colors      save Horse Race coat & jockey colors for players
 // Every call needs the family passcode, kept in the Worker secret DARTS_PASSCODE.
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
+const COLOR_HEX = /^#[0-9a-fA-F]{6}$/;
 
 export default {
   async fetch(request, env) {
@@ -15,6 +18,8 @@ export default {
       if (pathname === '/api/status' && request.method === 'GET') {
         return json(await env.DB.prepare('SELECT COUNT(*) AS games, COALESCE(SUM(darts), 0) AS darts FROM games').first());
       }
+      if (pathname === '/api/colors' && request.method === 'GET') return await getColors(env.DB);
+      if (pathname === '/api/colors' && request.method === 'PUT') return await putColors(request, env.DB);
       const id = pathname.match(/^\/api\/games\/([\w.:-]{10,60})$/)?.[1];
       if (id && request.method === 'PUT') return await putGame(id, request, env.DB);
       return json({ error: 'Not found' }, 404);
@@ -24,6 +29,48 @@ export default {
     }
   }
 };
+
+async function ensureColorsTable(db) {
+  await db.prepare(`CREATE TABLE IF NOT EXISTS player_colors (
+    name TEXT PRIMARY KEY COLLATE NOCASE,
+    horse_color TEXT NOT NULL,
+    jockey_color TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+  )`).run();
+}
+
+async function getColors(db) {
+  await ensureColorsTable(db);
+  const { results } = await db.prepare('SELECT name, horse_color, jockey_color FROM player_colors').all();
+  const colors = {};
+  for (const r of results || []) colors[r.name] = { h: r.horse_color, j: r.jockey_color };
+  return json({ colors });
+}
+
+async function putColors(request, db) {
+  const text = await request.text();
+  if (text.length > 10_000) return json({ error: 'Too big' }, 413);
+  let body;
+  try { body = JSON.parse(text); } catch { return json({ error: 'Not JSON' }, 400); }
+  const entries = Object.entries(body?.colors || {});
+  if (!entries.length || entries.length > 20) return json({ error: 'Bad colors' }, 400);
+  await ensureColorsTable(db);
+  const stmts = [];
+  for (const [rawName, pair] of entries) {
+    const name = String(rawName || '').trim();
+    if (!name || name.length > 20 || !COLOR_HEX.test(pair?.h || '') || !COLOR_HEX.test(pair?.j || '')) {
+      return json({ error: 'Bad color entry' }, 400);
+    }
+    stmts.push(
+      db.prepare(`INSERT INTO player_colors (name, horse_color, jockey_color, updated_at)
+        VALUES (?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+        ON CONFLICT(name) DO UPDATE SET horse_color = excluded.horse_color, jockey_color = excluded.jockey_color, updated_at = excluded.updated_at`)
+        .bind(name, pair.h.toUpperCase(), pair.j.toUpperCase())
+    );
+  }
+  await db.batch(stmts);
+  return json({ ok: true, count: stmts.length });
+}
 
 async function allowed(request, env) {
   const given = request.headers.get('authorization')?.replace(/^Bearer /, '') ?? '';

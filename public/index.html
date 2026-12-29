@@ -420,8 +420,11 @@ button:disabled .new{background:var(--yel)}
 .infocard ul{margin:0;padding-left:calc(var(--u)*36);display:flex;flex-direction:column;gap:calc(var(--u)*20);font-size:calc(var(--u)*42);line-height:1.2;color:#fff}
 .h3dwrap{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);overflow:hidden;background:#3A79C2}
 #h3dcanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.h3dhud{position:absolute;top:calc(var(--u)*18);left:calc(var(--u)*22);right:calc(var(--u)*22);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*14);pointer-events:none;z-index:10}
-.h3dhud button{pointer-events:auto;height:calc(var(--u)*68);padding:0 calc(var(--u)*28);border-radius:calc(var(--u)*18);font-size:calc(var(--u)*32);font-weight:700;background:rgba(18,24,34,.72);border:calc(var(--u)*2) solid rgba(255,255,255,.22);color:#F4F7FA;backdrop-filter:blur(8px);box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.35)}
+.h3dhud{position:absolute;top:calc(var(--u)*18);left:calc(var(--u)*22);right:calc(var(--u)*22);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(var(--u)*14);pointer-events:none;z-index:10}
+.h3dhud .hl{display:flex;align-items:center;justify-content:flex-start;gap:calc(var(--u)*12)}
+.h3dhud .hc{display:flex;align-items:center;justify-content:center}
+.h3dhud .hr{display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--u)*12)}
+.h3dhud button{pointer-events:auto;height:calc(var(--u)*68);padding:0 calc(var(--u)*28);border-radius:calc(var(--u)*18);font-size:calc(var(--u)*32);font-weight:700;background:rgba(18,24,34,.72);border:calc(var(--u)*2) solid rgba(255,255,255,.22);color:#F4F7FA;backdrop-filter:blur(8px);box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.35);white-space:nowrap}
 .h3dhud button:disabled{opacity:.58;color:#B8C2CE}
 .h3dhud .yellow{background:#F4C626;border-color:#FFE27A;color:#0E1116;box-shadow:0 calc(var(--u)*4) calc(var(--u)*18) rgba(0,0,0,.38)}
 .h3dflash{position:absolute;inset:0;pointer-events:none;z-index:8;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,252,235,.45));opacity:0;transition:opacity .28s ease-out}
@@ -429,8 +432,8 @@ button:disabled .new{background:var(--yel)}
 .h3drepbadge{position:absolute;top:calc(var(--u)*100);left:calc(var(--u)*24);z-index:10;pointer-events:none;display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*22);border-radius:calc(var(--u)*14);background:rgba(16,20,28,.82);border:calc(var(--u)*2) solid rgba(255,255,255,.28);color:#fff;font-size:calc(var(--u)*28);font-weight:800;letter-spacing:.08em}
 .h3drepbadge i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:#FF3B30;display:block;animation:repblink 1s ease-in-out infinite}
 @keyframes repblink{0%,100%{opacity:1}50%{opacity:.25}}
-.hpick{flex:1;min-height:0;display:flex;gap:calc(var(--u)*22)}
-.hprev{flex:1.28;min-width:0;overflow:hidden;background:#161A1E;border:calc(var(--u)*3) solid #2C3238;border-radius:calc(var(--u)*26);padding:calc(var(--u)*16) calc(var(--u)*20);display:flex;flex-direction:column;gap:calc(var(--u)*12)}
+.hpick{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
+.hprev{flex:1.18;min-width:0;overflow:hidden;background:#161A1E;border:calc(var(--u)*3) solid #2C3238;border-radius:calc(var(--u)*26);padding:calc(var(--u)*16) calc(var(--u)*20);display:flex;flex-direction:column;gap:calc(var(--u)*12)}
 .hsvgbox{flex:1;min-height:0;border-radius:calc(var(--u)*18);background:linear-gradient(180deg,#3D82CA 0%,#89BEEA 54%,#4E7E32 54%,#3D6824 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;border:calc(var(--u)*2) solid rgba(255,255,255,.16)}
 .hsvgbox svg{width:92%;height:96%;filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*10) rgba(0,0,0,.35))}
 .cpick{display:flex;align-items:center;gap:calc(var(--u)*10);min-width:0}
@@ -440,10 +443,14 @@ button:disabled .new{background:var(--yel)}
 .sw.on{border-color:#FFD500;box-shadow:0 0 0 calc(var(--u)*2) #FFD500;transform:scale(1.08)}
 .cwheel{width:100%;aspect-ratio:1;height:auto;max-width:calc(var(--u)*48);border-radius:50%;border:calc(var(--u)*3) solid rgba(255,255,255,.55);padding:0;background:conic-gradient(red,yellow,lime,aqua,blue,magenta,red);overflow:hidden;position:relative;justify-self:center;cursor:pointer}
 .cwheel input{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);opacity:0;cursor:pointer}
-.hnums{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--u)*18)}
-.hnums button{background:var(--btn);border:calc(var(--u)*3) solid #383F47;border-radius:calc(var(--u)*24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4)}
-.hnums button b{font-size:calc(var(--u)*128);line-height:.9;color:#fff}
-.hnums button small{font-size:calc(var(--u)*26);color:var(--mut);font-weight:600}
+.hright{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*14)}
+.hboardbox{flex:1.35;min-height:0;background:#161A1E;border:calc(var(--u)*3) solid #2C3238;border-radius:calc(var(--u)*24);padding:calc(var(--u)*8);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hdsvg{height:100%;width:auto;max-width:100%;display:block}
+.hdsvg [data-a]{cursor:pointer}
+.hnums{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--u)*14)}
+.hnums button{background:var(--btn);border:calc(var(--u)*3) solid #383F47;border-radius:calc(var(--u)*22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2)}
+.hnums button b{font-size:calc(var(--u)*82);line-height:.92;color:#fff}
+.hnums button small{font-size:calc(var(--u)*22);color:var(--mut);font-weight:600}
 .hnums button:active{transform:scale(.96);border-color:var(--yel)}
 .drawsvg{width:calc(var(--u)*168);height:calc(var(--u)*112);flex:none}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
@@ -525,7 +532,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '15.1', BUILT = 'Dec 29, 2026, 5:12 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.0', BUILT = 'Dec 29, 2026, 5:52 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -588,8 +595,43 @@ function collected() {
 /* ================= online backup =================
    Copies 501 matches from this device to the database, when a match ends, on the menu, and when the internet returns.
    The iPad keeps its own copy, so a match played offline is simply sent later. */
-const PASS = 'darts:passcode', SENT = 'darts:sent';
+const PASS = 'darts:passcode', SENT = 'darts:sent', HCOLS_KEY = 'darts:hcolors';
 const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { return null; } };
+function loadSavedColors() {
+  try { return JSON.parse(keep(HCOLS_KEY) || '{}') || {}; } catch { return {}; }
+}
+let _colTimer = 0;
+function savePlayerColors(name, h, j) {
+  if (!name || !h || !j) return;
+  const map = loadSavedColors();
+  map[name] = { h, j };
+  keep(HCOLS_KEY, JSON.stringify(map));
+  if (keep(PASS)) {
+    clearTimeout(_colTimer);
+    _colTimer = setTimeout(() => {
+      api('colors', { method: 'PUT', body: JSON.stringify({ colors: loadSavedColors() }) }).catch(() => {});
+    }, 350);
+  }
+}
+async function syncColorsDB() {
+  if (!keep(PASS)) return;
+  try {
+    const res = await api('colors');
+    if (!res.ok) return;
+    const data = await res.json();
+    const remote = data?.colors || {};
+    const local = loadSavedColors();
+    const merged = { ...remote, ...local };
+    keep(HCOLS_KEY, JSON.stringify(merged));
+    const missing = {};
+    for (const [k, v] of Object.entries(local)) {
+      if (!remote[k] || remote[k].h !== v.h || remote[k].j !== v.j) missing[k] = v;
+    }
+    if (Object.keys(missing).length) {
+      await api('colors', { method: 'PUT', body: JSON.stringify({ colors: missing }) }).catch(() => {});
+    }
+  } catch { /* offline */ }
+}
 const sent = () => JSON.parse(keep(SENT) || '{}');           // { game id: last rev the database has }
 function waiting() {
   const done = sent(), list = [];
@@ -611,6 +653,7 @@ async function backup() {
       if (!g.turns.length) keep(STORE + g.id, null);
     }
     if (ok) { const res = await api('status'); online.problem = res.ok ? '' : problemFor(res.status); if (res.ok) online.total = await res.json(); }
+    if (ok) await syncColorsDB();
   } catch { online.problem = 'No connection. It will try again'; }
   online.busy = false; showBackup();
 }
@@ -743,17 +786,67 @@ function horsePreviewSvg(horseHex, jockeyHex, numLbl = '?') {
     <path d="M192 47 L205 49" stroke="#181514" stroke-width="2.5" stroke-linecap="round"/>
   </svg>`;
 }
+function horseDartboardSvg(opts, taken, jcols) {
+  const takenIdx = (n) => (taken || []).indexOf(n);
+  const segs = RING.map((n, i) => {
+    const a0 = i * 18 - 9, a1 = i * 18 + 9;
+    const isOpt = opts.includes(n);
+    const tIdx = takenIdx(n);
+    const even = i % 2 === 0;
+    const fillMain = isOpt ? '#F4C626' : even ? '#1B1D21' : '#E7DEC8';
+    const fillRing = isOpt ? '#FFE66D' : even ? '#C92A2A' : '#1E8E46';
+    const stroke = isOpt ? '#FFF6B8' : '#3C424A';
+    const sw = isOpt ? 3.5 : 1.5;
+    const op = isOpt ? 1 : (tIdx >= 0 ? 0.85 : 0.42);
+    const gAttr = isOpt ? ` data-a="choose:${n}" role="button" aria-label="Pick number ${n}"` : '';
+    let out = `<g${gAttr} opacity="${op}">`
+      + `<path d="${wedge(0, 0, 28, 126, a0, a1)}" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>`
+      + `<path d="${wedge(0, 0, 126, 152, a0, a1)}" fill="${fillRing}" stroke="${stroke}" stroke-width="${sw}"/>`
+      + `<path d="${wedge(0, 0, 152, 224, a0, a1)}" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>`
+      + `<path d="${wedge(0, 0, 224, 252, a0, a1)}" fill="${fillRing}" stroke="${stroke}" stroke-width="${sw}"/>`;
+    if (isOpt) {
+      out += `<path d="${wedge(0, 0, 28, 252, a0, a1)}" fill="none" stroke="#FFD500" stroke-width="6"/>`;
+    } else if (tIdx >= 0) {
+      const jc = (jcols && jcols[tIdx]) || JOCKEY_SWATCHES[tIdx % 4];
+      out += `<path d="${wedge(0, 0, 28, 252, a0, a1)}" fill="${jc}" fill-opacity="0.45" stroke="${jc}" stroke-width="4"/>`;
+    }
+    out += '</g>';
+    return out;
+  }).join('');
+  const labels = RING.map((n, i) => {
+    const [x, y] = polar(0, 0, 296, i * 18).split(' ');
+    const isOpt = opts.includes(n);
+    const tIdx = takenIdx(n);
+    const jc = tIdx >= 0 ? ((jcols && jcols[tIdx]) || JOCKEY_SWATCHES[tIdx % 4]) : null;
+    const badge = isOpt
+      ? `<circle cx="${x}" cy="${y}" r="33" fill="#F4C626" stroke="#111" stroke-width="4"/>`
+      : jc ? `<circle cx="${x}" cy="${y}" r="25" fill="${jc}" stroke="#fff" stroke-width="3"/>` : '';
+    const fill = isOpt ? '#111' : jc ? '#fff' : '#8A939E';
+    const fs = isOpt ? 38 : jc ? 28 : 26;
+    const inner = `${badge}<text x="${x}" y="${(+y + fs * 0.36).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${fill}">${n}</text>`;
+    return isOpt ? `<g data-a="choose:${n}" role="button" aria-label="Pick number ${n}">${inner}</g>` : inner;
+  }).join('');
+  return `<svg class="hdsvg" viewBox="-348 -348 696 696" role="img" aria-label="Dartboard showing offered numbers ${opts.join(', ')}">
+    <circle r="342" fill="#101318" stroke="#3A414A" stroke-width="5"/>
+    ${segs}
+    <circle r="28" fill="#1E8E46" stroke="#D5D9DC" stroke-width="2"/>
+    <circle r="13" fill="#C92A2A" stroke="#D5D9DC" stroke-width="2"/>
+    ${labels}
+  </svg>`;
+}
 function startRace() {
   s.pos = s.players.map(() => 0);
+  s.tDelta = s.players.map(() => 0);
   s.rhist = [s.players.map(() => 0)];
   s.places = []; s.turn = 0; s.log = []; s.win3d = null; s.replay = false;
   s.screen = 'track'; newRecord();
 }
 function moveHorses() {
   if (s.win3d != null) return;
-  s.log.push({ pos: [...s.pos], places: [...s.places], turn: s.turn, rlen: (s.rhist || []).length });
+  s.log.push({ pos: [...s.pos], tDelta: [...(s.tDelta || s.players.map(() => 0))], places: [...s.places], turn: s.turn, rlen: (s.rhist || []).length });
   collect(s.turn, [], false);
   s.turn = (s.turn + 1) % s.players.length;
+  s.tDelta = s.players.map(() => 0);
   s.screen = 'track';
 }
 
@@ -1413,34 +1506,158 @@ function makeFinishBannerTex() {
 }
 
 function makeMarkerTex(label) {
-  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const c = document.createElement('canvas'); c.width = 160; c.height = 160;
   const g = c.getContext('2d');
-  g.fillStyle = '#F5F6F2'; g.fillRect(0, 0, 128, 128);
-  g.strokeStyle = '#B82222'; g.lineWidth = 10; g.strokeRect(8, 8, 112, 112);
-  g.fillStyle = '#181C22'; g.font = '900 66px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(String(label), 64, 68);
+  g.fillStyle = '#F8F9F5'; g.fillRect(0, 0, 160, 160);
+  g.strokeStyle = '#186A3B'; g.lineWidth = 14; g.strokeRect(10, 10, 140, 140);
+  g.strokeStyle = '#E5B922'; g.lineWidth = 4; g.strokeRect(20, 20, 120, 120);
+  g.fillStyle = '#14181F'; g.font = '900 84px "Arial Black", Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(String(label), 80, 86);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
 
-function makeBalloonTex() {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+function makeGateRankTex(rank) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 144;
   const g = c.getContext('2d');
-  for (let i = 0; i < 16; i++) {
-    g.fillStyle = i % 2 ? '#C8221C' : '#E23A2E';
-    g.fillRect(i * 32, 0, 32, 256);
-    g.fillStyle = 'rgba(0,0,0,0.16)';
-    g.fillRect(i * 32, 0, 2, 256);
-  }
-  const gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, 'rgba(255,220,190,0.24)');
-  gr.addColorStop(0.55, 'rgba(0,0,0,0)');
-  gr.addColorStop(1, 'rgba(50,8,8,0.42)');
-  g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+  const lbl = nth(rank).toUpperCase();
+  const fg = rank === 1 ? '#F8CA2E' : rank === 2 ? '#E8EEF6' : rank === 3 ? '#E69A58' : '#A9B6C6';
+  const br = rank === 1 ? '#F8CA2E' : rank === 2 ? '#C5D0DE' : rank === 3 ? '#D68542' : '#6A7686';
+  g.fillStyle = '#121720'; g.fillRect(0, 0, 256, 144);
+  g.strokeStyle = br; g.lineWidth = 10; g.strokeRect(8, 8, 240, 128);
+  g.fillStyle = fg;
+  g.font = '900 88px "Arial Black", Impact, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(lbl, 128, 76);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
+}
+
+function makeDeltaTex(val) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 160;
+  const g = c.getContext('2d');
+  const pos = val > 0;
+  const txt = (pos ? '+' : '') + val;
+  g.clearRect(0, 0, 256, 160);
+  g.fillStyle = pos ? '#16A34A' : '#DC2626';
+  g.strokeStyle = '#FFFDF5';
+  g.lineWidth = 10;
+  g.beginPath(); g.roundRect(14, 14, 228, 132, 34); g.fill(); g.stroke();
+  g.fillStyle = '#FFFFFF';
+  g.font = '900 94px "Arial Black", Impact, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(txt, 128, 84);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeSkyBannerTex(name, num) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 192;
+  const g = c.getContext('2d');
+  g.fillStyle = '#FFFDF4'; g.fillRect(0, 0, 1024, 192);
+  g.fillStyle = '#1D5FB8'; g.fillRect(0, 0, 1024, 22); g.fillRect(0, 170, 1024, 22);
+  g.fillStyle = '#F4C626'; g.fillRect(0, 22, 1024, 8); g.fillRect(0, 162, 1024, 8);
+  g.fillStyle = '#121824';
+  g.font = '900 104px "Arial Black", Impact, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(`${String(name || '').toUpperCase()}  •  #${num}`, 512, 100);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeBalloonTex(num) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  for (let i = 0; i < 16; i++) {
+    g.fillStyle = i % 2 ? '#C8221C' : '#E23A2E';
+    g.fillRect(i * 64, 0, 64, 512);
+    g.fillStyle = 'rgba(0,0,0,0.16)';
+    g.fillRect(i * 64, 0, 4, 512);
+  }
+  // Golden decorative equatorial band
+  g.fillStyle = '#F4C626';
+  g.fillRect(0, 198, 1024, 16);
+  g.fillRect(0, 298, 1024, 16);
+  // 4 bold white medallions around the balloon showing the current player's target number from every angle!
+  if (num != null) {
+    for (let k = 0; k < 4; k++) {
+      const cx = 128 + k * 256, cy = 256;
+      g.fillStyle = '#FFFDF6';
+      g.beginPath(); g.ellipse(cx, cy, 84, 96, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#182232'; g.lineWidth = 10; g.stroke();
+      g.fillStyle = '#121822';
+      g.font = '900 116px "Arial Black", Impact, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(String(num), cx, cy + 6);
+    }
+  }
+  const gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, 'rgba(255,220,190,0.22)');
+  gr.addColorStop(0.55, 'rgba(0,0,0,0)');
+  gr.addColorStop(1, 'rgba(50,8,8,0.40)');
+  g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeSkyPlane(name, num) {
+  const g = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xF6F7FA, roughness: 0.32, metalness: 0.18, fog: false });
+  const accentMat = new THREE.MeshStandardMaterial({ color: 0x1D5FB8, roughness: 0.36, metalness: 0.22, fog: false });
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x1B2B40, roughness: 0.12, metalness: 0.72, fog: false });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x22262C, roughness: 0.5, fog: false });
+
+  // Streamlined fuselage pointing along +X (flies left-to-right across the sky!)
+  const fuse = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 2.2, 8, 14), bodyMat);
+  fuse.rotation.z = Math.PI / 2; g.add(fuse);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.85, 14), accentMat);
+  nose.rotation.z = -Math.PI / 2; nose.position.x = 1.55; g.add(nose);
+  const tailCone = new THREE.Mesh(new THREE.ConeGeometry(0.38, 1.85, 12), bodyMat);
+  tailCone.rotation.z = Math.PI / 2; tailCone.position.x = -1.95; g.add(tailCone);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.12, 0.86), accentMat);
+  stripe.position.set(-0.2, 0.02, 0); g.add(stripe);
+  const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 10), glassMat);
+  canopy.scale.set(1.5, 0.78, 0.86); canopy.position.set(0.35, 0.30, 0); g.add(canopy);
+  // Swept high wing + struts
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.09, 5.2), bodyMat);
+  wing.position.set(0.15, 0.44, 0); g.add(wing);
+  const wingTipL = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.10, 0.55), accentMat);
+  wingTipL.position.set(0.15, 0.44, 2.45); g.add(wingTipL);
+  const wingTipR = wingTipL.clone(); wingTipR.position.z = -2.45; g.add(wingTipR);
+  // Tailplane & vertical fin
+  const vFin = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.95, 0.08), accentMat);
+  vFin.position.set(-2.35, 0.52, 0); g.add(vFin);
+  const hStab = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.07, 1.95), bodyMat);
+  hStab.position.set(-2.35, 0.18, 0); g.add(hStab);
+  // Spinning propeller
+  const propGrp = new THREE.Group();
+  propGrp.position.set(2.02, 0, 0);
+  const propB1 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.15, 0.12), darkMat);
+  const propB2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.12, 1.15), darkMat);
+  propGrp.add(propB1, propB2); g.add(propGrp);
+  // Tow cable + waving double-sided banner trailing behind (-X)
+  const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.4, 5), darkMat);
+  rope.rotation.z = Math.PI / 2; rope.position.set(-3.85, 0.05, 0); g.add(rope);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.1, 6), darkMat);
+  pole.position.set(-5.05, 0.05, 0); g.add(pole);
+
+  const bTex = makeSkyBannerTex(name, num);
+  const bGeoF = new THREE.PlaneGeometry(10.8, 2.0, 16, 1);
+  const bGeoB = new THREE.PlaneGeometry(10.8, 2.0, 16, 1);
+  bGeoB.rotateY(Math.PI);
+  const bMat = new THREE.MeshBasicMaterial({ map: bTex, fog: false });
+  const bFront = new THREE.Mesh(bGeoF, bMat);
+  bFront.position.set(-10.45, 0.05, 0.02); g.add(bFront);
+  const bBack = new THREE.Mesh(bGeoB, bMat);
+  bBack.position.set(-10.45, 0.05, -0.02); g.add(bBack);
+
+  g.userData = { propGrp, bMat, bGeoF, bGeoB, baseF: Float32Array.from(bGeoF.attributes.position.array), baseB: Float32Array.from(bGeoB.attributes.position.array) };
+  return g;
 }
 
 function makeFlashTex() {
@@ -1900,16 +2117,20 @@ function mountHorse3D(el) {
   }));
   scene.add(postMesh);
 
-  // Trackside Distance / Furlong Marker Signs (15, 10, 5 steps to go) along inner rails
-  [5, 10, 15].forEach((posMark) => {
+  // Trackside Position Indicators mounted directly onto the white fence rails every 5 steps (5, 10, 15, 20)
+  const fenceEdgeMat = new THREE.MeshStandardMaterial({ color: 0xF2F3EE, roughness: 0.4 });
+  [5, 10, 15, 20].forEach((posMark) => {
     const mz = posMark * STEP;
-    const mTex = makeMarkerTex(TRACK - posMark);
-    const mMat = new THREE.MeshStandardMaterial({ map: mTex, roughness: 0.45 });
+    const mTex = makeMarkerTex(posMark);
+    mTex.anisotropy = aniso;
+    const mFace = new THREE.MeshStandardMaterial({ map: mTex, roughness: 0.42 });
+    const bMats = [fenceEdgeMat, fenceEdgeMat, fenceEdgeMat, fenceEdgeMat, mFace, mFace];
     [-1, 1].forEach((side) => {
-      const mPost = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.35, 6), railMat);
-      mPost.position.set(side * (tw / 2 + 0.35), 0.68, mz); scene.add(mPost);
-      const board = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.54, 0.06), mMat);
-      board.position.set(side * (tw / 2 + 0.35), 1.38, mz); scene.add(board);
+      const fx = side * (tw / 2);
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.46, 8), railMat);
+      collar.position.set(fx, 1.06, mz); scene.add(collar);
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.76, 0.09), bMats);
+      board.position.set(fx, 1.46, mz); board.castShadow = true; scene.add(board);
     });
   });
 
@@ -1959,6 +2180,21 @@ function mountHorse3D(el) {
   const beamCyl1 = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, gateW + 1.0, 14), padRedMat);
   beamCyl1.rotation.z = Math.PI / 2; beamCyl1.position.set(0, 3.68, 1.66); gateGrp.add(beamCyl1);
   const beamCyl2 = beamCyl1.clone(); beamCyl2.position.z = 2.24; gateGrp.add(beamCyl2);
+
+  // Race Position Plaques (1st, 2nd, 3rd, 4th) mounted atop the starting gate above each horse's stall
+  const gateRankSideMat = new THREE.MeshStandardMaterial({ color: 0x222832, metalness: 0.45, roughness: 0.4 });
+  const gateRankSigns = [];
+  for (let i = 0; i < n; i++) {
+    const lx = (i - (n - 1) / 2) * LANE;
+    const rFace = new THREE.MeshBasicMaterial({ map: makeGateRankTex(1) });
+    const rBoard = new THREE.Mesh(
+      new THREE.BoxGeometry(LANE * 0.72, 0.86, 0.16),
+      [gateRankSideMat, gateRankSideMat, gateRankSideMat, gateRankSideMat, rFace, rFace]
+    );
+    rBoard.position.set(lx, 4.48, 1.95);
+    gateGrp.add(rBoard);
+    gateRankSigns.push({ mesh: rBoard, mat: rFace, rank: 1 });
+  }
 
   for (let i = 0; i <= n; i++) {
     const gx = (i - n / 2) * LANE;
@@ -2142,6 +2378,7 @@ function mountHorse3D(el) {
     map: makeTreeTex(sd), alphaTest: 0.42, transparent: false, side: THREE.DoubleSide, roughness: 0.90
   }));
   const treePlaneGeo = new THREE.PlaneGeometry(1, 1);
+  const trees = [];
   let tsd = 555;
   const trnd = () => { tsd = (tsd * 16807) % 2147483647; return (tsd - 1) / 2147483646; };
   for (let i = 0; i < 86; i++) {
@@ -2151,10 +2388,14 @@ function mountHorse3D(el) {
     const th = (nearCenter ? 5.0 : 8.8) + trnd() * (nearCenter ? 2.6 : 5.8);
     const twd = th * (0.88 + trnd() * 0.28);
     const mat = treeMats[i % 3];
+    const tGrp = new THREE.Group();
+    tGrp.position.set(tx, 0, tz);
     const m1 = new THREE.Mesh(treePlaneGeo, mat);
-    m1.scale.set(twd, th, 1); m1.position.set(tx, th * 0.46, tz); m1.rotation.y = (trnd() - 0.5) * 0.35; scene.add(m1);
+    m1.scale.set(twd, th, 1); m1.position.set(0, th * 0.46, 0); m1.rotation.y = (trnd() - 0.5) * 0.35; tGrp.add(m1);
     const m2 = new THREE.Mesh(treePlaneGeo, mat);
-    m2.scale.set(twd * 0.92, th * 0.95, 1); m2.position.set(tx + (trnd() - 0.5) * 1.2, th * 0.44, tz - 1.2); m2.rotation.y = Math.PI * 0.42 + (trnd() - 0.5) * 0.3; scene.add(m2);
+    m2.scale.set(twd * 0.92, th * 0.95, 1); m2.position.set((trnd() - 0.5) * 1.2, th * 0.44, -1.2); m2.rotation.y = Math.PI * 0.42 + (trnd() - 0.5) * 0.3; tGrp.add(m2);
+    scene.add(tGrp);
+    trees.push({ grp: tGrp, ph: trnd() * 6.28, spd: 1.15 + trnd() * 0.75, amp: 0.032 + trnd() * 0.024 });
   }
 
   // Finish-Line Broadcast TV Cameramen
@@ -2179,14 +2420,15 @@ function mountHorse3D(el) {
     sp.scale.set(sx, sy, 1); sp.position.set(cx, cy, cz); scene.add(sp); clouds.push(sp);
   });
 
-  // Red Hot Air Balloon floating cleanly in upper-right sky
+  // Red Hot Air Balloon floating cleanly in upper-right sky showing the current player's number!
   const balloon = new THREE.Group();
   const bPts = [
-    new THREE.Vector2(0.01, 3.2), new THREE.Vector2(1.4, 2.95), new THREE.Vector2(2.35, 2.15),
-    new THREE.Vector2(2.65, 1.0), new THREE.Vector2(2.3, -0.35), new THREE.Vector2(1.45, -1.65),
-    new THREE.Vector2(0.72, -2.45), new THREE.Vector2(0.55, -2.7)
+    new THREE.Vector2(0.55, -2.7), new THREE.Vector2(0.72, -2.45), new THREE.Vector2(1.45, -1.65),
+    new THREE.Vector2(2.3, -0.35), new THREE.Vector2(2.65, 1.0), new THREE.Vector2(2.35, 2.15),
+    new THREE.Vector2(1.4, 2.95), new THREE.Vector2(0.01, 3.2)
   ];
-  const envMesh = new THREE.Mesh(new THREE.LatheGeometry(bPts, 24), new THREE.MeshStandardMaterial({ map: makeBalloonTex(), roughness: 0.50, fog: false }));
+  const balloonMat = new THREE.MeshStandardMaterial({ map: makeBalloonTex(s.nums[s.turn]), roughness: 0.48, fog: false });
+  const envMesh = new THREE.Mesh(new THREE.LatheGeometry(bPts, 28), balloonMat);
   balloon.add(envMesh);
   const basket = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.64, 0.76), new THREE.MeshStandardMaterial({ color: 0x5B3F29, roughness: 0.9, fog: false }));
   basket.position.y = -3.72; balloon.add(basket);
@@ -2194,9 +2436,16 @@ function mountHorse3D(el) {
     const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 1.08, 4), new THREE.MeshBasicMaterial({ color: 0x2C2420, fog: false }));
     rope.position.set(rx, -3.12, rz); balloon.add(rope);
   });
-  balloon.position.set(9.2, 12.6, -16);
-  balloon.scale.setScalar(0.74);
+  balloon.position.set(8.8, 8.6, -16);
+  balloon.scale.setScalar(0.66);
   scene.add(balloon);
+
+  // Sleek Sky Airplane towing a fluttering banner with the current player's Name + Number!
+  const skyPlane = makeSkyPlane(nm(s.turn), s.nums[s.turn]);
+  skyPlane.position.set(-14, 9.0, -20);
+  skyPlane.scale.setScalar(0.72);
+  scene.add(skyPlane);
+  let skyTurnShown = s.turn;
 
   // Photographic Camera Flashes across both Grandstands + Foreground Broadcast TV Cameras!
   const flashTex = makeFlashTex();
@@ -2256,14 +2505,30 @@ function mountHorse3D(el) {
   const computeCamZ = (leadPos) => Math.min(TRACK_LEN + 13.0, (leadPos + 4.85) * STEP);
   let camZ = computeCamZ(roundCamPos);
 
-  // Horses (left-to-right matches finish-line head-on camera) + Elevated Clickable Ground Nameplates!
+  // 5-second Idle Camera Orbit state (orbits around the track after 5s idle; any tap smoothly returns to play view)
+  let idleTime = 0;
+  let orbitBlend = 0;
+  let orbitAngle = 0;
+  let planeX = -18;
+  const wakeOrbit = () => { idleTime = 0; };
+
+  // Horses (left-to-right matches finish-line head-on camera) + Elevated Clickable Ground Nameplates + Turn +/- Badges!
   const laneSigns = [];
+  const deltaSprites = [];
   const horses = s.players.map((_, i) => {
     const lx = (i - (n - 1) / 2) * LANE;
     const hm = makeHorseMesh(i, s.nums[i], s.hcols?.[i], s.jcols?.[i]);
     hm.position.set(lx, 0, s.pos[i] * STEP);
     hm.userData.idx = i;
     scene.add(hm);
+
+    const dMat = new THREE.SpriteMaterial({ transparent: true, depthTest: false, fog: false });
+    const dSp = new THREE.Sprite(dMat);
+    dSp.position.set(0.84, 2.75, 0.25);
+    dSp.scale.set(1.38, 0.86, 1);
+    dSp.visible = false;
+    hm.add(dSp);
+    deltaSprites.push({ sprite: dSp, mat: dMat, val: 0 });
 
     const signMat = new THREE.MeshStandardMaterial({ map: makePlateTex(s.nums[i], nm(i), i === s.turn, s.pos[i] / TRACK), roughness: 0.34, metalness: 0.28 });
     const sign = new THREE.Mesh(new THREE.BoxGeometry(LANE - 0.18, 0.08, 1.02), signMat);
@@ -2284,6 +2549,7 @@ function mountHorse3D(el) {
     setTimeout(() => { fl.classList.add('pop'); setTimeout(() => fl.classList.remove('pop'), 55); }, 210);
   }
   function syncState() {
+    idleTime = 0;
     if (s.win3d != null && winShown !== s.win3d) {
       winShown = s.win3d;
       winElapsed = 0;
@@ -2300,7 +2566,6 @@ function mountHorse3D(el) {
       winElapsed = 0;
       winMsg = '';
       finMarquee.drawStatic();
-      flashes.forEach((f) => { f.visible = false; });
     }
     // Start or exit 3D Side-View Broadcast Replay!
     if (s.replay && !repActive) {
@@ -2319,6 +2584,18 @@ function mountHorse3D(el) {
         horses.forEach((hm, i) => { hm.position.z = i === s.win3d ? (TRACK_LEN + 1.0) : (TRACK_LEN + 0.25); });
       }
     }
+    // Update Hot Air Balloon number & Sky Plane banner whenever the active player changes!
+    if (skyTurnShown !== s.turn) {
+      skyTurnShown = s.turn;
+      const oldBTex = balloonMat.map;
+      balloonMat.map = makeBalloonTex(s.nums[s.turn]);
+      balloonMat.needsUpdate = true;
+      if (oldBTex) oldBTex.dispose();
+      const oldPTex = skyPlane.userData.bMat.map;
+      skyPlane.userData.bMat.map = makeSkyBannerTex(nm(s.turn), s.nums[s.turn]);
+      skyPlane.userData.bMat.needsUpdate = true;
+      if (oldPTex) oldPTex.dispose();
+    }
     // Advance smart camera zoom when a full round completes (turn wraps back to first racer), or if Undo rolls back!
     const liveMax = Math.max(...s.pos);
     if (s.turn !== lastTurn) {
@@ -2327,7 +2604,32 @@ function mountHorse3D(el) {
     } else if (liveMax < roundCamPos) {
       roundCamPos = liveMax;
     }
+    // Update starting-gate top rank plaques (1st, 2nd, 3rd, 4th)
+    const tDelta = s.tDelta || s.players.map(() => 0);
     horses.forEach((hm, i) => {
+      const rank = s.win3d != null && s.places?.length
+        ? (s.places.indexOf(i) + 1)
+        : (1 + s.pos.filter((p) => p > s.pos[i]).length);
+      if (gateRankSigns[i] && gateRankSigns[i].rank !== rank) {
+        gateRankSigns[i].rank = rank;
+        const oldR = gateRankSigns[i].mat.map;
+        gateRankSigns[i].mat.map = makeGateRankTex(rank);
+        gateRankSigns[i].mat.needsUpdate = true;
+        if (oldR) oldR.dispose();
+      }
+      // Update floating +/- turn score indicator next to each horse before Next player is pressed
+      const dv = (s.win3d != null || s.replay) ? 0 : (tDelta[i] || 0);
+      const ds = deltaSprites[i];
+      if (ds) {
+        if (dv !== ds.val) {
+          ds.val = dv;
+          const oldD = ds.mat.map;
+          ds.mat.map = dv ? makeDeltaTex(dv) : null;
+          ds.mat.needsUpdate = true;
+          if (oldD) oldD.dispose();
+        }
+        ds.sprite.visible = dv !== 0;
+      }
       const isAct = i === s.turn;
       const isLead = s.pos[i] === liveMax && s.pos[i] > 0;
       hm.userData.padMat.color.setHex(isAct ? 0xF4C626 : isLead ? 0x2DC653 : hm.userData.basePad);
@@ -2350,6 +2652,9 @@ function mountHorse3D(el) {
   const hitPt = new THREE.Vector3();
   const onDown = (e) => {
     if (e.cancelable) e.preventDefault();
+    const wasOrbiting = orbitBlend > 0.15;
+    idleTime = 0;
+    if (wasOrbiting) return;
     const r = renderer.domElement.getBoundingClientRect();
     ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
@@ -2504,10 +2809,10 @@ function mountHorse3D(el) {
       }
     });
 
-    // Smart Round-Zoom Camera:
-    // Stays locked during each round ~4 positions ahead of the round's lead horse, smoothly glides forward after each round
-    // (on win, frames the finish line + open sky cleanly so the victory banner plane, flashes, and finishing horses shine!)
+    // Smart Round-Zoom Camera + 5-Second Idle Cinematic Orbit around the Racetrack!
+    const avgHorseZ = horses.reduce((a, h) => a + h.position.z, 0) / Math.max(1, horses.length);
     if (repActive) {
+      idleTime = 0; orbitBlend = 0; orbitAngle = 0;
       // Thrilling TV Rail-Cam Side View from -X side: horses charge dramatically LEFT-TO-RIGHT toward the FINISH line!
       const leadTargetZ = Math.max(2.5, Math.min(TRACK_LEN - 2.4, maxHorseZ + 1.0));
       repCamZ += (leadTargetZ - repCamZ) * Math.min(1, dt * 5.2);
@@ -2523,9 +2828,37 @@ function mountHorse3D(el) {
         ? (TRACK_LEN + 18.4)
         : Math.min(TRACK_LEN + 16.5, Math.max(computeCamZ(roundCamPos), maxHorseZ + 4.4 * STEP));
       camZ += (desiredCamZ - camZ) * Math.min(1, dt * 3.6);
-      const camY = isWin ? 5.15 : 4.55;
-      camera.position.set(0, camY, camZ);
-      camera.lookAt(0, isWin ? 1.85 : 1.65, camZ - 19.0);
+      const baseCamY = isWin ? 5.15 : 4.55;
+      const baseLookY = isWin ? 1.85 : 1.65;
+      const baseLookZ = camZ - 19.0;
+
+      if (!isWin) {
+        idleTime += dt;
+        if (idleTime >= 5.0) {
+          orbitBlend = Math.min(1, orbitBlend + dt * 0.72);
+          orbitAngle += dt * 0.32;
+        } else {
+          orbitBlend = Math.max(0, orbitBlend - dt * 2.4);
+          if (orbitBlend === 0) orbitAngle = 0;
+        }
+      } else {
+        idleTime = 0; orbitBlend = Math.max(0, orbitBlend - dt * 2.5); if (orbitBlend === 0) orbitAngle = 0;
+      }
+
+      if (orbitBlend > 0.001) {
+        const sm = orbitBlend * orbitBlend * (3 - 2 * orbitBlend);
+        const centerZ = Math.max(2.0, Math.min(TRACK_LEN - 4.0, avgHorseZ + 1.2));
+        const rx = tw * 0.85 + 7.2;
+        const rz = Math.max(12.5, camZ - centerZ);
+        const ox = Math.sin(orbitAngle) * rx;
+        const oz = centerZ + Math.cos(orbitAngle) * rz;
+        const oy = baseCamY + (1 - Math.cos(orbitAngle)) * 2.6;
+        camera.position.set(ox * sm, baseCamY + (oy - baseCamY) * sm, camZ + (oz - camZ) * sm);
+        camera.lookAt(0, baseLookY + (1.7 - baseLookY) * sm, baseLookZ + (centerZ - baseLookZ) * sm);
+      } else {
+        camera.position.set(0, baseCamY, camZ);
+        camera.lookAt(0, baseLookY, baseLookZ);
+      }
 
       const plateZ = camZ - (isWin ? 9.75 : 8.75);
       laneSigns.forEach((ls) => { ls.mesh.position.z = plateZ; });
@@ -2533,6 +2866,11 @@ function mountHorse3D(el) {
       sun.position.set(-24, 38, camZ + 8);
       sun.target.position.set(0, 0, camZ - 14);
     }
+
+    // Gentle hover bob on active turn +/- score indicators beside horses
+    deltaSprites.forEach((ds, i) => {
+      if (ds.sprite.visible) ds.sprite.position.y = 2.75 + Math.sin(t * 5.2 + i) * 0.09;
+    });
 
     for (let c = 0; c < clodCount; c++) {
       const cl = clods[c];
@@ -2569,13 +2907,39 @@ function mountHorse3D(el) {
     specBodyMesh.instanceMatrix.needsUpdate = true;
     specHeadMesh.instanceMatrix.needsUpdate = true;
 
-    // Gentle wind flutter on grandstand pennants
+    // Gentle wind sway on woodland trees & grandstand pennants
+    trees.forEach((tr) => {
+      tr.grp.rotation.z = Math.sin(t * tr.spd + tr.ph) * tr.amp + Math.sin(t * 2.3 + tr.ph * 1.7) * tr.amp * 0.35;
+      tr.grp.rotation.x = Math.cos(t * tr.spd * 0.7 + tr.ph) * tr.amp * 0.35;
+    });
     pennants.forEach((p) => { p.rotation.y = Math.sin(t * 4.5 + p.userData.ph) * 0.28; });
 
     clouds.forEach((cl) => { cl.position.x += dt * 0.35; if (cl.position.x > 72) cl.position.x = -72; });
-    balloon.position.y = 12.6 + Math.sin(t * 0.45) * 0.55;
-    balloon.position.x = 9.2 + Math.sin(t * 0.18) * 1.1;
-    balloon.rotation.y = t * 0.08;
+
+    // Hot Air Balloon floats smoothly in upper-right sky showing current player's number
+    const skyZ = camZ - 30;
+    balloon.position.y = 8.4 + Math.sin(t * 0.45) * 0.38;
+    balloon.position.x = 8.8 + Math.sin(t * 0.18) * 0.75;
+    balloon.position.z = skyZ;
+    balloon.rotation.y = t * 0.14;
+
+    // Sky Airplane glides smoothly left-to-right towing current player's Name + Number banner!
+    planeX += dt * 4.4;
+    if (planeX > 36) planeX = -30;
+    skyPlane.position.set(planeX, 9.1 + Math.sin(t * 0.85) * 0.24, skyZ - 6.5);
+    skyPlane.rotation.z = Math.cos(t * 0.85) * 0.035;
+    skyPlane.userData.propGrp.rotation.x = t * 38;
+    // Gentle breeze wave along the towed sky banner
+    [skyPlane.userData.bGeoF, skyPlane.userData.bGeoB].forEach((geo, gi) => {
+      const pos = geo.attributes.position, base = gi === 0 ? skyPlane.userData.baseF : skyPlane.userData.baseB;
+      for (let vi = 0; vi < pos.count; vi++) {
+        const bx = base[vi * 3];
+        const dist = Math.max(0, (5.4 - bx) / 10.8);
+        pos.setZ(vi, base[vi * 3 + 2] + Math.sin(t * 7.5 - dist * 7.0) * 0.28 * dist);
+      }
+      pos.needsUpdate = true;
+    });
+
     birds.forEach((b, i) => {
       b.position.x = b.userData.baseX + Math.sin(t * 0.55 + i) * 5;
       b.position.y = 17 + (i % 3) * 3.0 + Math.cos(t * 0.8 + i) * 0.6;
@@ -2584,10 +2948,11 @@ function mountHorse3D(el) {
       b.userData.wR.rotation.z = -flap;
     });
 
-    // Victory Camera Flashes & Banner-Towing Airplane animation!
-    if (isWin && (!repActive || repFinishedRun)) {
-      flashes.forEach((fl, fi) => {
-        const ud = fl.userData;
+    // Random Crowd Camera Flashes during the entire race + full paparazzi burst on victory!
+    const winBurst = isWin && (!repActive || repFinishedRun);
+    flashes.forEach((fl, fi) => {
+      const ud = fl.userData;
+      if (winBurst) {
         const cycle = (winElapsed + ud.nextT) % (fi < 2 ? 0.52 : 1.15);
         if (cycle < ud.dur) {
           fl.visible = true;
@@ -2598,15 +2963,29 @@ function mountHorse3D(el) {
         } else {
           fl.visible = false;
         }
-      });
-      // Continuously scroll the winner & finishing standings across the big FINISH gantry LED marquee!
-      if (winMsg) finMarquee.drawScroll(winMsg, winElapsed * 250);
-    }
+      } else if (fi >= 2) {
+        // Subtle scattered camera flashes popping randomly across the grandstand crowd during play
+        const period = 5.2 + ((fi * 2.37) % 8.4);
+        const phase = (t + fi * 1.91) % period;
+        if (phase < 0.14) {
+          fl.visible = true;
+          const p = Math.sin((phase / 0.14) * Math.PI);
+          const sc = ud.maxS * (0.25 + p * 0.68);
+          fl.scale.set(sc, sc, 1);
+          fl.material.opacity = Math.min(0.95, p * 1.1);
+        } else {
+          fl.visible = false;
+        }
+      } else {
+        fl.visible = false;
+      }
+    });
+    if (winBurst && winMsg) finMarquee.drawScroll(winMsg, winElapsed * 250);
 
     renderer.render(scene, camera);
     h3d.raf = requestAnimationFrame(tick);
   }
-  h3d = { renderer, onResize, onDown, raf: 0, n, w: W, h: H, sync: syncState };
+  h3d = { renderer, onResize, onDown, raf: 0, n, w: W, h: H, sync: syncState, wake: wakeOrbit };
   tick();
 }
 
@@ -2614,7 +2993,13 @@ function mountHorse3D(el) {
 const begin = () => {
   if (s.game === 'x01') return start501();
   s.players = shuffle(s.players);   // every game but 501 throws in a random order
-  if (s.game === 'race') { s.nums = []; s.opts = []; s.hcols = s.players.map((_, i) => HORSE_SWATCHES[i % 4]); s.jcols = s.players.map((_, i) => JOCKEY_SWATCHES[i % 4]); dealNumbers(); s.screen = 'choose'; }
+  if (s.game === 'race') {
+    const saved = loadSavedColors();
+    s.nums = []; s.opts = [];
+    s.hcols = s.players.map((p, i) => saved[FAMILY[p]]?.h || HORSE_SWATCHES[i % 4]);
+    s.jcols = s.players.map((p, i) => saved[FAMILY[p]]?.j || JOCKEY_SWATCHES[i % 4]);
+    dealNumbers(); s.screen = 'choose';
+  }
   else if (s.game === 'killer') { dealKiller(); s.screen = 'assign'; }
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
@@ -2654,7 +3039,7 @@ const act = {
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
     if (s.game === 'x01') { s.scores[t.player] = t.before; s.turn = t.player; s.champ = null; clean(); s.screen = 'board'; }
     else if (s.marks && s.game !== 'race') { s.marks = t.marks; s.extra = t.extra ?? s.extra; s.pts = t.pts; s.turn = t.turn; s.champ = null; s.taps = []; s.darts = []; s.kind = 1; s.screen = 'chart'; }
-    else { s.pos = t.pos; s.places = t.places; s.turn = t.turn; s.win3d = null; s.replay = false; if (s.rhist && t.rlen) s.rhist = s.rhist.slice(0, t.rlen); s.screen = 'track'; }
+    else { s.pos = t.pos; s.tDelta = t.tDelta || s.players.map(() => 0); s.places = t.places; s.turn = t.turn; s.win3d = null; s.replay = false; if (s.rhist && t.rlen) s.rhist = s.rhist.slice(0, t.rlen); s.screen = 'track'; }
   },
   again: () => { if (s.game === 'x01') rotate(); begin(); },
   // 501
@@ -2662,8 +3047,8 @@ const act = {
   unshot: () => { s.shots.pop(); s.kind = 1; },
   endturn: endTurn,
   // Horse Race
-  hcol: (c) => { const i = s.nums.length; s.hcols = s.hcols || s.players.map((_, k) => HORSE_SWATCHES[k % 4]); s.hcols[i] = c; },
-  jcol: (c) => { const i = s.nums.length; s.jcols = s.jcols || s.players.map((_, k) => JOCKEY_SWATCHES[k % 4]); s.jcols[i] = c; },
+  hcol: (c) => { const i = s.nums.length; s.hcols = s.hcols || s.players.map((_, k) => HORSE_SWATCHES[k % 4]); s.jcols = s.jcols || s.players.map((_, k) => JOCKEY_SWATCHES[k % 4]); s.hcols[i] = c; savePlayerColors(nm(i), s.hcols[i], s.jcols[i]); },
+  jcol: (c) => { const i = s.nums.length; s.hcols = s.hcols || s.players.map((_, k) => HORSE_SWATCHES[k % 4]); s.jcols = s.jcols || s.players.map((_, k) => JOCKEY_SWATCHES[k % 4]); s.jcols[i] = c; savePlayerColors(nm(i), s.hcols[i], s.jcols[i]); },
   hrand: () => {
     const i = s.nums.length;
     s.hcols = s.hcols || s.players.map((_, k) => HORSE_SWATCHES[k % 4]);
@@ -2672,8 +3057,15 @@ const act = {
     const jPool = JOCKEY_SWATCHES.filter((c) => c !== s.jcols[i]);
     s.hcols[i] = hPool[Math.floor(Math.random() * hPool.length)];
     s.jcols[i] = jPool[Math.floor(Math.random() * jPool.length)];
+    savePlayerColors(nm(i), s.hcols[i], s.jcols[i]);
   },
-  choose: (n) => { s.nums = [...s.nums, Number(n)]; if (s.nums.length === s.players.length) s.screen = 'draw'; else dealNumbers(); },
+  choose: (n) => {
+    const i = s.nums.length;
+    if (s.hcols?.[i] && s.jcols?.[i]) savePlayerColors(nm(i), s.hcols[i], s.jcols[i]);
+    s.nums = [...s.nums, Number(n)];
+    if (s.nums.length === s.players.length) s.screen = 'draw';
+    else dealNumbers();
+  },
   unchoose: () => { if (s.nums.length) { s.nums = s.nums.slice(0, -1); s.screen = 'choose'; } else s.screen = 'pick'; },
   repick: () => { s.screen = 'pick'; },
   race: startRace,
@@ -2682,8 +3074,13 @@ const act = {
   qhorse: (i) => {
     i = Number(i); if (s.win3d != null || s.replay) return;
     s.rhist = s.rhist || [s.players.map(() => 0)];
-    s.log.push({ pos: [...s.pos], places: [...s.places], turn: s.turn, rlen: s.rhist.length });
-    s.pos = s.pos.map((v, k) => k === i ? (i === s.turn ? Math.min(TRACK, v + 1) : Math.max(0, v - 1)) : v);
+    s.tDelta = s.tDelta || s.players.map(() => 0);
+    s.log.push({ pos: [...s.pos], tDelta: [...s.tDelta], places: [...s.places], turn: s.turn, rlen: s.rhist.length });
+    const prev = s.pos[i];
+    const next = i === s.turn ? Math.min(TRACK, prev + 1) : Math.max(0, prev - 1);
+    const delta = next - prev;
+    s.pos = s.pos.map((v, k) => k === i ? next : v);
+    s.tDelta = s.tDelta.map((v, k) => k === i ? v + delta : v);
     s.rhist.push([...s.pos]);
     collect(s.turn, ['S' + s.nums[i]], s.pos[s.turn] === TRACK);
     if (s.pos[s.turn] === TRACK) {
@@ -3392,7 +3789,10 @@ function killerScreen() {
 }
 
 /* ================= screens ================= */
-const h3dHud = () => `${btn('leave', 'Menu', 'line')}${undoBtn()}${s.win3d != null ? btn('h3dreplay', s.replay ? '&#x23F9; Exit replay' : '&#x25B6; Show replay', 'line') : ''}${s.win3d != null ? btn('h3dagain', '&#x21BB; Play again', 'yellow') : btn('missall', 'Next player', 'yellow')}`;
+const h3dHud = () => {
+  const nextNm = s.players.length > 1 ? nm((s.turn + 1) % s.players.length) : nm(s.turn);
+  return `<div class="hl">${btn('leave', 'Menu', 'line')}</div><div class="hc">${undoBtn()}</div><div class="hr">${s.win3d != null ? btn('h3dreplay', s.replay ? '&#x23F9; Exit replay' : '&#x25B6; Show replay', 'line') : ''}${s.win3d != null ? btn('h3dagain', '&#x21BB; Play again', 'yellow') : btn('missall', 'Next: ' + nextNm, 'yellow')}</div>`;
+};
 const h3dWin = () => s.replay ? '<div class="h3drepbadge"><i></i>REPLAY</div>' : '';
 const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
@@ -3450,7 +3850,10 @@ const screens = {
           <div class="cpick"><span>Horse</span><div class="sws">${swRow('hcol', HORSE_SWATCHES, hc)}</div></div>
           <div class="cpick"><span>Jockey</span><div class="sws">${swRow('jcol', JOCKEY_SWATCHES, jc)}</div></div>
         </div>
-        <div class="hnums">${s.opts[i].map((n) => btn('choose:' + n, `<b>${n}</b><small>Tap to pick</small>`, '', `aria-label="Pick number ${n}"`)).join('')}</div>
+        <div class="hright">
+          <div class="hboardbox">${horseDartboardSvg(s.opts[i], s.nums, s.jcols)}</div>
+          <div class="hnums">${s.opts[i].map((n) => btn('choose:' + n, `<b>${n}</b><small>Tap to pick</small>`, '', `aria-label="Pick number ${n}"`)).join('')}</div>
+        </div>
       </div>
       <div class="foot half">${btn('unchoose', 'Back', 'line undo')}${btn('hrand', '&#x1F3B2; Random', 'yellow')}</div>`;
   },
@@ -3665,6 +4068,7 @@ function draw() {
 app.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-a],[role=button][data-a]');
   if (!b || b.disabled) return;
+  if (h3d && h3d.wake) h3d.wake();
   const [a, arg] = b.dataset.a.split(':');
   act[a](arg); draw();
 });
