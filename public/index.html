@@ -367,6 +367,12 @@ button:disabled .new{background:var(--yel)}
 .stbar2{height:calc(var(--u)*32);border-radius:99px;background:#FF5C93;overflow:hidden}.stbar2 i{display:block;height:100%;background:#389BFF;border-radius:99px}
 .stList{flex:1;align-items:stretch;gap:calc(var(--u)*14)}
 .stcmp{display:grid;grid-template-columns:1fr calc(var(--u)*260) 1fr;align-items:center;font-size:calc(var(--u)*48);text-align:center}.stcmp span{font-size:calc(var(--u)*32);color:var(--mut)}.stcmp b.lead{color:var(--grn)}
+.dboard text.done3{fill:#5E656C;text-decoration:line-through;opacity:.75}
+.swall{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:calc(var(--u)*16)}
+.swcell{background:#15181B;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*20);padding:calc(var(--u)*10);display:flex;flex-direction:column;align-items:center;min-height:0}
+.swcell h3{margin:0 0 calc(var(--u)*6);font-size:calc(var(--u)*34);display:flex;gap:calc(var(--u)*14)}.swcell h3 b{color:var(--yel)}
+.swcell .dboard{flex:1;min-height:0;width:auto;height:100%}
+.plot{overflow:hidden;touch-action:pan-x pan-y}.plot svg{transform-origin:center;transition:transform .12s ease-out}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .kboard{flex:1;min-width:0;height:100%;overflow:visible;pointer-events:none}
 .kboard text{font-weight:700;pointer-events:none}
@@ -446,7 +452,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '10.7', BUILT = 'Dec 29, 2026, 2:25 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '10.8', BUILT = 'Dec 29, 2026, 2:30 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1008,7 +1014,8 @@ const act = {
   krules: () => { s.kback = s.screen; if (s.screen === 'assign') s.dealt = true; s.screen = 'krules'; },
   kback: () => { s.screen = s.kback || 'killer'; },
   // graph
-  look: (v) => { s.look = v; }
+  instant: () => { s.ginst = true; s.screen = 'graph'; },
+  look: (v) => { s.ginst = false; s.look = v; }
 };
 
 /* ================= pieces ================= */
@@ -1069,7 +1076,7 @@ function dartboard(mine) {
   const wedges = RING.map((n, i) => [n, i]).sort((a, b) => (mine[b[0] - 1] === 3) - (mine[a[0] - 1] === 3)).map(([n, i]) => {
     const hits = mine[n - 1], d = i * 18, [x, y] = pt(351, d).split(' ');
     const bars = [0, 1, 2].map((k) => { const c = d + (k - 1) * 5; return `<path class="bar3 ${k < hits ? 'hit' : ''}" d="M${pt(311, c - 1.9)}A311 311 0 0 1 ${pt(311, c + 1.9)}"/>`; }).join('');
-    return `<g class="${hits === 3 ? 'fin3' : i % 2 ? 'pale' : 'dark'}"><path class="bed" d="${seg(36, 160, d)}"/><path class="ring3" d="${seg(160, 186, d)}"/><path class="bed" d="${seg(186, 268, d)}"/><path class="ring3" d="${seg(268, 294, d)}"/>${hits === 3 ? '' : `${bars}<text x="${x}" y="${+y + 20}">${n}</text>`}</g>`;
+    return `<g class="${hits === 3 ? 'fin3' : i % 2 ? 'pale' : 'dark'}"><path class="bed" d="${seg(36, 160, d)}"/><path class="ring3" d="${seg(160, 186, d)}"/><path class="bed" d="${seg(186, 268, d)}"/><path class="ring3" d="${seg(268, 294, d)}"/>${hits === 3 ? `<text x="${x}" y="${+y + 20}" class="done3">${n}</text>` : `${bars}<text x="${x}" y="${+y + 20}">${n}</text>`}</g>`;
   }).join('');
   const left = mine.map((v, k) => v < 3 ? `${k + 1} needs ${3 - v}` : '').filter(Boolean).join(', ');
   return `<svg class="dboard" viewBox="-392 -392 784 784" role="img" aria-label="Still to hit: ${left}"><circle r="390" class="rim"/>${wedges}<circle r="294" class="wire"/><circle r="36" class="bull3"/><circle r="15" class="bull3"/></svg>`;
@@ -1126,7 +1133,7 @@ function raceGraph(svg, { names, colors, rounds: h, max, step }) {
 }
 // Calls frame(rounds so far, how far things may glide) until the whole game has been shown
 function replay(svg, last, frame) {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return frame(last, 0);
+  if (s.ginst || matchMedia('(prefers-reduced-motion:reduce)').matches) { s.ginst = false; return frame(last, 0); }
   let t0 = null, prev = 0;
   const tick = (t) => {
     if (!svg.isConnected) return;                           // the player closed the graph
@@ -1746,7 +1753,7 @@ const screens = {
     if (s.game === 'cricket') return cricketBoard();
     if (s.game === 'pie') return pieBoard();
     const mine = s.marks[s.turn];
-    const foot = `<div class="foot four">${btn('view:target', 'Dartboard', 'line undo')}${btn('view:graph', 'Graph', 'line undo')}${btn('missall', 'Miss all', 'line undo')}${btn('marks', 'Enter darts', 'white')}</div>`;
+    const foot = `<div class="foot four">${btn('view:target', 'Dartboard', 'line undo')}${btn('view:sweepall', 'Boards', 'line undo')}${btn('view:graph', 'Graph', 'line undo')}${btn('missall', 'Miss all', 'line undo')}${btn('marks', 'Enter darts', 'white')}</div>`;
     if (SWEEP_LOOK === 'board') return `<div class="boardview">${dartboard(mine)}<div class="panel">
       <div class="who3"><h1>${nm(s.turn)}</h1><b class="need">${goal() - sum(mine)} to go</b></div>
       <div class="pair">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div>${standings()}
@@ -1757,6 +1764,7 @@ const screens = {
   },
 
   // Full-size dartboard, opened from the 'grid' look
+  sweepall: () => `<div class="bar"><h1>All Boards</h1>${btn('chart', 'Close', 'white')}</div><div class="swall">${s.players.map((_, i) => `<div class="swcell"><h3>${nm(i)} <b>${sum(s.marks[i])} / 60</b></h3>${dartboard(s.marks[i])}</div>`).join('')}</div>`,
   target: () => {
     const mine = s.marks[s.turn];
     return `<div class="target">${dartboard(mine)}<div class="side"><h1>${nm(s.turn)}</h1><p class="need">${goal() - sum(mine)} to go</p>${btn('chart', 'Close', 'white big')}</div></div>`;
@@ -1782,7 +1790,7 @@ const screens = {
   // Everyone's total after each round. raceGraph() draws the lines.
   graph: () => {
     const { names, rounds: h } = graphData(), end = h.length - 1;
-    return `<div class="bar gbar"><h1>${GRAPHS[s.game].title}</h1><div><div class="seg">${[['total', 'Total'], ['added', 'Added']].map(([v, name]) => btn('look:' + v, name, (s.look || 'total') === v ? 'yellow' : 'line', `aria-pressed="${(s.look || 'total') === v}"`)).join('')}</div>${btn('view:graph', 'Replay', 'line', off(!end))}${btn('chart', 'Close', 'white')}</div></div>
+    return `<div class="bar gbar"><h1>${GRAPHS[s.game].title}</h1><div><div class="seg">${[['total', 'Total'], ['added', 'Added']].map(([v, name]) => btn('look:' + v, name, (s.look || 'total') === v ? 'yellow' : 'line', `aria-pressed="${(s.look || 'total') === v}"`)).join('')}</div>${btn('instant', 'Show', 'line', off(!end))}${btn('view:graph', 'Replay', 'line', off(!end))}${btn('chart', 'Close', 'white')}</div></div>
       <div class="plot"><svg role="img" aria-label="${names.map((n, i) => n + ' ' + h[end][i]).join(', ')} after ${end} rounds"></svg></div>`;
   },
 
@@ -1950,6 +1958,8 @@ async function stayAwake() { try { if (!lock || lock.released) lock = await navi
 document.addEventListener('visibilitychange', () => { if (!document.hidden && s.screen !== 'menu') stayAwake(); });
 
 window.addEventListener('online', backup);
+let gzoom = 1;
+app.addEventListener('wheel', (e) => { const svg = e.target.closest('.plot')?.querySelector('svg'); if (!svg) return; e.preventDefault(); gzoom = Math.max(1, Math.min(3, gzoom + (e.deltaY < 0 ? .2 : -.2))); svg.style.transform = `scale(${gzoom.toFixed(2)})`; }, { passive: false });
 
 const boot = (d) => { if (d && d.v === 2) s = d; draw(); };
 const hot = window.claude?.hot;
