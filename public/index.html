@@ -444,7 +444,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '10.3', BUILT = 'Dec 29, 2026, 2:18 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '10.4', BUILT = 'Dec 29, 2026, 2:18 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -930,7 +930,6 @@ const act = {
   menu: () => { s.screen = 'menu'; s.log = []; backup(); },
   stats: () => { s.spick = s.spick || [0]; s.screen = 'stats'; },
   spick: (i) => { i = Number(i); const cur = s.spick || []; if (cur.includes(i)) s.spick = cur.filter((x) => x !== i); else if (cur.length < 2) s.spick = [...cur, i]; else s.spick = [cur[1], i]; },
-  stats: statsScreen,
   online: () => { s.screen = 'online'; },
   passcode: () => { const v = document.getElementById('pass').value.trim(); if (!v) return; keep(PASS, v); online.problem = ''; online.total = null; backup(); },
   leave: () => { s.back = s.screen; s.screen = 'leave'; },
@@ -1658,6 +1657,7 @@ const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g]) => btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))).join('')}</div>`,
 
+  stats: statsScreen,
   online: () => `<div class="bar mid1"><h1>Online backup</h1></div>
     <label for="pass" class="passlabel">Family passcode</label>
     <div class="passrow"><input id="pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">${btn('passcode', 'Save', 'yellow')}</div>
