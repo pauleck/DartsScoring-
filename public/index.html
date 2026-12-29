@@ -351,6 +351,29 @@ button:disabled .new{background:var(--yel)}
 .lright .lgo.bust{background:linear-gradient(180deg,#F2385A 0%,#BE1638 100%);color:#fff;border-color:#FF8FA3;box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(186,20,56,.34)}
 .i-limbo .lbar{animation:lbar 3s ease-in-out infinite}
 @keyframes lbar{0%,100%{transform:translateY(-8px)}50%{transform:translateY(16px)}}
+.gtail,.ghead,.geye{transform-box:view-box}
+.gtail{transform-origin:96px 338px}
+.gtailL{animation:gwag1 5.4s ease-in-out infinite}
+.gtailR{animation:gwag2 6.7s ease-in-out infinite -2.1s}
+@keyframes gwag1{0%,42%,100%{transform:rotate(0deg)}52%{transform:rotate(7.5deg)}60%{transform:rotate(-3.5deg)}69%{transform:rotate(5.5deg)}78%{transform:rotate(-1.5deg)}86%{transform:rotate(0deg)}}
+@keyframes gwag2{0%,36%,100%{transform:rotate(0deg)}46%{transform:rotate(6.5deg)}55%{transform:rotate(-4deg)}63%{transform:rotate(5deg)}73%{transform:rotate(0deg)}}
+.ghead{transform-origin:152px 72px}
+.gheadL{animation:gnod1 6.2s ease-in-out infinite}
+.gheadR{animation:gnod2 7.8s ease-in-out infinite -3.2s}
+@keyframes gnod1{0%,100%{transform:rotate(0deg) translateY(0)}32%{transform:rotate(3.6deg) translateY(1.2px)}66%{transform:rotate(-2.2deg) translateY(-.8px)}}
+@keyframes gnod2{0%,100%{transform:rotate(0deg) translateY(0)}38%{transform:rotate(-2.8deg) translateY(-.6px)}72%{transform:rotate(3.4deg) translateY(1.4px)}}
+.geye{transform-origin:170px 56px}
+.geyeL{animation:gblink1 4.9s ease-in-out infinite}
+.geyeR{animation:gblink2 6.3s ease-in-out infinite -1.7s}
+@keyframes gblink1{0%,86%,92%,100%{transform:scaleY(1)}89%{transform:scaleY(.08)}}
+@keyframes gblink2{0%,73%,78%,82%,87%,100%{transform:scaleY(1)}75.5%,84.5%{transform:scaleY(.08)}}
+.lcloud1{animation:lcld 18s ease-in-out infinite alternate}
+.lcloud2{animation:lcld 22s ease-in-out infinite alternate-reverse}
+@keyframes lcld{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
+.lpole{transition:transform .56s cubic-bezier(.22,1.14,.36,1)}
+.lpole line,.lpole polygon,.lpole circle,.lpole path{transition:stroke .28s ease,fill .28s ease}
+.lpole.bust .lpolein{animation:lbustwob .42s ease-in-out}
+@keyframes lbustwob{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}46%{transform:translateX(6px)}72%{transform:translateX(-3px)}}
 /* ---------- Shrink Zone (fancy temple theme) ---------- */
 .zscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-32);display:flex;flex-direction:column;border-radius:0;overflow:hidden;padding:calc(var(--u)*18) calc(var(--u)*24);background:linear-gradient(180deg,#5C74B8 0%,#9CB7D9 52%,#D8E7D2 74%,#62C94E 100%)}
 .zbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -574,7 +597,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.4', BUILT = 'Dec 29, 2026, 6:21 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.5', BUILT = 'Dec 29, 2026, 6:24 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -3520,13 +3543,15 @@ function cricketBoard() {
     <div class="foot trio">${btn('untap', 'Undo hit', 'line undo', off(!s.taps.length))}${btn('view:graph', 'Graph', 'line undo')}${btn('endtaps', go, now.champ !== null ? 'yellow' : 'white')}</div>`;
 }
 
+const limboY = (v) => 330 - Math.min(LIMBO_START, Math.max(0, v)) / LIMBO_START * 222;
 function limboArt(target, scored, busted) {
-  const yOf = (v) => 330 - Math.min(LIMBO_START, Math.max(0, v)) / LIMBO_START * 222;
-  const ty = yOf(target), sy = yOf(scored);
+  const ty = limboY(target), sy = limboY(scored);
   const pegs = [132, 166, 200, 234, 268, 302].map((y) => `<rect x="136" y="${y}" width="18" height="9" rx="3" fill="#8B5A2B" stroke="#4A2E14" stroke-width="1.4"/>`).join('');
   const giraffe = (hat) => `
-    <path d="M98 346 C70 356 44 352 40 326 C38 310 48 298 58 292 C50 296 44 308 46 322 C50 342 74 344 98 334 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
-    <path d="M58 292 C48 286 44 276 50 268 C58 274 64 282 58 292 Z" fill="#4A2A14"/>
+    <g class="gtail ${hat ? 'gtailL' : 'gtailR'}">
+      <path d="M98 346 C70 356 44 352 40 326 C38 310 48 298 58 292 C50 296 44 308 46 322 C50 342 74 344 98 334 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
+      <path d="M58 292 C48 286 44 276 50 268 C58 274 64 282 58 292 Z" fill="#4A2A14"/>
+    </g>
     <path d="M138 68 C126 112 114 166 106 218 L120 220 C128 168 138 118 148 74 Z" fill="#4A2A14"/>
     <path d="M96 348 C96 296 104 252 118 214 L144 66 L160 68 L156 206 C174 226 184 268 184 348 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.4" stroke-linejoin="round"/>
     <path d="M156 206 C140 218 128 242 132 276 C136 308 158 330 184 348 L154 348 C142 320 130 290 128 258 C126 232 138 212 156 206 Z" fill="url(#gBelly)" opacity=".88"/>
@@ -3540,27 +3565,33 @@ function limboArt(target, scored, busted) {
     <path d="M108 276 C122 268 136 278 134 300 C124 316 106 306 108 276 Z" fill="#C47824"/>
     <path d="M116 318 C126 314 134 324 130 336 C122 342 112 334 116 318 Z" fill="#C47824"/>
     ${pegs}
-    <path d="M144 68 C144 48 162 38 178 46 C190 52 198 62 196 72 C192 80 176 80 162 76 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
-    <ellipse cx="190" cy="68" rx="12" ry="9" fill="#FCE8EE" stroke="#5A3E14" stroke-width="2"/>
-    <ellipse cx="176" cy="69" rx="5.5" ry="3.2" fill="#F285A8" opacity=".55"/>
-    <ellipse cx="139" cy="54" rx="10" ry="6" transform="rotate(-24 139 54)" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2"/>
-    <circle cx="170" cy="56" r="4.8" fill="#fff" stroke="#3A2810" stroke-width="1.2"/>
-    <circle cx="171.6" cy="56" r="2.4" fill="#181210"/>
-    <circle cx="172.6" cy="54.8" r=".9" fill="#fff"/>
-    ${hat ? `<g transform="translate(154,32) rotate(-14)"><path d="M-12 20 L-10 -2 L18 -4 L16 18 Z" fill="#237BD8" stroke="#10447A" stroke-width="2"/><rect x="-18" y="16" width="40" height="7" rx="3.5" fill="#3299F8" stroke="#10447A" stroke-width="2"/><rect x="-10" y="10" width="27" height="5" fill="#FFD447"/></g>`
-      : `<g transform="translate(154,40) rotate(12)"><path d="M0 0 C-10 -10 -16 2 -4 6 C-14 10 -8 18 0 8 C8 18 14 10 4 6 C16 2 10 -10 0 0 Z" fill="#A64EC9" stroke="#5B2072" stroke-width="1.8"/><circle cx="0" cy="4" r="3.6" fill="#F5B8FF"/></g>`}`;
-  const pole = (y, col, cap, num, glow) => `
-    <g filter="url(#lShad)">
-      ${glow ? `<line x1="120" y1="${y}" x2="460" y2="${y}" stroke="${col}" stroke-width="16" opacity=".28" stroke-linecap="round"/>` : ''}
-      <line x1="120" y1="${y}" x2="460" y2="${y}" stroke="${col}" stroke-width="8.5" stroke-linecap="round"/>
-      <path d="M126 ${y - 6} L148 ${y - 6} L148 ${y + 6} L126 ${y + 6} Z" fill="#fff" stroke="${cap}" stroke-width="1.5"/>
-      <path d="M132 ${y - 6} L136 ${y + 6} M140 ${y - 6} L144 ${y + 6}" stroke="${col}" stroke-width="3"/>
-      <path d="M432 ${y - 6} L454 ${y - 6} L454 ${y + 6} L432 ${y + 6} Z" fill="#fff" stroke="${cap}" stroke-width="1.5"/>
-      <path d="M438 ${y - 6} L442 ${y + 6} M446 ${y - 6} L450 ${y + 6}" stroke="${col}" stroke-width="3"/>
-      <polygon points="112,${y} 126,${y - 6.5} 126,${y + 6.5}" fill="${col}"/>
-      <polygon points="468,${y} 454,${y - 6.5} 454,${y + 6.5}" fill="${col}"/>
-      <circle cx="${glow ? 356 : 224}" cy="${y}" r="27" fill="${col}" stroke="#fff" stroke-width="4"/>
-      <text x="${glow ? 356 : 224}" y="${y + 10}" text-anchor="middle" font-size="31" font-weight="700" fill="#fff">${num}</text>
+    <g class="ghead ${hat ? 'gheadL' : 'gheadR'}">
+      <path d="M144 68 C144 48 162 38 178 46 C190 52 198 62 196 72 C192 80 176 80 162 76 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
+      <ellipse cx="190" cy="68" rx="12" ry="9" fill="#FCE8EE" stroke="#5A3E14" stroke-width="2"/>
+      <ellipse cx="176" cy="69" rx="5.5" ry="3.2" fill="#F285A8" opacity=".55"/>
+      <ellipse cx="139" cy="54" rx="10" ry="6" transform="rotate(-24 139 54)" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2"/>
+      <g class="geye ${hat ? 'geyeL' : 'geyeR'}">
+        <circle cx="170" cy="56" r="4.8" fill="#fff" stroke="#3A2810" stroke-width="1.2"/>
+        <circle cx="171.6" cy="56" r="2.4" fill="#181210"/>
+        <circle cx="172.6" cy="54.8" r=".9" fill="#fff"/>
+      </g>
+      ${hat ? `<g transform="translate(154,32) rotate(-14)"><path d="M-12 20 L-10 -2 L18 -4 L16 18 Z" fill="#237BD8" stroke="#10447A" stroke-width="2"/><rect x="-18" y="16" width="40" height="7" rx="3.5" fill="#3299F8" stroke="#10447A" stroke-width="2"/><rect x="-10" y="10" width="27" height="5" fill="#FFD447"/></g>`
+        : `<g transform="translate(154,40) rotate(12)"><path d="M0 0 C-10 -10 -16 2 -4 6 C-14 10 -8 18 0 8 C8 18 14 10 4 6 C16 2 10 -10 0 0 Z" fill="#A64EC9" stroke="#5B2072" stroke-width="1.8"/><circle cx="0" cy="4" r="3.6" fill="#F5B8FF"/></g>`}
+    </g>`;
+  const pole = (id, y, col, cap, num, glow, isBust) => `
+    <g id="${id}" class="lpole${isBust ? ' bust' : ''}" style="transform:translateY(${y.toFixed(1)}px);--pcol:${col};--pcap:${cap}" filter="url(#lShad)">
+      <g class="lpolein">
+        ${glow ? '<line x1="120" y1="0" x2="460" y2="0" stroke="var(--pcol)" stroke-width="16" opacity=".28" stroke-linecap="round"/>' : ''}
+        <line x1="120" y1="0" x2="460" y2="0" stroke="var(--pcol)" stroke-width="8.5" stroke-linecap="round"/>
+        <path d="M126 -6 L148 -6 L148 6 L126 6 Z" fill="#fff" stroke="var(--pcap)" stroke-width="1.5"/>
+        <path d="M132 -6 L136 6 M140 -6 L144 6" stroke="var(--pcol)" stroke-width="3"/>
+        <path d="M432 -6 L454 -6 L454 6 L432 6 Z" fill="#fff" stroke="var(--pcap)" stroke-width="1.5"/>
+        <path d="M438 -6 L442 6 M446 -6 L450 6" stroke="var(--pcol)" stroke-width="3"/>
+        <polygon points="112,0 126,-6.5 126,6.5" fill="var(--pcol)"/>
+        <polygon points="468,0 454,-6.5 454,6.5" fill="var(--pcol)"/>
+        <circle cx="${glow ? 356 : 224}" cy="0" r="27" fill="var(--pcol)" stroke="#fff" stroke-width="4"/>
+        <text id="${id}num" x="${glow ? 356 : 224}" y="10" text-anchor="middle" font-size="31" font-weight="700" fill="#fff">${num}</text>
+      </g>
     </g>`;
   const curCol = busted ? '#E62448' : '#1AA9D9';
   return `<svg class="lsvg" viewBox="20 18 540 356" role="img" aria-label="Target ${target}, scored ${scored}">
@@ -3573,22 +3604,20 @@ function limboArt(target, scored, busted) {
       </linearGradient>
       <filter id="lShad" x="-8%" y="-20%" width="116%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#7A1E46" flood-opacity=".22"/></filter>
     </defs>
-    <!-- Soft pastel sunset sun & dreamy clouds -->
+    <!-- Soft pastel sunset sun & gently drifting clouds -->
     <circle cx="290" cy="96" r="64" fill="#FFF7DA" opacity=".55"/>
-    <g fill="#FFFFFF" opacity=".48">
-      <ellipse cx="98" cy="70" rx="50" ry="16"/><ellipse cx="124" cy="61" rx="30" ry="14"/>
-      <ellipse cx="478" cy="78" rx="48" ry="15"/><ellipse cx="452" cy="69" rx="28" ry="13"/>
-    </g>
+    <g fill="#FFFFFF" opacity=".48" class="lcloud1"><ellipse cx="98" cy="70" rx="50" ry="16"/><ellipse cx="124" cy="61" rx="30" ry="14"/></g>
+    <g fill="#FFFFFF" opacity=".48" class="lcloud2"><ellipse cx="478" cy="78" rx="48" ry="15"/><ellipse cx="452" cy="69" rx="28" ry="13"/></g>
     <ellipse cx="290" cy="350" rx="236" ry="12" fill="#C46B84" opacity=".24"/>
     <g transform="translate(0,-2)">${giraffe(true)}</g>
     <g transform="translate(580,-2) scale(-1,1)">${giraffe(false)}</g>
-    ${pole(ty, '#D8276B', '#8F1545', target, false)}
-    ${pole(sy, curCol, busted ? '#90102A' : '#0E6B8E', scored, true)}
+    ${pole('lbarT', ty, '#D8276B', '#8F1545', target, false, false)}
+    ${pole('lbarS', sy, curCol, busted ? '#90102A' : '#0E6B8E', scored, true, busted)}
     <text x="290" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#7D3050" letter-spacing="4" opacity=".78">LIMBO</text>
   </svg>`;
 }
 
-function limboScreen() {
+function limboParts() {
   const now = limboNow(), t = s.turn, m = ' SDT'[s.kind], lock = off(now.over);
   const heartSvg = (full) => full
     ? '<svg class="lheart" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28.2C14.8 27.2 2 18.4 2 9.8 2 4.9 5.8 1.5 10.2 1.5c2.6 0 4.7 1.3 5.8 3.2 1.1-1.9 3.2-3.2 5.8-3.2C26.2 1.5 30 4.9 30 9.8c0 8.6-12.8 17.4-14 18.4Z" fill="#E82462" stroke="#9C0E3E" stroke-width="1.8"/><path d="M7.8 8.2c.6-2.1 2.4-3.3 4.4-3.1" fill="none" stroke="#FFC2D6" stroke-width="2.4" stroke-linecap="round"/></svg>'
@@ -3600,6 +3629,7 @@ function limboScreen() {
       : `<div class="lhearts" aria-label="${s.lives[i]} of 3 lives">${[0, 1, 2].map((k) => heartSvg(k < s.lives[i])).join('')}</div>`;
     return `<div class="lp${on ? ' on' : ''}${dead ? ' dead' : ''}" style="--c:${KCOL[s.players[i]]}"><div class="lphead"><i class="lpdot"></i><span>${nm(i)}</span></div>${hearts}</div>`;
   }).join('');
+  const topBtns = `${btn('leave', 'Menu', 'line')}${s.lshots.length ? btn('unlshot', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}`;
   const kinds = [1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', `aria-pressed="${s.kind === n}"`)).join('');
   const keys = Array.from({ length: 20 }, (_, i) => btn(`lshot:${m}${i + 1}`, i + 1, '', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
     + btn('lshot:Miss', `Miss<br>+${LIMBO_MISS}`, 'w', lock) + btn('lshot:S25', '25', 'bull25', lock) + btn('lshot:Bull', '50', 'bull50', lock + ' aria-label="Bull 50"');
@@ -3613,10 +3643,37 @@ function limboScreen() {
   const statCls = now.busted ? 'bust' : now.under ? 'safe' : '';
   const go = now.busted ? 'Lose a life' : `Set bar to ${now.scored}`;
   const goCls = now.busted ? 'lgo bust' : 'lgo safe';
-  return `<div class="lscene"><div class="lleft"><div class="kpair">${btn('leave', 'Menu', 'line')}${s.lshots.length ? btn('unlshot', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
+  const rightHtml = `<div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${now.over ? btn('lsave', go, goCls) : ''}`;
+  const dartsHtml = `${dartPills}<div class="ldstat ${statCls}">${statTxt}</div>`;
+  return { now, rows, topBtns, rightHtml, dartsHtml };
+}
+function limboScreen() {
+  const { now, rows, topBtns, rightHtml, dartsHtml } = limboParts();
+  return `<div class="lscene"><div class="lleft"><div class="kpair">${topBtns}</div>
     <div class="lplayers">${rows}</div>
-    <div class="lstage">${limboArt(s.bar, now.scored, now.busted)}<div class="ldarts">${dartPills}<div class="ldstat ${statCls}">${statTxt}</div></div></div></div>
-    <div class="lright lk${s.kind}"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${now.over ? btn('lsave', go, goCls) : ''}</div></div>`;
+    <div class="lstage">${limboArt(s.bar, now.scored, now.busted)}<div class="ldarts">${dartsHtml}</div></div></div>
+    <div class="lright lk${s.kind}">${rightHtml}</div></div>`;
+}
+function syncLimboDOM() {
+  const { now, rows, topBtns, rightHtml, dartsHtml } = limboParts();
+  const kp = app.querySelector('.lleft .kpair'); if (kp) kp.innerHTML = topBtns;
+  const pl = app.querySelector('.lplayers'); if (pl) pl.innerHTML = rows;
+  const dr = app.querySelector('.ldarts'); if (dr) dr.innerHTML = dartsHtml;
+  const rt = app.querySelector('.lright');
+  if (rt) { rt.className = 'lright lk' + s.kind; rt.innerHTML = rightHtml; }
+  const bT = document.getElementById('lbarT'), bTn = document.getElementById('lbarTnum');
+  if (bT) bT.style.transform = `translateY(${limboY(s.bar).toFixed(1)}px)`;
+  if (bTn) bTn.textContent = String(s.bar);
+  const bS = document.getElementById('lbarS'), bSn = document.getElementById('lbarSnum');
+  if (bS) {
+    bS.style.transform = `translateY(${limboY(now.scored).toFixed(1)}px)`;
+    bS.style.setProperty('--pcol', now.busted ? '#E62448' : '#1AA9D9');
+    bS.style.setProperty('--pcap', now.busted ? '#90102A' : '#0E6B8E');
+    bS.classList.toggle('bust', !!now.busted);
+  }
+  if (bSn) bSn.textContent = String(now.scored);
+  const svg = app.querySelector('.lsvg');
+  if (svg) svg.setAttribute('aria-label', `Target ${s.bar}, scored ${now.scored}`);
 }
 
 function shrinkBoard(start, size, spinKey) {
@@ -4260,6 +4317,10 @@ function draw() {
     const wb = document.getElementById('h3dwinbox');
     if (wb) wb.innerHTML = h3dWin();
     h3d.sync();
+    return;
+  }
+  if (s.screen === 'limbo' && app.querySelector('.lscene') && document.getElementById('lbarS')) {
+    syncLimboDOM();
     return;
   }
   app.className = '';
