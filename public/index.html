@@ -372,7 +372,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '9.2', BUILT = 'Dec 29, 2026, 1:58 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '9.3', BUILT = 'Dec 29, 2026, 2:02 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1378,7 +1378,7 @@ function snakesBoard(now) {
     const p = now.pos[i], on = i === t && now.won === null, [bx, by] = p ? sqXY(p) : [46 + i * 36, 550], [ox, oy] = p ? spots[i] : [0, 0];
     return `<g class="${on ? 'kpopin' : ''}"><circle cx="${bx + ox}" cy="${by + oy}" r="${on ? 19 : 16}" fill="${KCOL[s.players[i]]}" stroke="#0A0A0A" stroke-width="${on ? 5 : 3.5}"/>${on ? `<circle cx="${bx + ox}" cy="${by + oy}" r="24" fill="none" stroke="#FF2D87" stroke-width="3.5"/>` : ''}<text x="${bx + ox}" y="${by + oy + 7}" text-anchor="middle" font-size="18" font-weight="700" fill="#0A0A0A">${nm(i)[0]}</text></g>`;
   }).join('');
-  return `<svg class="kboard sboard" viewBox="0 0 1300 600" role="img" aria-label="Snakes and ladders board">${cells}${labels}${center}${ladders}${snakes}${nums}${tokens}</svg>`;
+  return `<svg class="kboard sboard" viewBox="0 0 1300 600" preserveAspectRatio="none" role="img" aria-label="Snakes and ladders board">${cells}${labels}${center}${ladders}${snakes}${nums}${tokens}</svg>`;
 }
 
 // The dartboard as dice: tap the ring the dart landed in. Tapping outside the board is a miss.
