@@ -372,7 +372,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '9.0', BUILT = 'Dec 29, 2026, 1:34 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '9.1', BUILT = 'Dec 29, 2026, 1:35 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -892,13 +892,6 @@ const act = {
   kmiss: () => { if (!killerNow().over) { s.kdarts.push([-1, 0]); s.kind = 1; } },
   unkdart: () => { s.kdarts.pop(); s.kind = 1; },
   ksave: saveKiller,
-  limbo: limboScreen,
-
-  lwin: () => {
-    const c = s.champ, rest = s.players.map((_, i) => i).filter((i) => i !== c).sort((a, b) => s.lives[b] - s.lives[a]).map((i, k) => [k + 2, nm(i), s.lives[i] === 0 ? 'Out' : s.lives[i] + ' left']);
-    return finale({ art: ICON.limbo, names: [nm(c)], line: 'last player standing!<br>' + s.lives[c] + (s.lives[c] === 1 ? ' life' : ' lives') + ' left', rest, again: 'Play again' });
-  },
-
   krules: () => { s.kback = s.screen; if (s.screen === 'assign') s.dealt = true; s.screen = 'krules'; },
   kback: () => { s.screen = s.kback || 'killer'; },
   // graph
@@ -1536,6 +1529,13 @@ const screens = {
   swin: () => {
     const c = s.champ, rest = s.players.map((_, i) => i).filter((i) => i !== c).sort((a, b) => s.pos[b] - s.pos[a]).map((i) => [1 + s.pos.filter((v) => v > s.pos[i]).length + (s.pos[i] === s.pos[c] ? 0 : 0), nm(i), `square ${s.pos[i]}`]);
     return finale({ art: ICON.snakes, names: [nm(c)], line: s.reached ? 'reached the finish!' : `leads after ${Math.min(s.round, SNL_ROUNDS)} rounds<br>on square ${s.pos[c]}`, rest, again: 'Play again' });
+  },
+
+  limbo: limboScreen,
+
+  lwin: () => {
+    const c = s.champ, rest = s.players.map((_, i) => i).filter((i) => i !== c).sort((a, b) => s.lives[b] - s.lives[a]).map((i, k) => [k + 2, nm(i), s.lives[i] === 0 ? 'Out' : s.lives[i] + ' left']);
+    return finale({ art: ICON.limbo, names: [nm(c)], line: 'last player standing!<br>' + s.lives[c] + (s.lives[c] === 1 ? ' life' : ' lives') + ' left', rest, again: 'Play again' });
   },
 
   krules: () => `<div class="tombwrap"><div class="tomb">${skull()}<h1>HOW TO PLAY KILLER</h1>
