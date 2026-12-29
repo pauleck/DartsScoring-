@@ -42,7 +42,7 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .mid{flex:1;min-height:0;display:flex;gap:calc(var(--u)*28)}
 .left{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*20)}
 /* 501: score, darts and finish on the left; tap each dart on the right */
-.num{position:relative;font-weight:700;line-height:.72;letter-spacing:-.01em;font-size:calc(var(--u)*430);top:calc(var(--u)*-21)}
+.num{position:relative;font-weight:700;line-height:.72;letter-spacing:-.01em;font-size:calc(var(--u)*490);top:calc(var(--u)*-21)}
 .fin .num{font-size:calc(var(--u)*380);top:calc(var(--u)*-19)}
 .fin .left{gap:calc(var(--u)*14)}
 .left .slots{width:100%}.left .slots div{flex:1;width:auto;height:calc(var(--u)*84)}.left .slots .got{font-size:calc(var(--u)*64)}
@@ -510,7 +510,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.29', BUILT = 'Dec 29, 2026, 3:17 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.30', BUILT = 'Dec 29, 2026, 3:18 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1778,7 +1778,7 @@ const screens = {
     const dCount = (p) => (s.rec?.turns || []).filter((t) => t.p === p).reduce((a, t) => a + (t.darts?.length || 0), 0) + (p === s.turn ? s.shots.length : 0);
     const dLabel = (n) => `${n} dart${n === 1 ? '' : 's'}`;
     return `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${undoBtn()}${btn('view:graph', 'Graph', 'line undo')}</div><div class="other">${nm(them)} <small class="d501">${dLabel(dCount(them))}</small> <b>${s.scores[them]}</b></div></div>
-      <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div><p class="d501sub">${dLabel(dCount(s.turn))} thrown</p>${slots((d) => d === 'Miss' ? d : short(d), g.over)}${out}</div>
+      <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div>${slots((d) => d === 'Miss' ? d : short(d), g.over)}${out}</div>
         <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${btn('endturn', g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : g.more ? `${g.more} dart${g.more === 1 ? '' : 's'} to enter` : 'Save ' + g.scored, (g.won ? 'yellow' : 'white') + ' save501', off(!g.over))}</div></div>`;
   },
 
