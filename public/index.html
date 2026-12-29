@@ -490,7 +490,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.11', BUILT = 'Dec 29, 2026, 2:47 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.12', BUILT = 'Dec 29, 2026, 2:49 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -944,8 +944,8 @@ function saveShrink() {
       s.screen = 'zwin'; return;
     }
     s.round++;
-    s.zstart = Math.floor(Math.random() * 20); s.zspin++;
   }
+  s.zstart = Math.floor(Math.random() * 20); s.zspin++;
 }
 
 /* ================= button actions ================= */
