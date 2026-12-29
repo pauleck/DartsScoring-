@@ -359,7 +359,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '8.2', BUILT = 'Dec 29, 2026, 1:32 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '8.3', BUILT = 'Dec 29, 2026, 1:33 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1230,7 +1230,7 @@ function snakesBoard(now) {
     <text x="1116" y="442" text-anchor="middle" font-size="20" font-weight="700" fill="#9E2A5C">STAIRWAY</text>
     <text x="1116" y="468" text-anchor="middle" font-size="20" font-weight="700" fill="#9E2A5C">TO HEAVEN</text>
     <text x="514" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#3B1E6E">BIG MAMBA</text>`;
-  const center = [2,3].flatMap((r)=>[5,6,7].map((c)=><rect x="${c*100}" y="${r*100}" width="100" height="100" fill="${(r+c)%2===0?'#EFE467':'#F4F1EA'}" stroke="#C9B84A" stroke-width="2"/>)).join('');
+  const center = [2,3].flatMap((r)=>[5,6,7].map((c)=>`<rect x="${c*100}" y="${r*100}" width="100" height="100" fill="${(r+c)%2===0?'#EFE467':'#F4F1EA'}" stroke="#C9B84A" stroke-width="2"/>`)).join('');
   const ladders = Object.entries(LADDERS).map(([a, b]) => {
     const [x1, y1] = sqXY(+a), [x2, y2] = sqXY(+b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), px = -dy / len * 11, py = dx / len * 11, rungs = Math.max(3, Math.floor(len / 28));
     return `<g stroke-linecap="round"><path d="M${x1 + px} ${y1 + py}L${x2 + px} ${y2 + py}M${x1 - px} ${y1 - py}L${x2 - px} ${y2 - py}" stroke="#E04352" stroke-width="6"/>${Array.from({ length: rungs }, (_, i) => { const f = (i + .5) / rungs; return `<path d="M${x1 + dx * f + px} ${y1 + dy * f + py}L${x1 + dx * f - px} ${y1 + dy * f - py}" stroke="#E04352" stroke-width="5"/>`; }).join('')}</g>`;
