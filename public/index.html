@@ -375,8 +375,6 @@ button:disabled .new{background:var(--yel)}
 .swcell .dboard{flex:1;min-height:0;width:auto;height:100%}
 .plot{overflow:hidden;touch-action:pan-x pan-y}.plot svg{transform-origin:center;transition:transform .12s ease-out}
 /* ---------- Volcano & Starship ---------- */
-.games button[data-a="game:volcano"]{background:linear-gradient(160deg,#5C1A0B,#240804);border-color:#FF6D00;color:#FFD600}
-.games button[data-a="game:starship"]{background:linear-gradient(160deg,#1A237E,#090D33);border-color:#00E5FF;color:#FF80AB}
 .i-volc .vsp1{animation:vrise 1.8s ease-out infinite}.i-volc .vsp2{animation:vrise 1.8s .9s ease-out infinite}
 @keyframes vrise{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-14px);opacity:0}}
 .i-ship .sflame{transform-box:fill-box;transform-origin:top;animation:sfire .35s ease-in-out infinite alternate}
@@ -494,7 +492,7 @@ button:disabled .new{background:var(--yel)}
 .spin .slice{animation:whirl 1.5s cubic-bezier(.15,.6,.25,1) both}@keyframes whirl{from{transform:rotate(-900deg)}}
 .spin .in{animation:light .3s 1.35s both}@keyframes light{from{fill:#8E9499;font-size:62px}}
 .serve{animation:serve .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes serve{from{transform:scale(.2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.i-limbo *,.i-shrink *,.i-volc *,.i-ship *,.i-lat *,.i-pier *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
+@media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.i-limbo *,.i-shrink *,.i-lat *,.i-pier *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
 :root{--u:min(100vh / 1194,100vw / 834)}
@@ -511,7 +509,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.2', BUILT = 'Dec 29, 2026, 2:39 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.3', BUILT = 'Dec 29, 2026, 2:40 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -526,8 +524,6 @@ const GAMES = {
   snakes: { name: 'Snakes & Ladders', sub: '2 to 4 players<br>Darts are the dice', min: 2, max: 4, ready: true },
   limbo: { name: 'Limbo', sub: '2 to 4 players<br>Stay under the bar', min: 2, max: 4, ready: true },
   shrink: { name: 'Shrink Zone', sub: '2 to 4 players<br>Yellow shrinks each round', min: 2, max: 4, ready: true },
-  volcano: { name: 'Volcano', sub: '2 to 4 players<br>Don\'t make it erupt!', min: 2, max: 4, ready: true },
-  starship: { name: 'Starship', sub: '2 to 4 players<br>Race to 100 light-years', min: 2, max: 4, ready: true },
   latics: { name: 'Latics Shootout', sub: '2 to 4 players<br>Wigan Athletic penalties', min: 2, max: 4, ready: true },
   pier: { name: 'Road to Wigan Pier', sub: '2 to 4 players<br>Orwell\'s 1937 journey', min: 2, max: 4, ready: true }
 };
@@ -973,51 +969,6 @@ function saveShrink() {
   }
 }
 
-/* ================= Volcano rules =================
-   Push-your-luck! 2 to 4 players, 3 lives each.
-   The volcano starts at pressure 0 / 10. Each turn add +1, +2, +3 pressure (or Cool -1).
-   If your tap pushes the volcano to 10 or more, it ERUPTS — you lose 1 life and pressure resets to 0.
-   Last player standing wins. */
-const VOLC_MAX = 10;
-function startVolcano() {
-  s.lives = s.players.map(() => 3); s.press = 0; s.vboom = false; s.turn = 0; s.log = []; s.champ = null;
-  s.screen = 'volcano'; newRecord();
-}
-function volcTap(d) {
-  s.log.push({ lives: [...s.lives], press: s.press, vboom: s.vboom, turn: s.turn });
-  const nextP = Math.max(0, s.press + d);
-  collect(s.turn, [d < 0 ? 'Cool' : '+' + d], false, nextP >= VOLC_MAX);
-  if (nextP >= VOLC_MAX) {
-    s.vboom = true; s.press = 0; s.lives[s.turn] = Math.max(0, s.lives[s.turn] - 1);
-    const alive = s.players.map((_, i) => i).filter((i) => s.lives[i] > 0);
-    if (alive.length === 1) { s.champ = alive[0]; closeRecord(s.champ); s.screen = 'vwin'; return; }
-  } else { s.vboom = false; s.press = nextP; }
-  do s.turn = (s.turn + 1) % s.players.length; while (s.lives[s.turn] === 0);
-}
-
-/* ================= Starship rules =================
-   Space race! 2 to 4 players, first ship to 100 light-years wins.
-   Tap Boost (+10), Warp (+20), Shield (blocks next Meteor), Meteor (-10) or Miss (0). */
-const SHIP_GOAL = 100;
-function startStarship() {
-  s.ly = s.players.map(() => 0); s.shield = s.players.map(() => false); s.smsg = 'Ready for launch'; s.turn = 0; s.log = []; s.champ = null;
-  s.screen = 'starship'; newRecord();
-}
-function shipTap(kind) {
-  s.log.push({ ly: [...s.ly], shield: [...s.shield], smsg: s.smsg, turn: s.turn });
-  const t = s.turn;
-  if (kind === 'boost') { s.ly[t] = Math.min(SHIP_GOAL, s.ly[t] + 10); s.smsg = nm(t) + ' boosted +10!'; }
-  else if (kind === 'warp') { s.ly[t] = Math.min(SHIP_GOAL, s.ly[t] + 20); s.smsg = nm(t) + ' warped +20!'; }
-  else if (kind === 'shield') { s.shield[t] = true; s.smsg = nm(t) + ' raised shields!'; }
-  else if (kind === 'meteor') {
-    if (s.shield[t]) { s.shield[t] = false; s.smsg = nm(t) + '\'s shield blocked a meteor!'; }
-    else { s.ly[t] = Math.max(0, s.ly[t] - 10); s.smsg = nm(t) + ' hit a meteor (-10)!'; }
-  } else s.smsg = nm(t) + ' drifted (0)';
-  collect(t, [kind], s.ly[t] >= SHIP_GOAL);
-  if (s.ly[t] >= SHIP_GOAL) { s.champ = t; closeRecord(t); s.screen = 'shwin'; return; }
-  s.turn = (s.turn + 1) % s.players.length;
-}
-
 /* ================= Latics Shootout rules (Wigan Athletic) =================
    5-round English football penalty shootout. 2 to 4 players.
    Each kick: Top Bins (+2), Goal (+1), Saved / Post (0), Blaze Over (0).
@@ -1071,8 +1022,6 @@ const RULES = {
   snakes: ['2 to 4 players · 6 rounds or Square 64', 'The dartboard is your dice: Inner bull 6, Outer 5, Inner single 4, Triple 3, Outer single 2, Double 1, Miss 0.', 'Ladders carry you up; snakes slide you down.', 'Reach 64 or be furthest ahead after 6 rounds to win!'],
   limbo: ['2 to 4 players · 3 lives each', 'The bar starts at 60.', 'Score strictly LOWER than the bar to survive and lower it.', 'Hit or go over the bar to lose a life and reset to 60. Miss adds +25!'],
   shrink: ['2 to 4 players · 6 rounds', 'Each round the yellow zone shrinks: 10 → 8 → 6 → 4 → 2 → 1 slices.', 'Yellow rotates randomly after each round.', 'Tap yellow (+1) or red (0) directly on the board. Highest score wins!'],
-  volcano: ['2 to 4 players · 3 lives each', 'Pressure starts at 0 / 10.', 'Each turn add +1, +2, or +3 pressure (or Cool −1).', 'Push the volcano to 10+ and it ERUPTS — you lose a life!'],
-  starship: ['2 to 4 players · Race to 100 Light-Years', 'Tap Boost (+10), Warp (+20), Shield (blocks next Meteor), Meteor (−10), or Miss.', 'First ship to 100 Light-Years wins!'],
   latics: ['2 to 4 players · 5-round penalty shootout', 'Wigan Athletic style! 5 kicks each at the goal.', 'Top Bins +2 · Goal +1 · Saved/Post 0 · Over Bar 0.', 'Highest score after 5 rounds lifts the cup!'],
   pier: ['2 to 4 players · Orwell\'s 1937 journey', 'Start at The Tripe Shop and race to Wigan Pier!', '6 stops: Tripe Shop, Mill Cobbles, Down the Pit, Slag Heaps, Leeds-Liverpool Canal, Wigan Pier.', 'Coal Face +1 · Double Shift +2 · Express Barge +3 · Cobbles 0.']
 };
@@ -1085,7 +1034,7 @@ const begin = () => {
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
 };
-const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'volcano' ? startVolcano() : s.game === 'starship' ? startStarship() : s.game === 'latics' ? startLatics() : s.game === 'pier' ? startPier() : startMarks();
+const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'latics' ? startLatics() : s.game === 'pier' ? startPier() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
   // menu and picking players
@@ -1116,8 +1065,6 @@ const act = {
     if (s.game === 'killer') { s.arm = t.arm; s.lives = t.lives; s.out = t.out; s.turn = t.turn; s.round = t.round; s.champ = null; s.kdarts = []; s.kind = 1; s.screen = 'killer'; return; }
     if (s.game === 'latics') { s.pts = t.pts; s.kicks = t.kicks; s.turn = t.turn; s.round = t.round; s.champ = s.tied = null; s.screen = 'latics'; return; }
     if (s.game === 'pier') { s.ppos = t.ppos; s.pmsg = t.pmsg; s.turn = t.turn; s.champ = null; s.screen = 'pier'; return; }
-    if (s.game === 'volcano') { s.lives = t.lives; s.press = t.press; s.vboom = t.vboom; s.turn = t.turn; s.champ = null; s.screen = 'volcano'; return; }
-    if (s.game === 'starship') { s.ly = t.ly; s.shield = t.shield; s.smsg = t.smsg; s.turn = t.turn; s.champ = null; s.screen = 'starship'; return; }
     if (s.game === 'shrink') { s.pts = t.pts; s.turn = t.turn; s.round = t.round; s.zstart = t.zstart; s.zdarts = []; s.champ = s.tied = null; s.screen = 'shrink'; return; }
     if (s.game === 'limbo') { s.lives = t.lives; s.bar = t.bar; s.turn = t.turn; s.champ = null; s.lshots = []; s.kind = 1; s.screen = 'limbo'; return; }
     if (s.game === 'snakes') { s.pos = t.pos; s.turn = t.turn; s.round = t.round; s.champ = null; s.sdarts = []; s.screen = 'snakes'; return; }
@@ -1167,9 +1114,6 @@ const act = {
   // Latics & Wigan Pier
   lkick: (a) => { const [v, lbl] = a.split('-'); latKick(Number(v), lbl); },
   pstep: (n) => pierStep(Number(n)),
-  // Volcano & Starship
-  vtap: (d) => volcTap(Number(d)),
-  stap: (k) => shipTap(k),
   // Shrink Zone
   zhit: (v) => { if (!shrinkNow().over) s.zdarts.push(Number(v)); },
   unzhit: () => { s.zdarts.pop(); },
@@ -1225,8 +1169,6 @@ const ICON = {
 ICON.snakes = '<svg class="i-snakes" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M16 88L16 14M38 88L38 14"/><path d="M16 74H38M16 56H38M16 38H38M16 22H38" stroke-width="5"/></g><g><path class="sn" pathLength="1" stroke-width="9" d="M82 10C58 22 96 36 70 48C46 60 92 74 64 90"/></g><circle cx="82" cy="10" r="7" fill="currentColor"/></svg>';
 ICON.limbo = '<svg class="i-limbo" aria-hidden="true" viewBox="0 0 100 100"><path d="M24 90L24 38L34 38L36 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><path d="M12 90C12 72 16 62 24 62L32 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><circle cx="24" cy="74" r="3.5" fill="#C47824"/><circle cx="29" cy="52" r="2.8" fill="#C47824"/><path d="M24 38C24 28 36 26 42 32C44 36 38 40 30 38Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.2"/><ellipse cx="40" cy="34" rx="4.5" ry="3.5" fill="#DCEAF4" stroke="#5A3E14" stroke-width="1.5"/><circle cx="33" cy="31" r="1.8" fill="#0A0A0A"/><g transform="translate(29,22) rotate(-14)"><rect x="-6" y="-8" width="12" height="10" fill="#1E7AD6" stroke="#10447A" stroke-width="1.5"/><rect x="-9" y="1" width="18" height="3.5" rx="1.5" fill="#2A93F5"/></g><line class="lbar" x1="20" y1="58" x2="90" y2="58" stroke="#7CE0FF" stroke-width="7" stroke-linecap="round"/><line x1="82" y1="88" x2="82" y2="30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><text x="60" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">LIMBO</text></svg>';
 ICON.shrink = '<svg class="i-shrink" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#C4231E" stroke="#0A0A0A" stroke-width="6"/><path class="zslice" d="M50 50L50 8A42 42 0 0 1 92 50Z" fill="#FFD500"/><circle cx="50" cy="50" r="9" fill="#0A0A0A"/></svg>';
-ICON.volcano = '<svg class="i-volc" aria-hidden="true" viewBox="0 0 100 100"><path class="vlava" d="M40 36C36 18 64 18 60 36" fill="none" stroke="#FF9800" stroke-width="6" stroke-linecap="round"/><circle class="vsp1" cx="44" cy="22" r="4" fill="#FFD500"/><circle class="vsp2" cx="58" cy="18" r="3.5" fill="#FF5722"/><path d="M12 88L38 36H62L88 88Z" fill="#3E2723" stroke="#FF5722" stroke-width="3"/><path d="M38 36L46 58L52 44L62 62L62 36Z" fill="#FF6D00"/></svg>';
-ICON.starship = '<svg class="i-ship" aria-hidden="true" viewBox="0 0 100 100"><g class="srock"><path d="M50 12C64 28 66 54 62 72H38C34 54 36 28 50 12Z" fill="#E3F2FD" stroke="#00E5FF" stroke-width="3"/><circle cx="50" cy="40" r="8" fill="#00E5FF"/><path d="M38 58L24 72L38 72ZM62 58L76 72L62 72Z" fill="#FF4081"/><path class="sflame" d="M42 74L50 92L58 74Z" fill="#FFD500"/></g></svg>';
 ICON.latics = '<svg class="i-lat" aria-hidden="true" viewBox="0 0 100 100"><path d="M50 8L86 22V50C86 72 68 86 50 94C32 86 14 72 14 50V22Z" fill="#0057B8" stroke="#FFFFFF" stroke-width="5"/><path d="M50 12L50 90M32 18V82M68 18V82" stroke="#FFFFFF" stroke-width="8" opacity=".28"/><circle class="lball" cx="50" cy="54" r="18" fill="#FFFFFF" stroke="#003E85" stroke-width="3"/><path d="M36 28L42 20L50 28L58 20L64 28Z" fill="#F5C400"/></svg>';
 ICON.pier = '<svg class="i-pier" aria-hidden="true" viewBox="0 0 100 100"><rect x="10" y="64" width="80" height="10" fill="#8B5A2B" rx="2"/><rect x="18" y="74" width="8" height="18" fill="#5A3A1E"/><rect x="46" y="74" width="8" height="18" fill="#5A3A1E"/><rect x="74" y="74" width="8" height="18" fill="#5A3A1E"/><path class="pwave" d="M8 86Q24 80 40 86T72 86T96 86" fill="none" stroke="#6FB7FF" stroke-width="4"/><rect x="26" y="28" width="14" height="36" fill="#3E352F"/><path class="psmoke" d="M33 26Q26 16 34 8" fill="none" stroke="#D9A043" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="34" r="10" fill="#F5C400" opacity=".85"/></svg>';
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
@@ -1587,33 +1529,6 @@ function statsScreen() {
       </div></div>`;
   }
   return `<div class="bar"><h1>501 Stats</h1><div class="stpick">${pills}</div>${btn('menu', 'Menu', 'white')}</div>${body}`;
-}
-
-function volcanoScreen() {
-  const t = s.turn, pct = Math.min(100, s.press / VOLC_MAX * 100);
-  const rows = s.players.map((_, i) => `<div class="vp${i === t ? ' on' : ''}${s.lives[i] === 0 ? ' dead' : ''}"><span>${nm(i)}</span><b>${[0,1,2].map((k) => k < s.lives[i] ? '🔥' : '·').join('')}</b></div>`).join('');
-  return `<div class="vscene${s.vboom ? ' boom' : ''}">
-    <div class="vtop">${btn('leave', 'Menu', 'line')}<div class="vpress">PRESSURE <b>${s.press} / ${VOLC_MAX}</b></div>${btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
-    <div class="vmid"><div class="vplayers">${rows}</div>
-      <div class="vcore"><svg viewBox="0 0 300 260" class="vsvg">
-        <defs><linearGradient id="vLav" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#FF1744"/><stop offset="100%" stop-color="#FFD600"/></linearGradient></defs>
-        <path d="M22 244L108 62H192L278 244Z" fill="#2A1916" stroke="#FF5722" stroke-width="4"/>
-        <clipPath id="vClip"><path d="M22 244L108 62H192L278 244Z"/></clipPath>
-        <rect x="0" y="${244 - pct * 1.82}" width="300" height="${pct * 1.82}" fill="url(#vLav)" clip-path="url(#vClip)" opacity=".92"/>
-        <ellipse cx="150" cy="62" rx="44" ry="12" fill="#FF6D00" stroke="#FFD600" stroke-width="3"/>
-        <text x="150" y="182" text-anchor="middle" font-size="68" font-weight="700" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">${s.press}</text></svg>
-        <p class="vmsg">${s.vboom ? '💥 ERUPTION! −1 life!' : `${nm(t)} is up — don't hit ${VOLC_MAX}!`}</p></div>
-      <div class="vbtns">${btn('vtap:1', '+1 Pressure', 'yellow')}${btn('vtap:2', '+2 Pressure', 'white')}${btn('vtap:3', '+3 Pressure', 'vred')}${btn('vtap:-1', 'Cool −1', 'line')}</div></div></div>`;
-}
-function starshipScreen() {
-  const t = s.turn;
-  const lanes = s.players.map((_, i) => `<div class="slane${i === t ? ' on' : ''}"><span class="sname">${nm(i)}${s.shield[i] ? ' 🛡' : ''}</span>
-    <div class="strack"><i style="width:${s.ly[i]}%"></i><span class="sship" style="left:calc(${s.ly[i]}% - 18px)">🚀</span></div><b>${s.ly[i]}</b></div>`).join('');
-  return `<div class="shscene">
-    <div class="shtop">${btn('leave', 'Menu', 'line')}<div class="shhead">STARSHIP RACE · ${nm(t)} UP</div>${btn('undo', 'Undo', 'line', off(!s.log.length))}</div>
-    <div class="shmsg">${s.smsg}</div>
-    <div class="shlanes">${lanes}</div>
-    <div class="shbtns">${btn('stap:boost', 'Boost +10', 'shb1')}${btn('stap:warp', 'Warp +20', 'shb2')}${btn('stap:shield', 'Shield 🛡', 'shb3')}${btn('stap:meteor', 'Meteor −10', 'shb4')}${btn('stap:miss', 'Miss', 'line')}</div></div>`;
 }
 
 function laticsScreen() {
@@ -2084,10 +1999,6 @@ const screens = {
     return finale({ art: ICON.shrink, names: first.map(nm), line: first.length > 1 ? `tie with ${pts} pts!` : `wins with ${pts} pts!`, rest, again: 'Play again' });
   },
 
-  volcano: volcanoScreen,
-  vwin: () => finale({ art: ICON.volcano, names: [nm(s.champ)], line: 'survived the eruption!', rest: s.players.map((_, i) => i).filter((i) => i !== s.champ).map((i, k) => [k + 2, nm(i), s.lives[i] === 0 ? 'Erupted' : s.lives[i] + ' left']), again: 'Play again' }),
-  starship: starshipScreen,
-  shwin: () => finale({ art: ICON.starship, names: [nm(s.champ)], line: 'reached 100 light-years!', rest: s.players.map((_, i) => i).filter((i) => i !== s.champ).sort((a, b) => s.ly[b] - s.ly[a]).map((i, k) => [k + 2, nm(i), s.ly[i] + ' LY']), again: 'Play again' }),
   latics: laticsScreen,
   latwin: () => { const first = s.tied || [s.champ], pts = s.pts[s.champ]; return finale({ art: ICON.latics, names: first.map(nm), line: first.length > 1 ? `draw on ${pts} pts!` : `lifts the cup with ${pts}!`, rest: s.players.map((_, i) => i).filter((i) => !first.includes(i)).sort((a, b) => s.pts[b] - s.pts[a]).map((i, k) => [first.length + 1 + k, nm(i), s.pts[i] + ' pts']), again: 'Play again' }); },
   pier: pierScreen,
@@ -2170,7 +2081,7 @@ function fireworks(shape) {
   }
   show = requestAnimationFrame(frame);
 }
-const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'vwin', 'shwin', 'latwin', 'pwin'];
+const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'latwin', 'pwin'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let spoken = '';
