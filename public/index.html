@@ -273,11 +273,11 @@ button:disabled .new{background:var(--yel)}
 /* ---------- Snakes and Ladders ---------- */
 .sboard text{pointer-events:none}
 .ksn .kp span{font-size:calc(var(--u)*34)}.ksn .kp b{font-size:calc(var(--u)*44)}.ksn .kp{max-height:calc(var(--u)*64)}
-.ksn .kplayers{gap:calc(var(--u)*6)}.ksn .kleft{gap:calc(var(--u)*10)}
-.sdice{flex:none;width:calc(var(--u)*236);height:calc(var(--u)*236);align-self:center}
+.ksn .kplayers{gap:calc(var(--u)*6)}.ksn .kleft{width:calc(var(--u)*240);gap:calc(var(--u)*8)}
+.sdice{flex:none;width:calc(var(--u)*216);height:calc(var(--u)*216);align-self:center}
 .sdice [data-a]{cursor:pointer;outline:none}.sdice [data-a]:active path,.sdice [data-a]:active rect{filter:brightness(1.4)}.sdice [data-a]:focus-visible path{stroke:#6FB7FF}
 .sdice.full{opacity:.45}
-.ksn .kstat{font-size:calc(var(--u)*34)}.ksn .kstat small{font-size:calc(var(--u)*24);margin-top:calc(var(--u)*4)}
+.ksn{gap:calc(var(--u)*10)}.ksn .kstat{font-size:calc(var(--u)*32)}.ksn .kstat small{font-size:calc(var(--u)*24);margin-top:calc(var(--u)*4)}
 .ksn .kgo{height:calc(var(--u)*84)}
 .i-snakes .sn{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:s1 4s ease-in-out infinite both}
 .kbox{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
@@ -359,7 +359,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '8.1', BUILT = 'Dec 29, 2026, 1:27 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '8.2', BUILT = 'Dec 29, 2026, 1:32 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1230,14 +1230,7 @@ function snakesBoard(now) {
     <text x="1116" y="442" text-anchor="middle" font-size="20" font-weight="700" fill="#9E2A5C">STAIRWAY</text>
     <text x="1116" y="468" text-anchor="middle" font-size="20" font-weight="700" fill="#9E2A5C">TO HEAVEN</text>
     <text x="514" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#3B1E6E">BIG MAMBA</text>`;
-  const roundDots = Array.from({ length: SNL_ROUNDS }, (_, i) => `<circle cx="${626 + i * 24}" cy="228" r="7" fill="${i < s.round ? '#D8A6FF' : 'none'}" stroke="#D8A6FF" stroke-width="2.5"/>`).join('');
-  const center = `<rect x="500" y="200" width="300" height="200" rx="6" fill="#4B1D4A" stroke="#2D102E" stroke-width="4"/>
-    <text x="610" y="234" text-anchor="end" font-size="18" font-weight="700" fill="#E8D8F2">ROUND</text>${roundDots}
-    <circle cx="650" cy="306" r="56" fill="#7D3E84" stroke="#B67EC2" stroke-width="2"/>
-    <circle cx="650" cy="306" r="39" fill="none" stroke="#B67EC2" stroke-width="1.5"/>
-    <circle cx="650" cy="306" r="22" fill="none" stroke="#B67EC2" stroke-width="1.5"/>
-    <circle cx="650" cy="306" r="9" fill="#9B59A6" stroke="#B67EC2" stroke-width="1.5"/>
-    <text x="650" y="384" text-anchor="middle" font-size="20" font-weight="700" fill="#F2E8F7">SNAKES &amp; LADDERS</text>`;
+  const center = [2,3].flatMap((r)=>[5,6,7].map((c)=><rect x="${c*100}" y="${r*100}" width="100" height="100" fill="${(r+c)%2===0?'#EFE467':'#F4F1EA'}" stroke="#C9B84A" stroke-width="2"/>)).join('');
   const ladders = Object.entries(LADDERS).map(([a, b]) => {
     const [x1, y1] = sqXY(+a), [x2, y2] = sqXY(+b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), px = -dy / len * 11, py = dx / len * 11, rungs = Math.max(3, Math.floor(len / 28));
     return `<g stroke-linecap="round"><path d="M${x1 + px} ${y1 + py}L${x2 + px} ${y2 + py}M${x1 - px} ${y1 - py}L${x2 - px} ${y2 - py}" stroke="#E04352" stroke-width="6"/>${Array.from({ length: rungs }, (_, i) => { const f = (i + .5) / rungs; return `<path d="M${x1 + dx * f + px} ${y1 + dy * f + py}L${x1 + dx * f - px} ${y1 + dy * f - py}" stroke="#E04352" stroke-width="5"/>`; }).join('')}</g>`;
@@ -1255,7 +1248,7 @@ function snakesBoard(now) {
     const p = now.pos[i], on = i === t && now.won === null, [bx, by] = p ? sqXY(p) : [46 + i * 36, 550], [ox, oy] = p ? spots[i] : [0, 0];
     return `<g class="${on ? 'kpopin' : ''}"><circle cx="${bx + ox}" cy="${by + oy}" r="${on ? 19 : 16}" fill="${KCOL[s.players[i]]}" stroke="#0A0A0A" stroke-width="${on ? 5 : 3.5}"/>${on ? `<circle cx="${bx + ox}" cy="${by + oy}" r="24" fill="none" stroke="#FF2D87" stroke-width="3.5"/>` : ''}<text x="${bx + ox}" y="${by + oy + 7}" text-anchor="middle" font-size="18" font-weight="700" fill="#0A0A0A">${nm(i)[0]}</text></g>`;
   }).join('');
-  return `<svg class="kboard sboard" viewBox="-6 -6 1312 612" role="img" aria-label="Snakes and ladders board">${cells}${labels}${center}${ladders}${snakes}${nums}${tokens}</svg>`;
+  return `<svg class="kboard sboard" viewBox="0 0 1300 600" role="img" aria-label="Snakes and ladders board">${cells}${labels}${center}${ladders}${snakes}${nums}${tokens}</svg>`;
 }
 
 // The dartboard as dice: tap the ring the dart landed in. Tapping outside the board is a miss.
