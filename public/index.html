@@ -249,7 +249,7 @@ button:disabled .new{background:var(--yel)}
 @keyframes s2{0%,12%{stroke-dashoffset:1;opacity:0}13%{opacity:1}22%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes s3{0%,24%{stroke-dashoffset:1;opacity:0}25%{opacity:1}45%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 .i-pie{overflow:visible;--tile:#fff}.win .i-pie{--tile:var(--bg);width:calc(var(--u)*170);height:calc(var(--u)*170)}
-.i-pie .whole{transform-box:fill-box;transform-origin:50% 100%;animation:served 7s ease-in-out infinite}
+.i-pie .whole{transform-box:fill-box;transform-origin:50% 100%}
 @keyframes served{0%{transform:scale(0)}5%{transform:scale(1.1)}8%,40%,45%,57%,62%,74%,90%{transform:none}42%{transform:rotate(3deg)}59%{transform:rotate(-3deg)}76%{transform:rotate(3deg)}97%,100%{transform:scale(0)}}
 .i-pie .bite{transform-box:fill-box;transform-origin:center;animation:7s ease-out infinite both}.i-pie .b1{animation-name:b1}.i-pie .b2{animation-name:b2}.i-pie .b3{animation-name:b3}
 @keyframes b1{0%,40%{transform:scale(0)}42%,100%{transform:none}}@keyframes b2{0%,57%{transform:scale(0)}59%,100%{transform:none}}@keyframes b3{0%,74%{transform:scale(0)}76%,100%{transform:none}}
@@ -482,7 +482,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '12.8', BUILT = 'Dec 29, 2026, 2:45 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '12.9', BUILT = 'Dec 29, 2026, 2:46 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
