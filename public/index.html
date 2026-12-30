@@ -956,7 +956,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.3', BUILT = 'Dec 30, 2026, 12:15 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.4', BUILT = 'Dec 30, 2026, 12:18 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4551,9 +4551,9 @@ const NFL_CROWD_HTML = (() => {
   [[112, 16, 0], [312, 294, 1.3], [678, 12, 2.4], [890, 288, 0.8], [1032, 20, 1.9]].forEach(([fx, fy, dl]) => {
     out += `<circle class="nflflash" cx="${fx}" cy="${fy}" r="5" fill="#FFFCE6" style="transform-origin:${fx}px ${fy}px;animation-delay:${dl}s"/>`;
   });
-  // Coaching sideline benches
-  out += '<rect x="290" y="38" width="210" height="5" rx="2" fill="#1860C8" opacity=".88"/><rect x="660" y="38" width="210" height="5" rx="2" fill="#C41E2E" opacity=".88"/>';
-  out += '<rect x="290" y="267" width="210" height="5" rx="2" fill="#1860C8" opacity=".88"/><rect x="660" y="267" width="210" height="5" rx="2" fill="#C41E2E" opacity=".88"/>';
+  // Coaching sideline benches (tucked neatly against the stands behind the yard blocks)
+  out += '<rect x="290" y="34" width="210" height="4" rx="2" fill="#1860C8" opacity=".88"/><rect x="660" y="34" width="210" height="4" rx="2" fill="#C41E2E" opacity=".88"/>';
+  out += '<rect x="290" y="272" width="210" height="4" rx="2" fill="#1860C8" opacity=".88"/><rect x="660" y="272" width="210" height="4" rx="2" fill="#C41E2E" opacity=".88"/>';
   return out;
 })();
 
@@ -4565,28 +4565,105 @@ function nflFieldSvg() {
   const bx = xOf(ballFx), fx = xOf(firstFx);
   const offStroke = t === 0 ? '#68B5FF' : '#FF7A88', defStroke = t === 0 ? '#FF6B78' : '#68B5FF';
   const Y0 = 46, YH = 218, Y1 = Y0 + YH, YM = Y0 + YH / 2; // turf y=46..264, center=155
-  // Alternating sunlit & rich stadium mowed 5-yard turf strips
-  const stripes = Array.from({ length: 20 }, (_, i) =>
-    `<rect x="${120 + i * 46}" y="${Y0}" width="46" height="${YH}" fill="${i % 2 ? '#197135' : '#228741'}"/>`
+
+  // 24 continuous 5-yard mowed grass strips spanning BOTH end zones AND the 100-yard field (x=28..1132)
+  const stripes = Array.from({ length: 24 }, (_, i) =>
+    `<rect x="${28 + i * 46}" y="${Y0}" width="46" height="${YH}" fill="${i % 2 ? '#197034' : '#228842'}"/>`
   ).join('');
+
+  // Official NFL 5-yard & 10-yard field lines
   const yardLines = Array.from({ length: 19 }, (_, i) => {
     const x = 120 + (i + 1) * 46, maj = (i + 1) % 2 === 0;
-    return `<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y1}" stroke="#FFFFFF" stroke-width="${maj ? 2.4 : 1.3}" opacity="${maj ? .9 : .46}"/>`;
+    return `<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y1}" stroke="#F6FAF6" stroke-width="${maj ? 2.4 : 1.5}" opacity="${maj ? .90 : .68}"/>`;
   }).join('');
+
+  // Official NFL inner hash marks (narrow pro spacing) + outer sideline 1-yard tick marks
   const hashes = Array.from({ length: 99 }, (_, i) => {
-    const x = 120 + (i + 1) * 9.2;
-    return `<line x1="${x}" y1="${Y0 + 64}" x2="${x}" y2="${Y0 + 71}" stroke="#FFFFFF" stroke-width="1.4" opacity=".64"/><line x1="${x}" y1="${Y1 - 71}" x2="${x}" y2="${Y1 - 64}" stroke="#FFFFFF" stroke-width="1.4" opacity=".64"/>`;
+    if ((i + 1) % 5 === 0) return '';
+    const x = (120 + (i + 1) * 9.2).toFixed(1);
+    return `<line x1="${x}" y1="${Y0 + 75}" x2="${x}" y2="${Y0 + 81}" stroke="#F6FAF6" stroke-width="1.5" opacity=".76"/>
+      <line x1="${x}" y1="${Y1 - 81}" x2="${x}" y2="${Y1 - 75}" stroke="#F6FAF6" stroke-width="1.5" opacity=".76"/>
+      <line x1="${x}" y1="${Y0 + 3}" x2="${x}" y2="${Y0 + 8.5}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>
+      <line x1="${x}" y1="${Y1 - 8.5}" x2="${x}" y2="${Y1 - 3}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>`;
   }).join('');
+
+  // 2-point conversion / try marks centered at the 2-yard line in front of both goal lines
+  const tryMarks = `<line x1="${(120 + 18.4).toFixed(1)}" y1="${YM - 7}" x2="${(120 + 18.4).toFixed(1)}" y2="${YM + 7}" stroke="#F6FAF6" stroke-width="2.4" opacity=".88"/>
+    <line x1="${(1040 - 18.4).toFixed(1)}" y1="${YM - 7}" x2="${(1040 - 18.4).toFixed(1)}" y2="${YM + 7}" stroke="#F6FAF6" stroke-width="2.4" opacity=".88"/>`;
+
+  // Official NFL stencil yard numbers + directional triangles (◄ 10..40, 50, 40..10 ►)
   const nums = [10, 20, 30, 40, 50, 40, 30, 20, 10].map((v, i) => {
     const x = 120 + (i + 1) * 92;
-    return `<text x="${x}" y="${Y0 + 34}" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" opacity=".82" letter-spacing="2">${v}</text>
-      <text x="${x}" y="${Y1 - 16}" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" opacity=".82" letter-spacing="2">${v}</text>`;
+    const arrowDir = i < 4 ? -1 : i > 4 ? 1 : 0;
+    const tri = (cy) => {
+      if (!arrowDir) return '';
+      const ax = x + arrowDir * 24;
+      return `<polygon points="${ax + arrowDir * 7},${cy} ${ax},${cy - 4.5} ${ax},${cy + 4.5}" fill="#F6FAF6" opacity=".84"/>`;
+    };
+    return `<g font-family="'Impact','Barlow Condensed','Arial Narrow',sans-serif" font-size="23" font-weight="700" fill="#F6FAF6" opacity=".84" letter-spacing="2" text-anchor="middle">
+      <text x="${x}" y="${Y0 + 36}">${v}</text>${tri(Y0 + 28)}
+      <text x="${x}" y="${Y1 - 15}">${v}</text>${tri(Y1 - 23)}
+    </g>`;
   }).join('');
-  const shield = `<g transform="translate(580,${YM})" opacity=".28">
-    <path d="M0 -34L28 -22V4C28 22 0 36 0 36C0 36 -28 22 -28 4V-22Z" fill="#0B2D66" stroke="#FFFFFF" stroke-width="3.5"/>
-    <path d="M-24 -6H24" stroke="#FFFFFF" stroke-width="2.5"/>
-    <text y="20" text-anchor="middle" font-size="20" font-weight="700" fill="#FFD84A">NFL</text>
+
+  // Midfield 50-yard painted NFL shield
+  const shield = `<g transform="translate(580,${YM})" opacity=".44">
+    <path d="M0 -34L28 -22V4C28 22 0 36 0 36C0 36 -28 22 -28 4V-22Z" fill="#0A3378" stroke="#F6FAF6" stroke-width="3.4"/>
+    <path d="M-24 -6H24" stroke="#F6FAF6" stroke-width="2.4"/>
+    <path d="M-24 -18L0 -28L24 -18V-6H-24Z" fill="#B81828" opacity=".78"/>
+    <text y="20" text-anchor="middle" font-family="'Impact','Barlow Condensed',sans-serif" font-size="20" font-weight="700" fill="#FFD84A" letter-spacing="1.5">NFL</text>
   </g>`;
+
+  // Sideline yardage marker blocks + NFL white/yellow bench restraint dashes
+  const sideMarkers = [10, 20, 30, 40, 50, 40, 30, 20, 10].map((v, i) => {
+    const x = 120 + (i + 1) * 92;
+    return `<g transform="translate(${x},${Y0 - 6})"><rect x="-9" y="-4" width="18" height="8" rx="1.5" fill="#141A20" stroke="#DCE4EC" stroke-width="1"/><text y="2.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="${v === 50 ? '#FFD84A' : '#FFFFFF'}">${v}</text></g>`;
+  }).join('');
+
+  // 8 iconic fluorescent orange NFL end-zone pylons (4 corners of each end zone!)
+  const pylons = [28, 120, 1040, 1132].flatMap((px) => [Y0, Y1].map((py) =>
+    `<g transform="translate(${px},${py})"><rect x="-3.8" y="-3.8" width="7.6" height="7.6" rx="1.6" fill="#FF5500" stroke="#3D1200" stroke-width="1.2"/><rect x="-1.8" y="-1.8" width="3.6" height="3.6" rx=".7" fill="#FFAE42"/></g>`
+  )).join('');
+
+  // Live NFL Sideline Chain Gang (Down Box at Line of Scrimmage + Orange 1st-Down Target & Chain!)
+  let chainHtml = '';
+  if (s.nphase === 'drive') {
+    const dBox = `<g transform="translate(${bx},${Y1 + 7})">
+      <rect x="-8.5" y="-5.5" width="17" height="11" rx="2" fill="#14181E" stroke="#FFD84A" stroke-width="1.4"/>
+      <text y="3.2" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFE259">${s.ndown}</text>
+    </g>`;
+    const firstRod = s.nfirst < 100
+      ? `<line x1="${bx}" y1="${Y1 + 7}" x2="${fx}" y2="${Y1 + 7}" stroke="#DCE6F0" stroke-width="1.4" stroke-dasharray="3 2.5" opacity=".82"/>
+         <g transform="translate(${fx},${Y1 + 7})"><circle r="5.5" fill="#FF5A00" stroke="#FFF2CC" stroke-width="1.4"/><circle r="2" fill="#FFE259"/></g>`
+      : '';
+    chainHtml = firstRod + dBox;
+  }
+
+  // Painted-into-the-grass End Zones: pure lush mowed green grass with varsity team lettering & slashes spray-painted onto the turf!
+  const renderEZ = (side, name) => {
+    const x0 = side === 0 ? 28 : 1040, cx = side === 0 ? 74 : 1086, rot = side === 0 ? -90 : 90;
+    const up = name.toUpperCase();
+    const fs = up.length <= 4 ? 54 : up.length <= 5 ? 43 : 35;
+    const ls = up.length <= 4 ? 6 : up.length <= 5 ? 4.5 : 2.5;
+    const teamCol = side === 0 ? '#1258CC' : '#CE192B';
+    const trimCol = side === 0 ? '#F7CC38' : '#F2F6FA';
+    const tdGlow = s.nphase === 'pat' && ((side === 1 && s.turn === 0) || (side === 0 && s.turn === 1));
+    const slash = (yTop) => `<g filter="url(#nflPaintTurf)" opacity=".82">
+      ${[8, 28, 48, 68].map((dx, k) => `<polygon points="${x0 + dx + 6},${yTop} ${x0 + dx + 18},${yTop} ${x0 + dx + 10},${yTop + 14} ${x0 + dx - 2},${yTop + 14}" fill="${k % 2 ? trimCol : teamCol}" stroke="#F4FAF4" stroke-width="1"/>`).join('')}
+    </g>`;
+    return `<g>
+      ${tdGlow ? `<rect x="${x0}" y="${Y0}" width="92" height="${YH}" fill="#FFD84A" fill-opacity=".22"/>` : ''}
+      <!-- Painted NFL diagonal end-zone grass slashes (top & bottom) -->
+      ${slash(Y0 + 7)}${slash(Y1 - 21)}
+      <!-- Bold NFL varsity player name spray-painted directly into the green grass! -->
+      <g transform="translate(${cx},${YM}) rotate(${rot})" filter="url(#nflPaintTurf)" font-family="'Impact','Arial Black','Barlow Condensed',sans-serif" font-size="${fs}" font-weight="900" letter-spacing="${ls}" text-anchor="middle" dominant-baseline="central">
+        <text x="2" y="2.5" fill="#06220D" fill-opacity=".55">${up}</text>
+        <text fill="none" stroke="${trimCol}" stroke-width="13.5" stroke-linejoin="round" stroke-opacity=".86">${up}</text>
+        <text fill="none" stroke="${teamCol}" stroke-width="8" stroke-linejoin="round" stroke-opacity=".92">${up}</text>
+        <text fill="#F6FAF6" fill-opacity=".90">${up}</text>
+      </g>
+    </g>`;
+  };
 
   // Last-play animated arc + failure/flag/fumble turf graphics
   let arcHtml = '', ballDx = 0, ballLift = -32;
@@ -4669,56 +4746,46 @@ function nflFieldSvg() {
     <line x1="0" y1="-2.8" x2="0" y2="2.8" stroke="#FFFFFF" stroke-width="1.4"/>
     <line x1="3" y1="-2.8" x2="3" y2="2.8" stroke="#FFFFFF" stroke-width="1.4"/>
   </g></g>`;
-  const posts = `<g stroke="#FFD84A" stroke-width="4.5" stroke-linecap="round">
-    <line x1="22" y1="${YM - 30}" x2="22" y2="${YM + 30}"/><line x1="22" y1="${YM - 30}" x2="30" y2="${YM - 30}"/><line x1="22" y1="${YM + 30}" x2="30" y2="${YM + 30}"/>
-    <line x1="1138" y1="${YM - 30}" x2="1138" y2="${YM + 30}"/><line x1="1138" y1="${YM - 30}" x2="1130" y2="${YM - 30}"/><line x1="1138" y1="${YM + 30}" x2="1130" y2="${YM + 30}"/>
-  </g>`;
-  const ezStar = (sx, sy, fill, stroke) => `<polygon points="0,-8.5 2.4,-2.6 8.5,-2.6 3.6,1.1 5.3,7.2 0,3.6 -5.3,7.2 -3.6,1.1 -8.5,-2.6 -2.4,-2.6" transform="translate(${sx},${sy})" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
-  const renderEZ = (side, name) => {
-    const x0 = side === 0 ? 28 : 1040, cx = side === 0 ? 74 : 1086, rot = side === 0 ? -90 : 90;
-    const up = name.toUpperCase();
-    const fs = up.length <= 4 ? 48 : up.length <= 5 ? 38 : 33;
-    const ls = up.length <= 4 ? 5 : up.length <= 5 ? 4 : 2.5;
-    const shad = side === 0 ? '#031330' : '#3A040A';
-    const accent = side === 0 ? '#FFD84A' : '#E8EEF6';
-    const tdGlow = s.nphase === 'pat' && ((side === 1 && s.turn === 0) || (side === 0 && s.turn === 1));
-    return `<g>
-      <rect x="${x0}" y="${Y0}" width="92" height="${YH}" fill="url(#ezBg${side})"/>
-      <rect x="${x0}" y="${Y0}" width="92" height="${YH}" fill="url(#ezDiag${side})"/>
-      ${tdGlow ? `<rect x="${x0}" y="${Y0}" width="92" height="${YH}" fill="#FFD84A" opacity=".24"/>` : ''}
-      <rect x="${x0 + 7}" y="${Y0 + 7}" width="78" height="${YH - 14}" rx="3" fill="none" stroke="${tdGlow ? '#FFF7B8' : accent}" stroke-width="${tdGlow ? 3.5 : 2.2}" opacity=".78"/>
-      <path d="M${x0 + 7} ${Y0 + 25}L${x0 + 25} ${Y0 + 7}M${x0 + 85} ${Y0 + 25}L${x0 + 67} ${Y0 + 7}M${x0 + 7} ${Y1 - 25}L${x0 + 25} ${Y1 - 7}M${x0 + 85} ${Y1 - 25}L${x0 + 67} ${Y1 - 7}" stroke="${accent}" stroke-width="2.4" opacity=".7"/>
-      ${ezStar(cx, Y0 + 21, '#FFD84A', shad)}${ezStar(cx, Y1 - 21, '#FFD84A', shad)}
-      <g transform="translate(${cx},${YM}) rotate(${rot})" font-family="'Impact','Arial Black','Barlow Condensed',sans-serif" font-size="${fs}" font-weight="900" letter-spacing="${ls}" text-anchor="middle" dominant-baseline="central">
-        <text x="4" y="4" fill="${shad}" opacity=".82">${up}</text>
-        <text fill="#FFFFFF" stroke="${shad}" stroke-width="9" stroke-linejoin="round" paint-order="stroke">${up}</text>
-        <text fill="url(#ezText)" stroke="${accent}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${up}</text>
-      </g>
+  const posts = `<g stroke="#06140B" stroke-width="6.5" stroke-linecap="round" opacity=".45">
+      <line x1="25" y1="${YM - 29}" x2="25" y2="${YM + 31}"/><line x1="1141" y1="${YM - 29}" x2="1141" y2="${YM + 31}"/>
+    </g>
+    <g stroke="#FFD84A" stroke-width="4.5" stroke-linecap="round">
+      <line x1="22" y1="${YM - 30}" x2="22" y2="${YM + 30}"/><line x1="22" y1="${YM - 30}" x2="31" y2="${YM - 30}"/><line x1="22" y1="${YM + 30}" x2="31" y2="${YM + 30}"/>
+      <line x1="1138" y1="${YM - 30}" x2="1138" y2="${YM + 30}"/><line x1="1138" y1="${YM - 30}" x2="1129" y2="${YM - 30}"/><line x1="1138" y1="${YM + 30}" x2="1129" y2="${YM + 30}"/>
     </g>`;
-  };
+
   return `<svg class="nflfield" viewBox="0 0 1160 310" preserveAspectRatio="xMidYMid meet" role="img" aria-label="NFL Stadium, ball on ${nflSpotText(s.nball)}">
     <defs>
-      <linearGradient id="ezBg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#196FE6"/><stop offset="55%" stop-color="#0C49A3"/><stop offset="100%" stop-color="#062B66"/></linearGradient>
-      <linearGradient id="ezBg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DF2435"/><stop offset="55%" stop-color="#A61220"/><stop offset="100%" stop-color="#6A0812"/></linearGradient>
-      <linearGradient id="ezText" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="68%" stop-color="#F2F7FF"/><stop offset="100%" stop-color="#D2E0F2"/></linearGradient>
       <radialGradient id="nflLights" cx="50%" cy="50%" r="68%"><stop offset="0%" stop-color="#FFFCE8" stop-opacity=".14"/><stop offset="72%" stop-color="#0A2814" stop-opacity="0"/><stop offset="100%" stop-color="#020E06" stop-opacity=".34"/></radialGradient>
-      <pattern id="ezDiag0" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="16" fill="#FFFFFF" opacity=".07"/></pattern>
-      <pattern id="ezDiag1" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="16" fill="#FFFFFF" opacity=".07"/></pattern>
-      <filter id="nflTurfTex" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="11" result="n"/><feColorMatrix type="saturate" values="0" in="n" result="g"/><feComponentTransfer in="g"><feFuncA type="linear" slope="0.14"/></feComponentTransfer></filter>
+      <pattern id="ezDiag0" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="18" fill="#FFFFFF" opacity=".09"/></pattern>
+      <pattern id="ezDiag1" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="18" fill="#FFFFFF" opacity=".09"/></pattern>
+      <!-- Fine grass-blade texture painted OVER the entire 120-yd field (including painted end zone text & markers!) -->
+      <filter id="nflTurfTex" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="3" seed="11" result="n"/><feColorMatrix type="saturate" values="0" in="n" result="g"/><feComponentTransfer in="g"><feFuncA type="linear" slope="0.22"/></feComponentTransfer></filter>
+      <!-- Subtle organic grass-edge roughness on spray-painted end zone lettering -->
+      <filter id="nflPaintTurf" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
     </defs>
     <rect width="1160" height="310" fill="#0B1610"/>
     ${NFL_CROWD_HTML}
-    ${renderEZ(0, nm(0))}${renderEZ(1, nm(1))}
+    <!-- Outer grass sideline apron + white NFL restraint borders -->
+    <rect x="16" y="${Y0 - 6}" width="1128" height="${YH + 12}" fill="#145628"/>
+    <line x1="28" y1="${Y0 - 3}" x2="1132" y2="${Y0 - 3}" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="10 8" opacity=".32"/>
+    <line x1="28" y1="${Y1 + 3}" x2="1132" y2="${Y1 + 3}" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="10 8" opacity=".32"/>
+    <!-- Continuous 120-yard mowed grass strips (including BOTH end zones!) -->
     ${stripes}
-    <!-- Photo-realistic grass blade micro-grain + stadium floodlight illumination + midfield turf wear -->
-    <rect x="120" y="${Y0}" width="920" height="${YH}" fill="#1E4D24" filter="url(#nflTurfTex)" opacity=".85"/>
-    <ellipse cx="580" cy="${YM}" rx="280" ry="38" fill="#8C7A3E" opacity=".09"/>
+    <!-- Painted end zones & player names directly on the mowed turf -->
+    ${renderEZ(0, nm(0))}${renderEZ(1, nm(1))}
+    <!-- Painted NFL field markers: 5-yd lines, inner & sideline hashes, 2-pt try marks, arrowed yard numbers & midfield shield -->
+    ${yardLines}${hashes}${tryMarks}${nums}${shield}
+    <!-- Thick white NFL sidelines, end lines & goal lines -->
+    <rect x="28" y="${Y0}" width="1104" height="${YH}" fill="none" stroke="#F6FAF6" stroke-width="4.8"/>
+    <line x1="120" y1="${Y0}" x2="120" y2="${Y1}" stroke="#F6FAF6" stroke-width="4.4"/>
+    <line x1="1040" y1="${Y0}" x2="1040" y2="${Y1}" stroke="#F6FAF6" stroke-width="4.4"/>
+    <!-- Photo-realistic grass blade micro-grain + turf wear + stadium floodlights layered OVER the paint so letters & lines sit IN the grass! -->
+    <rect x="28" y="${Y0}" width="1104" height="${YH}" fill="#1A4A22" filter="url(#nflTurfTex)" opacity=".92"/>
+    <ellipse cx="580" cy="${YM}" rx="280" ry="38" fill="#8C7A3E" opacity=".10"/>
     <rect x="28" y="${Y0}" width="1104" height="${YH}" fill="url(#nflLights)"/>
-    ${yardLines}${hashes}${nums}${shield}
-    <rect x="28" y="${Y0}" width="1104" height="${YH}" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
-    <line x1="120" y1="${Y0}" x2="120" y2="${Y1}" stroke="#FFFFFF" stroke-width="4"/>
-    <line x1="1040" y1="${Y0}" x2="1040" y2="${Y1}" stroke="#FFFFFF" stroke-width="4"/>
-    ${posts}
+    <!-- 3D physical field equipment on top of grass: orange corner pylons, sideline yard blocks, chain gang & goal posts -->
+    ${sideMarkers}${pylons}${chainHtml}${posts}
     ${s.nphase === 'drive' ? `<line x1="${bx}" y1="${Y0}" x2="${bx}" y2="${Y1}" stroke="#38A8FF" stroke-width="4.5" opacity=".94"/>` : ''}
     ${s.nphase === 'drive' && s.nfirst < 100 ? `<line x1="${fx}" y1="${Y0}" x2="${fx}" y2="${Y1}" stroke="#FFE033" stroke-width="5" opacity=".96"/>` : ''}
     ${routeHtml}${arcHtml}${formHtml}${ballSvg}
