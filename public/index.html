@@ -683,6 +683,7 @@ button:disabled .new{background:var(--yel)}
 .nflcall.org{background:linear-gradient(180deg,#F27018,#B03406);color:#fff;border-color:#FFD099}
 .nflcall.purp{background:linear-gradient(180deg,#8A34F0,#4E129E);color:#fff;border-color:#E4C2FF}
 .nflcats{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*9)}
+.nflcats.nofg{grid-template-columns:repeat(3,1fr)}
 .nflcat{height:calc(var(--u)*58);border-radius:calc(var(--u)*13);border:calc(var(--u)*2) solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#EFF6FF;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:calc(var(--u)*9);padding:0 calc(var(--u)*10);box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) rgba(0,0,0,.38),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.18)}
 .nflcat .ncico{width:calc(var(--u)*30);height:calc(var(--u)*30);flex:none;opacity:.92}
 .nflcat .nctxt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:calc(var(--u)*1);min-width:0}
@@ -1012,7 +1013,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.16', BUILT = 'Dec 30, 2026, 9:03 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.17', BUILT = 'Dec 30, 2026, 9:04 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4150,7 +4151,7 @@ const act = {
   unzhit: () => { s.zdarts.pop(); },
   zsave: saveShrink,
   // NFL Darts
-  nflcat: (c) => { s.ncat = c; },
+  nflcat: (c) => { if (c === 'fg' && nflFgInfo(s.nball).yds >= 60) return; s.ncat = c; },
   nflyds: (y) => { s.nyds = Number(y); },
   nflpat: (p) => { s.npat = p; },
   nflhit: (v) => nflThrow('hit', v),
@@ -5133,6 +5134,8 @@ function nflScreen() {
   const downTxt = s.nphase === 'kickoff' ? 'KO' : s.nphase === 'pat' ? 'PAT' : nth(s.ndown).toUpperCase();
   const toGoTxt = s.nphase === 'drive' ? toGo : '—';
   const fg = nflFgInfo(s.nball);
+  const fgOk = fg.yds < 60;
+  if (s.nphase === 'drive' && s.ncat === 'fg' && !fgOk) s.ncat = 'run';
   const play = nflPlaySpec();
   const nflIco = {
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -5176,11 +5179,11 @@ function nflScreen() {
     missLabel = 'No Good / Miss';
   } else {
     bookHead = `<h2>${nm(t)} · Call Play</h2>${bannerPill}`;
-    const tabs = `<div class="nflcats">
+    const tabs = `<div class="nflcats${fgOk ? '' : ' nofg'}">
       ${catBtn('run', 'RUN', '1:30 clock', 'crun')}
       ${catBtn('pass', 'PASS', '1:15 / 0:30', 'cpass')}
       ${catBtn('punt', 'PUNT', 'Kick away', 'cspec')}
-      ${catBtn('fg', `FG · ${fg.yds}y`, `Need ${fg.need}+`, 'cspec')}
+      ${fgOk ? catBtn('fg', `FG · ${fg.yds}y`, `Need ${fg.need}+`, 'cspec') : ''}
     </div>`;
     if (play.cat === 'run' || play.cat === 'pass') {
       const yBtns = NFL_YARDS.map((y) => btn('nflyds:' + y, `<b>+${y}</b>`, `nflybtn${s.nyds === y ? ' on' : ''}`)).join('');
