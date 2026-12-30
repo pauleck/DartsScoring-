@@ -685,17 +685,14 @@ button:disabled .new{background:var(--yel)}
 .nflcat.on small{color:#3A2200;font-weight:700}
 .nflyds{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*7)}
 .nflybtn{height:100%;border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.22);background:rgba(14,22,34,.82);color:#F4F8FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding:calc(var(--u)*4)}
-.nflybtn b{font-size:calc(var(--u)*32);line-height:.92;color:#FFFFFF}
-.nflybtn small{font-size:calc(var(--u)*15);color:#FFE26A;font-weight:700;line-height:1;white-space:nowrap}
+.nflybtn b{font-size:calc(var(--u)*38);line-height:1;color:#FFFFFF}
 .nflybtn.on{border-color:#FFF2A6;background:linear-gradient(180deg,rgba(255,216,74,.32) 0%,rgba(230,156,16,.44) 100%);box-shadow:0 0 calc(var(--u)*14) rgba(255,216,74,.40)}
 .nflybtn.on b{color:#FFF08A}
 .nflspecbox{flex:1;min-height:0;padding:calc(var(--u)*10) calc(var(--u)*16);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.06);border:calc(var(--u)*2) solid rgba(255,216,74,.32);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12)}
 .nflspecbox strong{font-size:calc(var(--u)*28);color:#FFE25C;line-height:1;white-space:nowrap}
 .nflspecbox p{margin:0;font-size:calc(var(--u)*21);color:#D4E6FA;line-height:1.15;text-align:right}
-.nflkguide{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
-.nflkguide div{padding:calc(var(--u)*10) calc(var(--u)*10);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.07);border:calc(var(--u)*2) solid rgba(255,255,255,.20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);text-align:center}
-.nflkguide b{display:block;font-size:calc(var(--u)*28);color:#FFD84A;line-height:1.05}
-.nflkguide span{font-size:calc(var(--u)*20);color:#CBE0F5;font-weight:700}
+.nflkguide{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*12) calc(var(--u)*20);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.07);border:calc(var(--u)*2) solid rgba(255,255,255,.20);text-align:center}
+.nflkguide b{font-size:calc(var(--u)*28);color:#F4F8FF;line-height:1.25}
 .nflpatgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*10)}
 .nflpatgrid .nflcat{height:100%}.nflpatgrid .nflcat b{font-size:calc(var(--u)*32)}.nflpatgrid .nflcat small{font-size:calc(var(--u)*21)}
 /* Bottom Right: HUGE Dartboard + Compact Color-Coded Key */
@@ -706,9 +703,9 @@ button:disabled .new{background:var(--yel)}
 .nflboard [data-a]:active path,.nflboard [data-a]:active circle{opacity:.78}
 .nflkey{flex:none;width:calc(var(--u)*244);border-radius:calc(var(--u)*18);background:linear-gradient(180deg,rgba(18,28,42,.92) 0%,rgba(10,16,24,.96) 100%);border:calc(var(--u)*2) solid rgba(255,255,255,.18);padding:calc(var(--u)*12) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*10);box-shadow:0 calc(var(--u)*8) calc(var(--u)*22) rgba(0,0,0,.42)}
 .nflkey-title{flex:none;font-size:calc(var(--u)*17);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9AB6D4;text-align:center;padding-bottom:calc(var(--u)*4);border-bottom:calc(var(--u)*1.5) solid rgba(255,255,255,.12)}
-.nflkey-list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*10)}
-.nflkey-item{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*8) calc(var(--u)*10);border-radius:calc(var(--u)*12);background:rgba(255,255,255,.05);border:calc(var(--u)*1.5) solid rgba(255,255,255,.10)}
-.nflkey-swatch{flex:none;width:calc(var(--u)*28);height:calc(var(--u)*28);border-radius:calc(var(--u)*7);border:calc(var(--u)*2) solid rgba(255,255,255,.72);box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.45)}
+.nflkey-list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*12)}
+.nflkey-item{display:flex;align-items:center;gap:calc(var(--u)*12);padding:calc(var(--u)*12) calc(var(--u)*12);border-radius:calc(var(--u)*12);background:rgba(255,255,255,.05);border:calc(var(--u)*1.5) solid rgba(255,255,255,.10)}
+.nflkey-swatch{flex:none;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:calc(var(--u)*8);border:calc(var(--u)*2) solid rgba(255,255,255,.72);box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.45)}
 .nflkey-swatch.gold{background:linear-gradient(180deg,#FFE85E,#E5A20B);border-color:#FFF8C2}
 .nflkey-swatch.pi{background:repeating-linear-gradient(-45deg,rgba(0,0,0,.22) 0 calc(var(--u)*5),transparent calc(var(--u)*5) calc(var(--u)*10)),linear-gradient(180deg,#FFE234,#C89A00);border:calc(var(--u)*2) dashed #FFF8B0}
 .nflkey-swatch.red{background:linear-gradient(180deg,#EC2036,#9E101E);border-color:#FFA0AC}
@@ -716,9 +713,8 @@ button:disabled .new{background:var(--yel)}
 .nflkey-swatch.purp{background:linear-gradient(180deg,#9438FF,#5412AE);border-color:#E8C8FF}
 .nflkey-swatch.miss{background:linear-gradient(180deg,#2C3644,#151B24);border-color:#74869E}
 .nflkey-swatch.blue{background:linear-gradient(180deg,#1E72D8,#0E428E);border-color:#8AC8FF}
-.nflkey-txt{min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
-.nflkey-txt b{font-size:calc(var(--u)*21);color:#FFFFFF;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nflkey-txt small{font-size:calc(var(--u)*16);color:#B8CDE4;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nflkey-txt{min-width:0;display:flex;flex-direction:column}
+.nflkey-txt b{font-size:calc(var(--u)*23);color:#FFFFFF;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nflkey-miss{flex:none;width:100%;height:calc(var(--u)*52);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#2E3846 0%,#1B222D 100%);border:calc(var(--u)*2) solid #64768E;color:#F0F6FC;font-size:calc(var(--u)*21);font-weight:700;letter-spacing:.03em;box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) rgba(0,0,0,.38)}
 
 .nflroute{stroke-dasharray:8 6;animation:nflMarch 1.1s linear infinite}
@@ -1007,7 +1003,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.12', BUILT = 'Dec 30, 2026, 8:36 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.13', BUILT = 'Dec 30, 2026, 8:51 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4732,29 +4728,7 @@ function nflFieldSvg() {
     </g>`;
   };
 
-  // Last-play animated vertical arc + failure/flag/fumble turf graphics
-  let arcHtml = '', ballDy = 0, ballLiftX = 32;
-  if (s.narc && Math.abs(s.narc.toX - s.narc.fromX) > 0.5) {
-    const ay1 = yOf(s.narc.fromX), ay2 = yOf(s.narc.toX), midY = (ay1 + ay2) / 2;
-    const lift = Math.min(68, 22 + Math.abs(ay2 - ay1) * 0.24);
-    const sideSign = s.turn === 0 ? 1 : -1;
-    const col = s.narc.kind === 'int' ? '#FF3B4E' : s.narc.kind === 'fumble' ? '#FF8A2B' : s.narc.kind === 'sack' ? '#C778FF' : s.narc.kind === 'pi' ? '#FFE63B'
-      : s.narc.kind === 'punt' || s.narc.kind === 'kick' ? '#7CE0FF' : s.narc.good ? '#FFE259' : '#FF5C6C';
-    arcHtml = `<path class="nflarc-draw" d="M${XM} ${ay1} Q${XM + sideSign * lift} ${midY} ${XM} ${ay2}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" opacity=".95"/>
-      <circle cx="${XM}" cy="${ay1}" r="5.5" fill="${col}" opacity=".85"/>`;
-    if (s.narc.kind === 'int') {
-      arcHtml += `<g transform="translate(${XM},${ay2})"><circle r="24" fill="rgba(230,24,48,.36)" stroke="#FF4B5C" stroke-width="3.5"/><path d="M-11 -11L11 11M11 -11L-11 11" stroke="#FFE259" stroke-width="5" stroke-linecap="round"/></g>`;
-    } else if (s.narc.kind === 'sack') {
-      arcHtml += `<g transform="translate(${XM},${ay2})"><polygon points="0,-24 6,-9 22,-11 10,1 16,18 0,10 -16,18 -10,1 -22,-11 -6,-9" fill="rgba(148,60,255,.46)" stroke="#FFE259" stroke-width="2.6"/></g>`;
-    } else if (s.narc.kind === 'pi') {
-      arcHtml += `<g transform="translate(${XM + 30},${ay2})"><rect x="-11" y="-8" width="22" height="15" rx="3" fill="#FFE63B" stroke="#4A2E00" stroke-width="2" transform="rotate(-14)"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#2A1600">PI</text></g>`;
-    }
-    ballDy = Math.round(ay1 - by);
-    ballLiftX = Math.round(sideSign * lift * 0.65);
-  } else if (s.narc && (s.narc.kind === 'miss' || s.narc.kind === 'fumble')) {
-    const col = s.narc.kind === 'fumble' ? '#FF8A2B' : '#FF4B5C';
-    arcHtml = `<g transform="translate(${XM},${by})"><circle r="24" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="6 4" opacity=".9"/></g>`;
-  }
+  // Keep the field clean without post-play curved arc or flying football animation
 
   // Chalkboard O's (Offense) & X's (Defense) + live Play-Call Formation & Route Diagram (11-on-11!)
   const drawO = (x, y, qb = false) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
@@ -4917,11 +4891,8 @@ function nflFieldSvg() {
       formHtml = placeO(off, 10) + placeX(def, new Set());
       routeHtml = `<path class="nflroute" d="M${XM - 12} ${kickY} Q${XM + 34} ${(kickY + postY) / 2} ${XM} ${postY}" fill="none" stroke="#FFD84A" stroke-width="4"/>${arrowTip(XM, postY, -0.15, dirY, '#FFD84A')}`;
     }
-  } else if (s.nphase === 'kickoff') {
-    routeHtml = `<path class="nflroute" d="M${XM} ${clampY(by)} Q${XM + 44} ${clampY(by + dirY * 120)} ${XM} ${clampY(by + dirY * 240)}" fill="none" stroke="#7CE0FF" stroke-width="3.6" opacity=".88"/>${arrowTip(XM, clampY(by + dirY * 240), -0.25, dirY, '#7CE0FF')}`;
   }
-
-  const ballSvg = `<g transform="translate(${XM},${by})"><g class="${ballDy ? 'nflball-fly' : ''}" style="--dy:${ballDy}px;--liftx:${ballLiftX}px">
+  const ballSvg = `<g transform="translate(${XM},${by})">
     <circle r="18" fill="rgba(255,216,74,.28)" stroke="#FFD84A" stroke-width="2.6"/>
     <ellipse rx="8.5" ry="13.5" fill="#8C4214" stroke="#361404" stroke-width="2.2"/>
     <path d="M-6 -8.5 Q0 -5.5 6 -8.5 M-6 8.5 Q0 5.5 6 8.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
@@ -4929,7 +4900,7 @@ function nflFieldSvg() {
     <line x1="-2.8" y1="-3" x2="2.8" y2="-3" stroke="#FFFFFF" stroke-width="1.4"/>
     <line x1="-2.8" y1="0" x2="2.8" y2="0" stroke="#FFFFFF" stroke-width="1.4"/>
     <line x1="-2.8" y1="3" x2="2.8" y2="3" stroke="#FFFFFF" stroke-width="1.4"/>
-  </g></g>`;
+  </g>`;
 
   const posts = `<g stroke="#06140B" stroke-width="6.5" stroke-linecap="round" opacity=".45">
       <line x1="${XM - 30}" y1="18" x2="${XM + 30}" y2="18"/><line x1="${XM - 30}" y1="788" x2="${XM + 30}" y2="788"/>
@@ -4968,7 +4939,7 @@ function nflFieldSvg() {
     ${sideMarkers}${pylons}${chainHtml}${posts}
     ${s.nphase === 'drive' ? `<line x1="${X0}" y1="${by}" x2="${X1}" y2="${by}" stroke="#38A8FF" stroke-width="4.5" opacity=".95"/>` : ''}
     ${s.nphase === 'drive' && s.nfirst < 100 ? `<line x1="${X0}" y1="${fy}" x2="${X1}" y2="${fy}" stroke="#FFE033" stroke-width="5" opacity=".96"/>` : ''}
-    ${routeHtml}${arcHtml}${formHtml}${ballSvg}
+    ${routeHtml}${formHtml}${ballSvg}
   </svg>`;
 }
 
@@ -5133,22 +5104,17 @@ function nflScreen() {
   const fg = nflFgInfo(s.nball);
   const play = nflPlaySpec();
   const catBtn = (id, label, sub, cls) => btn('nflcat:' + id, `<b>${label}</b><small>${sub}</small>`, `nflcat ${cls}${s.ncat === id ? ' on' : ''}`);
-  const keyItem = (swatch, title, sub) => `<div class="nflkey-item"><span class="nflkey-swatch ${swatch}"></span><div class="nflkey-txt"><b>${title}</b><small>${sub}</small></div></div>`;
+  const keyItem = (swatch, title) => `<div class="nflkey-item"><span class="nflkey-swatch ${swatch}"></span><div class="nflkey-txt"><b>${title}</b></div></div>`;
   const bannerPill = s.nbanner ? `<span class="nflcall ${s.nbanner.tone}">${s.nbanner.text}</span>` : '';
 
   let bookHead = '', bookBody = '', keyTitle = 'Board Key', keyList = '', missAction = 'nflhit:0', missLabel = 'Miss (0)';
   if (s.nphase === 'kickoff') {
-    bookHead = `<h2>${nm(t)} · Kickoff Return</h2>${bannerPill || '<span class="nflcall blue">THROW 1 DART TO RETURN</span>'}`;
-    bookBody = `<div class="nflkguide">
-      <div><b>0–15 pts</b><span>Own 12–25</span></div>
-      <div><b>20–35 pts</b><span>Own 29–42</span></div>
-      <div><b>Bull / T20</b><span>Opp 45–37!</span></div>
-    </div>`;
-    keyTitle = 'Kickoff Key';
+    bookHead = `<h2>${nm(t)} · Kickoff Return</h2>${bannerPill || '<span class="nflcall blue">THROW 1 DART</span>'}`;
+    bookBody = `<div class="nflkguide"><b>Throw 1 dart, then tap the score on the dartboard.</b></div>`;
+    keyTitle = 'Kickoff';
     keyList = [
-      keyItem('gold', 'Tap Dart Hit', 'Higher = better spot'),
-      keyItem('blue', 'T20 / Bull', 'Opp 37 / Opp 45'),
-      keyItem('miss', 'Miss (0)', 'Start at Own 12')
+      keyItem('gold', 'Tap dart score'),
+      keyItem('miss', 'Miss (0)')
     ].join('');
     missAction = 'nflscore:0';
     missLabel = 'Miss (0)';
@@ -5162,8 +5128,8 @@ function nflScreen() {
     </div>`;
     keyTitle = 'Kick Key';
     keyList = [
-      keyItem('gold', `Good (+${pat.pts})`, `Hit ${pat.need}+ pts bed`),
-      keyItem('miss', 'No Good', 'Kickoff next')
+      keyItem('gold', `Good (+${pat.pts})`),
+      keyItem('miss', 'No Good')
     ].join('');
     missAction = 'nflscore:0';
     missLabel = 'No Good / Miss';
@@ -5176,35 +5142,25 @@ function nflScreen() {
       ${catBtn('fg', `FG · ${fg.yds}y`, `Need ${fg.need}+`, 'cspec')}
     </div>`;
     if (play.cat === 'run' || play.cat === 'pass') {
-      const tiers = NFL_TIERS[play.cat];
-      const z = nflZones(s.nzstart, play);
-      const yBtns = NFL_YARDS.map((y) => {
-        const ti = tiers[y];
-        const gl = ti.ringOnly ? 'D / T only' : `${ti.slices} Gold`;
-        return btn('nflyds:' + y, `<b>+${y}</b><small>${gl}</small>`, `nflybtn${s.nyds === y ? ' on' : ''}`);
-      }).join('');
+      const yBtns = NFL_YARDS.map((y) => btn('nflyds:' + y, `<b>+${y}</b>`, `nflybtn${s.nyds === y ? ' on' : ''}`)).join('');
       bookBody = `${tabs}<div class="nflyds">${yBtns}</div>`;
-      const gNums = z.gold.map((i) => RING[i]).join(', ');
-      const dNums = z.dList.map((i) => RING[i]).join(', ');
       if (play.cat === 'pass') {
-        const sNums = z.sackIdx.map((i) => RING[i]).join(', ');
-        const piNums = z.piIdx.map((i) => RING[i]).join(', ');
         keyTitle = 'Pass Key';
         keyList = [
-          keyItem('gold', `Complete +${play.yds}`, play.ringOnly ? `D/T: ${gNums}` : `#${gNums}`),
-          keyItem('pi', 'Pass Interf.', `1st Down · #${piNums}`),
-          keyItem('red', 'Interception', `Turnover · #${dNums}`),
-          keyItem('purp', `Sack -${play.sackLoss}`, `#${sNums}`),
-          keyItem('miss', 'Incomplete', 'No gain (0:30)')
+          keyItem('gold', `Complete +${play.yds}`),
+          keyItem('pi', 'Pass Interf.'),
+          keyItem('red', 'Interception'),
+          keyItem('purp', `Sack -${play.sackLoss}`),
+          keyItem('miss', 'Incomplete')
         ].join('');
         missAction = 'nflhit:0';
         missLabel = 'Incomplete / Miss';
       } else {
         keyTitle = 'Run Key';
         keyList = [
-          keyItem('gold', `Gain +${play.yds}`, play.ringOnly ? `D/T: ${gNums}` : `#${gNums}`),
-          keyItem('org', 'Fumble', `Turnover · #${dNums}`),
-          keyItem('miss', 'Stuffed', 'No gain (1:30)')
+          keyItem('gold', `Gain +${play.yds}`),
+          keyItem('org', 'Fumble'),
+          keyItem('miss', 'Stuffed')
         ].join('');
         missAction = 'nflhit:0';
         missLabel = 'Stuffed / Miss';
@@ -5213,9 +5169,8 @@ function nflScreen() {
       bookBody = `${tabs}<div class="nflspecbox"><strong>PUNT FROM ${nflSpotText(s.nball)}</strong><p>Travels <b>20 + dart score</b> yards</p></div>`;
       keyTitle = 'Punt Key';
       keyList = [
-        keyItem('gold', 'Tap Dart Hit', '20 + dart score yds'),
-        keyItem('blue', 'T20 / Bull', '80-yd / 70-yd bomb'),
-        keyItem('miss', 'Shank / Miss', '15-yd short punt')
+        keyItem('gold', 'Tap dart score'),
+        keyItem('miss', 'Shank / Miss')
       ].join('');
       missAction = 'nflscore:0';
       missLabel = 'Shank / Miss';
@@ -5223,8 +5178,8 @@ function nflScreen() {
       bookBody = `${tabs}<div class="nflspecbox"><strong>${fg.yds}-YD FIELD GOAL (+3)</strong><p>Hit any <b>gold bed (${fg.need}+ pts)</b></p></div>`;
       keyTitle = 'Field Goal Key';
       keyList = [
-        keyItem('gold', 'Good (+3)', `Hit ${fg.need}+ pts bed`),
-        keyItem('miss', 'No Good', 'Turnover at spot')
+        keyItem('gold', 'Good (+3)'),
+        keyItem('miss', 'No Good')
       ].join('');
       missAction = 'nflscore:0';
       missLabel = 'No Good / Miss';
