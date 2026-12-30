@@ -602,7 +602,7 @@ button:disabled .new{background:var(--yel)}
 .pscene .eaters .on.lead b{color:#FFFDF2}
 .pscene .eaters .pcrn{color:#FFD84A;margin-right:calc(var(--u)*6);font-size:calc(var(--u)*32)}
 .pside .nopie{height:calc(var(--u)*84);font-size:calc(var(--u)*52)}
-.pside .eat{display:block;height:calc(var(--u)*104);font-size:calc(var(--u)*44);line-height:1.02;border-radius:calc(var(--u)*20)}
+.pside .eat{display:flex;height:calc(var(--u)*104);font-size:calc(var(--u)*44);line-height:1.05;border-radius:calc(var(--u)*20)}
 .pscene .pside .eat.white{background:linear-gradient(180deg,#FFFFFF 0%,#E6F0FF 100%);color:#003888;border:calc(var(--u)*2.5) solid #FFFFFF;box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(0,12,38,.36)}
 .pscene .pside .eat.yellow{background:linear-gradient(180deg,#FFE264 0%,#F2AE16 100%);color:#261400;border:calc(var(--u)*2.5) solid #FFF5C0;box-shadow:0 calc(var(--u)*6) calc(var(--u)*24) rgba(242,174,22,.44)}
 /* a new round: the pie spins round the small board, then the big one is served */
@@ -626,7 +626,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.6', BUILT = 'Dec 29, 2026, 8:05 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.7', BUILT = 'Dec 29, 2026, 8:27 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -3885,7 +3885,7 @@ function pieBoard() {
   const next = solo ? 'next pie' : 'next: ' + nm((t + 1) % s.players.length);
   const then = won ? nm(champ) + (solo ? ' is full!' : ' wins!') : champ === 'tie' ? 'Tie! Extra pie' : next[0].toUpperCase() + next.slice(1);
   const extra = r > 0 && Math.max(...(s.log[r * s.players.length] || s).pts) >= PIE_GOAL;   // this round is a tie-break
-  const go = (got === 45 ? 'Whole pie!' : got ? '+' + got : 'No pie') + `<br>${then}`;
+  const go = got === 45 ? `Whole pie!<br>${then}` : got ? `+${got}<br>${then}` : then;
   const midGoal = extra ? '<b>Tie-break!</b>' : best >= PIE_GOAL && !won ? '<b>Finish round</b>' : `<b>Aim #${RING[c]}</b>`;
   return `<div class="pscene"><div class="piebox"><div class="pfancard">${pieFan(c, fresh, full)}</div>
     <div class="slots">${[0, 1, 2].map((i) => { const d = s.bites[i]; return `<div class="${d ? d === 'Miss' ? 'got no' : 'got' : i === s.bites.length && !full ? 'next' : ''}" role="img" aria-label="Dart ${i + 1}${d ? ': ' + (d === 'Miss' ? d : worth(d) + ' points') : ''}">${d ? d === 'Miss' ? d : worth(d) : i + 1}</div>`; }).join('')}</div>
