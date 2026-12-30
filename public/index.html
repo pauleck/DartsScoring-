@@ -354,8 +354,8 @@ button:disabled .new{background:var(--yel)}
 @keyframes khalo{from{transform:translateY(0)}to{transform:translateY(-5px)}}
 @keyframes kspark{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
 @keyframes kwave{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
-.kghost.armed{animation:karmpop 2.5s cubic-bezier(.22,1.15,.36,1) forwards}
-.kghost.lost{animation:klostpop 2.5s cubic-bezier(.22,.85,.36,1) forwards}
+.kghost.k-armed{animation:karmpop 2.5s cubic-bezier(.22,1.15,.36,1) forwards}
+.kghost.k-lost{animation:klostpop 2.5s cubic-bezier(.22,.85,.36,1) forwards}
 .kghost .kcape{transform-box:fill-box;transform-origin:top center;animation:kcape .28s ease-in-out infinite alternate}
 .kghost .kcrownin{transform-box:fill-box;transform-origin:bottom center;animation:kcrownin .6s cubic-bezier(.2,1.4,.4,1) both}
 .kghost .kcrownoff{transform-box:fill-box;transform-origin:center;animation:kcrownoff 2.2s ease-out forwards}
@@ -767,7 +767,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.12', BUILT = 'Dec 29, 2026, 10:08 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.13', BUILT = 'Dec 29, 2026, 10:10 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4633,7 +4633,7 @@ function playKillerGhost(g) {
       </g>
     </svg>`;
   }
-  wrap.innerHTML = `<div class="kghost ${kind}">${art}<div class="kghosttag"><b>${title}</b><small>${sub}</small></div></div>`;
+  wrap.innerHTML = `<div class="kghost k-${kind}">${art}<div class="kghosttag"><b>${title}</b><small>${sub}</small></div></div>`;
   document.body.appendChild(wrap);
   setTimeout(() => wrap.remove(), dur);
 }
