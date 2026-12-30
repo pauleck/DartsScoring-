@@ -54,9 +54,11 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .x501 .other .d501{font-size:calc(var(--u)*24);color:#8BA4C4;font-weight:600}
 .x501 .other b{font-size:calc(var(--u)*78);line-height:.85;color:#B8CCE6}
 .x501 .mid{gap:calc(var(--u)*24)}
-.x501 .mid .left{padding-top:calc(var(--u)*12);gap:calc(var(--u)*16)}
-.x501 .num{color:#FFFFFF;text-shadow:0 calc(var(--u)*8) calc(var(--u)*32) rgba(0,0,0,.55),0 0 calc(var(--u)*42) rgba(90,155,245,.16)}
-.x501 .left .slots div{background:rgba(12,20,34,.72);border:calc(var(--u)*2.5) solid rgba(140,185,245,.24);color:#7E96B6;border-radius:calc(var(--u)*18)}
+.x501 .mid .left{padding-top:0;gap:calc(var(--u)*14);justify-content:flex-end}
+.x501 .num{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;top:0;line-height:.82;font-size:calc(var(--u)*440);color:#FFFFFF;text-shadow:0 calc(var(--u)*8) calc(var(--u)*32) rgba(0,0,0,.55),0 0 calc(var(--u)*42) rgba(90,155,245,.16)}
+.fin .x501 .num{font-size:calc(var(--u)*315)}
+.x501 .out{height:calc(var(--u)*104);flex:none}.x501 .out>b{font-size:calc(var(--u)*66)}.x501 .out .next{gap:calc(var(--u)*2);font-size:calc(var(--u)*24)}.x501 .out .next b{font-size:calc(var(--u)*64)}
+.x501 .left .slots div{height:calc(var(--u)*76);background:rgba(12,20,34,.72);border:calc(var(--u)*2.5) solid rgba(140,185,245,.24);color:#7E96B6;border-radius:calc(var(--u)*18)}
 .x501 .left .slots .next{border-color:#FFD500;color:#FFE270;background:rgba(255,213,0,.08);box-shadow:0 0 calc(var(--u)*16) rgba(255,213,0,.18)}
 .x501 .left .slots .got{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.45);color:#FFFFFF}
 .x501 .right{width:calc(var(--u)*578);padding:calc(var(--u)*12);border-radius:calc(var(--u)*24);background:linear-gradient(180deg,rgba(140,185,245,.09) 0%,rgba(8,14,24,.58) 100%);border:calc(var(--u)*2) solid rgba(140,185,245,.20);box-shadow:0 calc(var(--u)*12) calc(var(--u)*32) rgba(0,0,0,.42)}
@@ -69,6 +71,8 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .x501 .keys .w{font-size:calc(var(--u)*42);background:linear-gradient(180deg,#2B3340 0%,#1C222B 100%);color:#C5D3E6}
 .x501 .keys .bull25{background:linear-gradient(180deg,#1B964C 0%,#116D36 100%);border-color:rgba(130,255,180,.28);color:#fff}
 .x501 .keys .bull50{background:linear-gradient(180deg,#D92B2B 0%,#A61B1B 100%);border-color:rgba(255,150,150,.28);font-size:calc(var(--u)*52);color:#fff}
+.x501 .save501{width:100%;height:calc(var(--u)*86);font-size:calc(var(--u)*46);border-radius:calc(var(--u)*18)}
+.x501 .save501.line{background:rgba(140,185,245,.12);border:calc(var(--u)*2.5) solid rgba(140,185,245,.34);color:#DCE9FA}
 .x501 .save501.white{background:linear-gradient(180deg,#FFFFFF 0%,#E6F0FC 100%);color:#0B1628;box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(0,0,0,.4)}
 .x501 .save501.yellow{background:linear-gradient(180deg,#FFE25C 0%,#EAB308 100%);color:#1A1000;box-shadow:0 calc(var(--u)*6) calc(var(--u)*22) rgba(255,213,0,.35)}
 .top{margin-bottom:calc(var(--u)*6)}
@@ -821,7 +825,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.16', BUILT = 'Dec 29, 2026, 11:32 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.17', BUILT = 'Dec 29, 2026, 11:40 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -994,9 +998,10 @@ function standing() {
   return { start, scored, left, more, won, bust, over: won || bust || more === 0 };
 }
 function endTurn() {
-  const g = standing(); if (!g.over) return;
+  const g = standing();
+  const shots = g.won || g.bust ? s.shots : [...s.shots, ...Array(g.more).fill('Miss')];
   s.log.push({ player: s.turn, before: g.start, scores: [...s.scores] });
-  collect(s.turn, s.shots, g.won, g.bust);
+  collect(s.turn, shots, g.won, g.bust);
   if (!g.bust) s.scores[s.turn] = g.left;
   clean();
   if (g.won) { s.champ = s.turn; closeRecord(s.turn); s.screen = 'win'; } else s.turn = 1 - s.turn;
@@ -4484,10 +4489,11 @@ const screens = {
       + btn('shot:Miss', 'Miss', 'w', lock) + btn('shot:S25', '25', 'bull25', lock + ' aria-label="Outer bull, 25"') + btn('shot:Bull', 'Bull 50', 'bull50', lock);
     const dCount = (p) => (s.rec?.turns || []).filter((t) => t.p === p).reduce((a, t) => a + (t.darts?.length || 0), 0) + (p === s.turn ? s.shots.length : 0);
     const dLabel = (n) => `${n} dart${n === 1 ? '' : 's'}`;
-    const saveBtn = g.over ? btn('endturn', g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : 'Save ' + g.scored, (g.won ? 'yellow' : 'white') + ' save501') : '';
+    const saveLabel = g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : 'Score ' + g.scored;
+    const saveBtn = btn('endturn', saveLabel, (g.won ? 'yellow' : g.over || s.shots.length ? 'white' : 'line') + ' save501');
     return `<div class="x501"><div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${undoBtn()}${btn('view:graph', 'Graph', 'line undo')}</div><div class="other"><div class="oppwho"><strong>${nm(them)}</strong><small class="d501">${dLabel(dCount(them))}</small></div><b>${s.scores[them]}</b></div></div>
-      <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div>${slots((d) => d === 'Miss' ? d : short(d), g.over)}${out}</div>
-        <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${saveBtn}</div></div></div>`;
+      <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div>${out}${slots((d) => d === 'Miss' ? d : short(d), g.over)}${saveBtn}</div>
+        <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div></div></div></div>`;
   },
 
   win: () => finale({ names: [nm(s.turn)], line: `wins 501!<br>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left`, again: 'Play again', graph: true }),
