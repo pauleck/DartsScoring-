@@ -489,6 +489,42 @@ button:disabled .new{background:var(--yel)}
 .swcell{background:#15181B;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*20);padding:calc(var(--u)*10);display:flex;flex-direction:column;align-items:center;min-height:0}
 .swcell h3{margin:0 0 calc(var(--u)*6);font-size:calc(var(--u)*34);display:flex;gap:calc(var(--u)*14)}.swcell h3 b{color:var(--yel)}
 .swcell .dboard{flex:1;min-height:0;width:auto;height:100%}
+/* Clean Sweep tasteful twilight-violet & mint theme (scoped to .swscene) */
+.swscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*20) calc(var(--u)*24);display:flex;flex-direction:column;gap:calc(var(--u)*14);overflow:hidden;background:radial-gradient(ellipse at 28% 46%,rgba(128,62,172,.30) 0%,rgba(44,20,66,.22) 48%,rgba(14,10,22,.96) 86%),linear-gradient(155deg,#251238 0%,#150B22 52%,#0D0816 100%)}
+.swscene::after{content:'';position:absolute;inset:calc(var(--u)*8);border:calc(var(--u)*2) solid rgba(199,125,255,.18);border-radius:calc(var(--u)*22);pointer-events:none;z-index:0}
+.swscene>*{position:relative;z-index:1}
+.swscene .dboard{filter:drop-shadow(0 calc(var(--u)*10) calc(var(--u)*24) rgba(0,0,0,.55))}
+.swscene .dboard .rim{fill:#191026;stroke:rgba(199,125,255,.48);stroke-width:4}
+.swscene .dboard .bar3{stroke:#3B2C4F}.swscene .dboard .bar3.hit{stroke:#72EFDD}
+.swscene .dboard text.done3{fill:#6A5980}
+.swscene .panel{padding:calc(var(--u)*14) calc(var(--u)*16);border-radius:calc(var(--u)*24);background:linear-gradient(180deg,rgba(199,125,255,.11) 0%,rgba(18,10,30,.64) 100%);border:calc(var(--u)*2) solid rgba(199,125,255,.26);box-shadow:0 calc(var(--u)*10) calc(var(--u)*28) rgba(0,0,0,.42),inset 0 calc(var(--u)*2) 0 rgba(235,205,255,.12);gap:calc(var(--u)*12)}
+.swscene .who3{padding-bottom:calc(var(--u)*6);border-bottom:calc(var(--u)*2) solid rgba(199,125,255,.18);gap:calc(var(--u)*10)}
+.swscene .who3 h1{font-size:calc(var(--u)*74);color:#FAF5FF;text-shadow:0 calc(var(--u)*2) calc(var(--u)*10) rgba(0,0,0,.45)}
+.swscene .who3 b.need{font-size:calc(var(--u)*46);color:#72EFDD}
+.swscene .pair{gap:calc(var(--u)*10)}.swscene .pair button{height:calc(var(--u)*72);font-size:calc(var(--u)*35);white-space:nowrap;padding:0 calc(var(--u)*10)}
+.swscene .pair .go3{height:calc(var(--u)*72);font-size:calc(var(--u)*38)}
+.swscene button.line{background:rgba(199,125,255,.12);border:calc(var(--u)*2) solid rgba(199,125,255,.32);color:#F6EEFF;box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) rgba(0,0,0,.22)}
+.swscene button.line:disabled{opacity:.4}
+.swscene button.white{background:linear-gradient(180deg,#FFFFFF 0%,#EFE4FF 100%);color:#230F38;border:calc(var(--u)*2) solid #fff;box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(0,0,0,.34)}
+.swscene button.yellow{background:linear-gradient(180deg,#72EFDD 0%,#35CBB8 100%);color:#0B2624;border:calc(var(--u)*2) solid #B8FFF4;box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(53,203,184,.34)}
+.swscene .race4>div{background:rgba(24,13,38,.78);border:calc(var(--u)*2) solid rgba(199,125,255,.16);color:#EFE6FA}
+.swscene .race4 .sub>i{background:rgba(199,125,255,.18)}
+.swscene .race4 .lead{color:#72EFDD}
+.swscene .race4 .on{background:linear-gradient(90deg,rgba(126,64,174,.48) 0%,rgba(44,22,68,.84) 100%);border-color:#FFD84A;color:#FFD84A;box-shadow:0 0 calc(var(--u)*14) rgba(199,125,255,.24)}
+.swscene .race4 .on .sub>i{background:rgba(255,216,74,.24)}
+.swscene .swcell{background:rgba(24,13,38,.72);border-color:rgba(199,125,255,.28)}
+.swscene .swcell h3 b{color:#72EFDD}
+.swscene .bar h1 em{color:#72EFDD}
+.swscene .slots div{background:rgba(24,13,38,.66);border-color:rgba(199,125,255,.28);color:#A894C2}
+.swscene .slots .next{border-color:#72EFDD;color:#72EFDD}
+.swscene .slots .got{background:rgba(114,239,221,.14);border-color:#72EFDD;color:#fff}
+.swscene .kinds button{background:rgba(28,15,44,.82);border:calc(var(--u)*2) solid rgba(199,125,255,.28);color:#EFE6FA}
+.swscene .kinds button.yellow{background:linear-gradient(180deg,#72EFDD 0%,#35CBB8 100%);color:#0B2624;border-color:#B8FFF4;box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(53,203,184,.36)}
+.swscene .tap .grid20 button{background:linear-gradient(180deg,#2C1A42 0%,#1E1130 100%);border:calc(var(--u)*2) solid rgba(199,125,255,.24);color:#FAF5FF}
+.swscene .tap .grid20 .shut{background:rgba(16,46,44,.65);border-color:rgba(114,239,221,.34);color:#72EFDD}
+.swscene .pips i{background:rgba(199,125,255,.24)}
+.swscene .pips .was{background:#C77DFF}.swscene .pips .new{background:#72EFDD}
+.swscene .shut .was{background:#72EFDD}
 .plot{overflow:hidden;touch-action:pan-x pan-y}.plot svg{transform-origin:center;transition:transform .12s ease-out}
 /* ---------- Volcano & Starship ---------- */
 .i-volc .vsp1{animation:vrise 1.8s ease-out infinite}.i-volc .vsp2{animation:vrise 1.8s .9s ease-out infinite}
@@ -672,7 +708,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.8', BUILT = 'Dec 29, 2026, 8:32 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.9', BUILT = 'Dec 29, 2026, 8:36 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4227,20 +4263,20 @@ const screens = {
     if (s.game === 'pie') return pieBoard();
     const mine = s.marks[s.turn];
     const foot = `<div class="foot four">${btn('view:target', 'Dartboard', 'line undo')}${btn('view:sweepall', 'Boards', 'line undo')}${btn('view:graph', 'Graph', 'line undo')}${btn('missall', 'Miss all', 'line undo')}${btn('marks', 'Enter darts', 'white')}</div>`;
-    if (SWEEP_LOOK === 'board') return `<div class="boardview">${dartboard(mine)}<div class="panel">
+    if (SWEEP_LOOK === 'board') return `<div class="swscene"><div class="boardview">${dartboard(mine)}<div class="panel">
       <div class="who3"><h1>${nm(s.turn)}</h1><b class="need">${goal() - sum(mine)} to go</b></div>
       <div class="pair trio">${btn('leave', 'Menu', 'line undo')}${btn('view:graph', 'Graph', 'line undo')}${undoBtn()}</div>${standings()}
-      <div class="pair">${btn('missall', 'Next: ' + nm((s.turn + 1) % s.players.length), 'line undo')}${btn('marks', 'Enter darts', 'white go3')}</div></div></div>`;
-    return `${topBar(`<b class="hit">${goal() - sum(mine)} to go</b>`)}
+      <div class="pair">${btn('missall', 'Next: ' + nm((s.turn + 1) % s.players.length), 'line undo')}${btn('marks', 'Enter darts', 'white go3')}</div></div></div></div>`;
+    return `<div class="swscene">${topBar(`<b class="hit">${goal() - sum(mine)} to go</b>`)}
       <div class="sweep"><div class="grid20">${mine.map((v, k) => `<div class="${v === 3 ? 'shut' : 'need'}"><b>${k + 1}</b>${pips(v)}</div>`).join('')}</div>
-      ${standings()}</div>${foot}`;
+      ${standings()}</div>${foot}</div>`;
   },
 
   // Full-size dartboard, opened from the 'grid' look
-  sweepall: () => `<div class="bar"><h1>All Boards</h1>${btn('chart', 'Close', 'white')}</div><div class="swall">${s.players.map((_, i) => `<div class="swcell"><h3>${nm(i)} <b>${sum(s.marks[i])} / 60</b></h3>${dartboard(s.marks[i])}</div>`).join('')}</div>`,
+  sweepall: () => `<div class="swscene"><div class="bar"><h1>All Boards</h1>${btn('chart', 'Close', 'white')}</div><div class="swall">${s.players.map((_, i) => `<div class="swcell"><h3>${nm(i)} <b>${sum(s.marks[i])} / 60</b></h3>${dartboard(s.marks[i])}</div>`).join('')}</div></div>`,
   target: () => {
     const mine = s.marks[s.turn];
-    return `<div class="target">${dartboard(mine)}<div class="side"><h1>${nm(s.turn)}</h1><p class="need">${goal() - sum(mine)} to go</p>${btn('chart', 'Close', 'white big')}</div></div>`;
+    return `<div class="swscene"><div class="target">${dartboard(mine)}<div class="side"><h1>${nm(s.turn)}</h1><p class="need">${goal() - sum(mine)} to go</p>${btn('chart', 'Close', 'white big')}</div></div></div>`;
   },
 
   // Cricket: every number is locked and the top scores are level
@@ -4269,11 +4305,11 @@ const screens = {
 
   tally: () => {
     const now = marksNow(), was = s.marks[s.turn];
-    return `<div class="bar"><h1>${nm(s.turn)} <em>${sum(now.marks)}</em><small>/ 60</small></h1>${slots(markLabel, now.full)}</div>
+    return `<div class="swscene"><div class="bar"><h1>${nm(s.turn)} <em>${sum(now.marks)}</em><small>/ 60</small></h1>${slots(markLabel, now.full)}</div>
       <div class="sweep tap"><div class="kinds">${[1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', `aria-pressed="${s.kind === n}"`)).join('')}</div>
       <div class="grid20">${now.marks.map((v, k) => btn(`mark:${k}x${s.kind}`, `<b>${k + 1}</b>${pips(was[k], v)}`, v === 3 ? 'shut' : '', off(v === 3 || now.full) + ` aria-label="${KIND[s.kind]} ${k + 1}, ${v} of 3 hits"`)).join('')}</div></div>
       <div class="foot three slim">${btn('chart', 'Back', 'line undo')}${btn('nomark', 'Miss', 'line undo', off(now.full))}${btn('undart', 'Undo dart', 'line undo', off(!s.darts.length))}</div>
-      <div class="foot">${btn('record', now.won ? nm(s.turn) + (s.players.length > 1 ? ' wins!' : ' finishes!') : s.darts.length ? 'Save darts' : 'All missed', now.won ? 'yellow' : 'white')}</div>`;
+      <div class="foot">${btn('record', now.won ? nm(s.turn) + (s.players.length > 1 ? ' wins!' : ' finishes!') : s.darts.length ? 'Save darts' : 'All missed', now.won ? 'yellow' : 'white')}</div></div>`;
   },
 
   over: () => {
