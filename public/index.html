@@ -37,7 +37,40 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .other b{font-size:calc(var(--u)*116);line-height:.9}
 .other .d501{font-size:calc(var(--u)*30);color:var(--mut);font-weight:600;white-space:nowrap}
 .d501sub{font-size:calc(var(--u)*34);color:var(--mut);font-weight:600;margin-top:calc(var(--u)*-18)}
-.save501{flex:none;height:calc(var(--u)*96);font-size:calc(var(--u)*48);border-radius:calc(var(--u)*18)}
+.save501{flex:none;height:calc(var(--u)*92);font-size:calc(var(--u)*46);border-radius:calc(var(--u)*18)}
+/* Classy 501 Championship Oche polish (scoped to .x501) */
+.x501{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*20) calc(var(--u)*26);display:flex;flex-direction:column;gap:calc(var(--u)*14);overflow:hidden;background:radial-gradient(ellipse at 26% 48%,#162742 0%,#0B121F 52%,#06090F 100%)}
+.x501::after{content:'';position:absolute;inset:calc(var(--u)*8);border:calc(var(--u)*2) solid rgba(120,170,235,.15);border-radius:calc(var(--u)*22);pointer-events:none;z-index:0}
+.x501>*{position:relative;z-index:1}
+.x501 .top{height:calc(var(--u)*88);margin-bottom:0;gap:calc(var(--u)*16)}
+.x501 .name{font-size:calc(var(--u)*92);line-height:.9;display:flex;align-items:center;gap:calc(var(--u)*14);color:#F8FBFF;text-shadow:0 calc(var(--u)*3) calc(var(--u)*14) rgba(0,0,0,.45)}
+.x501 .name::before{content:'';width:calc(var(--u)*10);height:calc(var(--u)*64);border-radius:99px;background:linear-gradient(180deg,#FFE05C,#E6A800);box-shadow:0 0 calc(var(--u)*14) rgba(255,213,0,.45)}
+.x501 .mini{gap:calc(var(--u)*10)}
+.x501 .mini button{width:auto;min-width:calc(var(--u)*116);height:calc(var(--u)*70);padding:0 calc(var(--u)*20);font-size:calc(var(--u)*34);border-radius:calc(var(--u)*16);background:rgba(140,185,245,.10);border:calc(var(--u)*2) solid rgba(140,185,245,.28);color:#EEF5FF}
+.x501 .mini button:disabled{opacity:.36;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+.x501 .other{justify-content:flex-end;align-items:center;gap:calc(var(--u)*16);padding:calc(var(--u)*8) calc(var(--u)*20);border-radius:calc(var(--u)*18);background:rgba(255,255,255,.05);border:calc(var(--u)*2) solid rgba(140,185,245,.20);justify-self:end}
+.x501 .other .oppwho{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*2);line-height:1}
+.x501 .other .oppwho strong{font-size:calc(var(--u)*42);color:#DCE7F7;font-weight:700}
+.x501 .other .d501{font-size:calc(var(--u)*24);color:#8BA4C4;font-weight:600}
+.x501 .other b{font-size:calc(var(--u)*78);line-height:.85;color:#B8CCE6}
+.x501 .mid{gap:calc(var(--u)*24)}
+.x501 .mid .left{padding-top:calc(var(--u)*12);gap:calc(var(--u)*16)}
+.x501 .num{color:#FFFFFF;text-shadow:0 calc(var(--u)*8) calc(var(--u)*32) rgba(0,0,0,.55),0 0 calc(var(--u)*42) rgba(90,155,245,.16)}
+.x501 .left .slots div{background:rgba(12,20,34,.72);border:calc(var(--u)*2.5) solid rgba(140,185,245,.24);color:#7E96B6;border-radius:calc(var(--u)*18)}
+.x501 .left .slots .next{border-color:#FFD500;color:#FFE270;background:rgba(255,213,0,.08);box-shadow:0 0 calc(var(--u)*16) rgba(255,213,0,.18)}
+.x501 .left .slots .got{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.45);color:#FFFFFF}
+.x501 .right{width:calc(var(--u)*578);padding:calc(var(--u)*12);border-radius:calc(var(--u)*24);background:linear-gradient(180deg,rgba(140,185,245,.09) 0%,rgba(8,14,24,.58) 100%);border:calc(var(--u)*2) solid rgba(140,185,245,.20);box-shadow:0 calc(var(--u)*12) calc(var(--u)*32) rgba(0,0,0,.42)}
+.x501 .kinds3{height:calc(var(--u)*82);gap:calc(var(--u)*9)}
+.x501 .kinds3 button{font-size:calc(var(--u)*46);border-radius:calc(var(--u)*15);background:linear-gradient(180deg,#263142 0%,#1A2230 100%);border:calc(var(--u)*2) solid rgba(150,195,255,.18);color:#DCE7F5}
+.x501 .kinds3 button.yellow{background:linear-gradient(180deg,#FFE052 0%,#EAB308 100%);border-color:#FFF3B0;color:#141002;box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(255,213,0,.28)}
+.x501 .keys{gap:calc(var(--u)*9)}
+.x501 .keys button{font-size:calc(var(--u)*66);border-radius:calc(var(--u)*16);background:linear-gradient(180deg,#273244 0%,#1B2331 100%);border:calc(var(--u)*1.8) solid rgba(150,195,255,.18);color:#F6FAFF;box-shadow:0 calc(var(--u)*4) 0 rgba(4,8,16,.55)}
+.x501 .keys button:disabled{opacity:.42;box-shadow:none}
+.x501 .keys .w{font-size:calc(var(--u)*42);background:linear-gradient(180deg,#2B3340 0%,#1C222B 100%);color:#C5D3E6}
+.x501 .keys .bull25{background:linear-gradient(180deg,#1B964C 0%,#116D36 100%);border-color:rgba(130,255,180,.28);color:#fff}
+.x501 .keys .bull50{background:linear-gradient(180deg,#D92B2B 0%,#A61B1B 100%);border-color:rgba(255,150,150,.28);font-size:calc(var(--u)*52);color:#fff}
+.x501 .save501.white{background:linear-gradient(180deg,#FFFFFF 0%,#E6F0FC 100%);color:#0B1628;box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(0,0,0,.4)}
+.x501 .save501.yellow{background:linear-gradient(180deg,#FFE25C 0%,#EAB308 100%);color:#1A1000;box-shadow:0 calc(var(--u)*6) calc(var(--u)*22) rgba(255,213,0,.35)}
 .top{margin-bottom:calc(var(--u)*6)}
 .mid .left{justify-content:space-between;padding-top:calc(var(--u)*28)}
 .mid{flex:1;min-height:0;display:flex;gap:calc(var(--u)*28)}
@@ -767,7 +800,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.13', BUILT = 'Dec 29, 2026, 10:10 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.14', BUILT = 'Dec 29, 2026, 10:13 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4294,9 +4327,10 @@ const screens = {
       + btn('shot:Miss', 'Miss', 'w', lock) + btn('shot:S25', '25', 'bull25', lock + ' aria-label="Outer bull, 25"') + btn('shot:Bull', 'Bull 50', 'bull50', lock);
     const dCount = (p) => (s.rec?.turns || []).filter((t) => t.p === p).reduce((a, t) => a + (t.darts?.length || 0), 0) + (p === s.turn ? s.shots.length : 0);
     const dLabel = (n) => `${n} dart${n === 1 ? '' : 's'}`;
-    return `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${undoBtn()}${btn('view:graph', 'Graph', 'line undo')}</div><div class="other">${nm(them)} <small class="d501">${dLabel(dCount(them))}</small> <b>${s.scores[them]}</b></div></div>
+    const saveBtn = g.over ? btn('endturn', g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : 'Save ' + g.scored, (g.won ? 'yellow' : 'white') + ' save501') : '';
+    return `<div class="x501"><div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${undoBtn()}${btn('view:graph', 'Graph', 'line undo')}</div><div class="other"><div class="oppwho"><strong>${nm(them)}</strong><small class="d501">${dLabel(dCount(them))}</small></div><b>${s.scores[them]}</b></div></div>
       <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div>${slots((d) => d === 'Miss' ? d : short(d), g.over)}${out}</div>
-        <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${btn('endturn', g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : g.more ? `${g.more} dart${g.more === 1 ? '' : 's'} to enter` : 'Save ' + g.scored, (g.won ? 'yellow' : 'white') + ' save501', off(!g.over))}</div></div>`;
+        <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div>${saveBtn}</div></div></div>`;
   },
 
   win: () => finale({ names: [nm(s.turn)], line: `wins 501!<br>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left`, again: 'Play again', graph: true }),
