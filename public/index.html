@@ -512,50 +512,71 @@ button:disabled .new{background:var(--yel)}
 .lpole line,.lpole polygon,.lpole circle,.lpole path{transition:stroke .28s ease,fill .28s ease}
 .lpole.bust .lpolein{animation:lbustwob .42s ease-in-out}
 @keyframes lbustwob{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}46%{transform:translateX(6px)}72%{transform:translateX(-3px)}}
-/* ---------- Shrink Zone (fancy temple theme) ---------- */
-.zscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-32);display:flex;flex-direction:column;border-radius:0;overflow:hidden;padding:calc(var(--u)*18) calc(var(--u)*24);background:linear-gradient(180deg,#5C74B8 0%,#9CB7D9 52%,#D8E7D2 74%,#62C94E 100%)}
+/* ---------- Shrink Zone (fancy temple theme + real dartboard) ---------- */
+.zscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);display:flex;flex-direction:column;border-radius:0;overflow:hidden;padding:calc(var(--u)*14) calc(var(--u)*20);background:linear-gradient(180deg,#4E68AE 0%,#8DAAD4 52%,#D2E4CE 74%,#56BE44 100%)}
 .zbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.zsun{position:absolute;top:14%;left:50%;width:calc(var(--u)*360);height:calc(var(--u)*360);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,244,180,.75) 0%,rgba(255,244,180,0) 70%)}
-.zmnt{position:absolute;bottom:20%;width:calc(var(--u)*520);height:calc(var(--u)*300);background:#4B638E;clip-path:polygon(0 100%,35% 18%,56% 52%,78% 12%,100% 100%);opacity:.48}
-.zmnt.m1{left:-6%}.zmnt.m2{right:-8%;transform:scaleX(-1);opacity:.38}
-.zpagoda{position:absolute;bottom:22%;left:50%;width:calc(var(--u)*520);height:calc(var(--u)*260);transform:translateX(-50%);background:#7A1F26;clip-path:polygon(8% 100%,8% 58%,0 54%,16% 36%,18% 18%,50% 0,82% 18%,84% 36%,100% 54%,92% 58%,92% 100%);opacity:.68;border-bottom:calc(var(--u)*8) solid #D9A026}
-.zgrass{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,#72DB4C 0%,#3FA832 100%)}
-.zswing{position:absolute;top:calc(var(--u)*-6);width:calc(var(--u)*56);height:calc(var(--u)*72);border-radius:42%;background:radial-gradient(circle at 35% 35%,#FF5A4E,#B81818);border:calc(var(--u)*4) solid #FFD54F;transform-origin:50% 0;animation:zsway 3.6s ease-in-out infinite;box-shadow:0 calc(var(--u)*8) calc(var(--u)*22) rgba(255,80,40,.55)}
-.zswing.l1{left:calc(var(--u)*260)}.zswing.l2{right:calc(var(--u)*260);animation-delay:-1.8s}
-@keyframes zsway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-.ztop{position:relative;z-index:1;display:flex;justify-content:center;margin-bottom:calc(var(--u)*8)}
-.zround{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*6);text-shadow:0 2px 6px rgba(0,0,0,.5)}
-.zround span{font-size:calc(var(--u)*26);letter-spacing:.12em;color:#FFF59D;font-weight:700}
-.zround>div{display:flex;gap:calc(var(--u)*12)}
-.zlan{width:calc(var(--u)*26);height:calc(var(--u)*40);border-radius:calc(var(--u)*8);background:#5A3820;border:calc(var(--u)*3) solid #C89B2B;display:flex;align-items:center;justify-content:center;transition:transform .3s}
-.zlan i{width:calc(var(--u)*10);height:calc(var(--u)*20);border-radius:9px;background:#3A2010}
+.zsun{position:absolute;top:12%;left:50%;width:calc(var(--u)*360);height:calc(var(--u)*360);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,244,180,.72) 0%,rgba(255,244,180,0) 70%)}
+.zmnt{position:absolute;bottom:20%;width:calc(var(--u)*520);height:calc(var(--u)*300);background:#445B84;clip-path:polygon(0 100%,35% 18%,56% 52%,78% 12%,100% 100%);opacity:.44}
+.zmnt.m1{left:-6%}.zmnt.m2{right:-8%;transform:scaleX(-1);opacity:.34}
+.zpagoda{position:absolute;bottom:22%;left:50%;width:calc(var(--u)*520);height:calc(var(--u)*260);transform:translateX(-50%);background:#7A1F26;clip-path:polygon(8% 100%,8% 58%,0 54%,16% 36%,18% 18%,50% 0,82% 18%,84% 36%,100% 54%,92% 58%,92% 100%);opacity:.56;border-bottom:calc(var(--u)*8) solid #D9A026}
+.zgrass{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,#6BD447 0%,#3B9E2E 100%)}
+.ztop{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;margin-bottom:calc(var(--u)*6)}
+.zround{display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*6) calc(var(--u)*20);border-radius:99px;background:rgba(16,18,28,.48);border:calc(var(--u)*2) solid rgba(255,213,79,.42);backdrop-filter:blur(6px)}
+.zround span{font-size:calc(var(--u)*24);letter-spacing:.1em;color:#FFF59D;font-weight:700}
+.zround>div{display:flex;gap:calc(var(--u)*10)}
+.zlan{width:calc(var(--u)*24);height:calc(var(--u)*32);border-radius:calc(var(--u)*7);background:#5A3820;border:calc(var(--u)*2.5) solid #C89B2B;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.zlan i{width:calc(var(--u)*9);height:calc(var(--u)*16);border-radius:9px;background:#3A2010}
 .zlan.done{background:#B86B1A}.zlan.done i{background:#FFD54F}
-.zlan.on{transform:scale(1.22);background:#FFD54F;box-shadow:0 0 calc(var(--u)*18) #FFD54F}.zlan.on i{background:#fff}
-.zmid{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:center;gap:calc(var(--u)*20)}
-.zcard{width:calc(var(--u)*240);padding:calc(var(--u)*16);border-radius:calc(var(--u)*18);background:linear-gradient(180deg,#A61D2D,#78101C);border:calc(var(--u)*6) solid #FFD54F;box-shadow:0 calc(var(--u)*12) calc(var(--u)*26) rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*10)}
-.zbadge{padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:99px;background:#FFD54F;color:#5A1216;font-size:calc(var(--u)*22);font-weight:700;letter-spacing:.06em}
-.zavatar{width:calc(var(--u)*86);height:calc(var(--u)*86);border-radius:50%;background:radial-gradient(circle,#7E57C2,#4527A0);border:calc(var(--u)*4) solid #FFD54F;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*40);font-weight:700;color:#76FF03}
-.zcard h2{margin:0;font-size:calc(var(--u)*42);color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5)}
-.zscore{font-size:calc(var(--u)*136);line-height:.85;color:#76FF03;font-weight:700;text-shadow:0 0 calc(var(--u)*18) rgba(118,255,3,.6)}
-.zgems{display:flex;gap:calc(var(--u)*10)}
-.zgem{width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.14);border:calc(var(--u)*3) solid #FF8A95;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*28);font-weight:700;color:#fff}
-.zgem.hit{background:#FFD54F;border-color:#fff;color:#5A1216;animation:chalk .3s ease-out}.zgem.miss{opacity:.45}
-.zplist{width:100%;display:flex;flex-direction:column;gap:calc(var(--u)*4);margin-top:calc(var(--u)*4)}
-.zpl{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*3) calc(var(--u)*10);border-radius:calc(var(--u)*8);background:rgba(0,0,0,.28);font-size:calc(var(--u)*24);color:rgba(255,255,255,.88)}.zpl.on{background:rgba(255,213,79,.28);color:#FFD54F;font-weight:700}.zpl b{color:#76FF03}
+.zlan.on{transform:scale(1.18);background:#FFD54F;box-shadow:0 0 calc(var(--u)*14) #FFD54F}.zlan.on i{background:#fff}
+.zmid{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:stretch;gap:calc(var(--u)*16)}
+.zcard{width:calc(var(--u)*292);flex:none;padding:calc(var(--u)*14);border-radius:calc(var(--u)*22);background:linear-gradient(180deg,rgba(138,20,36,.94) 0%,rgba(74,10,20,.96) 100%);border:calc(var(--u)*4) solid #FFD54F;box-shadow:0 calc(var(--u)*12) calc(var(--u)*28) rgba(0,0,0,.46),inset 0 calc(var(--u)*2) 0 rgba(255,240,180,.22);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.znow{display:flex;flex-direction:column;gap:calc(var(--u)*8);padding-bottom:calc(var(--u)*10);border-bottom:calc(var(--u)*2) solid rgba(255,213,79,.28)}
+.znowtop{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8)}
+.zbadge{padding:calc(var(--u)*3) calc(var(--u)*12);border-radius:99px;background:#FFD54F;color:#4C1014;font-size:calc(var(--u)*20);font-weight:700;letter-spacing:.08em}
+.znowpts{padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:calc(var(--u)*12);background:rgba(0,0,0,.38);border:calc(var(--u)*2) solid rgba(255,213,79,.55);font-size:calc(var(--u)*40);line-height:.95;font-weight:700;color:#7CFF4F}
+.zcard h2{margin:0;font-size:calc(var(--u)*54);line-height:.95;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.48);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zgems{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
+.zgem{height:calc(var(--u)*50);border-radius:calc(var(--u)*13);background:rgba(0,0,0,.28);border:calc(var(--u)*2.5) solid rgba(255,190,196,.42);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*30);font-weight:700;color:rgba(255,255,255,.45)}
+.zgem.hit{background:linear-gradient(180deg,#FFE259,#F2B016);border-color:#FFF7C2;color:#3E1404;box-shadow:0 0 calc(var(--u)*14) rgba(255,213,79,.5);animation:chalk .3s ease-out}
+.zgem.miss{background:rgba(20,8,12,.62);border-color:rgba(255,120,130,.35);color:#FF8C96}
+.zschead{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*22);letter-spacing:.1em;color:#FFE58A;font-weight:700;opacity:.9}
+.zplist{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:calc(var(--u)*9)}
+.zpl{position:relative;flex:1;max-height:calc(var(--u)*112);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*6);padding:calc(var(--u)*8) calc(var(--u)*14);border-radius:calc(var(--u)*14);background:rgba(18,5,10,.46);border:calc(var(--u)*2) solid rgba(255,255,255,.14);overflow:hidden}
+.zplrow{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*8)}
+.zplrow span{font-size:calc(var(--u)*36);line-height:1;color:#FFF5F6;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zplrow b{font-size:calc(var(--u)*48);line-height:.88;color:#FFFFFF;font-weight:700}
+.zplbar{height:calc(var(--u)*8);border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.zplbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FF9B42,#FFD54F);transition:width .35s ease}
+.zpl.lead .zplrow b{color:#7CFF4F}.zpl.lead .zplbar i{background:linear-gradient(90deg,#2DD65B,#8CFF58)}
+.zpl.on{background:linear-gradient(90deg,rgba(255,213,79,.28) 0%,rgba(166,42,24,.52) 100%);border-color:#FFD54F;box-shadow:0 0 calc(var(--u)*14) rgba(255,213,79,.28)}
+.zpl.on .zplrow span{color:#FFE97A}
+.zpl .zstar{color:#FFD54F;margin-right:calc(var(--u)*5);font-size:calc(var(--u)*26)}
 .zcenter{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.zboard{width:100%;height:100%;max-height:calc(var(--u)*640);filter:drop-shadow(0 calc(var(--u)*14) calc(var(--u)*28) rgba(0,0,0,.5))}
-.zwheel{transform-box:fill-box;transform-origin:center}
+.zboard{width:100%;height:100%;max-height:calc(var(--u)*650);filter:drop-shadow(0 calc(var(--u)*14) calc(var(--u)*26) rgba(0,0,0,.52))}
+.zboard [data-a]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.zboard [data-a]:active path{opacity:.82}
+.zwheel{transform-box:view-box;transform-origin:0 0}
 .zwheel.spin{animation:zspin .9s cubic-bezier(.15,.85,.25,1) both}
 @keyframes zspin{from{transform:rotate(-540deg)}}
-.zsize{margin-top:calc(var(--u)*6);padding:calc(var(--u)*4) calc(var(--u)*16);border-radius:99px;background:rgba(0,0,0,.55);color:#FFD54F;font-size:calc(var(--u)*28);font-weight:700}
-.zpop{position:absolute;top:16%;font-size:calc(var(--u)*88);font-weight:700;color:#FFF59D;text-shadow:0 0 calc(var(--u)*22) #FFD500,0 4px 8px #000;pointer-events:none;animation:zpop .75s ease-out both}
+.zsize{margin-top:calc(var(--u)*4);padding:calc(var(--u)*5) calc(var(--u)*18);border-radius:99px;background:rgba(14,16,24,.66);border:calc(var(--u)*2) solid rgba(255,213,79,.45);color:#FFD54F;font-size:calc(var(--u)*28);font-weight:700}
+.zpop{position:absolute;top:14%;font-size:calc(var(--u)*92);font-weight:700;color:#FFF59D;text-shadow:0 0 calc(var(--u)*22) #FFD500,0 4px 8px #000;pointer-events:none;animation:zpop .75s ease-out both}
 @keyframes zpop{0%{transform:scale(.4) translateY(20px);opacity:0}35%{transform:scale(1.2) translateY(-10px);opacity:1}100%{transform:scale(1) translateY(-48px);opacity:0}}
-.zside{width:calc(var(--u)*240);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
-.znext{padding:calc(var(--u)*12);border-radius:calc(var(--u)*16);background:rgba(120,16,28,.88);border:calc(var(--u)*4) solid #FFD54F;text-align:center;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*4)}
-.znext strong{font-size:calc(var(--u)*36);color:#fff}.znext small{font-size:calc(var(--u)*24);color:#FFD54F}
-.zbtns{display:flex;flex-direction:column;gap:calc(var(--u)*8)}
-.zbtns button{height:calc(var(--u)*68);font-size:calc(var(--u)*34);border-radius:calc(var(--u)*16)}
-.zbtns .zhit{height:calc(var(--u)*84);font-size:calc(var(--u)*40)}.zbtns .zmenu{height:calc(var(--u)*56);font-size:calc(var(--u)*28)}
+.zside{width:calc(var(--u)*278);flex:none;padding:calc(var(--u)*14);border-radius:calc(var(--u)*22);background:linear-gradient(180deg,rgba(120,18,32,.92) 0%,rgba(66,10,18,.95) 100%);border:calc(var(--u)*4) solid #FFD54F;box-shadow:0 calc(var(--u)*12) calc(var(--u)*28) rgba(0,0,0,.44);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.zpair{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);height:calc(var(--u)*58)}
+.zpair button{height:100%;font-size:calc(var(--u)*28);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.14);color:#fff;border:calc(var(--u)*2) solid rgba(255,255,255,.32)}
+.zpair button:disabled{opacity:.38}
+.zpadbox{margin:auto 0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
+.zpadlbl{font-size:calc(var(--u)*20);letter-spacing:.08em;color:#FFE58A;font-weight:700;text-align:center;opacity:.92}
+.znumpad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*6)}
+.znum{height:calc(var(--u)*48);border-radius:calc(var(--u)*11);font-size:calc(var(--u)*26);font-weight:700;background:rgba(16,12,20,.68);color:#D2D6DE;border:calc(var(--u)*2) solid rgba(255,255,255,.18);box-shadow:0 calc(var(--u)*2) 0 rgba(0,0,0,.28)}
+.znum.yin{background:linear-gradient(180deg,#FFE45E 0%,#F0B410 100%);color:#361800;border-color:#FFF7B8;box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(255,213,79,.38)}
+.znum:disabled{opacity:.42;box-shadow:none}
+.zmiss{height:calc(var(--u)*44);border-radius:calc(var(--u)*11);font-size:calc(var(--u)*24);font-weight:700;background:rgba(16,12,20,.62);color:#D8B8BE;border:calc(var(--u)*2) solid rgba(255,255,255,.18)}
+.zmiss:disabled{opacity:.38}
+.znext{padding:calc(var(--u)*9) calc(var(--u)*12);border-radius:calc(var(--u)*14);background:rgba(18,5,10,.52);border:calc(var(--u)*2) solid rgba(255,213,79,.35);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8)}
+.znext span{font-size:calc(var(--u)*22);letter-spacing:.06em;color:#FFD54F;font-weight:700}
+.znext strong{font-size:calc(var(--u)*30);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zgo{height:calc(var(--u)*82);font-size:calc(var(--u)*36);border-radius:calc(var(--u)*16)}
 .i-shrink .zslice{transform-box:view-box;transform-origin:50px 50px;animation:zicon 4s ease-in-out infinite}
 @keyframes zicon{0%,100%{transform:rotate(0)}50%{transform:rotate(180deg)}}
 /* ---------- Stats ---------- */
@@ -800,7 +821,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.15', BUILT = 'Dec 29, 2026, 10:19 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.16', BUILT = 'Dec 29, 2026, 11:32 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -3896,37 +3917,105 @@ function syncLimboDOM() {
   if (svg) svg.setAttribute('aria-label', `Target ${s.bar}, scored ${now.scored}`);
 }
 
-function shrinkBoard(start, size, spinKey) {
-  const wedges = RING.map((n, i) => {
-    const off2 = (i - start + 20) % 20, inY = off2 < size, d = i * 18;
-    const [tx, ty] = polar(0, 0, 148, d).split(' ');
-    return `<g role="button" tabindex="0" data-a="zhit:${inY ? 1 : 0}" style="cursor:pointer" aria-label="${inY ? 'Yellow +1' : 'Red miss'} ${n}"><path d="${wedge(0, 0, 18, 166, d - 9, d + 9)}" fill="${inY ? '#FFD919' : '#C92B2B'}" stroke="${inY ? '#FFF59D' : '#7A1616'}" stroke-width="${inY ? 2.5 : 1.5}"/>
-      <path d="${wedge(0, 0, 92, 110, d - 9, d + 9)}" fill="${inY ? '#F0C000' : '#A81E1E'}" stroke="#2C0E0E" stroke-width="1"/>
-      <path d="${wedge(0, 0, 152, 166, d - 9, d + 9)}" fill="${inY ? '#FFE047' : '#A81E1E'}" stroke="#2C0E0E" stroke-width="1"/>
-      <text x="${tx}" y="${+ty + 6}" text-anchor="middle" font-size="14" font-weight="700" fill="${inY ? '#5A3A00' : '#F4D8D8'}" style="pointer-events:none">${n}</text></g>`;
+function shrinkBoard(start, size, spinKey, over) {
+  const isInY = (i) => (i - start + 20) % 20 < size;
+  // Base real bristle dartboard (stays upright: 20 top, 3 bottom, 6 right, 11 left)
+  const baseWedges = RING.map((n, i) => {
+    const d = i * 18, pale = i % 2 === 1;
+    const single = pale ? '#EFE6CF' : '#1B1C1F';
+    const ringCol = pale ? '#1E9E49' : '#D92B2B';
+    return `<g>
+      <path d="${wedge(0, 0, 21, 82, d - 9, d + 9)}" fill="${single}" stroke="#D2D6DC" stroke-width="1.4"/>
+      <path d="${wedge(0, 0, 82, 97, d - 9, d + 9)}" fill="${ringCol}" stroke="#D2D6DC" stroke-width="1.4"/>
+      <path d="${wedge(0, 0, 97, 142, d - 9, d + 9)}" fill="${single}" stroke="#D2D6DC" stroke-width="1.4"/>
+      <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="${ringCol}" stroke="#D2D6DC" stroke-width="1.4"/>
+    </g>`;
   }).join('');
-  return `<svg class="zboard" viewBox="-200 -200 400 400" role="img" aria-label="${size} yellow slices">
-    <defs><radialGradient id="zGold" cx="50%" cy="50%" r="50%"><stop offset="70%" stop-color="#B87A14"/><stop offset="92%" stop-color="#FFD86B"/><stop offset="100%" stop-color="#5E3A08"/></radialGradient></defs>
-    <circle r="192" fill="url(#zGold)" stroke="#3B2304" stroke-width="4"/>
-    <circle r="174" fill="#1F0B0B" stroke="#FFD500" stroke-width="3"/>
-    <g class="zwheel${s.zspun !== s.zspin ? ' spin' : ''}" data-k="${spinKey}">${wedges}<circle r="18" fill="#8C5B0E" stroke="#FFD86B" stroke-width="3"/><circle r="8" fill="#FFD500"/></g></svg>`;
+  // Luminous golden-yellow shrinking zone overlay (spins around the real dartboard!)
+  const yStart = start * 18 - 9, yEnd = (start + size) * 18 - 9;
+  const yellowWedges = Array.from({ length: size }, (_, k) => {
+    const i = (start + k) % 20, d = i * 18, pale = i % 2 === 1;
+    const yBed = pale ? '#FFE85E' : '#FFD41A';
+    const yRing = pale ? '#F7B814' : '#E39400';
+    return `<g>
+      <path d="${wedge(0, 0, 21, 82, d - 9, d + 9)}" fill="${yBed}" fill-opacity=".93" stroke="#7A4B00" stroke-width="1.4"/>
+      <path d="${wedge(0, 0, 82, 97, d - 9, d + 9)}" fill="${yRing}" fill-opacity=".96" stroke="#7A4B00" stroke-width="1.4"/>
+      <path d="${wedge(0, 0, 97, 142, d - 9, d + 9)}" fill="${yBed}" fill-opacity=".93" stroke="#7A4B00" stroke-width="1.4"/>
+      <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="${yRing}" fill-opacity=".96" stroke="#7A4B00" stroke-width="1.4"/>
+    </g>`;
+  }).join('');
+  const yArcLarge = size * 18 > 180 ? 1 : 0;
+  const yellowOutline = size >= 20 ? '<circle r="158" fill="none" stroke="#FFF7B8" stroke-width="4.5"/>'
+    : `<path d="M${polar(0, 0, 21, yStart)}L${polar(0, 0, 158, yStart)}A158 158 0 ${yArcLarge} 1 ${polar(0, 0, 158, yEnd)}L${polar(0, 0, 21, yEnd)}A21 21 0 ${yArcLarge} 0 ${polar(0, 0, 21, yStart)}Z" fill="none" stroke="#FFF7B8" stroke-width="4" stroke-linejoin="round"/>`;
+  // Outer rim numbers + full clickable hit sectors (wedge + outer rim number both register!)
+  const rimAndHits = RING.map((n, i) => {
+    const inY = isInY(i), d = i * 18;
+    const [tx, ty] = polar(0, 0, 179, d).split(' ');
+    const tap = over ? 'aria-disabled="true"' : `role="button" tabindex="0" data-a="zhit:${inY ? 1 : 0}" aria-label="${inY ? 'Yellow +1' : 'Miss'} ${n}"`;
+    return `<g ${tap}>
+      ${inY ? `<path d="${wedge(0, 0, 160, 198, d - 9, d + 9)}" fill="rgba(255,216,56,.22)"/>` : ''}
+      <path d="${wedge(0, 0, 21, 198, d - 9, d + 9)}" fill="transparent"/>
+      <text x="${tx}" y="${+ty + 8}" text-anchor="middle" font-size="23" font-weight="700" fill="${inY ? '#FFE44D' : '#F2F4F7'}" style="pointer-events:none">${n}</text>
+    </g>`;
+  }).join('');
+  const bullTap = over ? 'aria-disabled="true"' : 'role="button" tabindex="0" data-a="zhit:0" aria-label="Bullseye miss"';
+  return `<svg class="zboard" viewBox="-212 -212 424 424" role="img" aria-label="Dartboard with ${size} yellow slices">
+    <defs><radialGradient id="zGold" cx="50%" cy="50%" r="50%"><stop offset="76%" stop-color="#8A5A10"/><stop offset="93%" stop-color="#FFD86B"/><stop offset="100%" stop-color="#4A2C06"/></radialGradient></defs>
+    <circle r="208" fill="url(#zGold)" stroke="#3B2304" stroke-width="3.5"/>
+    <circle r="199" fill="#111316" stroke="#2D3238" stroke-width="2"/>
+    ${baseWedges}
+    <g class="zwheel${s.zspun !== s.zspin ? ' spin' : ''}" data-k="${spinKey}">${yellowWedges}${yellowOutline}</g>
+    <circle r="158" fill="none" stroke="#D2D6DC" stroke-width="2"/>
+    ${rimAndHits}
+    <g ${bullTap}><circle r="21" fill="#1E9E49" stroke="#D2D6DC" stroke-width="2"/><circle r="9.5" fill="#D92B2B" stroke="#D2D6DC" stroke-width="1.6"/></g>
+  </svg>`;
 }
 function shrinkScreen() {
   const now = shrinkNow(), t = s.turn, n = s.players.length, next = (t + 1) % n, size = SHRINK_SIZES[s.round - 1];
-  const boardHtml = shrinkBoard(s.zstart, size, s.zspin);
+  const boardHtml = shrinkBoard(s.zstart, size, s.zspin, now.over);
   s.zspun = s.zspin;
   const lanterns = SHRINK_SIZES.map((_, i) => `<span class="zlan${i + 1 === s.round ? ' on' : i + 1 < s.round ? ' done' : ''}"><i></i></span>`).join('');
-  const gems = [0, 1, 2].map((i) => { const d = s.zdarts[i]; return `<span class="zgem${d === 1 ? ' hit' : d === 0 ? ' miss' : ''}">${d === 1 ? '+1' : d === 0 ? '✕' : ''}</span>`; }).join('');
+  const gems = [0, 1, 2].map((i) => { const d = s.zdarts[i]; return `<span class="zgem${d === 1 ? ' hit' : d === 0 ? ' miss' : ''}">${d === 1 ? '+1' : d === 0 ? '✕' : '·'}</span>`; }).join('');
   const pop = s.zdarts.at(-1) === 1 ? '<span class="zpop">+1!</span>' : '';
-  const boardPts = s.players.map((_, i) => `<div class="zpl${i === t ? ' on' : ''}"><span>${nm(i)}</span><b>${i === t ? now.pts : s.pts[i]}</b></div>`).join('');
+  const livePts = s.players.map((_, i) => i === t ? now.pts : s.pts[i]);
+  const best = Math.max(...livePts), cap = Math.max(best, 6);
+  const boardPts = s.players.map((_, i) => {
+    const v = livePts[i], isLead = v === best && v > 0 && n > 1;
+    return `<div class="zpl${i === t ? ' on' : ''}${isLead ? ' lead' : ''}">
+      <div class="zplrow"><span>${isLead ? '<em class="zstar">&#x2605;</em>' : ''}${nm(i)}</span><b>${v}</b></div>
+      <div class="zplbar"><i style="width:${Math.min(100, v / cap * 100)}%"></i></div>
+    </div>`;
+  }).join('');
+  const yellowNums = new Set(Array.from({ length: size }, (_, k) => RING[(s.zstart + k) % 20]));
+  const numBtns = Array.from({ length: 20 }, (_, i) => {
+    const num = i + 1, inY = yellowNums.has(num);
+    return btn(`zhit:${inY ? 1 : 0}`, num, `znum${inY ? ' yin' : ''}`, off(now.over) + ` aria-label="Number ${num}${inY ? ', yellow +1' : ', miss'}"`);
+  }).join('');
+  const undoB = s.zdarts.length ? btn('unzhit', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length));
   return `<div class="zscene">
-    <div class="zbg" aria-hidden="true"><div class="zsun"></div><div class="zmnt m1"></div><div class="zmnt m2"></div><div class="zpagoda"></div><div class="zgrass"></div><div class="zswing l1"></div><div class="zswing l2"></div></div>
-    <div class="ztop"><div class="zround"><span>ROUNDS</span><div>${lanterns}</div></div></div>
+    <div class="zbg" aria-hidden="true"><div class="zsun"></div><div class="zmnt m1"></div><div class="zmnt m2"></div><div class="zpagoda"></div><div class="zgrass"></div></div>
+    <div class="ztop"><div class="zround"><span>ROUND ${s.round} OF ${SHRINK_SIZES.length}</span><div>${lanterns}</div></div></div>
     <div class="zmid">
-      <div class="zcard"><div class="zbadge">UP NOW</div><div class="zavatar">${nm(t).slice(0,2).toUpperCase()}</div><h2>${nm(t)}</h2><div class="zscore">${now.pts}</div><div class="zgems">${gems}</div><div class="zplist">${boardPts}</div></div>
+      <div class="zcard">
+        <div class="znow">
+          <div class="znowtop"><span class="zbadge">UP NOW</span><span class="znowpts">${now.pts} pts</span></div>
+          <h2>${nm(t)}</h2>
+          <div class="zgems">${gems}</div>
+        </div>
+        <div class="zschead"><span>PLAYERS</span><span>PTS</span></div>
+        <div class="zplist">${boardPts}</div>
+      </div>
       <div class="zcenter">${boardHtml}${pop}<div class="zsize">${size} yellow slice${size === 1 ? '' : 's'}</div></div>
-      <div class="zside"><div class="znext"><div class="zbadge">UP NEXT</div><strong>${nm(next)}</strong><small>${s.pts[next]} pts</small></div>
-        <div class="zbtns">${btn('zhit:1', 'Yellow +1', 'yellow zhit', off(now.over))}${s.zdarts.length ? btn('unzhit', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('zsave', now.over ? 'Next: ' + nm(next) : 'Next player', now.over ? 'yellow' : 'white')}${btn('leave', 'Menu', 'line zmenu')}</div></div>
+      <div class="zside">
+        <div class="zpair">${btn('leave', 'Menu', 'line')}${undoB}</div>
+        <div class="zpadbox">
+          <div class="zpadlbl">TAP BOARD OR NUMBER</div>
+          <div class="znumpad">${numBtns}</div>
+          ${btn('zhit:0', 'Miss (0)', 'zmiss', off(now.over))}
+        </div>
+        <div class="znext"><span>${s.round >= SHRINK_SIZES.length && t === n - 1 ? 'FINAL TURN' : 'UP NEXT'}</span><strong>${s.round >= SHRINK_SIZES.length && t === n - 1 ? 'Round 6' : nm(next)}</strong></div>
+        ${btn('zsave', s.round >= SHRINK_SIZES.length && t === n - 1 ? 'Finish game' : (n === 1 ? 'Next round' : 'Next: ' + nm(next)), (now.over ? 'yellow' : 'white') + ' zgo')}
+      </div>
     </div></div>`;
 }
 
