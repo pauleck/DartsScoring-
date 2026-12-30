@@ -61,12 +61,20 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .x501 .left .slots div{height:calc(var(--u)*76);background:rgba(12,20,34,.72);border:calc(var(--u)*2.5) solid rgba(140,185,245,.24);color:#7E96B6;border-radius:calc(var(--u)*18)}
 .x501 .left .slots .next{border-color:#FFD500;color:#FFE270;background:rgba(255,213,0,.08);box-shadow:0 0 calc(var(--u)*16) rgba(255,213,0,.18)}
 .x501 .left .slots .got{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.45);color:#FFFFFF}
+.x501 .left .slots .got.db-blk{background:linear-gradient(180deg,#23262C 0%,#121418 100%);border-color:rgba(215,222,232,.48);color:#FFFFFF}
+.x501 .left .slots .got.db-crm{background:linear-gradient(180deg,#F5EEDB 0%,#E2D4B4 100%);border-color:#FFF7E4;color:#141518}
+.x501 .left .slots .got.db-red{background:linear-gradient(180deg,#E03030 0%,#AD1919 100%);border-color:rgba(255,170,170,.55);color:#FFFFFF}
+.x501 .left .slots .got.db-grn{background:linear-gradient(180deg,#1EA04D 0%,#127235 100%);border-color:rgba(150,255,185,.50);color:#FFFFFF}
 .x501 .right{width:calc(var(--u)*578);padding:calc(var(--u)*12);border-radius:calc(var(--u)*24);background:linear-gradient(180deg,rgba(140,185,245,.09) 0%,rgba(8,14,24,.58) 100%);border:calc(var(--u)*2) solid rgba(140,185,245,.20);box-shadow:0 calc(var(--u)*12) calc(var(--u)*32) rgba(0,0,0,.42)}
 .x501 .kinds3{height:calc(var(--u)*82);gap:calc(var(--u)*9)}
 .x501 .kinds3 button{font-size:calc(var(--u)*46);border-radius:calc(var(--u)*15);background:linear-gradient(180deg,#263142 0%,#1A2230 100%);border:calc(var(--u)*2) solid rgba(150,195,255,.18);color:#DCE7F5}
 .x501 .kinds3 button.yellow{background:linear-gradient(180deg,#FFE052 0%,#EAB308 100%);border-color:#FFF3B0;color:#141002;box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(255,213,0,.28)}
 .x501 .keys{gap:calc(var(--u)*9)}
 .x501 .keys button{font-size:calc(var(--u)*66);border-radius:calc(var(--u)*16);background:linear-gradient(180deg,#273244 0%,#1B2331 100%);border:calc(var(--u)*1.8) solid rgba(150,195,255,.18);color:#F6FAFF;box-shadow:0 calc(var(--u)*4) 0 rgba(4,8,16,.55)}
+.x501 .keys .db-blk{background:linear-gradient(180deg,#24272D 0%,#121418 100%);border-color:rgba(210,218,228,.34);color:#FFFFFF}
+.x501 .keys .db-crm{background:linear-gradient(180deg,#F5EEDB 0%,#E2D4B4 100%);border-color:rgba(255,248,230,.68);color:#141518;box-shadow:0 calc(var(--u)*4) 0 rgba(4,8,16,.42)}
+.x501 .keys .db-red{background:linear-gradient(180deg,#E23232 0%,#AE1919 100%);border-color:rgba(255,175,175,.42);color:#FFFFFF}
+.x501 .keys .db-grn{background:linear-gradient(180deg,#1FA34F 0%,#127336 100%);border-color:rgba(150,255,190,.40);color:#FFFFFF}
 .x501 .keys button:disabled{opacity:.42;box-shadow:none}
 .x501 .keys .w{font-size:calc(var(--u)*42);background:linear-gradient(180deg,#2B3340 0%,#1C222B 100%);color:#C5D3E6}
 .x501 .keys .bull25{background:linear-gradient(180deg,#1B964C 0%,#116D36 100%);border-color:rgba(130,255,180,.28);color:#fff}
@@ -840,7 +848,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.18', BUILT = 'Dec 29, 2026, 11:47 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.19', BUILT = 'Dec 29, 2026, 11:49 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4634,15 +4642,18 @@ const screens = {
     const note = g.won ? 'Finished!' : g.bust ? 'Bust' : g.more === 0 ? 'Turn over' : 'No finish this turn';
     const out = !(fin || g.bust) ? '' : `<div class="out">${r ? btn('shot:' + r[0], `<b>${short(r[0])}</b>Tap if hit`, 'next') + r.slice(1).map((d) => `<b>${short(d)}</b>`).join('') : `<p>${note}</p>`}</div>`;
     const m = ' SDT'[s.kind], lock = off(g.over);
+    const bedCol = (n, kind) => { const pale = RING.indexOf(n) % 2 === 1; return kind > 1 ? (pale ? 'db-grn' : 'db-red') : (pale ? 'db-crm' : 'db-blk'); };
+    const dartCol = (d) => !d || d === 'Miss' ? '' : d === 'Bull' ? ' db-red' : d === 'S25' ? ' db-grn' : ' ' + bedCol(Number(d.slice(1)), d[0] === 'S' ? 1 : 2);
     const kinds = [1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', `aria-pressed="${s.kind === n}"`)).join('');
-    const keys = Array.from({ length: 20 }, (_, i) => btn(`shot:${m}${i + 1}`, i + 1, '', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
+    const keys = Array.from({ length: 20 }, (_, i) => btn(`shot:${m}${i + 1}`, i + 1, bedCol(i + 1, s.kind), lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
       + btn('shot:Miss', 'Miss', 'w', lock) + btn('shot:S25', '25', 'bull25', lock + ' aria-label="Outer bull, 25"') + btn('shot:Bull', 'Bull 50', 'bull50', lock);
+    const dartSlots = `<div class="slots">${[0, 1, 2].map((i) => { const d = s.shots[i]; return `<div class="${d ? 'got' + dartCol(d) : i === s.shots.length && !g.over ? 'next' : ''}">${d ? (d === 'Miss' ? d : short(d)) : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>`;
     const dCount = (p) => (s.rec?.turns || []).filter((t) => t.p === p).reduce((a, t) => a + (t.darts?.length || 0), 0) + (p === s.turn ? s.shots.length : 0);
     const dLabel = (n) => `${n} dart${n === 1 ? '' : 's'}`;
     const saveLabel = g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : 'Score ' + g.scored;
     const saveBtn = btn('endturn', saveLabel, (g.won ? 'yellow' : g.over || s.shots.length ? 'white' : 'line') + ' save501');
     return `<div class="x501"><div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${undoBtn()}${btn('view:graph', 'Graph', 'line undo')}</div><div class="other"><div class="oppwho"><strong>${nm(them)}</strong><small class="d501">${dLabel(dCount(them))}</small></div><b>${s.scores[them]}</b></div></div>
-      <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div>${out}${slots((d) => d === 'Miss' ? d : short(d), g.over)}${saveBtn}</div>
+      <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div>${out}${dartSlots}${saveBtn}</div>
         <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div></div></div></div>`;
   },
 
