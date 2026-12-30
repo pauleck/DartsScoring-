@@ -592,14 +592,14 @@ button:disabled .new{background:var(--yel)}
 .zgo{height:calc(var(--u)*82);font-size:calc(var(--u)*36);border-radius:calc(var(--u)*16)}
 .i-shrink .zslice{transform-box:view-box;transform-origin:50px 50px;animation:zicon 4s ease-in-out infinite}
 @keyframes zicon{0%,100%{transform:rotate(0)}50%{transform:rotate(180deg)}}
-/* ---------- NFL Darts (Classic Stadium Scoreboard + Top-Down Photo Turf + Crowds) ---------- */
+/* ---------- NFL Darts / Gridiron (Vertical Stadium Left + Big Controls & Dartboard Right) ---------- */
 .i-nfl .nball{transform-box:view-box;transform-origin:50px 50px;animation:nfly 3.2s ease-in-out infinite}
 @keyframes nfly{0%,100%{transform:translate(-18px,4px) rotate(-18deg) scale(.92)}50%{transform:translate(18px,-8px) rotate(16deg) scale(1.12)}}
-.nflscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*10) calc(var(--u)*14);display:flex;flex-direction:column;gap:calc(var(--u)*8);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(44,122,72,.30) 0%,rgba(10,16,24,.96) 62%),linear-gradient(180deg,#0C1620 0%,#070D14 100%)}
+.nflscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*8) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*8);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(44,122,72,.28) 0%,rgba(10,16,24,.97) 64%),linear-gradient(180deg,#0C1620 0%,#070D14 100%)}
 /* Classic Stadium Jumbotron Scoreboard */
-.nflbug{flex:none;height:calc(var(--u)*76);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:calc(var(--u)*10)}
-.nflbug .nbpair{display:flex;gap:calc(var(--u)*7);height:100%}
-.nflbug .nbpair button{height:100%;padding:0 calc(var(--u)*18);font-size:calc(var(--u)*26);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.10);border:calc(var(--u)*2) solid rgba(255,255,255,.26);color:#F0F6FC}
+.nflbug{flex:none;height:calc(var(--u)*70);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:calc(var(--u)*8)}
+.nflbug .nbpair{display:flex;gap:calc(var(--u)*6);height:100%}
+.nflbug .nbpair button{height:100%;padding:0 calc(var(--u)*16);font-size:calc(var(--u)*25);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.10);border:calc(var(--u)*2) solid rgba(255,255,255,.26);color:#F0F6FC}
 .nflbug .nbpair button:disabled{opacity:.36}
 .nflscore{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;border-radius:calc(var(--u)*14);overflow:hidden;background:linear-gradient(180deg,#1A222E 0%,#0D121A 100%);border:calc(var(--u)*3) solid #5A6778;box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(0,0,0,.6),inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.16)}
 .nfltm{display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*12);gap:calc(var(--u)*8);font-weight:700;position:relative}
@@ -608,84 +608,93 @@ button:disabled .new{background:var(--yel)}
 .nfltm.on{box-shadow:inset 0 0 0 calc(var(--u)*3) #FFD84A}
 .nfltm .ntwho{display:flex;align-items:center;gap:calc(var(--u)*7);min-width:0}
 .nfltm.t1 .ntwho{flex-direction:row-reverse}
-.nfltm span{font-size:calc(var(--u)*32);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.04em}
+.nfltm span{font-size:calc(var(--u)*31);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.04em}
 .nfltm .nposs{font-size:calc(var(--u)*22);filter:drop-shadow(0 0 6px rgba(255,216,74,.85))}
-.nflled{min-width:calc(var(--u)*62);padding:calc(var(--u)*4) calc(var(--u)*10);border-radius:calc(var(--u)*8);background:#070A0F;border:calc(var(--u)*2) solid #394452;text-align:center;font-size:calc(var(--u)*44);line-height:.88;color:#FFB830;text-shadow:0 0 calc(var(--u)*10) rgba(255,184,48,.68);font-variant-numeric:tabular-nums}
-.nflmidbug{display:flex;align-items:center;gap:calc(var(--u)*10);padding:0 calc(var(--u)*14);background:linear-gradient(180deg,#121822 0%,#080C12 100%)}
-.nflclkbox{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--u)*4) calc(var(--u)*12);border-radius:calc(var(--u)*9);background:#06090D;border:calc(var(--u)*2) solid #4A5564}
-.nflclkbox b{font-size:calc(var(--u)*38);line-height:.9;color:#FFB830;text-shadow:0 0 calc(var(--u)*10) rgba(255,184,48,.72);font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.nflclkbox small{font-size:calc(var(--u)*15);color:#9AB0C8;letter-spacing:.1em;font-weight:700}
-.nfldigits{display:flex;gap:calc(var(--u)*8);align-items:center}
-.nfldig{display:flex;flex-direction:column;align-items:center;min-width:calc(var(--u)*56);padding:calc(var(--u)*3) calc(var(--u)*8);border-radius:calc(var(--u)*8);background:#070B10;border:calc(var(--u)*1.5) solid #343F4E}
-.nfldig small{font-size:calc(var(--u)*14);color:#8EA4BE;letter-spacing:.08em;line-height:1}
-.nfldig b{font-size:calc(var(--u)*28);color:#FFE25C;line-height:1.05;text-shadow:0 0 calc(var(--u)*6) rgba(255,216,74,.45)}
-.nfldig.spot b{color:#7CE0FF;font-size:calc(var(--u)*24)}
-/* Stadium Field + Side Crowds */
-.nflfieldcard{flex:none;height:calc(var(--u)*274);border-radius:calc(var(--u)*18);background:linear-gradient(180deg,#181F28 0%,#181F28 13%,#0B1610 13%,#0B1610 87%,#181F28 87%,#181F28 100%);border:calc(var(--u)*2.5) solid rgba(255,255,255,.26);box-shadow:0 calc(var(--u)*10) calc(var(--u)*28) rgba(0,0,0,.55);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.nflled{min-width:calc(var(--u)*58);padding:calc(var(--u)*3) calc(var(--u)*9);border-radius:calc(var(--u)*8);background:#070A0F;border:calc(var(--u)*2) solid #394452;text-align:center;font-size:calc(var(--u)*42);line-height:.88;color:#FFB830;text-shadow:0 0 calc(var(--u)*10) rgba(255,184,48,.68);font-variant-numeric:tabular-nums}
+.nflmidbug{display:flex;align-items:center;gap:calc(var(--u)*9);padding:0 calc(var(--u)*12);background:linear-gradient(180deg,#121822 0%,#080C12 100%)}
+.nflclkbox{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--u)*3) calc(var(--u)*10);border-radius:calc(var(--u)*9);background:#06090D;border:calc(var(--u)*2) solid #4A5564}
+.nflclkbox b{font-size:calc(var(--u)*36);line-height:.9;color:#FFB830;text-shadow:0 0 calc(var(--u)*10) rgba(255,184,48,.72);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nflclkbox small{font-size:calc(var(--u)*14);color:#9AB0C8;letter-spacing:.1em;font-weight:700}
+.nfldigits{display:flex;gap:calc(var(--u)*7);align-items:center}
+.nfldig{display:flex;flex-direction:column;align-items:center;min-width:calc(var(--u)*52);padding:calc(var(--u)*3) calc(var(--u)*7);border-radius:calc(var(--u)*8);background:#070B10;border:calc(var(--u)*1.5) solid #343F4E}
+.nfldig small{font-size:calc(var(--u)*13);color:#8EA4BE;letter-spacing:.08em;line-height:1}
+.nfldig b{font-size:calc(var(--u)*26);color:#FFE25C;line-height:1.05;text-shadow:0 0 calc(var(--u)*6) rgba(255,216,74,.45)}
+.nfldig.spot b{color:#7CE0FF;font-size:calc(var(--u)*23)}
+/* Main 2-Column Split: Vertical Stadium Field Left + Big Controls & Dartboard Right */
+.nflmain{flex:1;min-height:0;display:flex;gap:calc(var(--u)*10);align-items:stretch}
+.nflfieldcard{flex:none;width:calc(var(--u)*344);border-radius:calc(var(--u)*18);background:linear-gradient(90deg,#181F28 0%,#181F28 13%,#0B1610 13%,#0B1610 87%,#181F28 87%,#181F28 100%);border:calc(var(--u)*2.5) solid rgba(255,255,255,.26);box-shadow:0 calc(var(--u)*10) calc(var(--u)*28) rgba(0,0,0,.55);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
 .nflfield{width:100%;height:100%;display:block}
-.nflcall{position:absolute;top:calc(var(--u)*4);left:50%;transform:translateX(-50%);padding:calc(var(--u)*2) calc(var(--u)*18);border-radius:99px;font-size:calc(var(--u)*20);font-weight:700;letter-spacing:.04em;white-space:nowrap;pointer-events:none;box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(0,0,0,.62);border:calc(var(--u)*2) solid rgba(255,255,255,.45);z-index:3}
+.nflright{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*9)}
+/* Play Caller Panel (Top Right) */
+.nflbook{flex:none;border-radius:calc(var(--u)*18);background:linear-gradient(180deg,rgba(24,38,56,.94) 0%,rgba(11,18,28,.97) 100%);border:calc(var(--u)*2.5) solid rgba(150,195,255,.26);padding:calc(var(--u)*9) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*8);box-shadow:0 calc(var(--u)*8) calc(var(--u)*22) rgba(0,0,0,.45)}
+.nflbhead{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);min-height:calc(var(--u)*30)}
+.nflbhead h2{margin:0;font-size:calc(var(--u)*28);color:#fff;line-height:1;white-space:nowrap}
+.nflcall{padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:99px;font-size:calc(var(--u)*19);font-weight:700;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:68%;box-shadow:0 calc(var(--u)*3) calc(var(--u)*10) rgba(0,0,0,.45);border:calc(var(--u)*2) solid rgba(255,255,255,.42)}
 .nflcall.gold{background:linear-gradient(180deg,#FFE259,#E5A20B);color:#201100;border-color:#FFF7B8}
 .nflcall.grn{background:linear-gradient(180deg,#24B858,#147A38);color:#fff;border-color:#98FFB8}
 .nflcall.red{background:linear-gradient(180deg,#DF2E38,#9E141C);color:#fff;border-color:#FF9AA2}
 .nflcall.blue{background:linear-gradient(180deg,#1D78E8,#0D4AA2);color:#fff;border-color:#9AD0FF}
 .nflcall.org{background:linear-gradient(180deg,#FF7A1A,#C43A08);color:#fff;border-color:#FFD099}
 .nflcall.purp{background:linear-gradient(180deg,#943CFF,#5814B8);color:#fff;border-color:#E4C2FF}
-.nflbot{flex:1;min-height:0;display:flex;gap:calc(var(--u)*12);align-items:stretch}
-.nflbook{flex:1;min-width:0;border-radius:calc(var(--u)*20);background:linear-gradient(180deg,rgba(24,38,56,.92) 0%,rgba(11,18,28,.96) 100%);border:calc(var(--u)*2.5) solid rgba(150,195,255,.26);padding:calc(var(--u)*10) calc(var(--u)*14);display:flex;flex-direction:column;gap:calc(var(--u)*8);box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) rgba(0,0,0,.45)}
-.nflbhead{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);padding-bottom:calc(var(--u)*5);border-bottom:calc(var(--u)*2) solid rgba(255,255,255,.14)}
-.nflbhead h2{margin:0;font-size:calc(var(--u)*32);color:#fff;line-height:1}
-.nflbhead .nbtag{padding:calc(var(--u)*3) calc(var(--u)*14);border-radius:99px;background:rgba(255,216,74,.18);border:calc(var(--u)*1.8) solid rgba(255,216,74,.55);color:#FFE26A;font-size:calc(var(--u)*22);font-weight:700;white-space:nowrap}
 .nflcats{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*8);flex:none}
-.nflcat{height:calc(var(--u)*66);border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#EFF6FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2)}
-.nflcat b{font-size:calc(var(--u)*28);line-height:1}.nflcat small{font-size:calc(var(--u)*18);color:#B8CCE2;line-height:1}
-.nflcat.crun{border-color:rgba(61,220,107,.42);background:linear-gradient(180deg,rgba(26,132,68,.32),rgba(12,62,32,.44))}
-.nflcat.cpass{border-color:rgba(77,166,255,.42);background:linear-gradient(180deg,rgba(22,102,198,.34),rgba(10,48,104,.46))}
-.nflcat.cspec{border-color:rgba(255,216,74,.42);background:linear-gradient(180deg,rgba(182,126,16,.30),rgba(88,56,8,.42))}
-.nflcat.on{border-color:#FFD84A;background:linear-gradient(180deg,#FFE25C 0%,#EAB012 100%);color:#1C1000;box-shadow:0 0 calc(var(--u)*16) rgba(255,216,74,.44)}
-.nflcat.on small{color:#3A2200}
-.nflyds{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:calc(var(--u)*8)}
-.nflybtn{border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.18);background:rgba(14,22,34,.72);color:#F4F8FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding:calc(var(--u)*4)}
-.nflybtn b{font-size:calc(var(--u)*34);line-height:.95;color:#FFFFFF}
-.nflybtn small{font-size:calc(var(--u)*17.5);color:#B4C8E0;font-weight:600;line-height:1.05;white-space:nowrap}
-.nflybtn .yrisk,.nflhint .yrisk{color:#FF8C96;font-weight:700}
-.nflybtn .ysack,.nflhint .ysack{color:#D49BFF;font-weight:700}
-.nflybtn.on{border-color:#FFD84A;background:linear-gradient(180deg,rgba(255,216,74,.26) 0%,rgba(230,156,16,.38) 100%);box-shadow:0 0 calc(var(--u)*14) rgba(255,216,74,.36)}
-.nflybtn.on b{color:#FFE76B}
-.nflspecbox{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*8);border-radius:calc(var(--u)*16);background:rgba(255,255,255,.05);border:calc(var(--u)*2) solid rgba(255,216,74,.28);text-align:center}
-.nflspecbox strong{font-size:calc(var(--u)*38);color:#FFE25C;line-height:1}
-.nflspecbox p{font-size:calc(var(--u)*24);color:#CFE2F8;line-height:1.2}
-.nflkickbox{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*10);padding:calc(var(--u)*4)}
+.nflcat{height:calc(var(--u)*60);border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#EFF6FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1)}
+.nflcat b{font-size:calc(var(--u)*27);line-height:1}.nflcat small{font-size:calc(var(--u)*17);color:#C4D8EE;line-height:1}
+.nflcat.crun{border-color:rgba(61,220,107,.5);background:linear-gradient(180deg,rgba(26,138,72,.38),rgba(12,64,34,.5))}
+.nflcat.cpass{border-color:rgba(77,166,255,.5);background:linear-gradient(180deg,rgba(24,108,210,.4),rgba(10,50,110,.52))}
+.nflcat.cspec{border-color:rgba(255,216,74,.48);background:linear-gradient(180deg,rgba(182,126,16,.34),rgba(88,56,8,.46))}
+.nflcat.on{border-color:#FFF2A6;background:linear-gradient(180deg,#FFE25C 0%,#EAB012 100%);color:#1C1000;box-shadow:0 0 calc(var(--u)*16) rgba(255,216,74,.48)}
+.nflcat.on small{color:#3A2200;font-weight:700}
+.nflyds{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*7)}
+.nflybtn{height:calc(var(--u)*82);border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.22);background:rgba(14,22,34,.82);color:#F4F8FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding:calc(var(--u)*4)}
+.nflybtn b{font-size:calc(var(--u)*33);line-height:.92;color:#FFFFFF}
+.nflybtn small{font-size:calc(var(--u)*16);color:#FFE26A;font-weight:700;line-height:1;white-space:nowrap}
+.nflybtn.on{border-color:#FFF2A6;background:linear-gradient(180deg,rgba(255,216,74,.32) 0%,rgba(230,156,16,.44) 100%);box-shadow:0 0 calc(var(--u)*14) rgba(255,216,74,.40)}
+.nflybtn.on b{color:#FFF08A}
+.nflspecbox{padding:calc(var(--u)*10) calc(var(--u)*14);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.06);border:calc(var(--u)*2) solid rgba(255,216,74,.32);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12)}
+.nflspecbox strong{font-size:calc(var(--u)*28);color:#FFE25C;line-height:1;white-space:nowrap}
+.nflspecbox p{margin:0;font-size:calc(var(--u)*20);color:#D4E6FA;line-height:1.15;text-align:right}
 .nflkguide{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
-.nflkguide div{padding:calc(var(--u)*8);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.07);border:calc(var(--u)*1.8) solid rgba(255,255,255,.16);text-align:center}
-.nflkguide b{display:block;font-size:calc(var(--u)*26);color:#FFD84A;line-height:1.05}
-.nflkguide span{font-size:calc(var(--u)*20);color:#CBE0F5}
-.nflqrow{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*8)}
-.nflqrow button{height:calc(var(--u)*56);font-size:calc(var(--u)*24);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.12);border:calc(var(--u)*2) solid rgba(255,255,255,.28);color:#fff}
-.nflpatgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*14);flex:1;align-items:center}
-.nflpatgrid .nflcat{height:calc(var(--u)*142)}.nflpatgrid .nflcat b{font-size:calc(var(--u)*38)}.nflpatgrid .nflcat small{font-size:calc(var(--u)*24)}
-.nflfootbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8);padding-top:calc(var(--u)*5);border-top:calc(var(--u)*2) solid rgba(255,255,255,.12)}
-.nflhint{font-size:calc(var(--u)*22);color:#CFE2F8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nflhint b{color:#FFD84A}
-.nflmissbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*14);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#5C2028,#381016);border:calc(var(--u)*2) solid rgba(255,130,140,.42);color:#FFE2E6}
-.nflintbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*13);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#C9182B,#820A18);border:calc(var(--u)*2) solid #FF8090;color:#FFF0F2}
-.nflsackbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*13);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#8C32F5,#5212A8);border:calc(var(--u)*2) solid #DFB8FF;color:#FBF5FF}
-.nflfumbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*14);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#E86A10,#9E3204);border:calc(var(--u)*2) solid #FFC085;color:#FFF6EE}
-.nflpibtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*13);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#F5C400,#C48F00);border:calc(var(--u)*2) solid #FFF6A8;color:#241400}
-.nflbwrap{width:calc(var(--u)*424);flex:none;border-radius:calc(var(--u)*20);background:radial-gradient(circle at 50% 50%,rgba(28,58,44,.52) 0%,rgba(10,18,26,.92) 74%);border:calc(var(--u)*2.5) solid rgba(255,216,74,.32);padding:calc(var(--u)*7);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) rgba(0,0,0,.45)}
+.nflkguide div{padding:calc(var(--u)*7) calc(var(--u)*8);border-radius:calc(var(--u)*12);background:rgba(255,255,255,.07);border:calc(var(--u)*1.8) solid rgba(255,255,255,.18);text-align:center}
+.nflkguide b{display:block;font-size:calc(var(--u)*23);color:#FFD84A;line-height:1.05}
+.nflkguide span{font-size:calc(var(--u)*18);color:#CBE0F5}
+.nflpatgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*10)}
+.nflpatgrid .nflcat{height:calc(var(--u)*80)}.nflpatgrid .nflcat b{font-size:calc(var(--u)*30)}.nflpatgrid .nflcat small{font-size:calc(var(--u)*20)}
+/* Bottom Right: HUGE Dartboard + Big Color-Coded Plain-English Action Buttons */
+.nflplayarea{flex:1;min-height:0;display:flex;gap:calc(var(--u)*10);align-items:stretch}
+.nflbwrap{flex:none;width:min(58%,calc(var(--u)*496));border-radius:calc(var(--u)*20);background:radial-gradient(circle at 50% 50%,rgba(28,58,44,.52) 0%,rgba(10,18,26,.94) 74%);border:calc(var(--u)*2.5) solid rgba(255,216,74,.36);padding:calc(var(--u)*6);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) rgba(0,0,0,.48)}
 .nflboard{width:100%;height:100%;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.55))}
 .nflboard [data-a]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .nflboard [data-a]:active path,.nflboard [data-a]:active circle{opacity:.78}
+.nflacts{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
+.nflactlbl{flex:none;font-size:calc(var(--u)*17);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9AB6D4;text-align:center;padding:calc(var(--u)*2) 0}
+.nflact{flex:1;min-height:0;width:100%;border-radius:calc(var(--u)*16);padding:calc(var(--u)*6) calc(var(--u)*12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);text-align:center;box-shadow:0 calc(var(--u)*6) calc(var(--u)*16) rgba(0,0,0,.4)}
+.nflact b{font-size:calc(var(--u)*28);line-height:1;letter-spacing:.02em}
+.nflact small{font-size:calc(var(--u)*18);font-weight:700;line-height:1.1;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nflact.gold{flex:1.25;background:linear-gradient(180deg,#FFE45E 0%,#E59F0A 100%);border:calc(var(--u)*3) solid #FFF8C2;color:#1F1100;box-shadow:0 0 calc(var(--u)*18) rgba(255,216,74,.36)}
+.nflact.gold small{color:#3D2400}
+.nflact.miss{background:linear-gradient(180deg,#2C3644 0%,#1A212C 100%);border:calc(var(--u)*2.5) solid #64768E;color:#F0F6FC}
+.nflact.miss small{color:#B2C6DC}
+.nflact.red{background:linear-gradient(180deg,#D61D30 0%,#8C0C1A 100%);border:calc(var(--u)*2.5) solid #FF8896;color:#FFF4F5}
+.nflact.red small{color:#FFD0D6}
+.nflact.org{background:linear-gradient(180deg,#ED6E12 0%,#A63604 100%);border:calc(var(--u)*2.5) solid #FFC68F;color:#FFF8F0}
+.nflact.org small{color:#FFE2C4}
+.nflact.purp{background:linear-gradient(180deg,#9234FA 0%,#5412AE 100%);border:calc(var(--u)*2.5) solid #E2BEFF;color:#FCF6FF}
+.nflact.purp small{color:#EAD2FF}
+.nflact.pi{flex:.88;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.14) 0 calc(var(--u)*8),transparent calc(var(--u)*8) calc(var(--u)*16)),linear-gradient(180deg,#FFE234 0%,#C89A00 100%);border:calc(var(--u)*2.5) dashed #FFF8B0;color:#221400}
+.nflact.pi small{color:#3E2400}
+.nflact.blue{background:linear-gradient(180deg,#1E72D8 0%,#0E428E 100%);border:calc(var(--u)*2.5) solid #8AC8FF;color:#FFFFFF}
+.nflact.blue small{color:#D2EAFF}
 .nflroute{stroke-dasharray:8 6;animation:nflMarch 1.1s linear infinite}
 @keyframes nflMarch{to{stroke-dashoffset:-28}}
 .nflarc-draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:nflDraw .68s cubic-bezier(.22,.85,.35,1) forwards}
 @keyframes nflDraw{to{stroke-dashoffset:0}}
 .nflball-fly{animation:nflGlide .75s cubic-bezier(.22,.9,.32,1) both}
-@keyframes nflGlide{0%{transform:translate(var(--dx,0px),0px) scale(.86)}48%{transform:translate(calc(var(--dx,0px) * .5),var(--lift,-38px)) scale(1.26)}100%{transform:translate(0px,0px) scale(1)}}
+@keyframes nflGlide{0%{transform:translate(0px,var(--dy,0px)) scale(.86)}48%{transform:translate(var(--liftx,32px),calc(var(--dy,0px) * .5)) scale(1.26)}100%{transform:translate(0px,0px) scale(1)}}
 .nflint-pulse{animation:nflIntP 1.5s ease-in-out infinite}
-@keyframes nflIntP{0%,100%{opacity:.92}50%{opacity:.66}}
+@keyframes nflIntP{0%,100%{opacity:.94}50%{opacity:.72}}
 .nflflash{animation:nflCFlash 3.8s ease-in-out infinite}
 @keyframes nflCFlash{0%,88%,100%{opacity:0;transform:scale(.4)}93%{opacity:1;transform:scale(1.6)}}
-.nflfx{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:5;animation:nflFxFade 2.2s cubic-bezier(.18,.88,.28,1) forwards}
+.nflfx{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:8;animation:nflFxFade 2.2s cubic-bezier(.18,.88,.28,1) forwards}
 @keyframes nflFxFade{0%{opacity:0;transform:scale(.62)}14%{opacity:1;transform:scale(1.06)}24%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04) translateY(-8px)}}
 .nflfxcard{display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*10) calc(var(--u)*26);border-radius:calc(var(--u)*20);box-shadow:0 calc(var(--u)*10) calc(var(--u)*30) rgba(0,0,0,.72);border:calc(var(--u)*3) solid #fff;backdrop-filter:blur(4px)}
 .nflfxcard.td{background:linear-gradient(135deg,#FFE45E 0%,#E59A08 55%,#A85C00 100%);border-color:#FFF9C4;color:#221100;animation:nflShake .45s ease-out}
@@ -960,7 +969,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.6', BUILT = 'Dec 30, 2026, 4:07 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.7', BUILT = 'Dec 30, 2026, 8:06 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1750,15 +1759,16 @@ function nflThrow(mode, arg) {
   }
   if (s.nphase === 'pat') {
     const pat = NFL_PATS[s.npat] || NFL_PATS.xp;
-    const code = arg === '0' ? 'Miss' : arg;
-    const pts = val(code);
+    const isAuto = arg === 'GOOD';
+    const code = arg === '0' ? 'Miss' : isAuto ? 'PAT' : arg;
+    const pts = isAuto ? pat.need : val(code);
     collect(t, [code], true);
     const good = pts >= pat.need;
     if (good) s.pts[t] += pat.pts;
     const fromX = nflFieldX(t, 92), toX = nflFieldX(t, 100);
-    const msg = good ? `${pat.name.toUpperCase()} GOOD! +${pat.pts} (${pts} pts)` : `${pat.name.toUpperCase()} NO GOOD (${pts} / ${pat.need})`;
+    const msg = good ? `${pat.name.toUpperCase()} GOOD! +${pat.pts}` : `${pat.name.toUpperCase()} NO GOOD (${pts} / ${pat.need})`;
     nflFlipPoss(true, 25, msg, good ? 'gold' : 'red', { fromX, toX, good, kind: 'fg' },
-      { kind: good ? 'fg_good' : 'fg_miss', title: good ? `${pat.name.toUpperCase()} GOOD!` : 'NO GOOD!', sub: good ? `+${pat.pts} pt${pat.pts > 1 ? 's' : ''} (${pts} pts hit)` : `Scored ${pts} / needed ${pat.need}` }, s.nclk === 0 ? 1 : 0);
+      { kind: good ? 'fg_good' : 'fg_miss', title: good ? `${pat.name.toUpperCase()} GOOD!` : 'NO GOOD!', sub: good ? `+${pat.pts} pt${pat.pts > 1 ? 's' : ''}${isAuto ? '' : ` (${pts} pts)`}` : `Scored ${pts} / needed ${pat.need}` }, s.nclk === 0 ? 1 : 0);
     return;
   }
   const play = nflPlaySpec();
@@ -1781,14 +1791,15 @@ function nflThrow(mode, arg) {
   }
   if (play.cat === 'fg') {
     const { yds, need } = nflFgInfo(s.nball);
-    const code = arg === '0' ? 'Miss' : arg;
-    const pts = val(code);
+    const isAuto = arg === 'GOOD';
+    const code = arg === '0' ? 'Miss' : isAuto ? 'FG' : arg;
+    const pts = isAuto ? need : val(code);
     collect(t, [code], true);
     const fromX = nflFieldX(t, s.nball), toX = nflFieldX(t, 100);
     if (pts >= need) {
       s.pts[t] += 3;
-      nflFlipPoss(true, 25, `${yds}-YD FIELD GOAL IS GOOD! +3 (${pts} pts)`, 'gold', { fromX, toX, good: true, kind: 'fg' },
-        { kind: 'fg_good', title: `IT'S GOOD! +3`, sub: `${yds}-yard field goal (${pts} pts)` }, 45);
+      nflFlipPoss(true, 25, `${yds}-YD FIELD GOAL IS GOOD! +3`, 'gold', { fromX, toX, good: true, kind: 'fg' },
+        { kind: 'fg_good', title: `IT'S GOOD! +3`, sub: `${yds}-yard field goal${isAuto ? '' : ` (${pts} pts)`}` }, 45);
     } else {
       const oppBall = Math.max(20, 100 - s.nball);
       nflFlipPoss(false, oppBall, `${yds}-YD FG NO GOOD (${pts} / ${need})!`, 'red', { fromX, toX, good: false, kind: 'fg' },
@@ -4565,7 +4576,7 @@ function nflFxHtml() {
     : '<svg viewBox="0 0 64 64"><path d="M18 18L46 46M46 18L18 46" stroke="#FF8A95" stroke-width="7" stroke-linecap="round"/></svg>';
   return `<div class="nflfx" data-fx="${fx.id}"><div class="nflfxcard ${fx.kind}">${ico}<div class="nflfxtxt"><strong>${fx.title}</strong><small>${fx.sub}</small></div></div></div>`;
 }
-// Deterministic packed stadium side crowds (top & bottom stands)
+// Deterministic packed stadium side crowds (left & right stands for vertical stadium view)
 const NFL_CROWD_HTML = (() => {
   let sd = 9182;
   const rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
@@ -4573,168 +4584,168 @@ const NFL_CROWD_HTML = (() => {
   const cols1 = ['#D62436', '#FFFFFF', '#FFD84A', '#FF5C6C', '#D4DCE6', '#8A101E'];
   const skins = ['#F2C9A0', '#D9A074', '#B57B52', '#7E4E30', '#FFE0BD'];
   let out = '';
-  // Concrete stepped stadium stands + stair aisles
-  out += '<rect x="0" y="0" width="1160" height="36" fill="#181F28"/><rect x="0" y="274" width="1160" height="36" fill="#181F28"/>';
-  for (const ry of [12, 24, 286, 298]) out += `<line x1="0" y1="${ry}" x2="1160" y2="${ry}" stroke="#2B3544" stroke-width="1.5"/>`;
-  for (const ax of [180, 380, 580, 780, 980]) {
-    out += `<rect x="${ax - 8}" y="0" width="16" height="36" fill="#2A3340"/><rect x="${ax - 8}" y="274" width="16" height="36" fill="#2A3340"/>`;
+  // Concrete stepped stadium stands on left (x=0..48) & right (x=332..380) + stair aisles
+  out += '<rect x="0" y="0" width="48" height="800" fill="#181F28"/><rect x="332" y="0" width="48" height="800" fill="#181F28"/>';
+  for (const rx of [16, 32, 348, 364]) out += `<line x1="${rx}" y1="0" x2="${rx}" y2="800" stroke="#2B3544" stroke-width="1.5"/>`;
+  for (const ay of [140, 290, 400, 510, 660]) {
+    out += `<rect x="0" y="${ay - 7}" width="48" height="14" fill="#2A3340"/><rect x="332" y="${ay - 7}" width="48" height="14" fill="#2A3340"/>`;
   }
-  const rows = [6, 17, 28, 282, 293, 304];
-  for (const ry of rows) {
-    for (let x = 22; x < 1140; x += 13) {
-      if ([180, 380, 580, 780, 980].some((ax) => Math.abs(x - ax) < 11)) continue;
+  const cols = [9, 24, 39, 341, 356, 371];
+  for (const cx of cols) {
+    for (let y = 18; y < 784; y += 13) {
+      if ([140, 290, 400, 510, 660].some((ay) => Math.abs(y - ay) < 11)) continue;
       if (rnd() < 0.08) continue;
-      const sx = (x + (rnd() - 0.5) * 4).toFixed(1), sy = (ry + (rnd() - 0.5) * 2.2).toFixed(1);
-      const pal = x < 580 ? cols0 : cols1;
+      const sx = (cx + (rnd() - 0.5) * 2.6).toFixed(1), sy = (y + (rnd() - 0.5) * 3.8).toFixed(1);
+      const pal = y >= 400 ? cols0 : cols1;
       const j = pal[Math.floor(rnd() * pal.length)];
       const sk = skins[Math.floor(rnd() * skins.length)];
-      out += `<ellipse cx="${sx}" cy="${sy}" rx="5" ry="3.2" fill="${j}" opacity=".92"/><circle cx="${sx}" cy="${sy}" r="2.2" fill="${sk}"/>`;
+      out += `<ellipse cx="${sx}" cy="${sy}" rx="3.8" ry="5.2" fill="${j}" opacity=".92"/><circle cx="${sx}" cy="${sy}" r="2.3" fill="${sk}"/>`;
     }
   }
   // Subtle camera flashes in the stands
-  [[112, 16, 0], [312, 294, 1.3], [678, 12, 2.4], [890, 288, 0.8], [1032, 20, 1.9]].forEach(([fx, fy, dl]) => {
-    out += `<circle class="nflflash" cx="${fx}" cy="${fy}" r="5" fill="#FFFCE6" style="transform-origin:${fx}px ${fy}px;animation-delay:${dl}s"/>`;
+  [[22, 96, 0], [358, 224, 1.3], [16, 468, 2.4], [362, 594, 0.8], [26, 712, 1.9]].forEach(([fx, fy, dl]) => {
+    out += `<circle class="nflflash" cx="${fx}" cy="${fy}" r="5.5" fill="#FFFCE6" style="transform-origin:${fx}px ${fy}px;animation-delay:${dl}s"/>`;
   });
-  // Coaching sideline benches (tucked neatly against the stands behind the yard blocks)
-  out += '<rect x="290" y="34" width="210" height="4" rx="2" fill="#1860C8" opacity=".88"/><rect x="660" y="34" width="210" height="4" rx="2" fill="#C41E2E" opacity=".88"/>';
-  out += '<rect x="290" y="272" width="210" height="4" rx="2" fill="#1860C8" opacity=".88"/><rect x="660" y="272" width="210" height="4" rx="2" fill="#C41E2E" opacity=".88"/>';
+  // Coaching sideline benches tucked against the stands
+  out += '<rect x="44" y="185" width="4" height="175" rx="2" fill="#C41E2E" opacity=".9"/><rect x="44" y="440" width="4" height="175" rx="2" fill="#1860C8" opacity=".9"/>';
+  out += '<rect x="332" y="185" width="4" height="175" rx="2" fill="#C41E2E" opacity=".9"/><rect x="332" y="440" width="4" height="175" rx="2" fill="#1860C8" opacity=".9"/>';
   return out;
 })();
 
 function nflFieldSvg() {
-  const t = s.turn, dir = t === 0 ? 1 : -1;
-  const xOf = (fx) => 120 + fx * 9.2;   // fx in [0..100] -> [120..1040]
+  const t = s.turn, dirY = t === 0 ? -1 : 1; // Player 0 (Blue, Bottom EZ) drives UP (-1); Player 1 (Red, Top EZ) drives DOWN (+1)
+  const yOf = (fx) => 715 - fx * 6.3;        // fx in [0..100] -> [715..85]
   const ballFx = nflFieldX(t, s.nball);
   const firstFx = nflFieldX(t, s.nfirst);
-  const bx = xOf(ballFx), fx = xOf(firstFx);
+  const by = yOf(ballFx), fy = yOf(firstFx);
   const offStroke = t === 0 ? '#68B5FF' : '#FF7A88', defStroke = t === 0 ? '#FF6B78' : '#68B5FF';
-  const Y0 = 46, YH = 218, Y1 = Y0 + YH, YM = Y0 + YH / 2; // turf y=46..264, center=155
+  const X0 = 60, XW = 260, X1 = X0 + XW, XM = X0 + XW / 2; // turf x=60..320, center=190
+  const Y0 = 22, YH = 756, Y1 = Y0 + YH, YM = Y0 + YH / 2; // turf y=22..778 (24 x 31.5px strips), center=400
 
-  // 24 continuous 5-yard mowed grass strips spanning BOTH end zones AND the 100-yard field (x=28..1132)
+  // 24 continuous 5-yard horizontal mowed grass strips spanning BOTH end zones AND the 100-yard field
   const stripes = Array.from({ length: 24 }, (_, i) =>
-    `<rect x="${28 + i * 46}" y="${Y0}" width="46" height="${YH}" fill="${i % 2 ? '#197034' : '#228842'}"/>`
+    `<rect x="${X0}" y="${(Y0 + i * 31.5).toFixed(1)}" width="${XW}" height="31.5" fill="${i % 2 ? '#197034' : '#228842'}"/>`
   ).join('');
 
-  // Official NFL 5-yard & 10-yard field lines
+  // Official NFL 5-yard & 10-yard horizontal field lines
   const yardLines = Array.from({ length: 19 }, (_, i) => {
-    const x = 120 + (i + 1) * 46, maj = (i + 1) % 2 === 0;
-    return `<line x1="${x}" y1="${Y0}" x2="${x}" y2="${Y1}" stroke="#F6FAF6" stroke-width="${maj ? 2.4 : 1.5}" opacity="${maj ? .90 : .68}"/>`;
+    const y = (85 + (i + 1) * 31.5).toFixed(1), maj = (i + 1) % 2 === 0;
+    return `<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" stroke="#F6FAF6" stroke-width="${maj ? 2.4 : 1.5}" opacity="${maj ? .90 : .68}"/>`;
   }).join('');
 
   // Official NFL inner hash marks (narrow pro spacing) + outer sideline 1-yard tick marks
   const hashes = Array.from({ length: 99 }, (_, i) => {
     if ((i + 1) % 5 === 0) return '';
-    const x = (120 + (i + 1) * 9.2).toFixed(1);
-    return `<line x1="${x}" y1="${Y0 + 75}" x2="${x}" y2="${Y0 + 81}" stroke="#F6FAF6" stroke-width="1.5" opacity=".76"/>
-      <line x1="${x}" y1="${Y1 - 81}" x2="${x}" y2="${Y1 - 75}" stroke="#F6FAF6" stroke-width="1.5" opacity=".76"/>
-      <line x1="${x}" y1="${Y0 + 3}" x2="${x}" y2="${Y0 + 8.5}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>
-      <line x1="${x}" y1="${Y1 - 8.5}" x2="${x}" y2="${Y1 - 3}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>`;
+    const y = (85 + (i + 1) * 6.3).toFixed(1);
+    return `<line x1="${X0 + 88}" y1="${y}" x2="${X0 + 95}" y2="${y}" stroke="#F6FAF6" stroke-width="1.5" opacity=".76"/>
+      <line x1="${X1 - 95}" y1="${y}" x2="${X1 - 88}" y2="${y}" stroke="#F6FAF6" stroke-width="1.5" opacity=".76"/>
+      <line x1="${X0 + 3}" y1="${y}" x2="${X0 + 8.5}" y2="${y}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>
+      <line x1="${X1 - 8.5}" y1="${y}" x2="${X1 - 3}" y2="${y}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>`;
   }).join('');
 
   // 2-point conversion / try marks centered at the 2-yard line in front of both goal lines
-  const tryMarks = `<line x1="${(120 + 18.4).toFixed(1)}" y1="${YM - 7}" x2="${(120 + 18.4).toFixed(1)}" y2="${YM + 7}" stroke="#F6FAF6" stroke-width="2.4" opacity=".88"/>
-    <line x1="${(1040 - 18.4).toFixed(1)}" y1="${YM - 7}" x2="${(1040 - 18.4).toFixed(1)}" y2="${YM + 7}" stroke="#F6FAF6" stroke-width="2.4" opacity=".88"/>`;
+  const tryMarks = `<line x1="${XM - 8}" y1="${(85 + 12.6).toFixed(1)}" x2="${XM + 8}" y2="${(85 + 12.6).toFixed(1)}" stroke="#F6FAF6" stroke-width="2.5" opacity=".88"/>
+    <line x1="${XM - 8}" y1="${(715 - 12.6).toFixed(1)}" x2="${XM + 8}" y2="${(715 - 12.6).toFixed(1)}" stroke="#F6FAF6" stroke-width="2.5" opacity=".88"/>`;
 
-  // Official NFL stencil yard numbers + directional triangles (◄ 10..40, 50, 40..10 ►)
+  // Official NFL stencil yard numbers + directional goal-line triangles (▲ 10..40, 50, 40..10 ▼)
   const nums = [10, 20, 30, 40, 50, 40, 30, 20, 10].map((v, i) => {
-    const x = 120 + (i + 1) * 92;
-    const arrowDir = i < 4 ? -1 : i > 4 ? 1 : 0;
-    const tri = (cy) => {
+    const y = 85 + (i + 1) * 63;
+    const arrowDir = i < 4 ? -1 : i > 4 ? 1 : 0; // -1 = UP toward top goal line, +1 = DOWN toward bottom goal line
+    const tri = (cx) => {
       if (!arrowDir) return '';
-      const ax = x + arrowDir * 24;
-      return `<polygon points="${ax + arrowDir * 7},${cy} ${ax},${cy - 4.5} ${ax},${cy + 4.5}" fill="#F6FAF6" opacity=".84"/>`;
+      const ay = y + arrowDir * 18;
+      return `<polygon points="${cx},${ay + arrowDir * 6.5} ${cx - 4.5},${ay} ${cx + 4.5},${ay}" fill="#F6FAF6" opacity=".85"/>`;
     };
-    return `<g font-family="'Impact','Barlow Condensed','Arial Narrow',sans-serif" font-size="23" font-weight="700" fill="#F6FAF6" opacity=".84" letter-spacing="2" text-anchor="middle">
-      <text x="${x}" y="${Y0 + 36}">${v}</text>${tri(Y0 + 28)}
-      <text x="${x}" y="${Y1 - 15}">${v}</text>${tri(Y1 - 23)}
+    return `<g font-family="'Impact','Barlow Condensed','Arial Narrow',sans-serif" font-size="22" font-weight="700" fill="#F6FAF6" opacity=".85" letter-spacing="1.5" text-anchor="middle" dominant-baseline="central">
+      <text x="${X0 + 32}" y="${y}">${v}</text>${tri(X0 + 32)}
+      <text x="${X1 - 32}" y="${y}">${v}</text>${tri(X1 - 32)}
     </g>`;
   }).join('');
 
   // Midfield 50-yard painted NFL shield
-  const shield = `<g transform="translate(580,${YM})" opacity=".44">
+  const shield = `<g transform="translate(${XM},${YM})" opacity=".44">
     <path d="M0 -34L28 -22V4C28 22 0 36 0 36C0 36 -28 22 -28 4V-22Z" fill="#0A3378" stroke="#F6FAF6" stroke-width="3.4"/>
     <path d="M-24 -6H24" stroke="#F6FAF6" stroke-width="2.4"/>
     <path d="M-24 -18L0 -28L24 -18V-6H-24Z" fill="#B81828" opacity=".78"/>
     <text y="20" text-anchor="middle" font-family="'Impact','Barlow Condensed',sans-serif" font-size="20" font-weight="700" fill="#FFD84A" letter-spacing="1.5">NFL</text>
   </g>`;
 
-  // Sideline yardage marker blocks + NFL white/yellow bench restraint dashes
+  // Sideline yardage marker blocks along left sideline
   const sideMarkers = [10, 20, 30, 40, 50, 40, 30, 20, 10].map((v, i) => {
-    const x = 120 + (i + 1) * 92;
-    return `<g transform="translate(${x},${Y0 - 6})"><rect x="-9" y="-4" width="18" height="8" rx="1.5" fill="#141A20" stroke="#DCE4EC" stroke-width="1"/><text y="2.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="${v === 50 ? '#FFD84A' : '#FFFFFF'}">${v}</text></g>`;
+    const y = 85 + (i + 1) * 63;
+    return `<g transform="translate(${X0 - 7},${y})"><rect x="-7.5" y="-5" width="15" height="10" rx="1.8" fill="#141A20" stroke="#DCE4EC" stroke-width="1"/><text y="3" text-anchor="middle" font-size="8" font-weight="800" fill="${v === 50 ? '#FFD84A' : '#FFFFFF'}">${v}</text></g>`;
   }).join('');
 
   // 8 iconic fluorescent orange NFL end-zone pylons (4 corners of each end zone!)
-  const pylons = [28, 120, 1040, 1132].flatMap((px) => [Y0, Y1].map((py) =>
+  const pylons = [Y0, 85, 715, Y1].flatMap((py) => [X0, X1].map((px) =>
     `<g transform="translate(${px},${py})"><rect x="-3.8" y="-3.8" width="7.6" height="7.6" rx="1.6" fill="#FF5500" stroke="#3D1200" stroke-width="1.2"/><rect x="-1.8" y="-1.8" width="3.6" height="3.6" rx=".7" fill="#FFAE42"/></g>`
   )).join('');
 
-  // Live NFL Sideline Chain Gang (Down Box at Line of Scrimmage + Orange 1st-Down Target & Chain!)
+  // Live NFL Sideline Chain Gang on Right Sideline (Down Box at LOS + Orange 1st-Down Target & Chain!)
   let chainHtml = '';
   if (s.nphase === 'drive') {
-    const dBox = `<g transform="translate(${bx},${Y1 + 7})">
-      <rect x="-8.5" y="-5.5" width="17" height="11" rx="2" fill="#14181E" stroke="#FFD84A" stroke-width="1.4"/>
-      <text y="3.2" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFE259">${s.ndown}</text>
+    const dBox = `<g transform="translate(${X1 + 8},${by})">
+      <rect x="-7.5" y="-7.5" width="15" height="15" rx="2.5" fill="#14181E" stroke="#FFD84A" stroke-width="1.6"/>
+      <text y="3.8" text-anchor="middle" font-size="11" font-weight="900" fill="#FFE259">${s.ndown}</text>
     </g>`;
     const firstRod = s.nfirst < 100
-      ? `<line x1="${bx}" y1="${Y1 + 7}" x2="${fx}" y2="${Y1 + 7}" stroke="#DCE6F0" stroke-width="1.4" stroke-dasharray="3 2.5" opacity=".82"/>
-         <g transform="translate(${fx},${Y1 + 7})"><circle r="5.5" fill="#FF5A00" stroke="#FFF2CC" stroke-width="1.4"/><circle r="2" fill="#FFE259"/></g>`
+      ? `<line x1="${X1 + 8}" y1="${by}" x2="${X1 + 8}" y2="${fy}" stroke="#DCE6F0" stroke-width="1.6" stroke-dasharray="3 2.5" opacity=".85"/>
+         <g transform="translate(${X1 + 8},${fy})"><circle r="6" fill="#FF5A00" stroke="#FFF2CC" stroke-width="1.5"/><circle r="2.2" fill="#FFE259"/></g>`
       : '';
     chainHtml = firstRod + dBox;
   }
 
-  // Painted-into-the-grass End Zones: pure lush mowed green grass with varsity team lettering & slashes spray-painted onto the turf!
+  // Painted-into-the-grass End Zones: upright horizontal player names spray-painted directly onto lush green mowed grass!
   const renderEZ = (side, name) => {
-    const x0 = side === 0 ? 28 : 1040, cx = side === 0 ? 74 : 1086, rot = side === 0 ? -90 : 90;
+    const yTop = side === 1 ? Y0 : 715, cy = yTop + 31.5;
     const up = name.toUpperCase();
-    const fs = up.length <= 4 ? 54 : up.length <= 5 ? 43 : 35;
+    const fs = up.length <= 4 ? 44 : up.length <= 5 ? 39 : 32;
     const ls = up.length <= 4 ? 6 : up.length <= 5 ? 4.5 : 2.5;
     const teamCol = side === 0 ? '#1258CC' : '#CE192B';
     const trimCol = side === 0 ? '#F7CC38' : '#F2F6FA';
     const tdGlow = s.nphase === 'pat' && ((side === 1 && s.turn === 0) || (side === 0 && s.turn === 1));
-    const slash = (yTop) => `<g filter="url(#nflPaintTurf)" opacity=".82">
-      ${[8, 28, 48, 68].map((dx, k) => `<polygon points="${x0 + dx + 6},${yTop} ${x0 + dx + 18},${yTop} ${x0 + dx + 10},${yTop + 14} ${x0 + dx - 2},${yTop + 14}" fill="${k % 2 ? trimCol : teamCol}" stroke="#F4FAF4" stroke-width="1"/>`).join('')}
+    const slash = (xLeft) => `<g filter="url(#nflPaintTurf)" opacity=".82">
+      ${[7, 25, 43].map((dy, k) => `<polygon points="${xLeft},${yTop + dy + 10} ${xLeft + 16},${yTop + dy} ${xLeft + 16},${yTop + dy + 9} ${xLeft},${yTop + dy + 19}" fill="${k % 2 ? trimCol : teamCol}" stroke="#F4FAF4" stroke-width="1"/>`).join('')}
     </g>`;
     return `<g>
-      ${tdGlow ? `<rect x="${x0}" y="${Y0}" width="92" height="${YH}" fill="#FFD84A" fill-opacity=".22"/>` : ''}
-      <!-- Painted NFL diagonal end-zone grass slashes (top & bottom) -->
-      ${slash(Y0 + 7)}${slash(Y1 - 21)}
-      <!-- Bold NFL varsity player name spray-painted directly into the green grass! -->
-      <g transform="translate(${cx},${YM}) rotate(${rot})" filter="url(#nflPaintTurf)" font-family="'Impact','Arial Black','Barlow Condensed',sans-serif" font-size="${fs}" font-weight="900" letter-spacing="${ls}" text-anchor="middle" dominant-baseline="central">
+      ${tdGlow ? `<rect x="${X0}" y="${yTop}" width="${XW}" height="63" fill="#FFD84A" fill-opacity=".24"/>` : ''}
+      ${slash(X0 + 6)}${slash(X1 - 22)}
+      <g transform="translate(${XM},${cy})" filter="url(#nflPaintTurf)" font-family="'Impact','Arial Black','Barlow Condensed',sans-serif" font-size="${fs}" font-weight="900" letter-spacing="${ls}" text-anchor="middle" dominant-baseline="central">
         <text x="2" y="2.5" fill="#06220D" fill-opacity=".55">${up}</text>
-        <text fill="none" stroke="${trimCol}" stroke-width="13.5" stroke-linejoin="round" stroke-opacity=".86">${up}</text>
-        <text fill="none" stroke="${teamCol}" stroke-width="8" stroke-linejoin="round" stroke-opacity=".92">${up}</text>
-        <text fill="#F6FAF6" fill-opacity=".90">${up}</text>
+        <text fill="none" stroke="${trimCol}" stroke-width="12" stroke-linejoin="round" stroke-opacity=".86">${up}</text>
+        <text fill="none" stroke="${teamCol}" stroke-width="7" stroke-linejoin="round" stroke-opacity=".92">${up}</text>
+        <text fill="#F6FAF6" fill-opacity=".92">${up}</text>
       </g>
     </g>`;
   };
 
-  // Last-play animated arc + failure/flag/fumble turf graphics
-  let arcHtml = '', ballDx = 0, ballLift = -32;
+  // Last-play animated vertical arc + failure/flag/fumble turf graphics
+  let arcHtml = '', ballDy = 0, ballLiftX = 32;
   if (s.narc && Math.abs(s.narc.toX - s.narc.fromX) > 0.5) {
-    const ax1 = xOf(s.narc.fromX), ax2 = xOf(s.narc.toX), midX = (ax1 + ax2) / 2;
-    const lift = Math.min(78, 24 + Math.abs(ax2 - ax1) * 0.24);
+    const ay1 = yOf(s.narc.fromX), ay2 = yOf(s.narc.toX), midY = (ay1 + ay2) / 2;
+    const lift = Math.min(68, 22 + Math.abs(ay2 - ay1) * 0.24);
+    const sideSign = s.turn === 0 ? 1 : -1;
     const col = s.narc.kind === 'int' ? '#FF3B4E' : s.narc.kind === 'fumble' ? '#FF8A2B' : s.narc.kind === 'sack' ? '#C778FF' : s.narc.kind === 'pi' ? '#FFE63B'
       : s.narc.kind === 'punt' || s.narc.kind === 'kick' ? '#7CE0FF' : s.narc.good ? '#FFE259' : '#FF5C6C';
-    arcHtml = `<path class="nflarc-draw" d="M${ax1} ${YM} Q${midX} ${YM - lift} ${ax2} ${YM}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" opacity=".95"/>
-      <circle cx="${ax1}" cy="${YM}" r="5.5" fill="${col}" opacity=".85"/>`;
+    arcHtml = `<path class="nflarc-draw" d="M${XM} ${ay1} Q${XM + sideSign * lift} ${midY} ${XM} ${ay2}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" opacity=".95"/>
+      <circle cx="${XM}" cy="${ay1}" r="5.5" fill="${col}" opacity=".85"/>`;
     if (s.narc.kind === 'int') {
-      arcHtml += `<g transform="translate(${ax2},${YM})"><circle r="24" fill="rgba(230,24,48,.34)" stroke="#FF4B5C" stroke-width="3.5"/><path d="M-11 -11L11 11M11 -11L-11 11" stroke="#FFE259" stroke-width="5" stroke-linecap="round"/></g>`;
+      arcHtml += `<g transform="translate(${XM},${ay2})"><circle r="24" fill="rgba(230,24,48,.36)" stroke="#FF4B5C" stroke-width="3.5"/><path d="M-11 -11L11 11M11 -11L-11 11" stroke="#FFE259" stroke-width="5" stroke-linecap="round"/></g>`;
     } else if (s.narc.kind === 'sack') {
-      arcHtml += `<g transform="translate(${ax2},${YM})"><polygon points="0,-24 6,-9 22,-11 10,1 16,18 0,10 -16,18 -10,1 -22,-11 -6,-9" fill="rgba(148,60,255,.45)" stroke="#FFE259" stroke-width="2.6"/></g>`;
+      arcHtml += `<g transform="translate(${XM},${ay2})"><polygon points="0,-24 6,-9 22,-11 10,1 16,18 0,10 -16,18 -10,1 -22,-11 -6,-9" fill="rgba(148,60,255,.46)" stroke="#FFE259" stroke-width="2.6"/></g>`;
     } else if (s.narc.kind === 'pi') {
-      arcHtml += `<g transform="translate(${ax2},${YM - 26})"><rect x="-10" y="-8" width="20" height="14" rx="3" fill="#FFE63B" stroke="#4A2E00" stroke-width="2" transform="rotate(-14)"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#2A1600">PI</text></g>`;
+      arcHtml += `<g transform="translate(${XM + 30},${ay2})"><rect x="-11" y="-8" width="22" height="15" rx="3" fill="#FFE63B" stroke="#4A2E00" stroke-width="2" transform="rotate(-14)"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#2A1600">PI</text></g>`;
     }
-    ballDx = Math.round(ax1 - bx);
-    ballLift = -Math.round(lift * 0.65);
+    ballDy = Math.round(ay1 - by);
+    ballLiftX = Math.round(sideSign * lift * 0.65);
   } else if (s.narc && (s.narc.kind === 'miss' || s.narc.kind === 'fumble')) {
     const col = s.narc.kind === 'fumble' ? '#FF8A2B' : '#FF4B5C';
-    arcHtml = `<g transform="translate(${bx},${YM})"><circle r="24" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="6 4" opacity=".9"/></g>`;
+    arcHtml = `<g transform="translate(${XM},${by})"><circle r="24" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="6 4" opacity=".9"/></g>`;
   }
 
-  // Chalkboard O's (Offense) & X's (Defense) + live Play-Call Route Diagram!
+  // Chalkboard O's (Offense) & X's (Defense) + live Play-Call Route Diagram (Vertical!)
   const drawO = (x, y, qb = false) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
-    <circle r="${qb ? 9.5 : 8}" fill="rgba(6,24,14,.82)" stroke="${qb ? '#FFD84A' : '#FFFFFF'}" stroke-width="${qb ? 3.2 : 2.8}"/>
+    <circle r="${qb ? 9.5 : 8}" fill="rgba(6,24,14,.84)" stroke="${qb ? '#FFD84A' : '#FFFFFF'}" stroke-width="${qb ? 3.2 : 2.8}"/>
     <circle r="${qb ? 5.2 : 4}" fill="none" stroke="${offStroke}" stroke-width="1.6" opacity=".88"/>
   </g>`;
   const drawX = (x, y, hot = false) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
@@ -4742,98 +4753,95 @@ function nflFieldSvg() {
     <path d="M-7 -7L7 7M7 -7L-7 7" stroke="${hot ? '#FF3B4E' : defStroke}" stroke-width="3.2" stroke-linecap="round"/>
   </g>`;
   let formHtml = '', routeHtml = '';
-  const clampX = (v) => Math.max(46, Math.min(1114, v));
+  const clampY = (v) => Math.max(38, Math.min(762, v));
   if (s.nphase === 'drive') {
     const play = nflPlaySpec();
     const isDeep = play.cat === 'pass' && play.yds >= 15;
     const isRun = play.cat === 'run';
-    const oLine = [-36, -18, 0, 18, 36].map((dy) => drawO(clampX(bx - dir * 13), YM + dy)).join('');
-    const qbX = clampX(bx - dir * 32), rbX = clampX(bx - dir * 48), wrX = clampX(bx - dir * 15);
-    const oBacks = drawO(qbX, YM, true) + drawO(rbX, YM + 18) + drawO(wrX, Y0 + 38) + drawO(wrX, Y1 - 38);
-    const dlX = clampX(bx + dir * 14);
-    const lbX = clampX(bx + dir * (isRun ? 30 : 44));
-    const cbX = clampX(bx + dir * (isDeep ? 64 : 34));
-    const fsX = clampX(bx + dir * (isDeep ? 116 : isRun ? 54 : 80));
-    const dFront = [-34, -11, 11, 34].map((dy) => drawX(dlX, YM + dy)).join('');
-    const dBack7 = drawX(lbX, YM - 26) + drawX(lbX, YM + 26) + drawX(cbX, Y0 + 38, play.danger > 0) + drawX(cbX, Y1 - 38, play.danger > 0) + drawX(fsX, YM, play.danger >= 3);
+    const oLine = [-44, -22, 0, 22, 44].map((dx) => drawO(XM + dx, clampY(by - dirY * 14))).join('');
+    const qbY = clampY(by - dirY * 34), rbY = clampY(by - dirY * 52), wrY = clampY(by - dirY * 16);
+    const oBacks = drawO(XM, qbY, true) + drawO(XM + 20, rbY) + drawO(X0 + 30, wrY) + drawO(X1 - 30, wrY);
+    const dlY = clampY(by + dirY * 15);
+    const lbY = clampY(by + dirY * (isRun ? 32 : 46));
+    const cbY = clampY(by + dirY * (isDeep ? 64 : 34));
+    const fsY = clampY(by + dirY * (isDeep ? 110 : isRun ? 54 : 78));
+    const dFront = [-38, -13, 13, 38].map((dx) => drawX(XM + dx, dlY)).join('');
+    const dBack7 = drawX(XM - 30, lbY) + drawX(XM + 30, lbY) + drawX(X0 + 30, cbY, play.danger > 0) + drawX(X1 - 30, cbY, play.danger > 0) + drawX(XM, fsY, play.danger >= 3);
     formHtml = oLine + oBacks + dFront + dBack7;
 
     const arrowTip = (x, y, dx, dy, col) => {
       const len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, px = -uy, py = ux;
       return `<polygon points="${x},${y} ${x - ux * 11 + px * 6},${y - uy * 11 + py * 6} ${x - ux * 11 - px * 6},${y - uy * 11 - py * 6}" fill="${col}"/>`;
     };
-    const reach = Math.min(265, Math.max(30, play.yds * 9.2));
+    const reach = Math.min(200, Math.max(28, play.yds * 6.3));
     if (play.cat === 'run') {
-      const tx = clampX(bx + dir * reach);
-      const curveY = play.yds >= 10 ? YM + 46 : YM;
-      routeHtml = `<path class="nflroute" d="M${rbX} ${YM + 18} Q${bx + dir * (reach * 0.25)} ${curveY} ${tx} ${play.yds >= 10 ? YM + 24 : YM}" fill="none" stroke="#68FF9A" stroke-width="3.6"/>${arrowTip(tx, play.yds >= 10 ? YM + 24 : YM, dir, 0, '#68FF9A')}`;
+      const ty = clampY(by + dirY * reach);
+      const curveX = play.yds >= 10 ? XM + 52 : XM;
+      routeHtml = `<path class="nflroute" d="M${XM + 20} ${rbY} Q${curveX} ${by + dirY * (reach * 0.25)} ${play.yds >= 10 ? XM + 26 : XM} ${ty}" fill="none" stroke="#68FF9A" stroke-width="3.6"/>${arrowTip(play.yds >= 10 ? XM + 26 : XM, ty, 0, dirY, '#68FF9A')}`;
     } else if (play.cat === 'pass') {
-      const tx = clampX(bx + dir * reach);
-      routeHtml = `<path class="nflroute" d="M${wrX} ${Y0 + 38} Q${clampX(bx + dir * (reach * 0.5))} ${Y0 + 26} ${tx} ${YM - 26}" fill="none" stroke="#FFE259" stroke-width="3.4"/>${arrowTip(tx, YM - 26, dir, 0.35, '#FFE259')}
-        <path class="nflroute" d="M${wrX} ${Y1 - 38} Q${clampX(bx + dir * (reach * 0.5))} ${Y1 - 26} ${tx} ${YM + 26}" fill="none" stroke="${play.danger >= 3 ? '#FF7A88' : '#7CE0FF'}" stroke-width="2.8" opacity=".88"/>${arrowTip(tx, YM + 26, dir, -0.35, play.danger >= 3 ? '#FF7A88' : '#7CE0FF')}`;
+      const ty = clampY(by + dirY * reach);
+      routeHtml = `<path class="nflroute" d="M${X0 + 30} ${wrY} Q${X0 + 22} ${clampY(by + dirY * (reach * 0.5))} ${XM - 28} ${ty}" fill="none" stroke="#FFE259" stroke-width="3.4"/>${arrowTip(XM - 28, ty, 0.35, dirY, '#FFE259')}
+        <path class="nflroute" d="M${X1 - 30} ${wrY} Q${X1 - 22} ${clampY(by + dirY * (reach * 0.5))} ${XM + 28} ${ty}" fill="none" stroke="${play.danger >= 3 ? '#FF7A88' : '#7CE0FF'}" stroke-width="2.8" opacity=".88"/>${arrowTip(XM + 28, ty, -0.35, dirY, play.danger >= 3 ? '#FF7A88' : '#7CE0FF')}`;
     } else if (play.cat === 'punt') {
-      const tx = clampX(bx + dir * 260);
-      routeHtml = `<path class="nflroute" d="M${qbX} ${YM} Q${(qbX + tx) / 2} ${Y0 + 14} ${tx} ${YM}" fill="none" stroke="#7CE0FF" stroke-width="3.5"/>${arrowTip(tx, YM, dir, 0.5, '#7CE0FF')}`;
+      const ty = clampY(by + dirY * 195);
+      routeHtml = `<path class="nflroute" d="M${XM} ${qbY} Q${XM + 44} ${(qbY + ty) / 2} ${XM} ${ty}" fill="none" stroke="#7CE0FF" stroke-width="3.5"/>${arrowTip(XM, ty, -0.3, dirY, '#7CE0FF')}`;
     } else if (play.cat === 'fg') {
-      const postX = t === 0 ? 1134 : 26;
-      routeHtml = `<path class="nflroute" d="M${qbX} ${YM} Q${(qbX + postX) / 2} ${Y0 + 44} ${postX} ${YM}" fill="none" stroke="#FFD84A" stroke-width="3.6"/>${arrowTip(postX, YM, dir, 0.2, '#FFD84A')}`;
+      const postY = t === 0 ? 18 : 782;
+      routeHtml = `<path class="nflroute" d="M${XM} ${qbY} Q${XM + 36} ${(qbY + postY) / 2} ${XM} ${postY}" fill="none" stroke="#FFD84A" stroke-width="3.6"/>${arrowTip(XM, postY, -0.15, dirY, '#FFD84A')}`;
     }
   } else if (s.nphase === 'pat') {
-    const postX = t === 0 ? 1134 : 26, kickX = t === 0 ? 960 : 200;
-    routeHtml = `<path class="nflroute" d="M${kickX} ${YM} Q${(kickX + postX) / 2} ${Y0 + 38} ${postX} ${YM}" fill="none" stroke="#FFD84A" stroke-width="4"/>`;
+    const postY = t === 0 ? 18 : 782, kickY = t === 0 ? 148 : 652;
+    routeHtml = `<path class="nflroute" d="M${XM} ${kickY} Q${XM + 32} ${(kickY + postY) / 2} ${XM} ${postY}" fill="none" stroke="#FFD84A" stroke-width="4"/>`;
   }
 
-  const ballSvg = `<g transform="translate(${bx},${YM})"><g class="${ballDx ? 'nflball-fly' : ''}" style="--dx:${ballDx}px;--lift:${ballLift}px">
-    <circle r="18" fill="rgba(255,216,74,.26)" stroke="#FFD84A" stroke-width="2.5"/>
-    <ellipse rx="13.5" ry="8.2" fill="#8C4214" stroke="#361404" stroke-width="2.2"/>
-    <path d="M-8.5 -6 Q-5.5 0 -8.5 6 M8.5 -6 Q5.5 0 8.5 6" fill="none" stroke="#FFFFFF" stroke-width="2"/>
-    <line x1="-5" y1="0" x2="5" y2="0" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-    <line x1="-3" y1="-2.8" x2="-3" y2="2.8" stroke="#FFFFFF" stroke-width="1.4"/>
-    <line x1="0" y1="-2.8" x2="0" y2="2.8" stroke="#FFFFFF" stroke-width="1.4"/>
-    <line x1="3" y1="-2.8" x2="3" y2="2.8" stroke="#FFFFFF" stroke-width="1.4"/>
+  const ballSvg = `<g transform="translate(${XM},${by})"><g class="${ballDy ? 'nflball-fly' : ''}" style="--dy:${ballDy}px;--liftx:${ballLiftX}px">
+    <circle r="18" fill="rgba(255,216,74,.28)" stroke="#FFD84A" stroke-width="2.6"/>
+    <ellipse rx="8.5" ry="13.5" fill="#8C4214" stroke="#361404" stroke-width="2.2"/>
+    <path d="M-6 -8.5 Q0 -5.5 6 -8.5 M-6 8.5 Q0 5.5 6 8.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="0" y1="-5" x2="0" y2="5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-2.8" y1="-3" x2="2.8" y2="-3" stroke="#FFFFFF" stroke-width="1.4"/>
+    <line x1="-2.8" y1="0" x2="2.8" y2="0" stroke="#FFFFFF" stroke-width="1.4"/>
+    <line x1="-2.8" y1="3" x2="2.8" y2="3" stroke="#FFFFFF" stroke-width="1.4"/>
   </g></g>`;
+
   const posts = `<g stroke="#06140B" stroke-width="6.5" stroke-linecap="round" opacity=".45">
-      <line x1="25" y1="${YM - 29}" x2="25" y2="${YM + 31}"/><line x1="1141" y1="${YM - 29}" x2="1141" y2="${YM + 31}"/>
+      <line x1="${XM - 30}" y1="18" x2="${XM + 30}" y2="18"/><line x1="${XM - 30}" y1="788" x2="${XM + 30}" y2="788"/>
     </g>
     <g stroke="#FFD84A" stroke-width="4.5" stroke-linecap="round">
-      <line x1="22" y1="${YM - 30}" x2="22" y2="${YM + 30}"/><line x1="22" y1="${YM - 30}" x2="31" y2="${YM - 30}"/><line x1="22" y1="${YM + 30}" x2="31" y2="${YM + 30}"/>
-      <line x1="1138" y1="${YM - 30}" x2="1138" y2="${YM + 30}"/><line x1="1138" y1="${YM - 30}" x2="1129" y2="${YM - 30}"/><line x1="1138" y1="${YM + 30}" x2="1129" y2="${YM + 30}"/>
+      <line x1="${XM - 30}" y1="14" x2="${XM + 30}" y2="14"/><line x1="${XM - 30}" y1="14" x2="${XM - 30}" y2="23"/><line x1="${XM + 30}" y1="14" x2="${XM + 30}" y2="23"/>
+      <line x1="${XM - 30}" y1="786" x2="${XM + 30}" y2="786"/><line x1="${XM - 30}" y1="786" x2="${XM - 30}" y2="777"/><line x1="${XM + 30}" y1="786" x2="${XM + 30}" y2="777"/>
     </g>`;
 
-  return `<svg class="nflfield" viewBox="0 0 1160 310" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Gridiron Stadium, ball on ${nflSpotText(s.nball)}">
+  return `<svg class="nflfield" viewBox="0 0 380 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Gridiron Stadium, ball on ${nflSpotText(s.nball)}">
     <defs>
       <radialGradient id="nflLights" cx="50%" cy="50%" r="68%"><stop offset="0%" stop-color="#FFFCE8" stop-opacity=".14"/><stop offset="72%" stop-color="#0A2814" stop-opacity="0"/><stop offset="100%" stop-color="#020E06" stop-opacity=".34"/></radialGradient>
-      <pattern id="ezDiag0" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="18" fill="#FFFFFF" opacity=".09"/></pattern>
-      <pattern id="ezDiag1" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="18" fill="#FFFFFF" opacity=".09"/></pattern>
-      <!-- Fine grass-blade texture painted OVER the entire 120-yd field (including painted end zone text & markers!) -->
       <filter id="nflTurfTex" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="3" seed="11" result="n"/><feColorMatrix type="saturate" values="0" in="n" result="g"/><feComponentTransfer in="g"><feFuncA type="linear" slope="0.22"/></feComponentTransfer></filter>
-      <!-- Subtle organic grass-edge roughness on spray-painted end zone lettering -->
       <filter id="nflPaintTurf" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
     </defs>
-    <rect width="1160" height="310" fill="#0B1610"/>
+    <rect width="380" height="800" fill="#0B1610"/>
     ${NFL_CROWD_HTML}
     <!-- Outer grass sideline apron + white NFL restraint borders -->
-    <rect x="16" y="${Y0 - 6}" width="1128" height="${YH + 12}" fill="#145628"/>
-    <line x1="28" y1="${Y0 - 3}" x2="1132" y2="${Y0 - 3}" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="10 8" opacity=".32"/>
-    <line x1="28" y1="${Y1 + 3}" x2="1132" y2="${Y1 + 3}" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="10 8" opacity=".32"/>
-    <!-- Continuous 120-yard mowed grass strips (including BOTH end zones!) -->
+    <rect x="${X0 - 8}" y="${Y0 - 10}" width="${XW + 16}" height="${YH + 20}" fill="#145628"/>
+    <line x1="${X0 - 4}" y1="${Y0}" x2="${X0 - 4}" y2="${Y1}" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="10 8" opacity=".32"/>
+    <line x1="${X1 + 4}" y1="${Y0}" x2="${X1 + 4}" y2="${Y1}" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="10 8" opacity=".32"/>
+    <!-- Continuous 120-yard horizontal mowed grass strips (including BOTH end zones!) -->
     ${stripes}
-    <!-- Painted end zones & player names directly on the mowed turf -->
-    ${renderEZ(0, nm(0))}${renderEZ(1, nm(1))}
+    <!-- Painted end zones & upright player names directly on the mowed turf -->
+    ${renderEZ(1, nm(1))}${renderEZ(0, nm(0))}
     <!-- Painted NFL field markers: 5-yd lines, inner & sideline hashes, 2-pt try marks, arrowed yard numbers & midfield shield -->
     ${yardLines}${hashes}${tryMarks}${nums}${shield}
     <!-- Thick white NFL sidelines, end lines & goal lines -->
-    <rect x="28" y="${Y0}" width="1104" height="${YH}" fill="none" stroke="#F6FAF6" stroke-width="4.8"/>
-    <line x1="120" y1="${Y0}" x2="120" y2="${Y1}" stroke="#F6FAF6" stroke-width="4.4"/>
-    <line x1="1040" y1="${Y0}" x2="1040" y2="${Y1}" stroke="#F6FAF6" stroke-width="4.4"/>
-    <!-- Photo-realistic grass blade micro-grain + turf wear + stadium floodlights layered OVER the paint so letters & lines sit IN the grass! -->
-    <rect x="28" y="${Y0}" width="1104" height="${YH}" fill="#1A4A22" filter="url(#nflTurfTex)" opacity=".92"/>
-    <ellipse cx="580" cy="${YM}" rx="280" ry="38" fill="#8C7A3E" opacity=".10"/>
-    <rect x="28" y="${Y0}" width="1104" height="${YH}" fill="url(#nflLights)"/>
-    <!-- 3D physical field equipment on top of grass: orange corner pylons, sideline yard blocks, chain gang & goal posts -->
+    <rect x="${X0}" y="${Y0}" width="${XW}" height="${YH}" fill="none" stroke="#F6FAF6" stroke-width="4.6"/>
+    <line x1="${X0}" y1="85" x2="${X1}" y2="85" stroke="#F6FAF6" stroke-width="4.4"/>
+    <line x1="${X0}" y1="715" x2="${X1}" y2="715" stroke="#F6FAF6" stroke-width="4.4"/>
+    <!-- Grass blade micro-grain + stadium floodlights layered OVER the paint -->
+    <rect x="${X0}" y="${Y0}" width="${XW}" height="${YH}" fill="#1A4A22" filter="url(#nflTurfTex)" opacity=".92"/>
+    <ellipse cx="${XM}" cy="${YM}" rx="38" ry="220" fill="#8C7A3E" opacity=".10"/>
+    <rect x="${X0}" y="${Y0}" width="${XW}" height="${YH}" fill="url(#nflLights)"/>
+    <!-- Physical field equipment: corner pylons, sideline yard blocks, chain gang & goal posts -->
     ${sideMarkers}${pylons}${chainHtml}${posts}
-    ${s.nphase === 'drive' ? `<line x1="${bx}" y1="${Y0}" x2="${bx}" y2="${Y1}" stroke="#38A8FF" stroke-width="4.5" opacity=".94"/>` : ''}
-    ${s.nphase === 'drive' && s.nfirst < 100 ? `<line x1="${fx}" y1="${Y0}" x2="${fx}" y2="${Y1}" stroke="#FFE033" stroke-width="5" opacity=".96"/>` : ''}
+    ${s.nphase === 'drive' ? `<line x1="${X0}" y1="${by}" x2="${X1}" y2="${by}" stroke="#38A8FF" stroke-width="4.5" opacity=".95"/>` : ''}
+    ${s.nphase === 'drive' && s.nfirst < 100 ? `<line x1="${X0}" y1="${fy}" x2="${X1}" y2="${fy}" stroke="#FFE033" stroke-width="5" opacity=".96"/>` : ''}
     ${routeHtml}${arcHtml}${formHtml}${ballSvg}
   </svg>`;
 }
@@ -4852,11 +4860,13 @@ function nflBoardSvg() {
     const baseWedges = RING.map((n, i) => {
       const d = i * 18, pale = i % 2 === 1;
       const single = pale ? '#EFE6CF' : '#1B1C1F', ringCol = pale ? '#1E9E49' : '#D92B2B';
+      const isNeutral = !goldSet.has(i) && !piSet.has(i) && !dSet.has(i) && !sackSet.has(i);
       return `<g>
-        <path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="${single}" stroke="#D2D6DC" stroke-width="1.3"/>
-        <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="${ringCol}" stroke="#D2D6DC" stroke-width="1.3"/>
-        <path d="${wedge(0, 0, 98, 142, d - 9, d + 9)}" fill="${single}" stroke="#D2D6DC" stroke-width="1.3"/>
-        <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="${ringCol}" stroke="#D2D6DC" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="${single}" stroke="#C8CFD8" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="${ringCol}" stroke="#C8CFD8" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 98, 142, d - 9, d + 9)}" fill="${single}" stroke="#C8CFD8" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="${ringCol}" stroke="#C8CFD8" stroke-width="1.3"/>
+        ${isNeutral ? `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="#0A1018" fill-opacity=".46"/>` : ''}
       </g>`;
     }).join('');
 
@@ -4867,27 +4877,31 @@ function nflBoardSvg() {
       if (play.ringOnly) {
         const [gx, gy] = polar(0, 0, 120, d).split(' ');
         return `<g>
-          <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="#FFE44D" stroke="#FFF9C4" stroke-width="2.4"/>
-          <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="#FFE44D" stroke="#FFF9C4" stroke-width="2.4"/>
-          <text x="${gx}" y="${+gy + 6}" text-anchor="middle" font-size="16" font-weight="900" fill="#FFE86B" stroke="#261400" stroke-width="3.5" paint-order="stroke" style="pointer-events:none">D/T</text>
+          <path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="#0A1018" fill-opacity=".42"/>
+          <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="#FFE44D" stroke="#FFF9C4" stroke-width="2.6"/>
+          <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="#FFE44D" stroke="#FFF9C4" stroke-width="2.6"/>
+          <text x="${gx}" y="${+gy + 6}" text-anchor="middle" font-size="18" font-weight="900" fill="#FFE86B" stroke="#261400" stroke-width="3.8" paint-order="stroke" style="pointer-events:none">D/T</text>
         </g>`;
       }
       return `<g>
-        <path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="${yBed}" fill-opacity=".93" stroke="#7A4B00" stroke-width="1.3"/>
-        <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="${yRing}" fill-opacity=".96" stroke="#7A4B00" stroke-width="1.3"/>
-        <path d="${wedge(0, 0, 98, 142, d - 9, d + 9)}" fill="${yBed}" fill-opacity=".93" stroke="#7A4B00" stroke-width="1.3"/>
-        <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="${yRing}" fill-opacity=".96" stroke="#7A4B00" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="${yBed}" fill-opacity=".96" stroke="#7A4B00" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="${yRing}" fill-opacity=".98" stroke="#7A4B00" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 98, 142, d - 9, d + 9)}" fill="${yBed}" fill-opacity=".96" stroke="#7A4B00" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="${yRing}" fill-opacity=".98" stroke="#7A4B00" stroke-width="1.3"/>
       </g>`;
     }).join('');
     const large = slices * 18 > 180 ? 1 : 0;
+    const gMidDeg = (s.nzstart + slices / 2 - 0.5) * 18;
+    const [gx, gy] = polar(0, 0, 118, gMidDeg).split(' ');
     const yOut = play.ringOnly ? ''
-      : `<path d="M${polar(0, 0, 22, yStart)}L${polar(0, 0, 158, yStart)}A158 158 0 ${large} 1 ${polar(0, 0, 158, yEnd)}L${polar(0, 0, 22, yEnd)}A22 22 0 ${large} 0 ${polar(0, 0, 22, yStart)}Z" fill="none" stroke="#FFF7B8" stroke-width="4" stroke-linejoin="round"/>`;
+      : `<path d="M${polar(0, 0, 22, yStart)}L${polar(0, 0, 158, yStart)}A158 158 0 ${large} 1 ${polar(0, 0, 158, yEnd)}L${polar(0, 0, 22, yEnd)}A22 22 0 ${large} 0 ${polar(0, 0, 22, yStart)}Z" fill="none" stroke="#FFF9C8" stroke-width="4.5" stroke-linejoin="round"/>
+         <text x="${gx}" y="${+gy + 7}" text-anchor="middle" font-size="${slices === 1 ? 16 : 22}" font-weight="900" fill="#2A1600" stroke="#FFF8C4" stroke-width="3.6" paint-order="stroke" style="pointer-events:none">+${play.yds}Y</text>`;
 
     // Yellow Penalty Flag PASS INTERFERENCE slice on passes
     const piHtml = z.piIdx.map((i) => {
       const d = i * 18, [px, py] = polar(0, 0, 118, d).split(' ');
-      return `<g><path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="#F5B800" fill-opacity=".50" stroke="#FFF49A" stroke-width="2.4" stroke-dasharray="6 4"/>
-        <text x="${px}" y="${+py + 7}" text-anchor="middle" font-size="18" font-weight="800" fill="#FFF9C4" stroke="#4A2E00" stroke-width="3.5" paint-order="stroke" style="pointer-events:none">PI</text></g>`;
+      return `<g><path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="#F5C000" fill-opacity=".64" stroke="#FFF49A" stroke-width="2.8" stroke-dasharray="6 4"/>
+        <text x="${px}" y="${+py + 7}" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFBE0" stroke="#4A2E00" stroke-width="4" paint-order="stroke" style="pointer-events:none">PI</text></g>`;
     }).join('');
 
     // Flanking Danger Turnover wings (Orange-Red FUM! on Run, Crimson INT! on Pass) hugging BOTH sides of target!
@@ -4897,15 +4911,15 @@ function nflBoardSvg() {
       const dA = wStart * 18 - 9, dB = (wStart + len) * 18 - 9;
       const dWedges = list.map((i) => {
         const d = i * 18, pale = i % 2 === 1;
-        const f = isFum ? (pale ? '#F06A14' : '#C43C08') : (pale ? '#E61E34' : '#B80E22');
-        return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${f}" fill-opacity=".86" stroke="${isFum ? '#FFD099' : '#FF8A96'}" stroke-width="1.4"/>`;
+        const f = isFum ? (pale ? '#F57216' : '#C83E06') : (pale ? '#EC2036' : '#B80C20');
+        return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${f}" fill-opacity=".90" stroke="${isFum ? '#FFD4A3' : '#FF94A0'}" stroke-width="1.5"/>`;
       }).join('');
       const dLarge = len * 18 > 180 ? 1 : 0;
       const dMidDeg = (wStart + len / 2 - 0.5) * 18;
       const [ix, iy] = polar(0, 0, 118, dMidDeg).split(' ');
       return `<g class="nflint-pulse">${dWedges}
-        <path d="M${polar(0, 0, 22, dA)}L${polar(0, 0, 158, dA)}A158 158 0 ${dLarge} 1 ${polar(0, 0, 158, dB)}L${polar(0, 0, 22, dB)}A22 22 0 ${dLarge} 0 ${polar(0, 0, 22, dA)}Z" fill="none" stroke="${isFum ? '#FFD099' : '#FF9AA6'}" stroke-width="3.2" stroke-linejoin="round"/>
-        <text x="${ix}" y="${+iy + 7}" text-anchor="middle" font-size="${len === 1 ? 16 : 21}" font-weight="800" fill="#FFF4F4" stroke="#4A0608" stroke-width="3.8" paint-order="stroke" style="pointer-events:none">${isFum ? 'FUM!' : 'INT!'}</text>
+        <path d="M${polar(0, 0, 22, dA)}L${polar(0, 0, 158, dA)}A158 158 0 ${dLarge} 1 ${polar(0, 0, 158, dB)}L${polar(0, 0, 22, dB)}A22 22 0 ${dLarge} 0 ${polar(0, 0, 22, dA)}Z" fill="none" stroke="${isFum ? '#FFD4A3' : '#FFA0AC'}" stroke-width="3.4" stroke-linejoin="round"/>
+        <text x="${ix}" y="${+iy + 7}" text-anchor="middle" font-size="${len === 1 ? 17 : 22}" font-weight="900" fill="#FFF6F6" stroke="#4A0608" stroke-width="4" paint-order="stroke" style="pointer-events:none">${isFum ? 'FUM!' : 'INT!'}</text>
       </g>`;
     };
     const dangerHtml = drawWing(z.leftD) + drawWing(z.rightD);
@@ -4917,46 +4931,46 @@ function nflBoardSvg() {
       const sA = sStart * 18 - 9, sB = (sStart + sLen) * 18 - 9;
       const sWedges = z.sackIdx.map((i) => {
         const d = i * 18, pale = i % 2 === 1;
-        return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${pale ? '#8A34F2' : '#5E18B8'}" fill-opacity=".84" stroke="#E4C2FF" stroke-width="1.4"/>`;
+        return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${pale ? '#9438FF' : '#6418C4'}" fill-opacity=".88" stroke="#E8C8FF" stroke-width="1.5"/>`;
       }).join('');
       const sLarge = sLen * 18 > 180 ? 1 : 0;
       const sMidDeg = (sStart + sLen / 2 - 0.5) * 18;
       const [sx, sy] = polar(0, 0, 118, sMidDeg).split(' ');
       sackHtml = `<g class="nflint-pulse">${sWedges}
-        <path d="M${polar(0, 0, 22, sA)}L${polar(0, 0, 158, sA)}A158 158 0 ${sLarge} 1 ${polar(0, 0, 158, sB)}L${polar(0, 0, 22, sB)}A22 22 0 ${sLarge} 0 ${polar(0, 0, 22, sA)}Z" fill="none" stroke="#E6C6FF" stroke-width="3.2" stroke-linejoin="round"/>
-        <text x="${sx}" y="${+sy + 7}" text-anchor="middle" font-size="${sLen === 1 ? 15 : 21}" font-weight="800" fill="#FFF8FF" stroke="#2A0554" stroke-width="3.8" paint-order="stroke" style="pointer-events:none">SACK!</text>
+        <path d="M${polar(0, 0, 22, sA)}L${polar(0, 0, 158, sA)}A158 158 0 ${sLarge} 1 ${polar(0, 0, 158, sB)}L${polar(0, 0, 22, sB)}A22 22 0 ${sLarge} 0 ${polar(0, 0, 22, sA)}Z" fill="none" stroke="#ECCEFF" stroke-width="3.4" stroke-linejoin="round"/>
+        <text x="${sx}" y="${+sy + 7}" text-anchor="middle" font-size="${sLen === 1 ? 16 : 22}" font-weight="900" fill="#FFF8FF" stroke="#2A0554" stroke-width="4" paint-order="stroke" style="pointer-events:none">SACK!</text>
       </g>`;
     }
 
     const hits = RING.map((n, i) => {
       const inY = goldSet.has(i), inP = piSet.has(i), inD = dSet.has(i), inS = sackSet.has(i), d = i * 18, [tx, ty] = polar(0, 0, 179, d).split(' ');
-      const rimTint = inY ? 'rgba(255,216,56,.26)' : inP ? 'rgba(245,184,0,.22)' : inD ? (isFum ? 'rgba(240,106,20,.38)' : 'rgba(230,30,52,.40)') : inS ? 'rgba(138,52,242,.42)' : '';
-      const txtCol = inY ? '#FFE44D' : inP ? '#FFF59D' : inD ? (isFum ? '#FFB870' : '#FF7A88') : inS ? '#E0B8FF' : '#F2F4F7';
+      const rimTint = inY ? 'rgba(255,216,56,.34)' : inP ? 'rgba(245,184,0,.28)' : inD ? (isFum ? 'rgba(240,106,20,.44)' : 'rgba(230,30,52,.46)') : inS ? 'rgba(138,52,242,.48)' : '';
+      const txtCol = inY ? '#FFE85C' : inP ? '#FFF59D' : inD ? (isFum ? '#FFC485' : '#FF8A96') : inS ? '#E6C2FF' : '#9AA6B4';
       if (inY && play.ringOnly) {
         return `<g>
           <g role="button" tabindex="0" data-a="nflhit:0" aria-label="Single ${n} miss"><path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="transparent"/><path d="${wedge(0, 0, 98, 142, d - 9, d + 9)}" fill="transparent"/></g>
           <g role="button" tabindex="0" data-a="nflhit:1" aria-label="Double or Triple ${n} Complete">
             <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="transparent"/>
             <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="transparent"/>
-            <path d="${wedge(0, 0, 160, 198, d - 9, d + 9)}" fill="${rimTint}"/>
-            <text x="${tx}" y="${+ty + 8}" text-anchor="middle" font-size="23" font-weight="700" fill="${txtCol}" style="pointer-events:none">${n}</text>
+            <path d="${wedge(0, 0, 160, 199, d - 9, d + 9)}" fill="${rimTint}"/>
+            <text x="${tx}" y="${+ty + 9}" text-anchor="middle" font-size="26" font-weight="800" fill="${txtCol}" style="pointer-events:none">${n}</text>
           </g>
         </g>`;
       }
       const actCode = inY ? 'nflhit:1' : inP ? 'nflhit:4' : inD ? (isFum ? 'nflhit:3' : 'nflhit:2') : inS ? 'nflhit:5' : 'nflhit:0';
       return `<g role="button" tabindex="0" data-a="${actCode}" aria-label="${n} ${inY ? 'Complete' : inP ? 'Pass Interference' : inD ? (isFum ? 'Fumble' : 'Interception') : inS ? 'Sack' : 'Miss'}">
-        ${rimTint ? `<path d="${wedge(0, 0, 160, 198, d - 9, d + 9)}" fill="${rimTint}"/>` : ''}
-        <path d="${wedge(0, 0, 22, 198, d - 9, d + 9)}" fill="transparent"/>
-        <text x="${tx}" y="${+ty + 8}" text-anchor="middle" font-size="23" font-weight="700" fill="${txtCol}" style="pointer-events:none">${n}</text>
+        ${rimTint ? `<path d="${wedge(0, 0, 160, 199, d - 9, d + 9)}" fill="${rimTint}"/>` : ''}
+        <path d="${wedge(0, 0, 22, 199, d - 9, d + 9)}" fill="transparent"/>
+        <text x="${tx}" y="${+ty + 9}" text-anchor="middle" font-size="26" font-weight="800" fill="${txtCol}" style="pointer-events:none">${n}</text>
       </g>`;
     }).join('');
     return `<svg class="nflboard" viewBox="-212 -212 424 424" role="img" aria-label="Target dartboard">
       <circle r="208" fill="#1C242C" stroke="#FFD84A" stroke-width="3.5"/>
-      <circle r="199" fill="#111316" stroke="#2D3238" stroke-width="2"/>
+      <circle r="199" fill="#0F1216" stroke="#2D3238" stroke-width="2"/>
       ${baseWedges}${yellowWedges}${yOut}${piHtml}${dangerHtml}${sackHtml}
       <circle r="158" fill="none" stroke="#D2D6DC" stroke-width="2"/>
       ${hits}
-      <g role="button" tabindex="0" data-a="nflhit:0" aria-label="Bullseye miss"><circle r="22" fill="#1E9E49" stroke="#D2D6DC" stroke-width="2"/><circle r="10" fill="#D92B2B" stroke="#D2D6DC" stroke-width="1.6"/></g>
+      <g role="button" tabindex="0" data-a="nflhit:0" aria-label="Bullseye miss"><circle r="22" fill="#187838" stroke="#D2D6DC" stroke-width="2"/><circle r="10" fill="#A82024" stroke="#D2D6DC" stroke-width="1.6"/></g>
     </svg>`;
   }
 
@@ -4972,27 +4986,27 @@ function nflBoardSvg() {
     const bedHtml = beds.map(([m, a, b, pts, baseCol]) => {
       const good = mode === 'need' && pts >= need;
       const fill = mode === 'need' ? (good ? (m === 'S' ? '#FFE45C' : '#F2A900') : baseCol) : baseCol;
-      const op = mode === 'need' && !good ? '.32' : '1';
+      const op = mode === 'need' && !good ? '.28' : '1';
       const stroke = good ? '#FFF7B8' : '#C8CED6';
       return `<g role="button" tabindex="0" data-a="nflscore:${m}${n}" aria-label="${m}${n}, ${pts} points"><path d="${wedge(0, 0, a, b, d - 9, d + 9)}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${good ? 2 : 1.3}"/></g>`;
     }).join('');
     return `${bedHtml}<g role="button" tabindex="0" data-a="nflscore:S${n}" aria-label="Single ${n}, ${n} points">
-      <path d="${wedge(0, 0, 158, 198, d - 9, d + 9)}" fill="${anyGood ? 'rgba(255,216,56,.14)' : 'transparent'}"/>
-      <text x="${tx}" y="${+ty + 8}" text-anchor="middle" font-size="23" font-weight="700" fill="${mode === 'need' ? (anyGood ? '#FFE44D' : '#8A94A0') : '#F2F4F7'}" style="pointer-events:none">${n}</text>
+      <path d="${wedge(0, 0, 158, 199, d - 9, d + 9)}" fill="${anyGood ? 'rgba(255,216,56,.18)' : 'transparent'}"/>
+      <text x="${tx}" y="${+ty + 9}" text-anchor="middle" font-size="26" font-weight="800" fill="${mode === 'need' ? (anyGood ? '#FFE44D' : '#7E8894') : '#F2F4F7'}" style="pointer-events:none">${n}</text>
     </g>`;
   }).join('');
   const b25Good = mode === 'need' && 25 >= need;
   const b50Good = mode === 'need' && 50 >= need;
   return `<svg class="nflboard" viewBox="-212 -212 424 424" role="img" aria-label="${mode === 'need' ? `Field goal target, need ${need} points` : 'Tap dartboard score'}">
     <circle r="208" fill="#1C242C" stroke="#FFD84A" stroke-width="3.5"/>
-    <circle r="199" fill="#111316" stroke="#2D3238" stroke-width="2"/>
+    <circle r="199" fill="#0F1216" stroke="#2D3238" stroke-width="2"/>
     ${segs}
     <circle r="158" fill="none" stroke="#D2D6DC" stroke-width="2"/>
     <g role="button" tabindex="0" data-a="nflscore:S25" aria-label="Outer bull, 25 points">
-      <circle r="22" fill="${b25Good ? '#F2B816' : '#1E9E49'}" fill-opacity="${mode === 'need' && !b25Good ? '.35' : '1'}" stroke="${b25Good ? '#FFF7B8' : '#D2D6DC'}" stroke-width="2.2"/>
+      <circle r="22" fill="${b25Good ? '#F2B816' : '#1E9E49'}" fill-opacity="${mode === 'need' && !b25Good ? '.32' : '1'}" stroke="${b25Good ? '#FFF7B8' : '#D2D6DC'}" stroke-width="2.2"/>
     </g>
     <g role="button" tabindex="0" data-a="nflscore:Bull" aria-label="Bullseye, 50 points">
-      <circle r="11" fill="${b50Good ? '#FFE45C' : '#D92B2B'}" fill-opacity="${mode === 'need' && !b50Good ? '.35' : '1'}" stroke="${b50Good ? '#FFF7B8' : '#D2D6DC'}" stroke-width="2"/>
+      <circle r="11" fill="${b50Good ? '#FFE45C' : '#D92B2B'}" fill-opacity="${mode === 'need' && !b50Good ? '.32' : '1'}" stroke="${b50Good ? '#FFF7B8' : '#D2D6DC'}" stroke-width="2"/>
     </g>
   </svg>`;
 }
@@ -5005,76 +5019,81 @@ function nflScreen() {
   const fg = nflFgInfo(s.nball);
   const play = nflPlaySpec();
   const catBtn = (id, label, sub, cls) => btn('nflcat:' + id, `<b>${label}</b><small>${sub}</small>`, `nflcat ${cls}${s.ncat === id ? ' on' : ''}`);
+  const actBtn = (action, title, sub, cls) => btn(action, `<b>${title}</b><small>${sub}</small>`, `nflact ${cls}`);
+  const bannerPill = s.nbanner ? `<span class="nflcall ${s.nbanner.tone}">${s.nbanner.text}</span>` : '';
 
-  let bookHead = '', bookBody = '', footHint = '', missAct = 'nflhit:0', extraBtns = '';
+  let bookHead = '', bookBody = '', actsHtml = '';
   if (s.nphase === 'kickoff') {
-    missAct = 'nflscore:0';
-    bookHead = `<h2>Kickoff Return: ${nm(t)}</h2><span class="nbtag">THROW 1 DART · 0:45</span>`;
-    bookBody = `<div class="nflkickbox">
-      <div class="nflkguide">
-        <div><b>0–15 pts</b><span>Own 12–25</span></div>
-        <div><b>20–35 pts</b><span>Own 29–42</span></div>
-        <div><b>Bull / T20</b><span>Opp 45–37!</span></div>
-      </div>
-      <div class="nflqrow">
-        ${btn('nflscore:S20', '20 pts', '')}
-        ${btn('nflscore:S25', '25 pts', '')}
-        ${btn('nflscore:Bull', 'Bull 50', '')}
-        ${btn('nflscore:T20', 'T20 (60)', '')}
-      </div>
+    bookHead = `<h2>${nm(t)} · Kickoff Return</h2>${bannerPill || '<span class="nflcall blue">THROW 1 DART TO RETURN</span>'}`;
+    bookBody = `<div class="nflkguide">
+      <div><b>0–15 pts</b><span>Own 12–25</span></div>
+      <div><b>20–35 pts</b><span>Own 29–42</span></div>
+      <div><b>Bull / T20</b><span>Opp 45–37!</span></div>
     </div>`;
-    footHint = `Tap exact dart on the board — higher score = better field position!`;
+    actsHtml = `<div class="nflactlbl">Tap Board or Quick Return</div>
+      ${actBtn('nflscore:T20', 'TRIPLE 20 (60)', 'Return to Opp 37!', 'gold')}
+      ${actBtn('nflscore:Bull', 'BULLSEYE (50)', 'Return to Opp 45!', 'gold')}
+      ${actBtn('nflscore:S25', 'OUTER BULL (25)', 'Return to Own 33', 'blue')}
+      ${actBtn('nflscore:S20', 'SINGLE 20', 'Return to Own 29', 'blue')}
+      ${actBtn('nflscore:0', 'MISS (0)', 'Start at Own 12', 'miss')}`;
   } else if (s.nphase === 'pat') {
-    missAct = 'nflscore:0';
     const pat = NFL_PATS[s.npat] || NFL_PATS.xp;
     const patBtn = (id, label, sub, cls) => btn('nflpat:' + id, `<b>${label}</b><small>${sub}</small>`, `nflcat ${cls}${s.npat === id ? ' on' : ''}`);
-    bookHead = `<h2>After Touchdown: ${nm(t)}</h2><span class="nbtag">NEED ${pat.need}+ PTS</span>`;
+    bookHead = `<h2>${nm(t)} · After Touchdown</h2>${bannerPill || `<span class="nflcall gold">NEED ${pat.need}+ PTS</span>`}`;
     bookBody = `<div class="nflpatgrid">
       ${patBtn('xp', 'Extra Point (+1)', 'Need 18+ pts (1 dart)', 'cspec')}
-      ${patBtn('two', '2-Pt Conversion (+2)', 'Need 36+ pts (1 dart)', 'cpass')}
+      ${patBtn('two', '2-Pt Try (+2)', 'Need 36+ pts (1 dart)', 'cpass')}
     </div>`;
-    footHint = `Hit any <b>gold bed (${pat.need}+ pts)</b> on the dartboard to convert!`;
+    actsHtml = `<div class="nflactlbl">Tap Gold Bed or Result</div>
+      ${actBtn('nflscore:GOOD', `IT'S GOOD! (+${pat.pts})`, `Hit ${pat.need}+ pts on board`, 'gold')}
+      ${actBtn('nflscore:0', 'NO GOOD (MISS)', '0 points · Kickoff next', 'red')}`;
   } else {
-    missAct = (play.cat === 'punt' || play.cat === 'fg') ? 'nflscore:0' : 'nflhit:0';
-    const z = (play.cat === 'run' || play.cat === 'pass') ? nflZones(s.nzstart, play) : null;
-    const gLbl = play.ringOnly ? '1 D/T' : `${play.slices} GOLD`;
-    const tag = play.cat === 'fg' ? `${fg.yds}-YD FG · NEED ${fg.need}+`
-      : play.cat === 'punt' ? 'PUNT · TAP SCORE'
-      : play.cat === 'pass' ? `${gLbl} · ${play.danger} INT · ${play.sack} SACK · ${play.pi} PI`
-      : `${gLbl} · ${play.danger} FUMBLE`;
-    bookHead = `<h2>${nm(t)} Play Caller</h2><span class="nbtag">${tag}</span>`;
+    bookHead = `<h2>${nm(t)} · Call Play</h2>${bannerPill}`;
     const tabs = `<div class="nflcats">
       ${catBtn('run', 'RUN', '1:30 clock', 'crun')}
       ${catBtn('pass', 'PASS', '1:15 / 0:30', 'cpass')}
-      ${catBtn('punt', 'PUNT', '20 + pts', 'cspec')}
-      ${catBtn('fg', `FG ${fg.yds}y`, `Need ${fg.need}+`, 'cspec')}
+      ${catBtn('punt', 'PUNT', 'Kick away', 'cspec')}
+      ${catBtn('fg', `FG · ${fg.yds}y`, `Need ${fg.need}+`, 'cspec')}
     </div>`;
     if (play.cat === 'run' || play.cat === 'pass') {
       const tiers = NFL_TIERS[play.cat];
+      const z = nflZones(s.nzstart, play);
       const yBtns = NFL_YARDS.map((y) => {
         const ti = tiers[y];
-        const gl = ti.ringOnly ? '1 D/T' : `${ti.slices} gold`;
-        const risk = play.cat === 'run'
-          ? `<span class="yrisk">${ti.danger} FUM</span>`
-          : `<span class="yrisk">${ti.danger} INT</span> · <span class="ysack">${ti.sack} SACK</span>`;
-        return btn('nflyds:' + y, `<b>+${y} yds</b><small>${gl} · ${risk}</small>`, `nflybtn${s.nyds === y ? ' on' : ''}`);
+        const gl = ti.ringOnly ? 'D / T only' : `${ti.slices} Gold`;
+        return btn('nflyds:' + y, `<b>+${y}</b><small>${gl}</small>`, `nflybtn${s.nyds === y ? ' on' : ''}`);
       }).join('');
       bookBody = `${tabs}<div class="nflyds">${yBtns}</div>`;
-      const dNums = z.dList.map((i) => RING[i]).join(',');
+      const gNums = z.gold.map((i) => RING[i]).join(', ');
+      const dNums = z.dList.map((i) => RING[i]).join(', ');
       if (play.cat === 'pass') {
-        const sNums = z.sackIdx.map((i) => RING[i]).join(',');
-        extraBtns = btn('nflhit:4', 'PI', 'nflpibtn') + btn('nflhit:2', 'INT!', 'nflintbtn') + btn('nflhit:5', 'Sack!', 'nflsackbtn');
-        footHint = `<b>${play.label}</b> · INT <span class="yrisk">${dNums}</span> · SACK <span class="ysack">${sNums}</span>`;
+        const sNums = z.sackIdx.map((i) => RING[i]).join(', ');
+        const piNums = z.piIdx.map((i) => RING[i]).join(', ');
+        actsHtml = `<div class="nflactlbl">Tap Board or Outcome</div>
+          ${actBtn('nflhit:1', `COMPLETE +${play.yds} YDS`, play.ringOnly ? `Hit D/T ${gNums}` : `Gold: ${gNums}`, 'gold')}
+          ${actBtn('nflhit:0', 'INCOMPLETE', 'Miss · No gain (0:30)', 'miss')}
+          ${actBtn('nflhit:2', 'INTERCEPTION', `Turnover · ${dNums}`, 'red')}
+          ${actBtn('nflhit:5', `SACKED -${play.sackLoss} YDS`, `Lose ${play.sackLoss} · ${sNums}`, 'purp')}
+          ${actBtn('nflhit:4', 'PASS INTERF.', `Auto 1st Down · #${piNums}`, 'pi')}`;
       } else {
-        extraBtns = btn('nflhit:3', 'Fumble!', 'nflfumbtn');
-        footHint = `<b>${play.label} (+${play.yds}y)</b> · FUM: <span class="yrisk">${dNums}</span>`;
+        actsHtml = `<div class="nflactlbl">Tap Board or Outcome</div>
+          ${actBtn('nflhit:1', `GOOD RUN +${play.yds} YDS`, play.ringOnly ? `Hit D/T ${gNums}` : `Gold: ${gNums}`, 'gold')}
+          ${actBtn('nflhit:0', 'STUFFED', 'Miss · No gain (1:30)', 'miss')}
+          ${actBtn('nflhit:3', 'FUMBLE!', `Turnover · ${dNums}`, 'org')}`;
       }
     } else if (play.cat === 'punt') {
-      bookBody = `${tabs}<div class="nflspecbox"><strong>PUNT FROM ${nflSpotText(s.nball)}</strong><p>Tap the dart you throw on the board.<br>Punt travels <b>20 + dart score</b> yards downfield (past goal line = Touchback at Own 20).</p></div>`;
-      footHint = `Tap your dart's bed on the dartboard to boom the punt!`;
+      bookBody = `${tabs}<div class="nflspecbox"><strong>PUNT FROM ${nflSpotText(s.nball)}</strong><p>Travels <b>20 + dart score</b> yards</p></div>`;
+      actsHtml = `<div class="nflactlbl">Tap Board or Quick Punt</div>
+        ${actBtn('nflscore:T20', 'TRIPLE 20 (60)', '80-yd Bomb!', 'gold')}
+        ${actBtn('nflscore:Bull', 'BULLSEYE (50)', '70-yd Bomb!', 'gold')}
+        ${actBtn('nflscore:S25', 'OUTER BULL (25)', '45-yd Punt', 'blue')}
+        ${actBtn('nflscore:S20', 'SINGLE 20', '40-yd Punt', 'blue')}
+        ${actBtn('nflscore:0', 'SHANK / MISS', '15-yd Short Punt', 'miss')}`;
     } else {
-      bookBody = `${tabs}<div class="nflspecbox"><strong>${fg.yds}-YARD FIELD GOAL (+3 PTS)</strong><p>Score <b>${fg.need}+ points</b> with 1 dart!<br>Every <b>gold bed</b> on the dartboard splits the uprights.</p></div>`;
-      footHint = `Hit any <b>gold bed (${fg.need}+ pts)</b> for +3 points!`;
+      bookBody = `${tabs}<div class="nflspecbox"><strong>${fg.yds}-YD FIELD GOAL (+3)</strong><p>Hit any <b>gold bed (${fg.need}+ pts)</b></p></div>`;
+      actsHtml = `<div class="nflactlbl">Tap Gold Bed or Result</div>
+        ${actBtn('nflscore:GOOD', `FIELD GOAL GOOD!`, `+3 Points · Hit ${fg.need}+`, 'gold')}
+        ${actBtn('nflscore:0', 'NO GOOD (MISS)', 'Turnover at the spot', 'red')}`;
     }
   }
 
@@ -5095,15 +5114,20 @@ function nflScreen() {
       </div>
       <div class="nbpair">${btn('info:nfl', 'Rules', 'line')}</div>
     </div>
-    <div class="nflfieldcard">${nflFieldSvg()}${s.nbanner ? `<div class="nflcall ${s.nbanner.tone}">${s.nbanner.text}</div>` : ''}${nflFxHtml()}</div>
-    <div class="nflbot">
-      <div class="nflbook">
-        <div class="nflbhead">${bookHead}</div>
-        ${bookBody}
-        <div class="nflfootbar"><span class="nflhint">${footHint}</span>${extraBtns}${btn(missAct, 'Miss (0)', 'nflmissbtn')}</div>
+    <div class="nflmain">
+      <div class="nflfieldcard">${nflFieldSvg()}</div>
+      <div class="nflright">
+        <div class="nflbook">
+          <div class="nflbhead">${bookHead}</div>
+          ${bookBody}
+        </div>
+        <div class="nflplayarea">
+          <div class="nflbwrap">${nflBoardSvg()}</div>
+          <div class="nflacts">${actsHtml}</div>
+        </div>
       </div>
-      <div class="nflbwrap">${nflBoardSvg()}</div>
     </div>
+    ${nflFxHtml()}
   </div>`;
 }
 
