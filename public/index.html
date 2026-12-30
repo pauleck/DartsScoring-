@@ -585,22 +585,37 @@ button:disabled .new{background:var(--yel)}
 @keyframes zicon{0%,100%{transform:rotate(0)}50%{transform:rotate(180deg)}}
 /* ---------- Stats ---------- */
 .stpick{display:flex;gap:calc(var(--u)*10);height:calc(var(--u)*76)}
-.stpick button{height:100%;padding:0 calc(var(--u)*26);font-size:calc(var(--u)*36);border-radius:calc(var(--u)*16)}
-.stempty{flex:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*48);color:var(--mut)}
+.stpick button{height:100%;padding:0 calc(var(--u)*24);font-size:calc(var(--u)*34);border-radius:calc(var(--u)*16)}
+.stempty{flex:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*44);color:var(--mut);text-align:center;padding:0 calc(var(--u)*40)}
 .stone{flex:1;min-height:0;display:grid;grid-template-columns:calc(var(--u)*310) 1fr calc(var(--u)*330);gap:calc(var(--u)*20);align-items:stretch}
-.stcard{background:#181B1E;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*22);padding:calc(var(--u)*24);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*10)}
-.stRingWrap .stRing{width:calc(var(--u)*200);height:calc(var(--u)*200)}.stRingWrap strong{font-size:calc(var(--u)*42)}.stRingWrap small{font-size:calc(var(--u)*30);color:var(--mut)}
+.stcard{background:#181B1E;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*22);padding:calc(var(--u)*22);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*10)}
+.stRingWrap .stRing{width:calc(var(--u)*196);height:calc(var(--u)*196)}.stRingWrap strong{font-size:calc(var(--u)*42)}.stRingWrap small{font-size:calc(var(--u)*28);color:var(--mut);text-align:center}
 .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*16)}
-.stgrid .stcard b{font-size:calc(var(--u)*84);line-height:.9;color:var(--yel)}.stgrid .stcard span{font-size:calc(var(--u)*32);color:var(--mut)}
-.stBars{align-items:stretch;gap:calc(var(--u)*18)}.stBars h3,.stH2H h3{margin:0;font-size:calc(var(--u)*36);color:var(--mut);text-align:center}
+.stgrid .stcard b{font-size:calc(var(--u)*82);line-height:.9;color:var(--yel)}.stgrid .stcard span{font-size:calc(var(--u)*30);color:var(--mut)}
+.stBars{align-items:stretch;gap:calc(var(--u)*18)}.stBars h3,.stH2H h3{margin:0;font-size:calc(var(--u)*34);color:var(--mut);text-align:center}
 .stb{display:grid;grid-template-columns:calc(var(--u)*70) 1fr calc(var(--u)*56);align-items:center;gap:calc(var(--u)*12);font-size:calc(var(--u)*34)}
 .stb i{height:calc(var(--u)*28);border-radius:99px;background:#26292C;overflow:hidden;display:block}.stb em{display:block;height:100%;background:#4DA6FF;border-radius:99px}.stb em.o{background:#FF9F2E}.stb em.g{background:#FFD500}
-.sttwo{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*20)}
-.stH2H{flex:none;align-items:stretch;gap:calc(var(--u)*16)}
-.sthrow{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--u)*52)}.sthrow span{color:var(--mut);font-size:calc(var(--u)*34)}
-.stbar2{height:calc(var(--u)*32);border-radius:99px;background:#FF5C93;overflow:hidden}.stbar2 i{display:block;height:100%;background:#389BFF;border-radius:99px}
-.stList{flex:1;align-items:stretch;gap:calc(var(--u)*14)}
-.stcmp{display:grid;grid-template-columns:1fr calc(var(--u)*260) 1fr;align-items:center;font-size:calc(var(--u)*48);text-align:center}.stcmp span{font-size:calc(var(--u)*32);color:var(--mut)}.stcmp b.lead{color:var(--grn)}
+.sttwo{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*16)}
+.stH2H{flex:none;align-items:stretch;gap:calc(var(--u)*12);padding:calc(var(--u)*18) calc(var(--u)*24)}
+.sthrow{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--u)*50)}.sthrow span{color:var(--mut);font-size:calc(var(--u)*32)}
+.stbar2{height:calc(var(--u)*28);border-radius:99px;background:#FF5C93;overflow:hidden}.stbar2 i{display:block;height:100%;background:#389BFF;border-radius:99px}
+.stbar2.even{background:#343A40}.stbar2.even i{background:#4A525A}
+.stList{flex:1;align-items:stretch;gap:calc(var(--u)*10);padding:calc(var(--u)*18) calc(var(--u)*24)}
+.stcmp{display:grid;grid-template-columns:1fr calc(var(--u)*260) 1fr;align-items:center;font-size:calc(var(--u)*44);text-align:center}.stcmp span{font-size:calc(var(--u)*30);color:var(--mut)}.stcmp b.lead{color:var(--grn)}
+.stwarn{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*16);padding:calc(var(--u)*10) calc(var(--u)*20);border-radius:calc(var(--u)*16);background:rgba(255,213,0,.12);border:calc(var(--u)*2) solid rgba(255,213,0,.42);color:#FFE87A;font-size:calc(var(--u)*28)}
+.stwarn button{height:calc(var(--u)*52);padding:0 calc(var(--u)*20);font-size:calc(var(--u)*28);border-radius:calc(var(--u)*12);flex:none}
+.stmwrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*12);overflow-y:auto;padding-right:calc(var(--u)*4)}
+.stmsum{flex:none;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*10) calc(var(--u)*20);border-radius:calc(var(--u)*14);background:#181B1E;border:calc(var(--u)*2) solid #2C3136;font-size:calc(var(--u)*28);color:var(--mut)}
+.stmsum b{color:var(--yel)}
+.stmrow{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*16);padding:calc(var(--u)*14) calc(var(--u)*20);border-radius:calc(var(--u)*18);background:#181B1E;border:calc(var(--u)*2.5) solid #2C3136}
+.stmrow.unfin{border-color:rgba(255,213,0,.48);background:#211F16}
+.stminfo{display:flex;flex-direction:column;gap:calc(var(--u)*4);min-width:0}
+.stminfo strong{font-size:calc(var(--u)*36);color:#fff}
+.stminfo small{font-size:calc(var(--u)*25);color:var(--mut)}
+.stmact{display:flex;align-items:center;gap:calc(var(--u)*10);flex:none}
+.stmact button{height:calc(var(--u)*54);padding:0 calc(var(--u)*18);font-size:calc(var(--u)*26);border-radius:calc(var(--u)*12);white-space:nowrap}
+.stmbadge{padding:calc(var(--u)*6) calc(var(--u)*16);border-radius:99px;background:rgba(61,220,107,.16);border:calc(var(--u)*2) solid rgba(61,220,107,.45);color:#7CFF9B;font-size:calc(var(--u)*28);font-weight:700;white-space:nowrap}
+.stmdel{background:#2A181B !important;color:#FF8A95 !important;border:calc(var(--u)*2) solid rgba(255,92,119,.35) !important}
 .dboard text.done3{fill:#5E656C;text-decoration:line-through;opacity:.75}
 .swall{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:calc(var(--u)*16)}
 .swcell{background:#15181B;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*20);padding:calc(var(--u)*10);display:flex;flex-direction:column;align-items:center;min-height:0}
@@ -825,7 +840,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.17', BUILT = 'Dec 29, 2026, 11:40 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.18', BUILT = 'Dec 29, 2026, 11:47 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -933,6 +948,36 @@ function waiting() {
 }
 const online = { busy: false, problem: '', total: null };
 const api = (path, options = {}) => fetch('/api/' + path, { ...options, headers: { authorization: 'Bearer ' + encodeURIComponent(keep(PASS) || '') }, signal: AbortSignal.timeout(15000) });
+async function syncGamesDB() {
+  if (!keep(PASS)) return;
+  try {
+    const res = await api('games');
+    if (!res.ok) return;
+    const data = await res.json();
+    const remote = data?.games || [];
+    const done = sent();
+    let changed = false;
+    for (const rg of remote) {
+      if (!rg || !rg.id || rg.game !== '501' || !rg.turns?.length) continue;
+      let loc = null;
+      try { loc = JSON.parse(localStorage.getItem(STORE + rg.id) || 'null'); } catch { loc = null; }
+      const takeRemote = !loc
+        || (!loc.winner && !!rg.winner)
+        || ((rg.turns?.length || 0) > (loc.turns?.length || 0) && !loc.winner);
+      if (takeRemote) {
+        const rev = Math.max(loc?.rev || 1, 1);
+        const copy = { ...rg, rev };
+        try { localStorage.setItem(STORE + rg.id, JSON.stringify(copy)); } catch { /* ignore */ }
+        done[rg.id] = rev;
+        changed = true;
+      }
+    }
+    if (changed) {
+      keep(SENT, JSON.stringify(done));
+      if (s.screen === 'stats' || s.screen === 'menu') draw();
+    }
+  } catch { /* offline */ }
+}
 async function backup() {
   if (!keep(PASS) || online.busy) return showBackup();
   online.busy = true; showBackup();
@@ -946,7 +991,7 @@ async function backup() {
       if (!g.turns.length) keep(STORE + g.id, null);
     }
     if (ok) { const res = await api('status'); online.problem = res.ok ? '' : problemFor(res.status); if (res.ok) online.total = await res.json(); }
-    if (ok) await syncColorsDB();
+    if (ok) { await syncColorsDB(); await syncGamesDB(); }
   } catch { online.problem = 'No connection. It will try again'; }
   online.busy = false; showBackup();
 }
@@ -3468,8 +3513,37 @@ const act = {
   go: () => { stayAwake(); begin(); },
   menu: () => { s.screen = 'menu'; s.log = []; backup(); },
   info: (id) => { s.infoid = id; s.screen = 'info'; },
-  stats: () => { s.spick = s.spick || [0]; s.screen = 'stats'; },
-  spick: (i) => { i = Number(i); const cur = s.spick || []; if (cur.includes(i)) s.spick = cur.filter((x) => x !== i); else if (cur.length < 2) s.spick = [...cur, i]; else s.spick = [cur[1], i]; },
+  stats: () => { s.spick = s.spick || [0]; s.stab = 'overview'; s.screen = 'stats'; syncGamesDB(); },
+  stab: (v) => { s.stab = v; },
+  spick: (i) => { i = Number(i); const cur = s.spick || []; if (cur.includes(i)) s.spick = cur.filter((x) => x !== i); else if (cur.length < 2) s.spick = [...cur, i]; else s.spick = [cur[1], i]; s.stab = 'overview'; },
+  setwin: (arg) => {
+    const [mi, seat] = arg.split('_').map(Number);
+    const id = s.matchIds?.[mi]; if (!id) return;
+    try {
+      const g = JSON.parse(localStorage.getItem(STORE + id) || 'null');
+      if (!g || !g.players?.[seat]) return;
+      g.winner = g.players[seat];
+      g.ended = g.ended || stamp();
+      g.rev = (g.rev || 0) + 1;
+      localStorage.setItem(STORE + id, JSON.stringify(g));
+      backup();
+    } catch { /* ignore */ }
+  },
+  delmatch: (mi) => {
+    const id = s.matchIds?.[Number(mi)]; if (!id) return;
+    try {
+      const g = JSON.parse(localStorage.getItem(STORE + id) || 'null');
+      if (!g) return;
+      if (id in sent()) {
+        g.turns = []; g.ended = null; g.winner = null; g.rev = (g.rev || 0) + 1;
+        localStorage.setItem(STORE + id, JSON.stringify(g));
+        backup();
+      } else {
+        localStorage.removeItem(STORE + id);
+      }
+    } catch { /* ignore */ }
+  },
+  saveleave: () => { endTurn(); s.screen = 'menu'; s.log = []; backup(); },
   online: () => { s.screen = 'online'; },
   passcode: () => { const v = document.getElementById('pass').value.trim(); if (!v) return; keep(PASS, v); online.problem = ''; online.total = null; backup(); },
   leave: () => { s.back = s.screen; s.screen = 'leave'; },
@@ -4025,66 +4099,130 @@ function shrinkScreen() {
 }
 
 /* ================= 501 Stats ================= */
+function resolve501(g) {
+  const left = [START, START], darts = [0, 0], scored = [0, 0], best = [0, 0], t60 = [0, 0], t100 = [0, 0], t180 = [0, 0];
+  let inferred = null;
+  for (const tn of (g.turns || [])) {
+    const p = tn.p;
+    if (p !== 0 && p !== 1) continue;
+    const ds = tn.darts || [];
+    darts[p] += ds.length;
+    if (tn.bust) continue;
+    const pts = ds.reduce((a, d) => a + val(d), 0);
+    scored[p] += pts;
+    left[p] = Math.max(0, left[p] - pts);
+    if (pts > best[p]) best[p] = pts;
+    if (pts === 180) t180[p]++; else if (pts >= 100) t100[p]++; else if (pts >= 60) t60[p]++;
+    if (!inferred && left[p] === 0 && ds.length && isDouble(ds[ds.length - 1])) inferred = g.players[p];
+  }
+  const rawW = g.winner || inferred || null;
+  const winner = rawW ? (g.players.find((n) => n.toLowerCase() === String(rawW).toLowerCase()) || rawW) : null;
+  return { g, winner, finished: !!winner, left, darts, scored, best, t60, t100, t180, totalDarts: darts[0] + darts[1] };
+}
 function load501() {
   const out = [];
+  let repaired = false;
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith(STORE)) { const g = JSON.parse(localStorage.getItem(k)); if (g && g.game === '501' && g.turns && g.turns.length) out.push(g); }
+      if (k && k.startsWith(STORE)) {
+        const g = JSON.parse(localStorage.getItem(k));
+        if (g && g.game === '501' && g.turns && g.turns.length) {
+          const r = resolve501(g);
+          if (!g.winner && r.winner) {
+            g.winner = r.winner; g.ended = g.ended || stamp(); g.rev = (g.rev || 0) + 1;
+            localStorage.setItem(k, JSON.stringify(g));
+            repaired = true;
+          }
+          out.push(r);
+        }
+      }
     }
   } catch { /* storage blocked */ }
-  return out;
+  if (repaired) backup();
+  return out.sort((a, b) => String(b.g.started || '').localeCompare(String(a.g.started || '')));
 }
 function player501(games, name) {
-  let played = 0, wins = 0, darts = 0, scored = 0, best = 0, t60 = 0, t100 = 0, t180 = 0;
-  for (const g of games) {
-    const idx = g.players.indexOf(name);
+  let played = 0, finished = 0, wins = 0, darts = 0, scored = 0, best = 0, t60 = 0, t100 = 0, t180 = 0;
+  for (const r of games) {
+    const idx = r.g.players.findIndex((n) => n.toLowerCase() === name.toLowerCase());
     if (idx < 0) continue;
     played++;
-    if (g.winner === name) wins++;
-    for (const tn of g.turns) {
-      if (tn.p !== idx) continue;
-      const ds = tn.darts || [];
-      darts += ds.length;
-      if (tn.bust) continue;
-      const pts = ds.reduce((a, d) => a + val(d), 0);
-      scored += pts;
-      if (pts > best) best = pts;
-      if (pts === 180) t180++; else if (pts >= 100) t100++; else if (pts >= 60) t60++;
-    }
+    if (r.finished) finished++;
+    if (r.winner && r.winner.toLowerCase() === name.toLowerCase()) wins++;
+    darts += r.darts[idx];
+    scored += r.scored[idx];
+    if (r.best[idx] > best) best = r.best[idx];
+    t60 += r.t60[idx]; t100 += r.t100[idx]; t180 += r.t180[idx];
   }
-  return { name, played, wins, darts, avg: darts ? (scored / darts * 3) : 0, rate: played ? Math.round(wins / played * 100) : 0, best, t60, t100, t180 };
+  return { name, played, finished, unfinished: played - finished, wins, darts, avg: darts ? (scored / darts * 3) : 0, rate: finished ? Math.round(wins / finished * 100) : 0, best, t60, t100, t180 };
 }
 function h2h501(games, a, b) {
-  let played = 0, wa = 0, wb = 0;
-  for (const g of games) {
-    if (g.players.includes(a) && g.players.includes(b)) {
+  let played = 0, finished = 0, wa = 0, wb = 0;
+  for (const r of games) {
+    const ps = r.g.players.map((n) => n.toLowerCase());
+    if (ps.includes(a.toLowerCase()) && ps.includes(b.toLowerCase())) {
       played++;
-      if (g.winner === a) wa++; else if (g.winner === b) wb++;
+      if (r.finished) finished++;
+      if (r.winner && r.winner.toLowerCase() === a.toLowerCase()) wa++;
+      else if (r.winner && r.winner.toLowerCase() === b.toLowerCase()) wb++;
     }
   }
-  return { played, wa, wb };
+  return { played, finished, unfinished: played - finished, wa, wb };
+}
+function fmtMatchDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 }
 function statsScreen() {
-  const games = load501(), pick = s.spick || [0];
-  const pills = FAMILY.map((name, i) => btn('spick:' + i, name, pick.includes(i) ? 'yellow' : 'line', `aria-pressed="${pick.includes(i)}"`)).join('');
+  const games = load501(), pick = s.spick || [0], tab = s.stab || 'overview';
+  s.matchIds = games.map((r) => r.g.id);
+  const total501Darts = games.reduce((a, r) => a + r.totalDarts, 0);
+  const unfinCount = games.filter((r) => !r.finished).length;
+  const pills = FAMILY.map((name, i) => btn('spick:' + i, name, tab === 'overview' && pick.includes(i) ? 'yellow' : 'line', `aria-pressed="${tab === 'overview' && pick.includes(i)}"`)).join('');
+  const mBtn = btn('stab:' + (tab === 'matches' ? 'overview' : 'matches'), tab === 'matches' ? 'Overview' : `Matches (${games.length})`, tab === 'matches' ? 'yellow' : 'line');
   let body = '';
-  if (!pick.length) {
+  if (tab === 'matches') {
+    const perP = FAMILY.map((n) => { const d = player501(games, n).darts; return d ? `${n}: <b>${d}</b>` : ''; }).filter(Boolean).join(' · ');
+    const rows = games.map((r, mi) => {
+      const [p0, p1] = r.g.players;
+      const dt = fmtMatchDate(r.g.started);
+      const right = r.finished
+        ? `<span class="stmbadge">&#x1F3C6; ${r.winner} won</span>${btn('delmatch:' + mi, '×', 'stmdel', 'aria-label="Delete match"')}`
+        : `${btn(`setwin:${mi}_0`, `${p0} won`, 'yellow')}${btn(`setwin:${mi}_1`, `${p1} won`, 'white')}${btn('delmatch:' + mi, 'Delete', 'stmdel')}`;
+      return `<div class="stmrow${r.finished ? '' : ' unfin'}">
+        <div class="stminfo">
+          <strong>${p0} <small>(${r.left[0]} left · ${r.darts[0]} darts)</small> vs ${p1} <small>(${r.left[1]} left · ${r.darts[1]} darts)</small></strong>
+          <small>${dt ? dt + ' · ' : ''}${r.totalDarts} darts total${r.finished ? '' : ' · Unfinished (tap who won)'}</small>
+        </div>
+        <div class="stmact">${right}</div>
+      </div>`;
+    }).join('');
+    body = !games.length ? '<div class="stempty">No 501 matches saved yet.</div>'
+      : `<div class="stmsum"><span><b>${games.length}</b> 501 match${games.length === 1 ? '' : 'es'} · <b>${total501Darts.toLocaleString()}</b> 501 darts stored</span><span>${perP || 'No darts yet'}</span></div>
+         <div class="stmwrap">${rows}</div>`;
+  } else if (!pick.length) {
     body = '<div class="stempty">Pick 1 player for stats, or 2 players to compare head-to-head.</div>';
   } else if (pick.length === 1) {
     const p = player501(games, FAMILY[pick[0]]);
-    const r = 56, c = 2 * Math.PI * r, off = c * (1 - p.rate / 100);
+    const r = 56, c = 2 * Math.PI * r, off2 = c * (1 - p.rate / 100);
     const maxB = Math.max(1, p.t60, p.t100, p.t180);
-    body = !p.played ? `<div class="stempty">No 501 games saved for ${p.name} yet.</div>` : `<div class="stone">
+    const subWin = p.finished
+      ? `${p.wins} of ${p.finished} finished${p.unfinished ? `<br>${p.unfinished} unfinished` : ''}`
+      : `${p.unfinished} unfinished`;
+    const warn = p.unfinished ? `<div class="stwarn"><span>${p.unfinished} unfinished 501 match${p.unfinished === 1 ? '' : 'es'} had no winner saved.</span>${btn('stab:matches', 'Set winners', 'yellow')}</div>` : '';
+    body = !p.played ? `<div class="stempty">No 501 games saved for ${p.name} yet.</div>` : `${warn}<div class="stone">
       <div class="stcard stRingWrap">
         <svg viewBox="0 0 140 140" class="stRing"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#26292C" stroke-width="14"/>
-        <circle cx="70" cy="70" r="${r}" fill="none" stroke="#3DDC6B" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 70 70)"/>
-        <text x="70" y="76" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">${p.rate}%</text></svg>
-        <strong>Win Rate</strong><small>${p.wins} of ${p.played} games</small></div>
+        <circle cx="70" cy="70" r="${r}" fill="none" stroke="#3DDC6B" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off2.toFixed(1)}" transform="rotate(-90 70 70)"/>
+        <text x="70" y="76" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">${p.finished ? p.rate + '%' : '—'}</text></svg>
+        <strong>Win Rate</strong><small>${subWin}</small></div>
       <div class="stgrid">
         <div class="stcard"><b>${p.avg.toFixed(1)}</b><span>3-Dart Avg</span></div>
         <div class="stcard"><b>${p.best}</b><span>Best Turn</span></div>
-        <div class="stcard"><b>${p.darts}</b><span>Total Darts</span></div>
+        <div class="stcard"><b>${p.darts}</b><span>Darts Thrown</span></div>
         <div class="stcard"><b>${p.wins}</b><span>Wins</span></div>
       </div>
       <div class="stcard stBars"><h3>Power Turns</h3>
@@ -4094,21 +4232,27 @@ function statsScreen() {
       </div></div>`;
   } else {
     const a = player501(games, FAMILY[pick[0]]), b = player501(games, FAMILY[pick[1]]), h = h2h501(games, a.name, b.name);
-    const pctA = h.played ? Math.round(h.wa / h.played * 100) : 50;
+    const decided = h.wa + h.wb, pctA = decided ? Math.round(h.wa / decided * 100) : 50;
+    const hTitle = h.unfinished
+      ? `Head-to-Head (${h.finished} finished · ${h.unfinished} unfinished)`
+      : `Head-to-Head (${h.played} match${h.played === 1 ? '' : 'es'})`;
     const cmp = (label, va, vb, fmt = (x) => x) => `<div class="stcmp"><b class="${va > vb ? 'lead' : ''}">${fmt(va)}</b><span>${label}</span><b class="${vb > va ? 'lead' : ''}">${fmt(vb)}</b></div>`;
+    const warn = (h.unfinished || unfinCount) ? `<div class="stwarn"><span>${h.unfinished || unfinCount} match${(h.unfinished || unfinCount) === 1 ? '' : 'es'} ended without a saved winner — tap Matches to set who won.</span>${btn('stab:matches', 'Set winners', 'yellow')}</div>` : '';
     body = `<div class="sttwo">
-      <div class="stcard stH2H"><h3>Head-to-Head (${h.played} match${h.played === 1 ? '' : 'es'})</h3>
+      ${warn}
+      <div class="stcard stH2H"><h3>${hTitle}</h3>
         <div class="sthrow"><strong>${a.name} ${h.wa}</strong><span>vs</span><strong>${h.wb} ${b.name}</strong></div>
-        <div class="stbar2"><i style="width:${pctA}%"></i></div></div>
+        <div class="stbar2${decided ? '' : ' even'}"><i style="width:${pctA}%"></i></div></div>
       <div class="stcard stList">
         ${cmp('3-Dart Avg', a.avg, b.avg, (x) => x.toFixed(1))}
-        ${cmp('Win Rate', a.rate, b.rate, (x) => x + '%')}
+        ${cmp('Win Rate', a.finished ? a.rate : -1, b.finished ? b.rate : -1, (x) => x < 0 ? '—' : x + '%')}
         ${cmp('Best Turn', a.best, b.best)}
         ${cmp('100+ Turns', a.t100 + a.t180, b.t100 + b.t180)}
+        ${cmp('Darts Thrown', a.darts, b.darts)}
         ${cmp('Games Played', a.played, b.played)}
       </div></div>`;
   }
-  return `<div class="bar"><h1>501 Stats</h1><div class="stpick">${pills}</div>${btn('menu', 'Menu', 'white')}</div>${body}`;
+  return `<div class="bar"><h1>501 Stats</h1><div class="stpick">${pills}${mBtn}</div>${btn('menu', 'Menu', 'white')}</div>${body}`;
 }
 
 /* ================= screens ================= *//* ================= screens ================= */
@@ -4474,8 +4618,14 @@ const screens = {
       <div class="foot three">${btn('menu', 'Menu', 'line undo')}${btn('go', s.game === 'x01' ? 'Start game' : 'Next', 'white', off(!ok))}${btn('nobody', 'Clear', 'line undo', off(!n))}</div>`;
   },
 
-  leave: () => `<div class="ask"><h1>Leave this game?</h1><p>The game won't be finished.</p></div>
-    <div class="foot two2">${btn('stay', 'Keep playing', 'white')}${btn('menu', 'Leave game', 'line undo')}</div>`,
+  leave: () => {
+    const won501 = s.game === 'x01' && s.back === 'board' && standing().won;
+    return won501
+      ? `<div class="ask"><h1>${nm(s.turn)} won!</h1><p>Save the win before going to the menu?</p></div>
+        <div class="foot three">${btn('saveleave', `Save ${nm(s.turn)}'s win`, 'yellow')}${btn('stay', 'Keep playing', 'white')}${btn('menu', 'Leave unsaved', 'line undo')}</div>`
+      : `<div class="ask"><h1>Leave this game?</h1><p>The game won't be finished.</p></div>
+        <div class="foot two2">${btn('stay', 'Keep playing', 'white')}${btn('menu', 'Leave game', 'line undo')}</div>`;
+  },
 
   /* ----- 501 ----- */
   board: () => {

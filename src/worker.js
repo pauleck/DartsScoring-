@@ -18,6 +18,7 @@ export default {
       if (pathname === '/api/status' && request.method === 'GET') {
         return json(await env.DB.prepare('SELECT COUNT(*) AS games, COALESCE(SUM(darts), 0) AS darts FROM games').first());
       }
+      if (pathname === '/api/games' && request.method === 'GET') return await getGames(env.DB);
       if (pathname === '/api/colors' && request.method === 'GET') return await getColors(env.DB);
       if (pathname === '/api/colors' && request.method === 'PUT') return await putColors(request, env.DB);
       const id = pathname.match(/^\/api\/games\/([\w.:-]{10,60})$/)?.[1];
@@ -82,6 +83,51 @@ async function allowed(request, env) {
 }
 function decodeURIComponentSafe(t) { try { return decodeURIComponent(t); } catch { return ''; } }
 
+async function getGames(db) {
+  const [gRes, gpRes, dRes] = await db.batch([
+    db.prepare(`SELECT g.id, g.started_at, g.ended_at, g.app_version, w.name AS winner
+      FROM games g LEFT JOIN players w ON w.id = g.winner_id
+      WHERE g.type = '501' ORDER BY g.started_at DESC LIMIT 200`),
+    db.prepare(`SELECT gp.game_id, gp.seat, p.name
+      FROM game_players gp JOIN players p ON p.id = gp.player_id
+      JOIN games g ON g.id = gp.game_id WHERE g.type = '501'
+      ORDER BY gp.game_id, gp.seat`),
+    db.prepare(`SELECT d.game_id, d.turn, d.dart, p.name, d.code, d.bust, d.thrown_at
+      FROM darts d JOIN players p ON p.id = d.player_id
+      JOIN games g ON g.id = d.game_id WHERE g.type = '501'
+      ORDER BY d.game_id, d.turn, d.dart`)
+  ]);
+  const byId = new Map();
+  for (const r of gRes.results || []) {
+    byId.set(r.id, {
+      v: 1, id: r.id, game: '501', app: r.app_version || '',
+      started: r.started_at, ended: r.ended_at || null,
+      players: [], winner: r.winner || null, turns: []
+    });
+  }
+  for (const r of gpRes.results || []) {
+    const g = byId.get(r.game_id);
+    if (g) g.players[r.seat] = r.name;
+  }
+  const turnMap = new Map();
+  for (const d of dRes.results || []) {
+    const g = byId.get(d.game_id);
+    if (!g) continue;
+    const key = d.game_id + '#' + d.turn;
+    let tn = turnMap.get(key);
+    if (!tn) {
+      const pIdx = g.players.indexOf(d.name);
+      tn = { p: pIdx >= 0 ? pIdx : (d.turn % 2), at: d.thrown_at, darts: [] };
+      if (d.bust) tn.bust = true;
+      turnMap.set(key, tn);
+      g.turns.push(tn);
+    }
+    tn.darts.push(d.code);
+    if (d.bust) tn.bust = true;
+  }
+  return json({ games: [...byId.values()].filter((g) => g.players.length === 2 && g.turns.length > 0) });
+}
+
 async function putGame(id, request, db) {
   const text = await request.text();
   if (text.length > 100_000) return json({ error: 'Too big' }, 413);
@@ -142,6 +188,11 @@ export function replay501(rec) {
     if (won) { me.won = 1; winner = me.name; }
     darts.push(...rows);
   });
+  if (!winner && rec.ended !== null && typeof rec.winner === 'string' && rec.players.includes(rec.winner)) {
+    winner = rec.winner;
+    const wp = players.find((p) => p.name === winner);
+    if (wp) wp.won = 1;
+  }
   need((rec.ended !== null) === (winner !== null) && (rec.winner ?? null) === winner, 'Winner does not match the darts');
   return { players, darts, winner };
 }
