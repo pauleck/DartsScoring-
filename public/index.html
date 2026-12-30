@@ -646,7 +646,7 @@ button:disabled .new{background:var(--yel)}
 .nflybtn{border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.18);background:rgba(14,22,34,.72);color:#F4F8FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding:calc(var(--u)*4)}
 .nflybtn b{font-size:calc(var(--u)*34);line-height:.95;color:#FFFFFF}
 .nflybtn small{font-size:calc(var(--u)*19);color:#B4C8E0;font-weight:600;line-height:1}
-.nflybtn .yrisk{color:#FF8C96}
+.nflybtn .yrisk,.nflhint .yrisk{color:#FF8C96;font-weight:700}
 .nflybtn.on{border-color:#FFD84A;background:linear-gradient(180deg,rgba(255,216,74,.26) 0%,rgba(230,156,16,.38) 100%);box-shadow:0 0 calc(var(--u)*14) rgba(255,216,74,.36)}
 .nflybtn.on b{color:#FFE76B}
 .nflspecbox{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*8);border-radius:calc(var(--u)*16);background:rgba(255,255,255,.05);border:calc(var(--u)*2) solid rgba(255,216,74,.28);text-align:center}
@@ -956,7 +956,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.4', BUILT = 'Dec 30, 2026, 12:18 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.5', BUILT = 'Dec 30, 2026, 4:03 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -971,7 +971,7 @@ const GAMES = {
   snakes: { name: 'Snakes & Ladders', sub: '2 to 4 players<br>Darts are the dice', min: 2, max: 4, ready: true },
   limbo: { name: 'Limbo', sub: '2 to 4 players<br>Stay under the bar', min: 2, max: 4, ready: true },
   shrink: { name: 'Shrink Zone', sub: '2 to 4 players<br>Yellow shrinks each round', min: 2, max: 4, ready: true },
-  nfl: { name: 'NFL Darts', sub: '2 players<br>Drive for the touchdown', min: 2, max: 2, ready: true }
+  nfl: { name: 'Gridiron', sub: '2 players<br>Drive for the touchdown', min: 2, max: 2, ready: true }
 };
 const RULES = {
   x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
@@ -983,7 +983,7 @@ const RULES = {
   snakes: ['The dartboard acts as a 6-sided die — outer rings roll higher numbers.', 'Climb ladders up and slide down snakes across 64 squares.', 'First to reach 64 (or leader after 6 rounds) wins.'],
   limbo: ['Start with 3 lives and a bar at 60.', 'Throw 3 darts to score strictly under the bar — your score becomes the new lower bar!', 'Hit or go over the bar to lose a life (misses add +25). Last standing wins.'],
   shrink: ['6 rounds: the glowing yellow zone shrinks from 10 slices down to 1!', 'Score +1 point for every dart that lands in the yellow zone.', 'Highest total after 6 rounds wins.'],
-  nfl: ['4 quarters with a live 15:00 dart-based clock! Starts with a Kickoff — higher dart score = better field position.', 'Each dart is 1 down: choose RUN or PASS and pick your yards (+3 to +30), or call PUNT / FIELD GOAL.', 'Aggressive runs risk orange FUMBLE slices; passes add yellow PASS INTERFERENCE flags (auto 1st down!) and red INT! zones.', 'Keep driving for 1st downs and Touchdowns (+6 + Extra Point or 2-Pt). Most points when the Q4 clock hits 0:00 wins!']
+  nfl: ['4 quarters with a live 15:00 dart-based clock! Starts with a Kickoff — higher dart score = better field position.', 'Each dart is 1 down: pick RUN or PASS and choose your yards (+3 to +30), or call PUNT / FIELD GOAL.', 'Tight gold targets shrink from 5 slices down to 1 (Double/Triple only for +30!), flanked by orange FUMBLE numbers on runs and red INT! numbers + yellow PI flags on passes.', 'Drive for Touchdowns (+6 + XP or 2-Pt) or Field Goals (+3). Most points when the Q4 clock hits 0:00 wins!']
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
 const NO_FINISH = [169, 168, 166, 165, 163, 162, 159];           // under 170 but not possible in 3 darts
@@ -1607,52 +1607,55 @@ function saveShrink() {
   s.zstart = Math.floor(Math.random() * 20); s.zspin++;
 }
 
-/* ================= NFL Darts rules =================
-   2 players, 4 Quarters (8 total drives: 4 possessions each; matching OT drives if tied).
+/* ================= Gridiron rules =================
+   2 players, 4 Quarters with live 15:00 dart-based clock (+ OT if tied).
    Starts with a Kickoff: 1 dart score determines starting field position.
-   Offense calls each play (1 dart = 1 down): Run (+3/+5), Pass (+10/+20/+30), Punt, or Field Goal.
-   More aggressive plays highlight fewer yellow slices; FG needs more points the further out you are.
-   Offense stays up until they score (TD + PAT/2-pt, or FG), punt, or turn over on downs! */
+   Offense calls each play (1 dart = 1 down): Run or Pass (+3 to +30 yds), Punt, or Field Goal.
+   Tight gold targets shrink from 5 slices down to 1 (D/T only for +30), flanked by orange FUMBLE numbers on runs and crimson INT! numbers on passes! */
 const NFL_QTR_SECS = 900; // 15:00 per quarter; each dart ticks game clock (Run 1:30, Pass 1:15, Inc 0:30, Kick/Punt/FG 0:45)
 const NFL_YARDS = [3, 5, 10, 15, 20, 30];
 const NFL_TIERS = {
   run: {
-    3:  { slices: 10, danger: 0, pi: 0, label: 'Dive' },
-    5:  { slices: 8,  danger: 1, pi: 0, label: 'Sweep' },
-    10: { slices: 6,  danger: 2, pi: 0, label: 'Counter' },
-    15: { slices: 4,  danger: 3, pi: 0, label: 'Draw' },
-    20: { slices: 3,  danger: 4, pi: 0, label: 'Stretch' },
-    30: { slices: 2,  danger: 5, pi: 0, label: 'Breakaway' }
+    3:  { slices: 5, danger: 2, pi: 0, gap: 1, ringOnly: false, label: 'Dive' },
+    5:  { slices: 4, danger: 3, pi: 0, gap: 1, ringOnly: false, label: 'Sweep' },
+    10: { slices: 3, danger: 4, pi: 0, gap: 0, ringOnly: false, label: 'Counter' },
+    15: { slices: 2, danger: 5, pi: 0, gap: 0, ringOnly: false, label: 'Draw' },
+    20: { slices: 1, danger: 6, pi: 0, gap: 0, ringOnly: false, label: 'Stretch' },
+    30: { slices: 1, danger: 7, pi: 0, gap: 0, ringOnly: true,  label: 'Breakaway' }
   },
   pass: {
-    3:  { slices: 10, danger: 0, pi: 1, label: 'Screen' },
-    5:  { slices: 8,  danger: 1, pi: 1, label: 'Slant' },
-    10: { slices: 6,  danger: 2, pi: 1, label: 'Out Route' },
-    15: { slices: 4,  danger: 3, pi: 2, label: 'Corner' },
-    20: { slices: 3,  danger: 4, pi: 2, label: 'Deep Post' },
-    30: { slices: 2,  danger: 6, pi: 2, label: 'Hail Mary' }
+    3:  { slices: 5, danger: 3, pi: 1, gap: 1, ringOnly: false, label: 'Screen' },
+    5:  { slices: 4, danger: 4, pi: 1, gap: 0, ringOnly: false, label: 'Slant' },
+    10: { slices: 3, danger: 5, pi: 1, gap: 0, ringOnly: false, label: 'Out Route' },
+    15: { slices: 2, danger: 6, pi: 1, gap: 0, ringOnly: false, label: 'Corner' },
+    20: { slices: 1, danger: 7, pi: 1, gap: 0, ringOnly: false, label: 'Deep Post' },
+    30: { slices: 1, danger: 8, pi: 1, gap: 0, ringOnly: true,  label: 'Hail Mary' }
   }
 };
 const nflPlaySpec = (cat = s.ncat, yds = s.nyds) => {
-  if (cat === 'punt') return { cat: 'punt', yds: 0, slices: 0, danger: 0, pi: 0, name: 'Punt' };
-  if (cat === 'fg') return { cat: 'fg', yds: 0, slices: 0, danger: 0, pi: 0, name: 'Field Goal' };
+  if (cat === 'punt') return { cat: 'punt', yds: 0, slices: 0, danger: 0, pi: 0, gap: 0, ringOnly: false, name: 'Punt' };
+  if (cat === 'fg') return { cat: 'fg', yds: 0, slices: 0, danger: 0, pi: 0, gap: 0, ringOnly: false, name: 'Field Goal' };
   const t = NFL_TIERS[cat === 'pass' ? 'pass' : 'run'][yds] || NFL_TIERS.run[5];
   return { cat: cat === 'pass' ? 'pass' : 'run', yds, ...t, name: `${t.label} (+${yds})` };
 };
-const nflIntStart = (start, slices, danger) => (start + 10 + Math.floor((slices - danger) / 2) + 20) % 20;
-const nflPiIndices = (start, slices, pi) => {
-  const out = [];
-  if (pi >= 1) out.push((start - 1 + 20) % 20);
-  if (pi >= 2) out.push((start + slices) % 20);
-  return out;
-};
+function nflZones(start, play) {
+  const { slices = 0, danger = 0, pi = 0, gap = 0 } = play;
+  const gold = [], leftD = [], rightD = [], piIdx = [];
+  for (let k = 0; k < slices; k++) gold.push((start + k) % 20);
+  const nL = Math.floor(danger / 2), nR = danger - nL;
+  for (let k = nL; k >= 1; k--) leftD.push((start - gap - k + 40) % 20);
+  for (let k = 0; k < nR; k++) rightD.push((start + slices + gap + k) % 20);
+  if (pi >= 1) piIdx.push((start - gap - nL - 1 + 40) % 20);
+  if (pi >= 2) piIdx.push((start + slices + gap + nR) % 20);
+  return { gold, leftD, rightD, dList: [...leftD, ...rightD], piIdx };
+}
 const NFL_PATS = {
-  xp:  { name: 'Extra Point',     pts: 1, need: 12, desc: '+1 pt · Need 12+ pts' },
-  two: { name: '2-Pt Conversion', pts: 2, need: 30, desc: '+2 pts · Need 30+ pts' }
+  xp:  { name: 'Extra Point',     pts: 1, need: 18, desc: '+1 pt · Need 18+ pts' },
+  two: { name: '2-Pt Conversion', pts: 2, need: 36, desc: '+2 pts · Need 36+ pts' }
 };
 const nflFgInfo = (ball) => {
   const yds = (100 - ball) + 17;
-  const need = Math.min(54, Math.max(8, Math.round((yds - 15) * 0.9)));
+  const need = Math.min(57, Math.max(15, Math.round((yds - 10) * 1.05)));
   return { yds, need };
 };
 const nflFieldX = (offense, ball) => offense === 0 ? ball : (100 - ball);
@@ -1724,7 +1727,7 @@ function nflThrow(mode, arg) {
     const code = arg === '0' ? 'Miss' : arg;
     const pts = val(code);
     collect(t, [code], true);
-    const startYd = Math.min(95, 15 + Math.round(pts * 1.25));
+    const startYd = Math.min(80, 12 + Math.round(pts * 0.85));
     const fromX = nflFieldX(t, 0), toX = nflFieldX(t, startYd);
     s.nphase = 'drive'; s.nball = startYd; s.ndown = 1; s.nfirst = Math.min(100, startYd + 10);
     s.ncat = 'run'; s.nyds = 5; s.nzstart = Math.floor(Math.random() * 20);
@@ -4754,7 +4757,7 @@ function nflFieldSvg() {
       <line x1="1138" y1="${YM - 30}" x2="1138" y2="${YM + 30}"/><line x1="1138" y1="${YM - 30}" x2="1129" y2="${YM - 30}"/><line x1="1138" y1="${YM + 30}" x2="1129" y2="${YM + 30}"/>
     </g>`;
 
-  return `<svg class="nflfield" viewBox="0 0 1160 310" preserveAspectRatio="xMidYMid meet" role="img" aria-label="NFL Stadium, ball on ${nflSpotText(s.nball)}">
+  return `<svg class="nflfield" viewBox="0 0 1160 310" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Gridiron Stadium, ball on ${nflSpotText(s.nball)}">
     <defs>
       <radialGradient id="nflLights" cx="50%" cy="50%" r="68%"><stop offset="0%" stop-color="#FFFCE8" stop-opacity=".14"/><stop offset="72%" stop-color="#0A2814" stop-opacity="0"/><stop offset="100%" stop-color="#020E06" stop-opacity=".34"/></radialGradient>
       <pattern id="ezDiag0" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="18" fill="#FFFFFF" opacity=".09"/></pattern>
@@ -4796,16 +4799,13 @@ function nflBoardSvg() {
   const play = nflPlaySpec();
   const mode = s.nphase === 'kickoff' || play.cat === 'punt' ? 'score'
     : (s.nphase === 'pat' || play.cat === 'fg') ? 'need' : 'zone';
-  const need = s.nphase === 'pat' ? (NFL_PATS[s.npat]?.need || 12) : play.cat === 'fg' ? nflFgInfo(s.nball).need : 0;
-  const slices = mode === 'zone' ? play.slices : 0;
-  const danger = mode === 'zone' ? play.danger : 0;
-  const piList = mode === 'zone' ? nflPiIndices(s.nzstart, slices, play.pi) : [];
-  const dStart = danger ? nflIntStart(s.nzstart, slices, danger) : -1;
-  const isInY = (i) => (i - s.nzstart + 20) % 20 < slices;
-  const isInPi = (i) => !isInY(i) && piList.includes(i);
-  const isInD = (i) => danger > 0 && !isInY(i) && !isInPi(i) && ((i - dStart + 20) % 20 < danger);
+  const need = s.nphase === 'pat' ? (NFL_PATS[s.npat]?.need || 18) : play.cat === 'fg' ? nflFgInfo(s.nball).need : 0;
 
   if (mode === 'zone') {
+    const z = nflZones(s.nzstart, play);
+    const goldSet = new Set(z.gold), piSet = new Set(z.piIdx), dSet = new Set(z.dList);
+    const slices = play.slices, isFum = play.cat === 'run';
+
     const baseWedges = RING.map((n, i) => {
       const d = i * 18, pale = i % 2 === 1;
       const single = pale ? '#EFE6CF' : '#1B1C1F', ringCol = pale ? '#1E9E49' : '#D92B2B';
@@ -4816,10 +4816,19 @@ function nflBoardSvg() {
         <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="${ringCol}" stroke="#D2D6DC" stroke-width="1.3"/>
       </g>`;
     }).join('');
+
     const yStart = s.nzstart * 18 - 9, yEnd = (s.nzstart + slices) * 18 - 9;
-    const yellowWedges = Array.from({ length: slices }, (_, k) => {
-      const i = (s.nzstart + k) % 20, d = i * 18, pale = i % 2 === 1;
+    const yellowWedges = z.gold.map((i) => {
+      const d = i * 18, pale = i % 2 === 1;
       const yBed = pale ? '#FFE85E' : '#FFD41A', yRing = pale ? '#F7B814' : '#E39400';
+      if (play.ringOnly) {
+        const [gx, gy] = polar(0, 0, 120, d).split(' ');
+        return `<g>
+          <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="#FFE44D" stroke="#FFF9C4" stroke-width="2.4"/>
+          <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="#FFE44D" stroke="#FFF9C4" stroke-width="2.4"/>
+          <text x="${gx}" y="${+gy + 6}" text-anchor="middle" font-size="16" font-weight="900" fill="#FFE86B" stroke="#261400" stroke-width="3.5" paint-order="stroke" style="pointer-events:none">D/T</text>
+        </g>`;
+      }
       return `<g>
         <path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="${yBed}" fill-opacity=".93" stroke="#7A4B00" stroke-width="1.3"/>
         <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="${yRing}" fill-opacity=".96" stroke="#7A4B00" stroke-width="1.3"/>
@@ -4828,40 +4837,53 @@ function nflBoardSvg() {
       </g>`;
     }).join('');
     const large = slices * 18 > 180 ? 1 : 0;
-    const yOut = `<path d="M${polar(0, 0, 22, yStart)}L${polar(0, 0, 158, yStart)}A158 158 0 ${large} 1 ${polar(0, 0, 158, yEnd)}L${polar(0, 0, 22, yEnd)}A22 22 0 ${large} 0 ${polar(0, 0, 22, yStart)}Z" fill="none" stroke="#FFF7B8" stroke-width="4" stroke-linejoin="round"/>`;
+    const yOut = play.ringOnly ? ''
+      : `<path d="M${polar(0, 0, 22, yStart)}L${polar(0, 0, 158, yStart)}A158 158 0 ${large} 1 ${polar(0, 0, 158, yEnd)}L${polar(0, 0, 22, yEnd)}A22 22 0 ${large} 0 ${polar(0, 0, 22, yStart)}Z" fill="none" stroke="#FFF7B8" stroke-width="4" stroke-linejoin="round"/>`;
 
-    // Yellow Penalty Flag PASS INTERFERENCE slices right adjacent to the pass target!
-    const piHtml = piList.map((i) => {
+    // Yellow Penalty Flag PASS INTERFERENCE slice on passes
+    const piHtml = z.piIdx.map((i) => {
       const d = i * 18, [px, py] = polar(0, 0, 118, d).split(' ');
-      return `<g><path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="#F5B800" fill-opacity=".52" stroke="#FFF49A" stroke-width="2.4" stroke-dasharray="6 4"/>
+      return `<g><path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="#F5B800" fill-opacity=".50" stroke="#FFF49A" stroke-width="2.4" stroke-dasharray="6 4"/>
         <text x="${px}" y="${+py + 7}" text-anchor="middle" font-size="18" font-weight="800" fill="#FFF9C4" stroke="#4A2E00" stroke-width="3.5" paint-order="stroke" style="pointer-events:none">PI</text></g>`;
     }).join('');
 
-    // Danger Turnover zone (Crimson INT! on Pass, Orange-Red FUM! on Run) opposite the target!
-    let dangerHtml = '';
-    if (danger > 0) {
-      const isFum = play.cat === 'run';
-      const dA = dStart * 18 - 9, dB = (dStart + danger) * 18 - 9;
-      const dWedges = Array.from({ length: danger }, (_, k) => {
-        const i = (dStart + k) % 20, d = i * 18, pale = i % 2 === 1;
+    // Flanking Danger Turnover wings (Orange-Red FUM! on Run, Crimson INT! on Pass) hugging BOTH sides of target!
+    const drawWing = (list) => {
+      if (!list.length) return '';
+      const wStart = list[0], len = list.length;
+      const dA = wStart * 18 - 9, dB = (wStart + len) * 18 - 9;
+      const dWedges = list.map((i) => {
+        const d = i * 18, pale = i % 2 === 1;
         const f = isFum ? (pale ? '#F06A14' : '#C43C08') : (pale ? '#E61E34' : '#B80E22');
         return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${f}" fill-opacity=".86" stroke="${isFum ? '#FFD099' : '#FF8A96'}" stroke-width="1.4"/>`;
       }).join('');
-      const dLarge = danger * 18 > 180 ? 1 : 0;
-      const dMidDeg = (dStart + danger / 2 - 0.5) * 18;
+      const dLarge = len * 18 > 180 ? 1 : 0;
+      const dMidDeg = (wStart + len / 2 - 0.5) * 18;
       const [ix, iy] = polar(0, 0, 118, dMidDeg).split(' ');
-      dangerHtml = `<g class="nflint-pulse">${dWedges}
-        <path d="M${polar(0, 0, 22, dA)}L${polar(0, 0, 158, dA)}A158 158 0 ${dLarge} 1 ${polar(0, 0, 158, dB)}L${polar(0, 0, 22, dB)}A22 22 0 ${dLarge} 0 ${polar(0, 0, 22, dA)}Z" fill="none" stroke="${isFum ? '#FFD099' : '#FF9AA6'}" stroke-width="3.6" stroke-linejoin="round"/>
-        <text x="${ix}" y="${+iy + 9}" text-anchor="middle" font-size="${danger === 1 ? 18 : 25}" font-weight="700" fill="#FFF4F4" stroke="#4A0608" stroke-width="4" paint-order="stroke" style="pointer-events:none">${isFum ? 'FUM!' : 'INT!'}</text>
+      return `<g class="nflint-pulse">${dWedges}
+        <path d="M${polar(0, 0, 22, dA)}L${polar(0, 0, 158, dA)}A158 158 0 ${dLarge} 1 ${polar(0, 0, 158, dB)}L${polar(0, 0, 22, dB)}A22 22 0 ${dLarge} 0 ${polar(0, 0, 22, dA)}Z" fill="none" stroke="${isFum ? '#FFD099' : '#FF9AA6'}" stroke-width="3.2" stroke-linejoin="round"/>
+        <text x="${ix}" y="${+iy + 7}" text-anchor="middle" font-size="${len === 1 ? 16 : 21}" font-weight="800" fill="#FFF4F4" stroke="#4A0608" stroke-width="3.8" paint-order="stroke" style="pointer-events:none">${isFum ? 'FUM!' : 'INT!'}</text>
       </g>`;
-    }
+    };
+    const dangerHtml = drawWing(z.leftD) + drawWing(z.rightD);
 
     const hits = RING.map((n, i) => {
-      const inY = isInY(i), inP = isInPi(i), inD = isInD(i), d = i * 18, [tx, ty] = polar(0, 0, 179, d).split(' ');
-      const actCode = inY ? 'nflhit:1' : inP ? 'nflhit:4' : inD ? (play.cat === 'run' ? 'nflhit:3' : 'nflhit:2') : 'nflhit:0';
-      const rimTint = inY ? 'rgba(255,216,56,.22)' : inP ? 'rgba(245,184,0,.22)' : inD ? (play.cat === 'run' ? 'rgba(240,106,20,.34)' : 'rgba(230,30,52,.36)') : '';
-      const txtCol = inY ? '#FFE44D' : inP ? '#FFF59D' : inD ? (play.cat === 'run' ? '#FFB870' : '#FF7A88') : '#F2F4F7';
-      return `<g role="button" tabindex="0" data-a="${actCode}" aria-label="${n} ${inY ? 'Complete' : inP ? 'Pass Interference' : inD ? (play.cat === 'run' ? 'Fumble' : 'Interception') : 'Miss'}">
+      const inY = goldSet.has(i), inP = piSet.has(i), inD = dSet.has(i), d = i * 18, [tx, ty] = polar(0, 0, 179, d).split(' ');
+      const rimTint = inY ? 'rgba(255,216,56,.26)' : inP ? 'rgba(245,184,0,.22)' : inD ? (isFum ? 'rgba(240,106,20,.38)' : 'rgba(230,30,52,.40)') : '';
+      const txtCol = inY ? '#FFE44D' : inP ? '#FFF59D' : inD ? (isFum ? '#FFB870' : '#FF7A88') : '#F2F4F7';
+      if (inY && play.ringOnly) {
+        return `<g>
+          <g role="button" tabindex="0" data-a="nflhit:0" aria-label="Single ${n} miss"><path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="transparent"/><path d="${wedge(0, 0, 98, 142, d - 9, d + 9)}" fill="transparent"/></g>
+          <g role="button" tabindex="0" data-a="nflhit:1" aria-label="Double or Triple ${n} Complete">
+            <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="transparent"/>
+            <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="transparent"/>
+            <path d="${wedge(0, 0, 160, 198, d - 9, d + 9)}" fill="${rimTint}"/>
+            <text x="${tx}" y="${+ty + 8}" text-anchor="middle" font-size="23" font-weight="700" fill="${txtCol}" style="pointer-events:none">${n}</text>
+          </g>
+        </g>`;
+      }
+      const actCode = inY ? 'nflhit:1' : inP ? 'nflhit:4' : inD ? (isFum ? 'nflhit:3' : 'nflhit:2') : 'nflhit:0';
+      return `<g role="button" tabindex="0" data-a="${actCode}" aria-label="${n} ${inY ? 'Complete' : inP ? 'Pass Interference' : inD ? (isFum ? 'Fumble' : 'Interception') : 'Miss'}">
         ${rimTint ? `<path d="${wedge(0, 0, 160, 198, d - 9, d + 9)}" fill="${rimTint}"/>` : ''}
         <path d="${wedge(0, 0, 22, 198, d - 9, d + 9)}" fill="transparent"/>
         <text x="${tx}" y="${+ty + 8}" text-anchor="middle" font-size="23" font-weight="700" fill="${txtCol}" style="pointer-events:none">${n}</text>
@@ -4929,9 +4951,9 @@ function nflScreen() {
     bookHead = `<h2>Kickoff Return: ${nm(t)}</h2><span class="nbtag">THROW 1 DART · 0:45</span>`;
     bookBody = `<div class="nflkickbox">
       <div class="nflkguide">
-        <div><b>0–15 pts</b><span>Own 15–34</span></div>
-        <div><b>20–35 pts</b><span>Own 40 – Opp 41</span></div>
-        <div><b>Bull / T20</b><span>Opp 22 – Opp 10!</span></div>
+        <div><b>0–15 pts</b><span>Own 12–25</span></div>
+        <div><b>20–35 pts</b><span>Own 29–42</span></div>
+        <div><b>Bull / T20</b><span>Opp 45–37!</span></div>
       </div>
       <div class="nflqrow">
         ${btn('nflscore:S20', '20 pts', '')}
@@ -4947,16 +4969,18 @@ function nflScreen() {
     const patBtn = (id, label, sub, cls) => btn('nflpat:' + id, `<b>${label}</b><small>${sub}</small>`, `nflcat ${cls}${s.npat === id ? ' on' : ''}`);
     bookHead = `<h2>After Touchdown: ${nm(t)}</h2><span class="nbtag">NEED ${pat.need}+ PTS</span>`;
     bookBody = `<div class="nflpatgrid">
-      ${patBtn('xp', 'Extra Point (+1)', 'Need 12+ pts (1 dart)', 'cspec')}
-      ${patBtn('two', '2-Pt Conversion (+2)', 'Need 30+ pts (1 dart)', 'cpass')}
+      ${patBtn('xp', 'Extra Point (+1)', 'Need 18+ pts (1 dart)', 'cspec')}
+      ${patBtn('two', '2-Pt Conversion (+2)', 'Need 36+ pts (1 dart)', 'cpass')}
     </div>`;
     footHint = `Hit any <b>gold bed (${pat.need}+ pts)</b> on the dartboard to convert!`;
   } else {
     missAct = (play.cat === 'punt' || play.cat === 'fg') ? 'nflscore:0' : 'nflhit:0';
+    const z = (play.cat === 'run' || play.cat === 'pass') ? nflZones(s.nzstart, play) : null;
+    const gLbl = play.ringOnly ? '1 D/T' : `${play.slices} GOLD`;
     const tag = play.cat === 'fg' ? `${fg.yds}-YD FG · NEED ${fg.need}+`
       : play.cat === 'punt' ? 'PUNT · TAP SCORE'
-      : play.cat === 'pass' ? `${play.slices} GOLD · ${play.pi} PI · ${play.danger} INT`
-      : `${play.slices} GOLD${play.danger ? ` · ${play.danger} FUMBLE` : ' · SAFE'}`;
+      : play.cat === 'pass' ? `${gLbl} · ${play.pi} PI · ${play.danger} INT`
+      : `${gLbl} · ${play.danger} FUMBLE`;
     bookHead = `<h2>${nm(t)} Play Caller</h2><span class="nbtag">${tag}</span>`;
     const tabs = `<div class="nflcats">
       ${catBtn('run', 'RUN', '1:30 clock', 'crun')}
@@ -4968,16 +4992,18 @@ function nflScreen() {
       const tiers = NFL_TIERS[play.cat];
       const yBtns = NFL_YARDS.map((y) => {
         const ti = tiers[y];
-        const risk = ti.danger ? `<span class="yrisk">${ti.danger} ${play.cat === 'run' ? 'FUM' : 'INT'}</span>` : 'safe';
-        return btn('nflyds:' + y, `<b>+${y} yds</b><small>${ti.slices} gold · ${risk}</small>`, `nflybtn${s.nyds === y ? ' on' : ''}`);
+        const gl = ti.ringOnly ? '1 D/T' : `${ti.slices} gold`;
+        const risk = `<span class="yrisk">${ti.danger} ${play.cat === 'run' ? 'FUM' : 'INT'}</span>`;
+        return btn('nflyds:' + y, `<b>+${y} yds</b><small>${gl} · ${risk}</small>`, `nflybtn${s.nyds === y ? ' on' : ''}`);
       }).join('');
       bookBody = `${tabs}<div class="nflyds">${yBtns}</div>`;
+      const dNums = z.dList.map((i) => RING[i]).join(', ');
       if (play.cat === 'pass') {
-        extraBtns = btn('nflhit:4', 'PI Flag', 'nflpibtn') + (play.danger ? btn('nflhit:2', 'INT!', 'nflintbtn') : '');
-        footHint = `<b>${play.label} (+${play.yds}y)</b>: ${play.slices} gold · ${play.pi} PI · ${play.danger} INT`;
+        extraBtns = btn('nflhit:4', 'PI Flag', 'nflpibtn') + btn('nflhit:2', 'INT!', 'nflintbtn');
+        footHint = `<b>${play.label} (+${play.yds}y)</b> · INT: <span class="yrisk">${dNums}</span>`;
       } else {
-        extraBtns = play.danger ? btn('nflhit:3', 'Fumble!', 'nflfumbtn') : '';
-        footHint = `<b>${play.label} (+${play.yds}y)</b>: ${play.slices} gold${play.danger ? ` · avoid ${play.danger} orange FUM!` : ' · safe!'}`;
+        extraBtns = btn('nflhit:3', 'Fumble!', 'nflfumbtn');
+        footHint = `<b>${play.label} (+${play.yds}y)</b> · FUM: <span class="yrisk">${dNums}</span>`;
       }
     } else if (play.cat === 'punt') {
       bookBody = `${tabs}<div class="nflspecbox"><strong>PUNT FROM ${nflSpotText(s.nball)}</strong><p>Tap the dart you throw on the board.<br>Punt travels <b>20 + dart score</b> yards downfield (past goal line = Touchback at Own 20).</p></div>`;
