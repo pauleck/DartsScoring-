@@ -629,6 +629,7 @@ button:disabled .new{background:var(--yel)}
 .nflcall.red{background:linear-gradient(180deg,#DF2E38,#9E141C);color:#fff;border-color:#FF9AA2}
 .nflcall.blue{background:linear-gradient(180deg,#1D78E8,#0D4AA2);color:#fff;border-color:#9AD0FF}
 .nflcall.org{background:linear-gradient(180deg,#FF7A1A,#C43A08);color:#fff;border-color:#FFD099}
+.nflcall.purp{background:linear-gradient(180deg,#943CFF,#5814B8);color:#fff;border-color:#E4C2FF}
 .nflbot{flex:1;min-height:0;display:flex;gap:calc(var(--u)*12);align-items:stretch}
 .nflbook{flex:1;min-width:0;border-radius:calc(var(--u)*20);background:linear-gradient(180deg,rgba(24,38,56,.92) 0%,rgba(11,18,28,.96) 100%);border:calc(var(--u)*2.5) solid rgba(150,195,255,.26);padding:calc(var(--u)*10) calc(var(--u)*14);display:flex;flex-direction:column;gap:calc(var(--u)*8);box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) rgba(0,0,0,.45)}
 .nflbhead{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);padding-bottom:calc(var(--u)*5);border-bottom:calc(var(--u)*2) solid rgba(255,255,255,.14)}
@@ -645,8 +646,9 @@ button:disabled .new{background:var(--yel)}
 .nflyds{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:calc(var(--u)*8)}
 .nflybtn{border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.18);background:rgba(14,22,34,.72);color:#F4F8FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding:calc(var(--u)*4)}
 .nflybtn b{font-size:calc(var(--u)*34);line-height:.95;color:#FFFFFF}
-.nflybtn small{font-size:calc(var(--u)*19);color:#B4C8E0;font-weight:600;line-height:1}
+.nflybtn small{font-size:calc(var(--u)*17.5);color:#B4C8E0;font-weight:600;line-height:1.05;white-space:nowrap}
 .nflybtn .yrisk,.nflhint .yrisk{color:#FF8C96;font-weight:700}
+.nflybtn .ysack,.nflhint .ysack{color:#D49BFF;font-weight:700}
 .nflybtn.on{border-color:#FFD84A;background:linear-gradient(180deg,rgba(255,216,74,.26) 0%,rgba(230,156,16,.38) 100%);box-shadow:0 0 calc(var(--u)*14) rgba(255,216,74,.36)}
 .nflybtn.on b{color:#FFE76B}
 .nflspecbox{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*8);border-radius:calc(var(--u)*16);background:rgba(255,255,255,.05);border:calc(var(--u)*2) solid rgba(255,216,74,.28);text-align:center}
@@ -664,10 +666,11 @@ button:disabled .new{background:var(--yel)}
 .nflfootbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8);padding-top:calc(var(--u)*5);border-top:calc(var(--u)*2) solid rgba(255,255,255,.12)}
 .nflhint{font-size:calc(var(--u)*22);color:#CFE2F8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nflhint b{color:#FFD84A}
-.nflmissbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*18);font-size:calc(var(--u)*24);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#5C2028,#381016);border:calc(var(--u)*2) solid rgba(255,130,140,.42);color:#FFE2E6}
-.nflintbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*14);font-size:calc(var(--u)*23);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#C9182B,#820A18);border:calc(var(--u)*2) solid #FF8090;color:#FFF0F2}
-.nflfumbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*14);font-size:calc(var(--u)*23);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#E86A10,#9E3204);border:calc(var(--u)*2) solid #FFC085;color:#FFF6EE}
-.nflpibtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*14);font-size:calc(var(--u)*23);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#F5C400,#C48F00);border:calc(var(--u)*2) solid #FFF6A8;color:#241400}
+.nflmissbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*14);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#5C2028,#381016);border:calc(var(--u)*2) solid rgba(255,130,140,.42);color:#FFE2E6}
+.nflintbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*13);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#C9182B,#820A18);border:calc(var(--u)*2) solid #FF8090;color:#FFF0F2}
+.nflsackbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*13);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#8C32F5,#5212A8);border:calc(var(--u)*2) solid #DFB8FF;color:#FBF5FF}
+.nflfumbtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*14);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#E86A10,#9E3204);border:calc(var(--u)*2) solid #FFC085;color:#FFF6EE}
+.nflpibtn{flex:none;height:calc(var(--u)*52);padding:0 calc(var(--u)*13);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#F5C400,#C48F00);border:calc(var(--u)*2) solid #FFF6A8;color:#241400}
 .nflbwrap{width:calc(var(--u)*424);flex:none;border-radius:calc(var(--u)*20);background:radial-gradient(circle at 50% 50%,rgba(28,58,44,.52) 0%,rgba(10,18,26,.92) 74%);border:calc(var(--u)*2.5) solid rgba(255,216,74,.32);padding:calc(var(--u)*7);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) rgba(0,0,0,.45)}
 .nflboard{width:100%;height:100%;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.55))}
 .nflboard [data-a]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
@@ -688,6 +691,7 @@ button:disabled .new{background:var(--yel)}
 .nflfxcard.td{background:linear-gradient(135deg,#FFE45E 0%,#E59A08 55%,#A85C00 100%);border-color:#FFF9C4;color:#221100;animation:nflShake .45s ease-out}
 .nflfxcard.int{background:linear-gradient(135deg,#E61E34 0%,#8C0818 100%);border-color:#FF9AA6;color:#FFF4F6;animation:nflShake .5s ease-out}
 .nflfxcard.fumble{background:linear-gradient(135deg,#FF7A18 0%,#B83006 100%);border-color:#FFE0A8;color:#FFF8F0;animation:nflShake .5s ease-out}
+.nflfxcard.sack{background:linear-gradient(135deg,#8E2DF5 0%,#490E96 100%);border-color:#E6C2FF;color:#FDF8FF;animation:nflShake .52s ease-out}
 .nflfxcard.pi{background:linear-gradient(135deg,#FFE63B 0%,#D49B00 100%);border-color:#FFFCE0;color:#1F1200;animation:nflShake .4s ease-out}
 .nflfxcard.first{background:linear-gradient(135deg,#1FA855 0%,#0E6832 100%);border-color:#A0FFBE;color:#FFFFFF}
 .nflfxcard.fg_good{background:linear-gradient(135deg,#FFD84A 0%,#D48A06 100%);border-color:#FFF7B8;color:#1E1000}
@@ -956,7 +960,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.5', BUILT = 'Dec 30, 2026, 4:03 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.6', BUILT = 'Dec 30, 2026, 4:07 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -983,7 +987,7 @@ const RULES = {
   snakes: ['The dartboard acts as a 6-sided die — outer rings roll higher numbers.', 'Climb ladders up and slide down snakes across 64 squares.', 'First to reach 64 (or leader after 6 rounds) wins.'],
   limbo: ['Start with 3 lives and a bar at 60.', 'Throw 3 darts to score strictly under the bar — your score becomes the new lower bar!', 'Hit or go over the bar to lose a life (misses add +25). Last standing wins.'],
   shrink: ['6 rounds: the glowing yellow zone shrinks from 10 slices down to 1!', 'Score +1 point for every dart that lands in the yellow zone.', 'Highest total after 6 rounds wins.'],
-  nfl: ['4 quarters with a live 15:00 dart-based clock! Starts with a Kickoff — higher dart score = better field position.', 'Each dart is 1 down: pick RUN or PASS and choose your yards (+3 to +30), or call PUNT / FIELD GOAL.', 'Tight gold targets shrink from 5 slices down to 1 (Double/Triple only for +30!), flanked by orange FUMBLE numbers on runs and red INT! numbers + yellow PI flags on passes.', 'Drive for Touchdowns (+6 + XP or 2-Pt) or Field Goals (+3). Most points when the Q4 clock hits 0:00 wins!']
+  nfl: ['4 quarters with a live 15:00 dart-based clock! Starts with a Kickoff — higher dart score = better field position.', 'Each dart is 1 down: pick RUN or PASS and choose your yards (+3 to +30), or call PUNT / FIELD GOAL.', 'Tight gold targets shrink from 5 slices down to 1 (D/T only for +30!), flanked by orange FUMBLE numbers on runs, and red INT! + purple SACK! zones (bigger on longer passes — watch out for a 2-pt SAFETY in your own end zone!) + yellow PI flags on passes.', 'Drive for Touchdowns (+6 + XP or 2-Pt) or Field Goals (+3). Most points when the Q4 clock hits 0:00 wins!']
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
 const NO_FINISH = [169, 168, 166, 165, 163, 162, 159];           // under 170 but not possible in 3 darts
@@ -1616,38 +1620,45 @@ const NFL_QTR_SECS = 900; // 15:00 per quarter; each dart ticks game clock (Run 
 const NFL_YARDS = [3, 5, 10, 15, 20, 30];
 const NFL_TIERS = {
   run: {
-    3:  { slices: 5, danger: 2, pi: 0, gap: 1, ringOnly: false, label: 'Dive' },
-    5:  { slices: 4, danger: 3, pi: 0, gap: 1, ringOnly: false, label: 'Sweep' },
-    10: { slices: 3, danger: 4, pi: 0, gap: 0, ringOnly: false, label: 'Counter' },
-    15: { slices: 2, danger: 5, pi: 0, gap: 0, ringOnly: false, label: 'Draw' },
-    20: { slices: 1, danger: 6, pi: 0, gap: 0, ringOnly: false, label: 'Stretch' },
-    30: { slices: 1, danger: 7, pi: 0, gap: 0, ringOnly: true,  label: 'Breakaway' }
+    3:  { slices: 5, danger: 2, pi: 0, sack: 0, sackLoss: 0, gap: 1, ringOnly: false, label: 'Dive' },
+    5:  { slices: 4, danger: 3, pi: 0, sack: 0, sackLoss: 0, gap: 1, ringOnly: false, label: 'Sweep' },
+    10: { slices: 3, danger: 4, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: false, label: 'Counter' },
+    15: { slices: 2, danger: 5, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: false, label: 'Draw' },
+    20: { slices: 1, danger: 6, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: false, label: 'Stretch' },
+    30: { slices: 1, danger: 7, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: true,  label: 'Breakaway' }
   },
   pass: {
-    3:  { slices: 5, danger: 3, pi: 1, gap: 1, ringOnly: false, label: 'Screen' },
-    5:  { slices: 4, danger: 4, pi: 1, gap: 0, ringOnly: false, label: 'Slant' },
-    10: { slices: 3, danger: 5, pi: 1, gap: 0, ringOnly: false, label: 'Out Route' },
-    15: { slices: 2, danger: 6, pi: 1, gap: 0, ringOnly: false, label: 'Corner' },
-    20: { slices: 1, danger: 7, pi: 1, gap: 0, ringOnly: false, label: 'Deep Post' },
-    30: { slices: 1, danger: 8, pi: 1, gap: 0, ringOnly: true,  label: 'Hail Mary' }
+    3:  { slices: 5, danger: 3, pi: 1, sack: 1, sackLoss: 4,  gap: 1, ringOnly: false, label: 'Screen' },
+    5:  { slices: 4, danger: 4, pi: 1, sack: 2, sackLoss: 5,  gap: 0, ringOnly: false, label: 'Slant' },
+    10: { slices: 3, danger: 5, pi: 1, sack: 3, sackLoss: 6,  gap: 0, ringOnly: false, label: 'Out Route' },
+    15: { slices: 2, danger: 6, pi: 1, sack: 4, sackLoss: 7,  gap: 0, ringOnly: false, label: 'Corner' },
+    20: { slices: 1, danger: 7, pi: 1, sack: 5, sackLoss: 8,  gap: 0, ringOnly: false, label: 'Deep Post' },
+    30: { slices: 1, danger: 8, pi: 1, sack: 6, sackLoss: 10, gap: 0, ringOnly: true,  label: 'Hail Mary' }
   }
 };
 const nflPlaySpec = (cat = s.ncat, yds = s.nyds) => {
-  if (cat === 'punt') return { cat: 'punt', yds: 0, slices: 0, danger: 0, pi: 0, gap: 0, ringOnly: false, name: 'Punt' };
-  if (cat === 'fg') return { cat: 'fg', yds: 0, slices: 0, danger: 0, pi: 0, gap: 0, ringOnly: false, name: 'Field Goal' };
+  if (cat === 'punt') return { cat: 'punt', yds: 0, slices: 0, danger: 0, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: false, name: 'Punt' };
+  if (cat === 'fg') return { cat: 'fg', yds: 0, slices: 0, danger: 0, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: false, name: 'Field Goal' };
   const t = NFL_TIERS[cat === 'pass' ? 'pass' : 'run'][yds] || NFL_TIERS.run[5];
   return { cat: cat === 'pass' ? 'pass' : 'run', yds, ...t, name: `${t.label} (+${yds})` };
 };
 function nflZones(start, play) {
-  const { slices = 0, danger = 0, pi = 0, gap = 0 } = play;
-  const gold = [], leftD = [], rightD = [], piIdx = [];
+  const { slices = 0, danger = 0, pi = 0, sack = 0, gap = 0 } = play;
+  const gold = [], leftD = [], rightD = [], piIdx = [], sackIdx = [];
   for (let k = 0; k < slices; k++) gold.push((start + k) % 20);
   const nL = Math.floor(danger / 2), nR = danger - nL;
   for (let k = nL; k >= 1; k--) leftD.push((start - gap - k + 40) % 20);
   for (let k = 0; k < nR; k++) rightD.push((start + slices + gap + k) % 20);
   if (pi >= 1) piIdx.push((start - gap - nL - 1 + 40) % 20);
   if (pi >= 2) piIdx.push((start + slices + gap + nR) % 20);
-  return { gold, leftD, rightD, dList: [...leftD, ...rightD], piIdx };
+  if (sack > 0) {
+    const freeStart = (start + slices + gap + nR) % 20;
+    const freeLen = Math.max(0, 20 - (slices + 2 * gap + danger + pi));
+    const sCount = Math.min(sack, freeLen);
+    const sStart = (freeStart + Math.floor((freeLen - sCount) / 2)) % 20;
+    for (let k = 0; k < sCount; k++) sackIdx.push((sStart + k) % 20);
+  }
+  return { gold, leftD, rightD, dList: [...leftD, ...rightD], piIdx, sackIdx };
 }
 const NFL_PATS = {
   xp:  { name: 'Extra Point',     pts: 1, need: 18, desc: '+1 pt · Need 18+ pts' },
@@ -1818,6 +1829,34 @@ function nflThrow(mode, arg) {
     s.nbanner = { text: `PENALTY FLAG — PASS INTERFERENCE! +${gain} YDS · 1ST DOWN!`, tone: 'gold' };
     s.nfx = { kind: 'pi', title: `PASS INTERFERENCE!`, sub: `Yellow flag! +${gain} yds & Automatic 1st Down!`, id: nextId };
     nflAdvanceClock(30, true);
+    return;
+  }
+  if (res === 5) {
+    collect(t, ['Sack'], true);
+    const loss = play.sackLoss || 6;
+    const rawBall = s.nball - loss;
+    if (rawBall <= 0) {
+      // Sacked in your own end zone -> SAFETY! +2 pts to defense + kickoff!
+      s.pts[1 - t] += 2;
+      const toX = nflFieldX(t, 0);
+      nflFlipPoss(true, 25, `SACKED IN THE END ZONE — SAFETY! +2 PTS ${nm(1 - t).toUpperCase()}!`, 'purp',
+        { fromX, toX, good: false, kind: 'sack' },
+        { kind: 'sack', title: `SAFETY!! +2 PTS!`, sub: `${nm(1 - t)} sacks ${nm(t)} in the end zone!` }, 75);
+      return;
+    }
+    const toX = nflFieldX(t, rawBall);
+    s.nball = rawBall; s.ndown++; s.nzstart = Math.floor(Math.random() * 20);
+    if (s.ndown > 4) {
+      nflFlipPoss(false, 100 - rawBall, `4TH-DOWN SACK (-${loss} YDS)! TURNOVER!`, 'purp',
+        { fromX, toX, good: false, kind: 'sack' },
+        { kind: 'sack', title: `SACKED!! -${loss} YDS`, sub: `Turnover on downs → ${nm(1 - t)} takes over!` }, 75);
+    } else {
+      s.narc = { fromX, toX, good: false, kind: 'sack' };
+      const toGo = s.nfirst >= 100 ? 'GOAL' : (s.nfirst - rawBall);
+      s.nbanner = { text: `SACKED FOR -${loss} YDS! ${nth(s.ndown).toUpperCase()} & ${toGo}`, tone: 'purp' };
+      s.nfx = { kind: 'sack', title: `SACKED!! -${loss} YDS`, sub: `${nth(s.ndown)} & ${toGo} · Ball on ${nflSpotText(rawBall)}`, id: nextId };
+      nflAdvanceClock(75, true);
+    }
     return;
   }
   if (res === 1) {
@@ -4511,6 +4550,8 @@ function nflFxHtml() {
     ? '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#FFE2E6" stroke-width="5"/><path d="M18 18L46 46M46 18L18 46" stroke="#FFD84A" stroke-width="8" stroke-linecap="round"/></svg>'
     : fx.kind === 'fumble'
     ? '<svg viewBox="0 0 64 64"><path d="M12 46Q24 22 36 38T54 18" fill="none" stroke="#FFE484" stroke-width="4" stroke-dasharray="5 4" stroke-linecap="round"/><ellipse cx="36" cy="32" rx="15" ry="9.5" transform="rotate(-28 36 32)" fill="#8C4214" stroke="#FFF2D6" stroke-width="2.4"/><line x1="31" y1="35" x2="41" y2="29" stroke="#fff" stroke-width="2.5"/></svg>'
+    : fx.kind === 'sack'
+    ? '<svg viewBox="0 0 64 64"><polygon points="32,4 39,22 58,20 44,34 52,54 32,44 12,54 20,34 6,20 25,22" fill="#FFE047" stroke="#36086A" stroke-width="2.6" stroke-linejoin="round"/><path d="M35 14L23 34H33L29 50L43 29H33Z" fill="#5D16B8" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/></svg>'
     : fx.kind === 'pi'
     ? '<svg viewBox="0 0 64 64"><path d="M16 54L24 14" stroke="#3A2200" stroke-width="4.5" stroke-linecap="round"/><path d="M24 14C34 10 42 20 52 16L48 36C38 40 30 30 20 34Z" fill="#FFF59D" stroke="#3A2200" stroke-width="3" stroke-linejoin="round"/></svg>'
     : fx.kind === 'fg_good'
@@ -4673,12 +4714,14 @@ function nflFieldSvg() {
   if (s.narc && Math.abs(s.narc.toX - s.narc.fromX) > 0.5) {
     const ax1 = xOf(s.narc.fromX), ax2 = xOf(s.narc.toX), midX = (ax1 + ax2) / 2;
     const lift = Math.min(78, 24 + Math.abs(ax2 - ax1) * 0.24);
-    const col = s.narc.kind === 'int' ? '#FF3B4E' : s.narc.kind === 'fumble' ? '#FF8A2B' : s.narc.kind === 'pi' ? '#FFE63B'
+    const col = s.narc.kind === 'int' ? '#FF3B4E' : s.narc.kind === 'fumble' ? '#FF8A2B' : s.narc.kind === 'sack' ? '#C778FF' : s.narc.kind === 'pi' ? '#FFE63B'
       : s.narc.kind === 'punt' || s.narc.kind === 'kick' ? '#7CE0FF' : s.narc.good ? '#FFE259' : '#FF5C6C';
     arcHtml = `<path class="nflarc-draw" d="M${ax1} ${YM} Q${midX} ${YM - lift} ${ax2} ${YM}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" opacity=".95"/>
       <circle cx="${ax1}" cy="${YM}" r="5.5" fill="${col}" opacity=".85"/>`;
     if (s.narc.kind === 'int') {
       arcHtml += `<g transform="translate(${ax2},${YM})"><circle r="24" fill="rgba(230,24,48,.34)" stroke="#FF4B5C" stroke-width="3.5"/><path d="M-11 -11L11 11M11 -11L-11 11" stroke="#FFE259" stroke-width="5" stroke-linecap="round"/></g>`;
+    } else if (s.narc.kind === 'sack') {
+      arcHtml += `<g transform="translate(${ax2},${YM})"><polygon points="0,-24 6,-9 22,-11 10,1 16,18 0,10 -16,18 -10,1 -22,-11 -6,-9" fill="rgba(148,60,255,.45)" stroke="#FFE259" stroke-width="2.6"/></g>`;
     } else if (s.narc.kind === 'pi') {
       arcHtml += `<g transform="translate(${ax2},${YM - 26})"><rect x="-10" y="-8" width="20" height="14" rx="3" fill="#FFE63B" stroke="#4A2E00" stroke-width="2" transform="rotate(-14)"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#2A1600">PI</text></g>`;
     }
@@ -4803,7 +4846,7 @@ function nflBoardSvg() {
 
   if (mode === 'zone') {
     const z = nflZones(s.nzstart, play);
-    const goldSet = new Set(z.gold), piSet = new Set(z.piIdx), dSet = new Set(z.dList);
+    const goldSet = new Set(z.gold), piSet = new Set(z.piIdx), dSet = new Set(z.dList), sackSet = new Set(z.sackIdx);
     const slices = play.slices, isFum = play.cat === 'run';
 
     const baseWedges = RING.map((n, i) => {
@@ -4867,10 +4910,28 @@ function nflBoardSvg() {
     };
     const dangerHtml = drawWing(z.leftD) + drawWing(z.rightD);
 
+    // Electric-Purple SACK! zone on Pass plays (bigger & more dangerous on longer passing plays!)
+    let sackHtml = '';
+    if (z.sackIdx.length) {
+      const sStart = z.sackIdx[0], sLen = z.sackIdx.length;
+      const sA = sStart * 18 - 9, sB = (sStart + sLen) * 18 - 9;
+      const sWedges = z.sackIdx.map((i) => {
+        const d = i * 18, pale = i % 2 === 1;
+        return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${pale ? '#8A34F2' : '#5E18B8'}" fill-opacity=".84" stroke="#E4C2FF" stroke-width="1.4"/>`;
+      }).join('');
+      const sLarge = sLen * 18 > 180 ? 1 : 0;
+      const sMidDeg = (sStart + sLen / 2 - 0.5) * 18;
+      const [sx, sy] = polar(0, 0, 118, sMidDeg).split(' ');
+      sackHtml = `<g class="nflint-pulse">${sWedges}
+        <path d="M${polar(0, 0, 22, sA)}L${polar(0, 0, 158, sA)}A158 158 0 ${sLarge} 1 ${polar(0, 0, 158, sB)}L${polar(0, 0, 22, sB)}A22 22 0 ${sLarge} 0 ${polar(0, 0, 22, sA)}Z" fill="none" stroke="#E6C6FF" stroke-width="3.2" stroke-linejoin="round"/>
+        <text x="${sx}" y="${+sy + 7}" text-anchor="middle" font-size="${sLen === 1 ? 15 : 21}" font-weight="800" fill="#FFF8FF" stroke="#2A0554" stroke-width="3.8" paint-order="stroke" style="pointer-events:none">SACK!</text>
+      </g>`;
+    }
+
     const hits = RING.map((n, i) => {
-      const inY = goldSet.has(i), inP = piSet.has(i), inD = dSet.has(i), d = i * 18, [tx, ty] = polar(0, 0, 179, d).split(' ');
-      const rimTint = inY ? 'rgba(255,216,56,.26)' : inP ? 'rgba(245,184,0,.22)' : inD ? (isFum ? 'rgba(240,106,20,.38)' : 'rgba(230,30,52,.40)') : '';
-      const txtCol = inY ? '#FFE44D' : inP ? '#FFF59D' : inD ? (isFum ? '#FFB870' : '#FF7A88') : '#F2F4F7';
+      const inY = goldSet.has(i), inP = piSet.has(i), inD = dSet.has(i), inS = sackSet.has(i), d = i * 18, [tx, ty] = polar(0, 0, 179, d).split(' ');
+      const rimTint = inY ? 'rgba(255,216,56,.26)' : inP ? 'rgba(245,184,0,.22)' : inD ? (isFum ? 'rgba(240,106,20,.38)' : 'rgba(230,30,52,.40)') : inS ? 'rgba(138,52,242,.42)' : '';
+      const txtCol = inY ? '#FFE44D' : inP ? '#FFF59D' : inD ? (isFum ? '#FFB870' : '#FF7A88') : inS ? '#E0B8FF' : '#F2F4F7';
       if (inY && play.ringOnly) {
         return `<g>
           <g role="button" tabindex="0" data-a="nflhit:0" aria-label="Single ${n} miss"><path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="transparent"/><path d="${wedge(0, 0, 98, 142, d - 9, d + 9)}" fill="transparent"/></g>
@@ -4882,8 +4943,8 @@ function nflBoardSvg() {
           </g>
         </g>`;
       }
-      const actCode = inY ? 'nflhit:1' : inP ? 'nflhit:4' : inD ? (isFum ? 'nflhit:3' : 'nflhit:2') : 'nflhit:0';
-      return `<g role="button" tabindex="0" data-a="${actCode}" aria-label="${n} ${inY ? 'Complete' : inP ? 'Pass Interference' : inD ? (isFum ? 'Fumble' : 'Interception') : 'Miss'}">
+      const actCode = inY ? 'nflhit:1' : inP ? 'nflhit:4' : inD ? (isFum ? 'nflhit:3' : 'nflhit:2') : inS ? 'nflhit:5' : 'nflhit:0';
+      return `<g role="button" tabindex="0" data-a="${actCode}" aria-label="${n} ${inY ? 'Complete' : inP ? 'Pass Interference' : inD ? (isFum ? 'Fumble' : 'Interception') : inS ? 'Sack' : 'Miss'}">
         ${rimTint ? `<path d="${wedge(0, 0, 160, 198, d - 9, d + 9)}" fill="${rimTint}"/>` : ''}
         <path d="${wedge(0, 0, 22, 198, d - 9, d + 9)}" fill="transparent"/>
         <text x="${tx}" y="${+ty + 8}" text-anchor="middle" font-size="23" font-weight="700" fill="${txtCol}" style="pointer-events:none">${n}</text>
@@ -4892,7 +4953,7 @@ function nflBoardSvg() {
     return `<svg class="nflboard" viewBox="-212 -212 424 424" role="img" aria-label="Target dartboard">
       <circle r="208" fill="#1C242C" stroke="#FFD84A" stroke-width="3.5"/>
       <circle r="199" fill="#111316" stroke="#2D3238" stroke-width="2"/>
-      ${baseWedges}${yellowWedges}${yOut}${piHtml}${dangerHtml}
+      ${baseWedges}${yellowWedges}${yOut}${piHtml}${dangerHtml}${sackHtml}
       <circle r="158" fill="none" stroke="#D2D6DC" stroke-width="2"/>
       ${hits}
       <g role="button" tabindex="0" data-a="nflhit:0" aria-label="Bullseye miss"><circle r="22" fill="#1E9E49" stroke="#D2D6DC" stroke-width="2"/><circle r="10" fill="#D92B2B" stroke="#D2D6DC" stroke-width="1.6"/></g>
@@ -4979,7 +5040,7 @@ function nflScreen() {
     const gLbl = play.ringOnly ? '1 D/T' : `${play.slices} GOLD`;
     const tag = play.cat === 'fg' ? `${fg.yds}-YD FG · NEED ${fg.need}+`
       : play.cat === 'punt' ? 'PUNT · TAP SCORE'
-      : play.cat === 'pass' ? `${gLbl} · ${play.pi} PI · ${play.danger} INT`
+      : play.cat === 'pass' ? `${gLbl} · ${play.danger} INT · ${play.sack} SACK · ${play.pi} PI`
       : `${gLbl} · ${play.danger} FUMBLE`;
     bookHead = `<h2>${nm(t)} Play Caller</h2><span class="nbtag">${tag}</span>`;
     const tabs = `<div class="nflcats">
@@ -4993,14 +5054,17 @@ function nflScreen() {
       const yBtns = NFL_YARDS.map((y) => {
         const ti = tiers[y];
         const gl = ti.ringOnly ? '1 D/T' : `${ti.slices} gold`;
-        const risk = `<span class="yrisk">${ti.danger} ${play.cat === 'run' ? 'FUM' : 'INT'}</span>`;
+        const risk = play.cat === 'run'
+          ? `<span class="yrisk">${ti.danger} FUM</span>`
+          : `<span class="yrisk">${ti.danger} INT</span> · <span class="ysack">${ti.sack} SACK</span>`;
         return btn('nflyds:' + y, `<b>+${y} yds</b><small>${gl} · ${risk}</small>`, `nflybtn${s.nyds === y ? ' on' : ''}`);
       }).join('');
       bookBody = `${tabs}<div class="nflyds">${yBtns}</div>`;
-      const dNums = z.dList.map((i) => RING[i]).join(', ');
+      const dNums = z.dList.map((i) => RING[i]).join(',');
       if (play.cat === 'pass') {
-        extraBtns = btn('nflhit:4', 'PI Flag', 'nflpibtn') + btn('nflhit:2', 'INT!', 'nflintbtn');
-        footHint = `<b>${play.label} (+${play.yds}y)</b> · INT: <span class="yrisk">${dNums}</span>`;
+        const sNums = z.sackIdx.map((i) => RING[i]).join(',');
+        extraBtns = btn('nflhit:4', 'PI', 'nflpibtn') + btn('nflhit:2', 'INT!', 'nflintbtn') + btn('nflhit:5', 'Sack!', 'nflsackbtn');
+        footHint = `<b>${play.label}</b> · INT <span class="yrisk">${dNums}</span> · SACK <span class="ysack">${sNums}</span>`;
       } else {
         extraBtns = btn('nflhit:3', 'Fumble!', 'nflfumbtn');
         footHint = `<b>${play.label} (+${play.yds}y)</b> · FUM: <span class="yrisk">${dNums}</span>`;
