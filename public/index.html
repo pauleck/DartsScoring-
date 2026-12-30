@@ -430,15 +430,53 @@ button:disabled .new{background:var(--yel)}
   100%{transform:translate(70px,54px) rotate(135deg);opacity:0}
 }
 @keyframes kdizzy{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-/* ---------- Snakes and Ladders ---------- */
+/* ---------- Snakes and Ladders (Full-Width Jungle Board + Big Dice Buttons) ---------- */
+.snlscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*10);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(62,172,118,.34) 0%,rgba(12,48,38,.96) 68%),linear-gradient(180deg,#0E3D2E 0%,#08231B 100%)}
+.snltop{flex:none;height:calc(var(--u)*72);display:flex;align-items:center;gap:calc(var(--u)*10)}
+.snlbtns{flex:none;display:flex;gap:calc(var(--u)*8);height:100%}
+.snlbtns button{height:100%;padding:0 calc(var(--u)*18);font-size:calc(var(--u)*26);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.12);border:calc(var(--u)*2) solid rgba(255,255,255,.28);color:#F4FFF8}
+.snlbtns button:disabled{opacity:.36}
+.snlplayers{flex:1;min-width:0;height:100%;display:flex;gap:calc(var(--u)*8);align-items:stretch}
+.snlpl{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8);padding:0 calc(var(--u)*14);border-radius:calc(var(--u)*16);background:rgba(8,32,24,.72);border:calc(var(--u)*2.5) solid rgba(255,255,255,.16);box-shadow:inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.08);position:relative;overflow:hidden}
+.snlpl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*7);background:var(--c)}
+.snlpl.on{background:linear-gradient(180deg,rgba(255,248,220,.96) 0%,rgba(248,232,168,.94) 100%);border-color:#FFD84A;box-shadow:0 0 calc(var(--u)*16) rgba(255,216,74,.45)}
+.snlpl .snlwho{display:flex;align-items:center;gap:calc(var(--u)*8);min-width:0;padding-left:calc(var(--u)*4)}
+.snlpl .snldot{flex:none;width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;background:var(--c);border:calc(var(--u)*2.5) solid #fff;box-shadow:0 calc(var(--u)*1) calc(var(--u)*4) rgba(0,0,0,.35)}
+.snlpl span{font-size:calc(var(--u)*30);font-weight:700;color:#ECFDF3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snlpl.on span{color:#1E2A14}
+.snlpl b{font-size:calc(var(--u)*38);font-weight:700;color:#FFE46B;line-height:1;font-variant-numeric:tabular-nums}
+.snlpl.on b{color:#0F4A38}
+.snlround{flex:none;height:100%;padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*14);background:rgba(6,24,18,.78);border:calc(var(--u)*2) solid rgba(255,216,74,.38);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);min-width:calc(var(--u)*128)}
+.snlround small{font-size:calc(var(--u)*15);font-weight:700;letter-spacing:.08em;color:#A8DEC4;text-transform:uppercase;line-height:1}
+.snlround b{font-size:calc(var(--u)*26);color:#FFE25C;line-height:1;white-space:nowrap}
+/* Full-width framed board */
+.snlboardwrap{flex:1;min-height:0;padding:calc(var(--u)*8);border-radius:calc(var(--u)*22);background:linear-gradient(180deg,#7B4A22 0%,#4F2B10 100%);border:calc(var(--u)*3) solid #C9964C;box-shadow:0 calc(var(--u)*12) calc(var(--u)*30) rgba(0,0,0,.52),inset 0 calc(var(--u)*2) 0 rgba(255,228,168,.38);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sboard{width:100%;height:100%;display:block;border-radius:calc(var(--u)*14)}
 .sboard text{pointer-events:none}
-.ksn .kp span{font-size:calc(var(--u)*34)}.ksn .kp b{font-size:calc(var(--u)*44)}.ksn .kp{max-height:calc(var(--u)*64)}
-.ksn .kplayers{gap:calc(var(--u)*6)}.ksn .kleft{width:calc(var(--u)*240);gap:calc(var(--u)*8)}
-.sdice{flex:none;width:calc(var(--u)*216);height:calc(var(--u)*216);align-self:center}
-.sdice [data-a]{cursor:pointer;outline:none}.sdice [data-a]:active path,.sdice [data-a]:active rect{filter:brightness(1.4)}.sdice [data-a]:focus-visible path{stroke:#6FB7FF}
-.sdice.full{opacity:.45}
-.ksn{gap:calc(var(--u)*10)}.ksn .kstat{font-size:calc(var(--u)*32)}.ksn .kstat small{font-size:calc(var(--u)*24);margin-top:calc(var(--u)*4)}
-.ksn .kgo{height:calc(var(--u)*84)}
+/* Bottom easy roll bar */
+.snldock{flex:none;height:calc(var(--u)*168);display:flex;gap:calc(var(--u)*10);align-items:stretch}
+.snlrollbox{flex:1;min-width:0;border-radius:calc(var(--u)*20);background:rgba(8,32,24,.78);border:calc(var(--u)*2.5) solid rgba(255,216,74,.32);padding:calc(var(--u)*8) calc(var(--u)*10);display:flex;flex-direction:column;gap:calc(var(--u)*6);box-shadow:0 calc(var(--u)*8) calc(var(--u)*20) rgba(0,0,0,.38)}
+.snlrollhead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12);padding:0 calc(var(--u)*4)}
+.snlrollhead b{font-size:calc(var(--u)*20);letter-spacing:.06em;text-transform:uppercase;color:#A8DEC4}
+.snlrollhead span{font-size:calc(var(--u)*22);font-weight:700;color:#FFE46B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snlrollhead span.hot{color:#7CFF8B}
+.snlrollhead span.bad{color:#FF929E}
+.snldicerow{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(var(--u)*8)}
+.snldiebtn{height:100%;padding:calc(var(--u)*6) calc(var(--u)*4);border-radius:calc(var(--u)*14);background:var(--db,#1E4E3E);border:calc(var(--u)*2.5) solid var(--dbdr,rgba(255,255,255,.32));color:var(--dink,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);box-shadow:0 calc(var(--u)*4) 0 rgba(0,0,0,.32)}
+.snldiebtn:active{transform:translateY(calc(var(--u)*2));box-shadow:0 calc(var(--u)*1) 0 rgba(0,0,0,.32)}
+.snldiebtn:disabled{opacity:.38;box-shadow:none}
+.snldiebtn .dieface{width:calc(var(--u)*44);height:calc(var(--u)*44);flex:none;display:block}
+.snldiebtn strong{font-size:calc(var(--u)*26);line-height:.95;font-weight:800}
+.snldiebtn small{font-size:calc(var(--u)*15);line-height:1;font-weight:700;opacity:.92;white-space:nowrap}
+.snldiebtn.zmiss{--db:linear-gradient(180deg,#3C444E,#22272E);--dbdr:#788492;--dink:#F0F4F8}
+.snldiebtn.zdbl{--db:linear-gradient(180deg,#26B862,#157A3F);--dbdr:#90FFB8;--dink:#fff}
+.snldiebtn.zout{--db:linear-gradient(180deg,#FFF8E4,#E5D4A8);--dbdr:#C8A858;--dink:#281C08}
+.snldiebtn.ztri{--db:linear-gradient(180deg,#E83A44,#A41620);--dbdr:#FF9AA2;--dink:#fff}
+.snldiebtn.zin{--db:linear-gradient(180deg,#FFF4D2,#E8C87A);--dbdr:#C69A32;--dink:#281C08}
+.snldiebtn.zobull{--db:linear-gradient(180deg,#1FA858,#0F6E36);--dbdr:#92FFB8;--dink:#fff}
+.snldiebtn.zbull{--db:linear-gradient(180deg,#EE2E3B,#9E121C);--dbdr:#FFE25C;--dink:#FFF8D6}
+.snlgo{flex:none;width:calc(var(--u)*216);height:100%;border-radius:calc(var(--u)*20);font-size:calc(var(--u)*34);line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);box-shadow:0 calc(var(--u)*8) calc(var(--u)*20) rgba(0,0,0,.4)}
+.snlgo small{font-size:calc(var(--u)*19);font-weight:700;opacity:.85}
 .i-snakes{perspective:240px}
 .i-snakes .sn{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .i-snakes .sdie{transform-box:fill-box;transform-origin:center;animation:droll3d 2.8s cubic-bezier(.25,.6,.35,1) infinite}
@@ -574,17 +612,17 @@ button:disabled .new{background:var(--yel)}
 .zsize{margin-top:calc(var(--u)*4);padding:calc(var(--u)*5) calc(var(--u)*18);border-radius:99px;background:rgba(14,16,24,.66);border:calc(var(--u)*2) solid rgba(255,213,79,.45);color:#FFD54F;font-size:calc(var(--u)*28);font-weight:700}
 .zpop{position:absolute;top:14%;font-size:calc(var(--u)*92);font-weight:700;color:#FFF59D;text-shadow:0 0 calc(var(--u)*22) #FFD500,0 4px 8px #000;pointer-events:none;animation:zpop .75s ease-out both}
 @keyframes zpop{0%{transform:scale(.4) translateY(20px);opacity:0}35%{transform:scale(1.2) translateY(-10px);opacity:1}100%{transform:scale(1) translateY(-48px);opacity:0}}
-.zside{width:calc(var(--u)*278);flex:none;padding:calc(var(--u)*14);border-radius:calc(var(--u)*22);background:linear-gradient(180deg,rgba(120,18,32,.92) 0%,rgba(66,10,18,.95) 100%);border:calc(var(--u)*4) solid #FFD54F;box-shadow:0 calc(var(--u)*12) calc(var(--u)*28) rgba(0,0,0,.44);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
-.zpair{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);height:calc(var(--u)*58)}
+.zside{width:calc(var(--u)*286);flex:none;padding:calc(var(--u)*14);border-radius:calc(var(--u)*22);background:linear-gradient(180deg,rgba(120,18,32,.92) 0%,rgba(66,10,18,.95) 100%);border:calc(var(--u)*4) solid #FFD54F;box-shadow:0 calc(var(--u)*12) calc(var(--u)*28) rgba(0,0,0,.44);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.zpair{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);height:calc(var(--u)*58)}
 .zpair button{height:100%;font-size:calc(var(--u)*28);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.14);color:#fff;border:calc(var(--u)*2) solid rgba(255,255,255,.32)}
 .zpair button:disabled{opacity:.38}
-.zpadbox{margin:auto 0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
-.zpadlbl{font-size:calc(var(--u)*20);letter-spacing:.08em;color:#FFE58A;font-weight:700;text-align:center;opacity:.92}
-.znumpad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*6)}
-.znum{height:calc(var(--u)*48);border-radius:calc(var(--u)*11);font-size:calc(var(--u)*26);font-weight:700;background:rgba(16,12,20,.68);color:#D2D6DE;border:calc(var(--u)*2) solid rgba(255,255,255,.18);box-shadow:0 calc(var(--u)*2) 0 rgba(0,0,0,.28)}
+.zpadbox{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
+.zpadlbl{flex:none;font-size:calc(var(--u)*20);letter-spacing:.08em;color:#FFE58A;font-weight:700;text-align:center;opacity:.92}
+.znumpad{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:calc(var(--u)*7)}
+.znum{height:100%;border-radius:calc(var(--u)*13);font-size:calc(var(--u)*36);font-weight:700;background:rgba(16,12,20,.68);color:#D2D6DE;border:calc(var(--u)*2) solid rgba(255,255,255,.18);box-shadow:0 calc(var(--u)*3) 0 rgba(0,0,0,.28)}
 .znum.yin{background:linear-gradient(180deg,#FFE45E 0%,#F0B410 100%);color:#361800;border-color:#FFF7B8;box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(255,213,79,.38)}
 .znum:disabled{opacity:.42;box-shadow:none}
-.zmiss{height:calc(var(--u)*44);border-radius:calc(var(--u)*11);font-size:calc(var(--u)*24);font-weight:700;background:rgba(16,12,20,.62);color:#D8B8BE;border:calc(var(--u)*2) solid rgba(255,255,255,.18)}
+.zmiss{flex:none;height:calc(var(--u)*56);border-radius:calc(var(--u)*13);font-size:calc(var(--u)*28);font-weight:700;background:rgba(16,12,20,.62);color:#D8B8BE;border:calc(var(--u)*2) solid rgba(255,255,255,.18)}
 .zmiss:disabled{opacity:.38}
 .znext{padding:calc(var(--u)*9) calc(var(--u)*12);border-radius:calc(var(--u)*14);background:rgba(18,5,10,.52);border:calc(var(--u)*2) solid rgba(255,213,79,.35);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8)}
 .znext span{font-size:calc(var(--u)*22);letter-spacing:.06em;color:#FFD54F;font-weight:700}
@@ -622,13 +660,14 @@ button:disabled .new{background:var(--yel)}
 .nfldig.spot b{color:#7CE0FF;font-size:calc(var(--u)*23)}
 /* Main 2-Column Split: Vertical Stadium Field Left + Big Controls & Dartboard Right */
 .nflmain{flex:1;min-height:0;display:flex;gap:calc(var(--u)*10);align-items:stretch}
-.nflfieldcard{flex:none;width:calc(var(--u)*344);border-radius:calc(var(--u)*18);background:linear-gradient(90deg,#181F28 0%,#181F28 13%,#0B1610 13%,#0B1610 87%,#181F28 87%,#181F28 100%);border:calc(var(--u)*2.5) solid rgba(255,255,255,.26);box-shadow:0 calc(var(--u)*10) calc(var(--u)*28) rgba(0,0,0,.55);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.nflfieldcard{flex:none;width:calc(var(--u)*352);border-radius:calc(var(--u)*18);background:#0F4420;border:calc(var(--u)*2.5) solid rgba(255,255,255,.28);box-shadow:0 calc(var(--u)*10) calc(var(--u)*28) rgba(0,0,0,.55);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
 .nflfield{width:100%;height:100%;display:block}
 .nflright{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*9)}
-/* Play Caller Panel (Top Right) */
-.nflbook{flex:none;border-radius:calc(var(--u)*18);background:linear-gradient(180deg,rgba(24,38,56,.94) 0%,rgba(11,18,28,.97) 100%);border:calc(var(--u)*2.5) solid rgba(150,195,255,.26);padding:calc(var(--u)*9) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*8);box-shadow:0 calc(var(--u)*8) calc(var(--u)*22) rgba(0,0,0,.45)}
-.nflbhead{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);min-height:calc(var(--u)*30)}
+/* Play Caller Panel (Top Right) — fixed height across Kickoff, Run, Pass, Punt, FG, PAT */
+.nflbook{flex:none;height:calc(var(--u)*188);border-radius:calc(var(--u)*18);background:linear-gradient(180deg,rgba(24,38,56,.94) 0%,rgba(11,18,28,.97) 100%);border:calc(var(--u)*2.5) solid rgba(150,195,255,.26);padding:calc(var(--u)*9) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*8);box-shadow:0 calc(var(--u)*8) calc(var(--u)*22) rgba(0,0,0,.45)}
+.nflbhead{flex:none;height:calc(var(--u)*32);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10)}
 .nflbhead h2{margin:0;font-size:calc(var(--u)*28);color:#fff;line-height:1;white-space:nowrap}
+.nflbookbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
 .nflcall{padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:99px;font-size:calc(var(--u)*19);font-weight:700;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:68%;box-shadow:0 calc(var(--u)*3) calc(var(--u)*10) rgba(0,0,0,.45);border:calc(var(--u)*2) solid rgba(255,255,255,.42)}
 .nflcall.gold{background:linear-gradient(180deg,#FFE259,#E5A20B);color:#201100;border-color:#FFF7B8}
 .nflcall.grn{background:linear-gradient(180deg,#24B858,#147A38);color:#fff;border-color:#98FFB8}
@@ -636,54 +675,52 @@ button:disabled .new{background:var(--yel)}
 .nflcall.blue{background:linear-gradient(180deg,#1D78E8,#0D4AA2);color:#fff;border-color:#9AD0FF}
 .nflcall.org{background:linear-gradient(180deg,#FF7A1A,#C43A08);color:#fff;border-color:#FFD099}
 .nflcall.purp{background:linear-gradient(180deg,#943CFF,#5814B8);color:#fff;border-color:#E4C2FF}
-.nflcats{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*8);flex:none}
-.nflcat{height:calc(var(--u)*60);border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#EFF6FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1)}
-.nflcat b{font-size:calc(var(--u)*27);line-height:1}.nflcat small{font-size:calc(var(--u)*17);color:#C4D8EE;line-height:1}
+.nflcats{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*8)}
+.nflcat{height:calc(var(--u)*56);border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#EFF6FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1)}
+.nflcat b{font-size:calc(var(--u)*26);line-height:1}.nflcat small{font-size:calc(var(--u)*16);color:#C4D8EE;line-height:1}
 .nflcat.crun{border-color:rgba(61,220,107,.5);background:linear-gradient(180deg,rgba(26,138,72,.38),rgba(12,64,34,.5))}
 .nflcat.cpass{border-color:rgba(77,166,255,.5);background:linear-gradient(180deg,rgba(24,108,210,.4),rgba(10,50,110,.52))}
 .nflcat.cspec{border-color:rgba(255,216,74,.48);background:linear-gradient(180deg,rgba(182,126,16,.34),rgba(88,56,8,.46))}
 .nflcat.on{border-color:#FFF2A6;background:linear-gradient(180deg,#FFE25C 0%,#EAB012 100%);color:#1C1000;box-shadow:0 0 calc(var(--u)*16) rgba(255,216,74,.48)}
 .nflcat.on small{color:#3A2200;font-weight:700}
-.nflyds{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*7)}
-.nflybtn{height:calc(var(--u)*82);border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.22);background:rgba(14,22,34,.82);color:#F4F8FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding:calc(var(--u)*4)}
-.nflybtn b{font-size:calc(var(--u)*33);line-height:.92;color:#FFFFFF}
-.nflybtn small{font-size:calc(var(--u)*16);color:#FFE26A;font-weight:700;line-height:1;white-space:nowrap}
+.nflyds{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*7)}
+.nflybtn{height:100%;border-radius:calc(var(--u)*14);border:calc(var(--u)*2.5) solid rgba(255,255,255,.22);background:rgba(14,22,34,.82);color:#F4F8FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding:calc(var(--u)*4)}
+.nflybtn b{font-size:calc(var(--u)*32);line-height:.92;color:#FFFFFF}
+.nflybtn small{font-size:calc(var(--u)*15);color:#FFE26A;font-weight:700;line-height:1;white-space:nowrap}
 .nflybtn.on{border-color:#FFF2A6;background:linear-gradient(180deg,rgba(255,216,74,.32) 0%,rgba(230,156,16,.44) 100%);box-shadow:0 0 calc(var(--u)*14) rgba(255,216,74,.40)}
 .nflybtn.on b{color:#FFF08A}
-.nflspecbox{padding:calc(var(--u)*10) calc(var(--u)*14);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.06);border:calc(var(--u)*2) solid rgba(255,216,74,.32);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12)}
+.nflspecbox{flex:1;min-height:0;padding:calc(var(--u)*10) calc(var(--u)*16);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.06);border:calc(var(--u)*2) solid rgba(255,216,74,.32);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12)}
 .nflspecbox strong{font-size:calc(var(--u)*28);color:#FFE25C;line-height:1;white-space:nowrap}
-.nflspecbox p{margin:0;font-size:calc(var(--u)*20);color:#D4E6FA;line-height:1.15;text-align:right}
-.nflkguide{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
-.nflkguide div{padding:calc(var(--u)*7) calc(var(--u)*8);border-radius:calc(var(--u)*12);background:rgba(255,255,255,.07);border:calc(var(--u)*1.8) solid rgba(255,255,255,.18);text-align:center}
-.nflkguide b{display:block;font-size:calc(var(--u)*23);color:#FFD84A;line-height:1.05}
-.nflkguide span{font-size:calc(var(--u)*18);color:#CBE0F5}
-.nflpatgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*10)}
-.nflpatgrid .nflcat{height:calc(var(--u)*80)}.nflpatgrid .nflcat b{font-size:calc(var(--u)*30)}.nflpatgrid .nflcat small{font-size:calc(var(--u)*20)}
-/* Bottom Right: HUGE Dartboard + Big Color-Coded Plain-English Action Buttons */
+.nflspecbox p{margin:0;font-size:calc(var(--u)*21);color:#D4E6FA;line-height:1.15;text-align:right}
+.nflkguide{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
+.nflkguide div{padding:calc(var(--u)*10) calc(var(--u)*10);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.07);border:calc(var(--u)*2) solid rgba(255,255,255,.20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);text-align:center}
+.nflkguide b{display:block;font-size:calc(var(--u)*28);color:#FFD84A;line-height:1.05}
+.nflkguide span{font-size:calc(var(--u)*20);color:#CBE0F5;font-weight:700}
+.nflpatgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*10)}
+.nflpatgrid .nflcat{height:100%}.nflpatgrid .nflcat b{font-size:calc(var(--u)*32)}.nflpatgrid .nflcat small{font-size:calc(var(--u)*21)}
+/* Bottom Right: HUGE Dartboard + Compact Color-Coded Key */
 .nflplayarea{flex:1;min-height:0;display:flex;gap:calc(var(--u)*10);align-items:stretch}
-.nflbwrap{flex:none;width:min(58%,calc(var(--u)*496));border-radius:calc(var(--u)*20);background:radial-gradient(circle at 50% 50%,rgba(28,58,44,.52) 0%,rgba(10,18,26,.94) 74%);border:calc(var(--u)*2.5) solid rgba(255,216,74,.36);padding:calc(var(--u)*6);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) rgba(0,0,0,.48)}
-.nflboard{width:100%;height:100%;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.55))}
+.nflbwrap{flex:1;min-width:0;border-radius:calc(var(--u)*20);background:radial-gradient(circle at 50% 50%,rgba(28,58,44,.52) 0%,rgba(10,18,26,.94) 74%);border:calc(var(--u)*2.5) solid rgba(255,216,74,.36);padding:calc(var(--u)*4);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) rgba(0,0,0,.48)}
+.nflboard{width:100%;height:100%;max-width:100%;max-height:100%;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.55))}
 .nflboard [data-a]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .nflboard [data-a]:active path,.nflboard [data-a]:active circle{opacity:.78}
-.nflacts{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*8)}
-.nflactlbl{flex:none;font-size:calc(var(--u)*17);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9AB6D4;text-align:center;padding:calc(var(--u)*2) 0}
-.nflact{flex:1;min-height:0;width:100%;border-radius:calc(var(--u)*16);padding:calc(var(--u)*6) calc(var(--u)*12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);text-align:center;box-shadow:0 calc(var(--u)*6) calc(var(--u)*16) rgba(0,0,0,.4)}
-.nflact b{font-size:calc(var(--u)*28);line-height:1;letter-spacing:.02em}
-.nflact small{font-size:calc(var(--u)*18);font-weight:700;line-height:1.1;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.nflact.gold{flex:1.25;background:linear-gradient(180deg,#FFE45E 0%,#E59F0A 100%);border:calc(var(--u)*3) solid #FFF8C2;color:#1F1100;box-shadow:0 0 calc(var(--u)*18) rgba(255,216,74,.36)}
-.nflact.gold small{color:#3D2400}
-.nflact.miss{background:linear-gradient(180deg,#2C3644 0%,#1A212C 100%);border:calc(var(--u)*2.5) solid #64768E;color:#F0F6FC}
-.nflact.miss small{color:#B2C6DC}
-.nflact.red{background:linear-gradient(180deg,#D61D30 0%,#8C0C1A 100%);border:calc(var(--u)*2.5) solid #FF8896;color:#FFF4F5}
-.nflact.red small{color:#FFD0D6}
-.nflact.org{background:linear-gradient(180deg,#ED6E12 0%,#A63604 100%);border:calc(var(--u)*2.5) solid #FFC68F;color:#FFF8F0}
-.nflact.org small{color:#FFE2C4}
-.nflact.purp{background:linear-gradient(180deg,#9234FA 0%,#5412AE 100%);border:calc(var(--u)*2.5) solid #E2BEFF;color:#FCF6FF}
-.nflact.purp small{color:#EAD2FF}
-.nflact.pi{flex:.88;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.14) 0 calc(var(--u)*8),transparent calc(var(--u)*8) calc(var(--u)*16)),linear-gradient(180deg,#FFE234 0%,#C89A00 100%);border:calc(var(--u)*2.5) dashed #FFF8B0;color:#221400}
-.nflact.pi small{color:#3E2400}
-.nflact.blue{background:linear-gradient(180deg,#1E72D8 0%,#0E428E 100%);border:calc(var(--u)*2.5) solid #8AC8FF;color:#FFFFFF}
-.nflact.blue small{color:#D2EAFF}
+.nflkey{flex:none;width:calc(var(--u)*244);border-radius:calc(var(--u)*18);background:linear-gradient(180deg,rgba(18,28,42,.92) 0%,rgba(10,16,24,.96) 100%);border:calc(var(--u)*2) solid rgba(255,255,255,.18);padding:calc(var(--u)*12) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*10);box-shadow:0 calc(var(--u)*8) calc(var(--u)*22) rgba(0,0,0,.42)}
+.nflkey-title{flex:none;font-size:calc(var(--u)*17);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9AB6D4;text-align:center;padding-bottom:calc(var(--u)*4);border-bottom:calc(var(--u)*1.5) solid rgba(255,255,255,.12)}
+.nflkey-list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*10)}
+.nflkey-item{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*8) calc(var(--u)*10);border-radius:calc(var(--u)*12);background:rgba(255,255,255,.05);border:calc(var(--u)*1.5) solid rgba(255,255,255,.10)}
+.nflkey-swatch{flex:none;width:calc(var(--u)*28);height:calc(var(--u)*28);border-radius:calc(var(--u)*7);border:calc(var(--u)*2) solid rgba(255,255,255,.72);box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.45)}
+.nflkey-swatch.gold{background:linear-gradient(180deg,#FFE85E,#E5A20B);border-color:#FFF8C2}
+.nflkey-swatch.pi{background:repeating-linear-gradient(-45deg,rgba(0,0,0,.22) 0 calc(var(--u)*5),transparent calc(var(--u)*5) calc(var(--u)*10)),linear-gradient(180deg,#FFE234,#C89A00);border:calc(var(--u)*2) dashed #FFF8B0}
+.nflkey-swatch.red{background:linear-gradient(180deg,#EC2036,#9E101E);border-color:#FFA0AC}
+.nflkey-swatch.org{background:linear-gradient(180deg,#F57216,#B83A06);border-color:#FFD4A3}
+.nflkey-swatch.purp{background:linear-gradient(180deg,#9438FF,#5412AE);border-color:#E8C8FF}
+.nflkey-swatch.miss{background:linear-gradient(180deg,#2C3644,#151B24);border-color:#74869E}
+.nflkey-swatch.blue{background:linear-gradient(180deg,#1E72D8,#0E428E);border-color:#8AC8FF}
+.nflkey-txt{min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.nflkey-txt b{font-size:calc(var(--u)*21);color:#FFFFFF;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nflkey-txt small{font-size:calc(var(--u)*16);color:#B8CDE4;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nflkey-miss{flex:none;width:100%;height:calc(var(--u)*52);border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#2E3846 0%,#1B222D 100%);border:calc(var(--u)*2) solid #64768E;color:#F0F6FC;font-size:calc(var(--u)*21);font-weight:700;letter-spacing:.03em;box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) rgba(0,0,0,.38)}
+
 .nflroute{stroke-dasharray:8 6;animation:nflMarch 1.1s linear infinite}
 @keyframes nflMarch{to{stroke-dashoffset:-28}}
 .nflarc-draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:nflDraw .68s cubic-bezier(.22,.85,.35,1) forwards}
@@ -818,9 +855,10 @@ button:disabled .new{background:var(--yel)}
 .gtile>button:first-child{flex:1;width:100%}
 .ginfo{position:absolute;left:calc(var(--u)*18);bottom:calc(var(--u)*18);z-index:2;width:calc(var(--u)*58);height:calc(var(--u)*58);padding:0;border-radius:50%;background:rgba(0,0,0,.55);border:calc(var(--u)*3) solid rgba(255,255,255,.85);color:#fff;font-size:calc(var(--u)*34);font-weight:700;font-style:normal;line-height:1;display:flex;align-items:center;justify-content:center;text-align:center}
 .ginfo:active{transform:scale(.92)}
-.infocard{flex:1;min-height:0;background:#181B1E;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*26);padding:calc(var(--u)*32);display:flex;align-items:center;gap:calc(var(--u)*36)}
-.infoicon{width:calc(var(--u)*240);height:calc(var(--u)*240);flex:none;display:flex;align-items:center;justify-content:center}.infoicon svg{width:100%;height:100%}
-.infocard ul{margin:0;padding-left:calc(var(--u)*36);display:flex;flex-direction:column;gap:calc(var(--u)*20);font-size:calc(var(--u)*42);line-height:1.2;color:#fff}
+.infocard{flex:1;min-height:0;overflow:hidden;background:#181B1E;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*26);padding:calc(var(--u)*28) calc(var(--u)*34);display:flex;align-items:center;gap:calc(var(--u)*32)}
+.infoicon{width:calc(var(--u)*210);height:calc(var(--u)*210);flex:none;display:flex;align-items:center;justify-content:center}.infoicon svg{width:100%;height:100%}
+.infocard ul{margin:0;padding-left:calc(var(--u)*34);display:flex;flex-direction:column;gap:calc(var(--u)*18);font-size:calc(var(--u)*36);line-height:1.22;color:#fff}
+.infocard.compact ul{font-size:calc(var(--u)*28);gap:calc(var(--u)*14);line-height:1.25}
 .h3dwrap{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);overflow:hidden;background:#3A79C2}
 #h3dcanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .h3dhud{position:absolute;top:calc(var(--u)*18);left:calc(var(--u)*22);right:calc(var(--u)*22);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(var(--u)*14);pointer-events:none;z-index:10}
@@ -948,10 +986,10 @@ button:disabled .new{background:var(--yel)}
 .pside .eat{display:flex;height:calc(var(--u)*104);font-size:calc(var(--u)*44);line-height:1.05;border-radius:calc(var(--u)*20)}
 .pscene .pside .eat.white{background:linear-gradient(180deg,#FFFFFF 0%,#E6F0FF 100%);color:#003888;border:calc(var(--u)*2.5) solid #FFFFFF;box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(0,12,38,.36)}
 .pscene .pside .eat.yellow{background:linear-gradient(180deg,#FFE264 0%,#F2AE16 100%);color:#261400;border:calc(var(--u)*2.5) solid #FFF5C0;box-shadow:0 calc(var(--u)*6) calc(var(--u)*24) rgba(242,174,22,.44)}
-/* a new round: the pie spins round the small board, then the big one is served */
-.spin .slice{animation:whirl 1.5s cubic-bezier(.15,.6,.25,1) both}@keyframes whirl{from{transform:rotate(-900deg)}}
-.spin .in{animation:light .3s 1.35s both}@keyframes light{from{fill:#8E9499;font-size:62px}}
-.serve{animation:serve .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes serve{from{transform:scale(.2);opacity:0}}
+/* a new round: roulette wheel spins fast then slows down over 3 seconds before serving the big pie */
+.spin .slice{animation:whirl 3s cubic-bezier(.08,.82,.18,1) both}@keyframes whirl{from{transform:rotate(-1800deg)}}
+.spin .in{animation:light .35s 2.72s both}@keyframes light{from{fill:#8E9499;font-size:62px}}
+.serve{animation:serve .45s 2.55s cubic-bezier(.3,1.4,.5,1) both}@keyframes serve{from{transform:scale(.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.i-limbo *,.i-shrink *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
@@ -969,7 +1007,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.7', BUILT = 'Dec 30, 2026, 8:06 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.12', BUILT = 'Dec 30, 2026, 8:36 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1428,9 +1466,21 @@ function undoTie() {
    a lower-case s is the inner single, kept apart only so the count shows on the right piece. */
 const PIE_HALF = 2, PIE_GOAL = 200;
 const round = () => Math.floor(s.log.length / s.players.length);
+const pieMix = (seed) => {
+  let x = (seed >>> 0) ^ Math.floor(Math.random() * 0xFFFFFFFF);
+  x = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+  x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+  return ((x ^ (x >>> 16)) >>> 0);
+};
 const pieAt = () => {
   const r = round();
-  while (s.pies.length <= r) { let c; do c = Math.floor(Math.random() * 20); while (c === s.pies.at(-1)); s.pies.push(c); }
+  while (s.pies.length <= r) {
+    const prev = s.pies.at(-1);
+    const elapsed = Math.round(s.lastPieMs || (performance.now ? performance.now() : Date.now()));
+    let c = pieMix(Math.imul(elapsed, 2654435761) + Date.now() + r * 997) % 20;
+    if (c === prev) c = (c + 1 + (pieMix(elapsed + r * 31) % 19)) % 20;
+    s.pies.push(c);
+  }
   return s.pies[r];
 };
 const worth = (d) => {
@@ -1448,10 +1498,14 @@ function pieChamp() {
 }
 function startPie() {
   s.marks = null; s.pts = s.players.map(() => 0); s.champ = null; s.pies = []; s.bites = []; s.spun = -1;
+  s.pieTurnStart = performance.now(); s.lastPieMs = 0;
   s.turn = 0; s.log = []; s.screen = 'chart'; newRecord();
 }
 function savePie() {
   const now = pieNow(), champ = pieChamp(), won = typeof champ === 'number';
+  const tNow = performance.now();
+  s.lastPieMs = Math.max(1, tNow - (s.pieTurnStart || tNow));
+  s.pieTurnStart = tNow;
   s.log.push({ pts: s.pts, turn: s.turn });
   collect(s.turn, s.bites.map((d) => d === 'Miss' ? d : d.toUpperCase()), champ === s.turn, false, { pie: RING[pieAtLast()] });
   s.pts = now;
@@ -4314,40 +4368,44 @@ function cricketBoard() {
     <div class="foot trio">${btn('untap', 'Undo hit', 'line undo', off(!s.taps.length))}${btn('view:graph', 'Graph', 'line undo')}${btn('endtaps', go, now.champ !== null ? 'yellow' : 'white')}</div>`;
 }
 
-const limboY = (v) => 330 - Math.min(LIMBO_START, Math.max(0, v)) / LIMBO_START * 222;
+const limboY = (v) => 328 - Math.min(LIMBO_START, Math.max(0, v)) / LIMBO_START * 296;
 function limboArt(target, scored, busted) {
   const ty = limboY(target), sy = limboY(scored);
-  const pegs = [132, 166, 200, 234, 268, 302].map((y) => `<rect x="136" y="${y}" width="18" height="9" rx="3" fill="#8B5A2B" stroke="#4A2E14" stroke-width="1.4"/>`).join('');
+  const pegs = [24, 62, 100, 138, 176, 214, 252, 290].map((y) => `<rect x="136" y="${y}" width="18" height="9" rx="3" fill="#8B5A2B" stroke="#4A2E14" stroke-width="1.4"/>`).join('');
   const giraffe = (hat) => `
     <g class="gtail ${hat ? 'gtailL' : 'gtailR'}">
       <path d="M98 346 C70 356 44 352 40 326 C38 310 48 298 58 292 C50 296 44 308 46 322 C50 342 74 344 98 334 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
       <path d="M58 292 C48 286 44 276 50 268 C58 274 64 282 58 292 Z" fill="#4A2A14"/>
     </g>
-    <path d="M138 68 C126 112 114 166 106 218 L120 220 C128 168 138 118 148 74 Z" fill="#4A2A14"/>
-    <path d="M96 348 C96 296 104 252 118 214 L144 66 L160 68 L156 206 C174 226 184 268 184 348 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M138 -10 C128 60 116 142 106 218 L120 220 C130 144 140 66 148 -4 Z" fill="#4A2A14"/>
+    <path d="M96 348 C96 296 104 252 118 214 L144 -12 L160 -10 L156 206 C174 226 184 268 184 348 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.4" stroke-linejoin="round"/>
     <path d="M156 206 C140 218 128 242 132 276 C136 308 158 330 184 348 L154 348 C142 320 130 290 128 258 C126 232 138 212 156 206 Z" fill="url(#gBelly)" opacity=".88"/>
     <path d="M108 348 C100 324 102 296 118 276 C130 262 150 268 154 292 C158 318 142 338 118 348 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
     <path d="M140 216 L152 346 L168 346 L164 216 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
     <path d="M168 348 L184 348 L182 338 L166 338 Z" fill="#2C3036"/>
     <path d="M144 348 L164 348 L162 338 L144 338 Z" fill="#2C3036"/>
+    <path d="M139 20 C145 17 151 24 148 34 C143 40 136 34 139 20 Z" fill="#C47824"/>
+    <path d="M132 68 C140 64 147 72 143 86 C137 94 128 86 132 68 Z" fill="#C47824"/>
     <path d="M126 116 C134 112 142 120 138 134 C132 142 122 134 126 116 Z" fill="#C47824"/>
     <path d="M118 164 C128 158 136 168 132 184 C124 192 114 182 118 164 Z" fill="#C47824"/>
     <path d="M110 214 C122 208 132 218 128 238 C118 248 106 236 110 214 Z" fill="#C47824"/>
     <path d="M108 276 C122 268 136 278 134 300 C124 316 106 306 108 276 Z" fill="#C47824"/>
     <path d="M116 318 C126 314 134 324 130 336 C122 342 112 334 116 318 Z" fill="#C47824"/>
     ${pegs}
-    <g class="ghead ${hat ? 'gheadL' : 'gheadR'}">
-      <path d="M144 68 C144 48 162 38 178 46 C190 52 198 62 196 72 C192 80 176 80 162 76 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
-      <ellipse cx="190" cy="68" rx="12" ry="9" fill="#FCE8EE" stroke="#5A3E14" stroke-width="2"/>
-      <ellipse cx="176" cy="69" rx="5.5" ry="3.2" fill="#F285A8" opacity=".55"/>
-      <ellipse cx="139" cy="54" rx="10" ry="6" transform="rotate(-24 139 54)" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2"/>
-      <g class="geye ${hat ? 'geyeL' : 'geyeR'}">
-        <circle cx="170" cy="56" r="4.8" fill="#fff" stroke="#3A2810" stroke-width="1.2"/>
-        <circle cx="171.6" cy="56" r="2.4" fill="#181210"/>
-        <circle cx="172.6" cy="54.8" r=".9" fill="#fff"/>
+    <g transform="translate(0,-78)">
+      <g class="ghead ${hat ? 'gheadL' : 'gheadR'}">
+        <path d="M144 68 C144 48 162 38 178 46 C190 52 198 62 196 72 C192 80 176 80 162 76 Z" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2.2"/>
+        <ellipse cx="190" cy="68" rx="12" ry="9" fill="#FCE8EE" stroke="#5A3E14" stroke-width="2"/>
+        <ellipse cx="176" cy="69" rx="5.5" ry="3.2" fill="#F285A8" opacity=".55"/>
+        <ellipse cx="139" cy="54" rx="10" ry="6" transform="rotate(-24 139 54)" fill="url(#gBody)" stroke="#5A3E14" stroke-width="2"/>
+        <g class="geye ${hat ? 'geyeL' : 'geyeR'}">
+          <circle cx="170" cy="56" r="4.8" fill="#fff" stroke="#3A2810" stroke-width="1.2"/>
+          <circle cx="171.6" cy="56" r="2.4" fill="#181210"/>
+          <circle cx="172.6" cy="54.8" r=".9" fill="#fff"/>
+        </g>
+        ${hat ? `<g transform="translate(154,32) rotate(-14)"><path d="M-12 20 L-10 -2 L18 -4 L16 18 Z" fill="#237BD8" stroke="#10447A" stroke-width="2"/><rect x="-18" y="16" width="40" height="7" rx="3.5" fill="#3299F8" stroke="#10447A" stroke-width="2"/><rect x="-10" y="10" width="27" height="5" fill="#FFD447"/></g>`
+          : `<g transform="translate(154,40) rotate(12)"><path d="M0 0 C-10 -10 -16 2 -4 6 C-14 10 -8 18 0 8 C8 18 14 10 4 6 C16 2 10 -10 0 0 Z" fill="#A64EC9" stroke="#5B2072" stroke-width="1.8"/><circle cx="0" cy="4" r="3.6" fill="#F5B8FF"/></g>`}
       </g>
-      ${hat ? `<g transform="translate(154,32) rotate(-14)"><path d="M-12 20 L-10 -2 L18 -4 L16 18 Z" fill="#237BD8" stroke="#10447A" stroke-width="2"/><rect x="-18" y="16" width="40" height="7" rx="3.5" fill="#3299F8" stroke="#10447A" stroke-width="2"/><rect x="-10" y="10" width="27" height="5" fill="#FFD447"/></g>`
-        : `<g transform="translate(154,40) rotate(12)"><path d="M0 0 C-10 -10 -16 2 -4 6 C-14 10 -8 18 0 8 C8 18 14 10 4 6 C16 2 10 -10 0 0 Z" fill="#A64EC9" stroke="#5B2072" stroke-width="1.8"/><circle cx="0" cy="4" r="3.6" fill="#F5B8FF"/></g>`}
     </g>`;
   const pole = (id, y, col, cap, num, glow, isBust) => `
     <g id="${id}" class="lpole${isBust ? ' bust' : ''}" style="transform:translateY(${y.toFixed(1)}px);--pcol:${col};--pcap:${cap}" filter="url(#lShad)">
@@ -4365,7 +4423,7 @@ function limboArt(target, scored, busted) {
       </g>
     </g>`;
   const curCol = busted ? '#E62448' : '#1AA9D9';
-  return `<svg class="lsvg" viewBox="20 18 540 356" role="img" aria-label="Target ${target}, scored ${scored}">
+  return `<svg class="lsvg" viewBox="32 -64 516 426" role="img" aria-label="Target ${target}, scored ${scored}">
     <defs>
       <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#F8CE3E"/><stop offset="100%" stop-color="#EBF264"/>
@@ -4376,15 +4434,14 @@ function limboArt(target, scored, busted) {
       <filter id="lShad" x="-8%" y="-20%" width="116%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#7A1E46" flood-opacity=".22"/></filter>
     </defs>
     <!-- Soft pastel sunset sun & gently drifting clouds -->
-    <circle cx="290" cy="96" r="64" fill="#FFF7DA" opacity=".55"/>
-    <g fill="#FFFFFF" opacity=".48" class="lcloud1"><ellipse cx="98" cy="70" rx="50" ry="16"/><ellipse cx="124" cy="61" rx="30" ry="14"/></g>
-    <g fill="#FFFFFF" opacity=".48" class="lcloud2"><ellipse cx="478" cy="78" rx="48" ry="15"/><ellipse cx="452" cy="69" rx="28" ry="13"/></g>
+    <circle cx="290" cy="64" r="68" fill="#FFF7DA" opacity=".55"/>
+    <g fill="#FFFFFF" opacity=".48" class="lcloud1"><ellipse cx="98" cy="24" rx="50" ry="16"/><ellipse cx="124" cy="15" rx="30" ry="14"/></g>
+    <g fill="#FFFFFF" opacity=".48" class="lcloud2"><ellipse cx="478" cy="36" rx="48" ry="15"/><ellipse cx="452" cy="27" rx="28" ry="13"/></g>
     <ellipse cx="290" cy="350" rx="236" ry="12" fill="#C46B84" opacity=".24"/>
     <g transform="translate(0,-2)">${giraffe(true)}</g>
     <g transform="translate(580,-2) scale(-1,1)">${giraffe(false)}</g>
     ${pole('lbarT', ty, '#D8276B', '#8F1545', target, false, false)}
     ${pole('lbarS', sy, curCol, busted ? '#90102A' : '#0E6B8E', scored, true, busted)}
-    <text x="290" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#7D3050" letter-spacing="4" opacity=".78">LIMBO</text>
   </svg>`;
 }
 
@@ -4576,42 +4633,6 @@ function nflFxHtml() {
     : '<svg viewBox="0 0 64 64"><path d="M18 18L46 46M46 18L18 46" stroke="#FF8A95" stroke-width="7" stroke-linecap="round"/></svg>';
   return `<div class="nflfx" data-fx="${fx.id}"><div class="nflfxcard ${fx.kind}">${ico}<div class="nflfxtxt"><strong>${fx.title}</strong><small>${fx.sub}</small></div></div></div>`;
 }
-// Deterministic packed stadium side crowds (left & right stands for vertical stadium view)
-const NFL_CROWD_HTML = (() => {
-  let sd = 9182;
-  const rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
-  const cols0 = ['#1C70E6', '#FFFFFF', '#FFD84A', '#3B8CFF', '#D4DCE6', '#10448E'];
-  const cols1 = ['#D62436', '#FFFFFF', '#FFD84A', '#FF5C6C', '#D4DCE6', '#8A101E'];
-  const skins = ['#F2C9A0', '#D9A074', '#B57B52', '#7E4E30', '#FFE0BD'];
-  let out = '';
-  // Concrete stepped stadium stands on left (x=0..48) & right (x=332..380) + stair aisles
-  out += '<rect x="0" y="0" width="48" height="800" fill="#181F28"/><rect x="332" y="0" width="48" height="800" fill="#181F28"/>';
-  for (const rx of [16, 32, 348, 364]) out += `<line x1="${rx}" y1="0" x2="${rx}" y2="800" stroke="#2B3544" stroke-width="1.5"/>`;
-  for (const ay of [140, 290, 400, 510, 660]) {
-    out += `<rect x="0" y="${ay - 7}" width="48" height="14" fill="#2A3340"/><rect x="332" y="${ay - 7}" width="48" height="14" fill="#2A3340"/>`;
-  }
-  const cols = [9, 24, 39, 341, 356, 371];
-  for (const cx of cols) {
-    for (let y = 18; y < 784; y += 13) {
-      if ([140, 290, 400, 510, 660].some((ay) => Math.abs(y - ay) < 11)) continue;
-      if (rnd() < 0.08) continue;
-      const sx = (cx + (rnd() - 0.5) * 2.6).toFixed(1), sy = (y + (rnd() - 0.5) * 3.8).toFixed(1);
-      const pal = y >= 400 ? cols0 : cols1;
-      const j = pal[Math.floor(rnd() * pal.length)];
-      const sk = skins[Math.floor(rnd() * skins.length)];
-      out += `<ellipse cx="${sx}" cy="${sy}" rx="3.8" ry="5.2" fill="${j}" opacity=".92"/><circle cx="${sx}" cy="${sy}" r="2.3" fill="${sk}"/>`;
-    }
-  }
-  // Subtle camera flashes in the stands
-  [[22, 96, 0], [358, 224, 1.3], [16, 468, 2.4], [362, 594, 0.8], [26, 712, 1.9]].forEach(([fx, fy, dl]) => {
-    out += `<circle class="nflflash" cx="${fx}" cy="${fy}" r="5.5" fill="#FFFCE6" style="transform-origin:${fx}px ${fy}px;animation-delay:${dl}s"/>`;
-  });
-  // Coaching sideline benches tucked against the stands
-  out += '<rect x="44" y="185" width="4" height="175" rx="2" fill="#C41E2E" opacity=".9"/><rect x="44" y="440" width="4" height="175" rx="2" fill="#1860C8" opacity=".9"/>';
-  out += '<rect x="332" y="185" width="4" height="175" rx="2" fill="#C41E2E" opacity=".9"/><rect x="332" y="440" width="4" height="175" rx="2" fill="#1860C8" opacity=".9"/>';
-  return out;
-})();
-
 function nflFieldSvg() {
   const t = s.turn, dirY = t === 0 ? -1 : 1; // Player 0 (Blue, Bottom EZ) drives UP (-1); Player 1 (Red, Top EZ) drives DOWN (+1)
   const yOf = (fx) => 715 - fx * 6.3;        // fx in [0..100] -> [715..85]
@@ -4619,7 +4640,7 @@ function nflFieldSvg() {
   const firstFx = nflFieldX(t, s.nfirst);
   const by = yOf(ballFx), fy = yOf(firstFx);
   const offStroke = t === 0 ? '#68B5FF' : '#FF7A88', defStroke = t === 0 ? '#FF6B78' : '#68B5FF';
-  const X0 = 60, XW = 260, X1 = X0 + XW, XM = X0 + XW / 2; // turf x=60..320, center=190
+  const X0 = 26, XW = 328, X1 = X0 + XW, XM = X0 + XW / 2; // full-width turf x=26..354, center=190
   const Y0 = 22, YH = 756, Y1 = Y0 + YH, YM = Y0 + YH / 2; // turf y=22..778 (24 x 31.5px strips), center=400
 
   // 24 continuous 5-yard horizontal mowed grass strips spanning BOTH end zones AND the 100-yard field
@@ -4637,84 +4658,76 @@ function nflFieldSvg() {
   const hashes = Array.from({ length: 99 }, (_, i) => {
     if ((i + 1) % 5 === 0) return '';
     const y = (85 + (i + 1) * 6.3).toFixed(1);
-    return `<line x1="${X0 + 88}" y1="${y}" x2="${X0 + 95}" y2="${y}" stroke="#F6FAF6" stroke-width="1.5" opacity=".76"/>
-      <line x1="${X1 - 95}" y1="${y}" x2="${X1 - 88}" y2="${y}" stroke="#F6FAF6" stroke-width="1.5" opacity=".76"/>
-      <line x1="${X0 + 3}" y1="${y}" x2="${X0 + 8.5}" y2="${y}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>
-      <line x1="${X1 - 8.5}" y1="${y}" x2="${X1 - 3}" y2="${y}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>`;
+    return `<line x1="${X0 + 110}" y1="${y}" x2="${X0 + 118}" y2="${y}" stroke="#F6FAF6" stroke-width="1.6" opacity=".78"/>
+      <line x1="${X1 - 118}" y1="${y}" x2="${X1 - 110}" y2="${y}" stroke="#F6FAF6" stroke-width="1.6" opacity=".78"/>
+      <line x1="${X0 + 3}" y1="${y}" x2="${X0 + 9.5}" y2="${y}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>
+      <line x1="${X1 - 9.5}" y1="${y}" x2="${X1 - 3}" y2="${y}" stroke="#F6FAF6" stroke-width="1.3" opacity=".68"/>`;
   }).join('');
 
   // 2-point conversion / try marks centered at the 2-yard line in front of both goal lines
-  const tryMarks = `<line x1="${XM - 8}" y1="${(85 + 12.6).toFixed(1)}" x2="${XM + 8}" y2="${(85 + 12.6).toFixed(1)}" stroke="#F6FAF6" stroke-width="2.5" opacity=".88"/>
-    <line x1="${XM - 8}" y1="${(715 - 12.6).toFixed(1)}" x2="${XM + 8}" y2="${(715 - 12.6).toFixed(1)}" stroke="#F6FAF6" stroke-width="2.5" opacity=".88"/>`;
+  const tryMarks = `<line x1="${XM - 9}" y1="${(85 + 12.6).toFixed(1)}" x2="${XM + 9}" y2="${(85 + 12.6).toFixed(1)}" stroke="#F6FAF6" stroke-width="2.6" opacity=".88"/>
+    <line x1="${XM - 9}" y1="${(715 - 12.6).toFixed(1)}" x2="${XM + 9}" y2="${(715 - 12.6).toFixed(1)}" stroke="#F6FAF6" stroke-width="2.6" opacity=".88"/>`;
 
-  // Official NFL stencil yard numbers + directional goal-line triangles (▲ 10..40, 50, 40..10 ▼)
+  // Yard numbers + directional goal-line triangles (▲ 10..40, 50, 40..10 ▼) vertically centered on the yard line
   const nums = [10, 20, 30, 40, 50, 40, 30, 20, 10].map((v, i) => {
     const y = 85 + (i + 1) * 63;
     const arrowDir = i < 4 ? -1 : i > 4 ? 1 : 0; // -1 = UP toward top goal line, +1 = DOWN toward bottom goal line
     const tri = (cx) => {
       if (!arrowDir) return '';
-      const ay = y + arrowDir * 18;
-      return `<polygon points="${cx},${ay + arrowDir * 6.5} ${cx - 4.5},${ay} ${cx + 4.5},${ay}" fill="#F6FAF6" opacity=".85"/>`;
+      const ay = y + arrowDir * 17;
+      return `<polygon points="${cx},${ay + arrowDir * 7} ${cx - 5},${ay} ${cx + 5},${ay}" fill="#F6FAF6" opacity=".88"/>`;
     };
-    return `<g font-family="'Impact','Barlow Condensed','Arial Narrow',sans-serif" font-size="22" font-weight="700" fill="#F6FAF6" opacity=".85" letter-spacing="1.5" text-anchor="middle" dominant-baseline="central">
-      <text x="${X0 + 32}" y="${y}">${v}</text>${tri(X0 + 32)}
-      <text x="${X1 - 32}" y="${y}">${v}</text>${tri(X1 - 32)}
+    return `<g font-family="'Impact','Barlow Condensed','Arial Narrow',sans-serif" font-size="25" font-weight="700" fill="#F6FAF6" opacity=".88" letter-spacing="1.5" text-anchor="middle">
+      <text x="${X0 + 40}" y="${y}" dy="0.35em">${v}</text>${tri(X0 + 40)}
+      <text x="${X1 - 40}" y="${y}" dy="0.35em">${v}</text>${tri(X1 - 40)}
     </g>`;
   }).join('');
-
-  // Midfield 50-yard painted NFL shield
-  const shield = `<g transform="translate(${XM},${YM})" opacity=".44">
-    <path d="M0 -34L28 -22V4C28 22 0 36 0 36C0 36 -28 22 -28 4V-22Z" fill="#0A3378" stroke="#F6FAF6" stroke-width="3.4"/>
-    <path d="M-24 -6H24" stroke="#F6FAF6" stroke-width="2.4"/>
-    <path d="M-24 -18L0 -28L24 -18V-6H-24Z" fill="#B81828" opacity=".78"/>
-    <text y="20" text-anchor="middle" font-family="'Impact','Barlow Condensed',sans-serif" font-size="20" font-weight="700" fill="#FFD84A" letter-spacing="1.5">NFL</text>
-  </g>`;
 
   // Sideline yardage marker blocks along left sideline
   const sideMarkers = [10, 20, 30, 40, 50, 40, 30, 20, 10].map((v, i) => {
     const y = 85 + (i + 1) * 63;
-    return `<g transform="translate(${X0 - 7},${y})"><rect x="-7.5" y="-5" width="15" height="10" rx="1.8" fill="#141A20" stroke="#DCE4EC" stroke-width="1"/><text y="3" text-anchor="middle" font-size="8" font-weight="800" fill="${v === 50 ? '#FFD84A' : '#FFFFFF'}">${v}</text></g>`;
+    return `<g transform="translate(${X0 - 13},${y})"><rect x="-9" y="-6.5" width="18" height="13" rx="2" fill="#141A20" stroke="#DCE4EC" stroke-width="1.2"/><text y="0" dy="0.35em" text-anchor="middle" font-size="9.5" font-weight="800" fill="${v === 50 ? '#FFD84A' : '#FFFFFF'}">${v}</text></g>`;
   }).join('');
 
-  // 8 iconic fluorescent orange NFL end-zone pylons (4 corners of each end zone!)
+  // 8 iconic fluorescent orange end-zone pylons (4 corners of each end zone!)
   const pylons = [Y0, 85, 715, Y1].flatMap((py) => [X0, X1].map((px) =>
-    `<g transform="translate(${px},${py})"><rect x="-3.8" y="-3.8" width="7.6" height="7.6" rx="1.6" fill="#FF5500" stroke="#3D1200" stroke-width="1.2"/><rect x="-1.8" y="-1.8" width="3.6" height="3.6" rx=".7" fill="#FFAE42"/></g>`
+    `<g transform="translate(${px},${py})"><rect x="-4" y="-4" width="8" height="8" rx="1.6" fill="#FF5500" stroke="#3D1200" stroke-width="1.2"/><rect x="-2" y="-2" width="4" height="4" rx=".8" fill="#FFAE42"/></g>`
   )).join('');
 
-  // Live NFL Sideline Chain Gang on Right Sideline (Down Box at LOS + Orange 1st-Down Target & Chain!)
+  // Live Sideline Chain Gang on Right Sideline (Down Box at LOS + Orange 1st-Down Target & Chain!)
   let chainHtml = '';
   if (s.nphase === 'drive') {
-    const dBox = `<g transform="translate(${X1 + 8},${by})">
-      <rect x="-7.5" y="-7.5" width="15" height="15" rx="2.5" fill="#14181E" stroke="#FFD84A" stroke-width="1.6"/>
-      <text y="3.8" text-anchor="middle" font-size="11" font-weight="900" fill="#FFE259">${s.ndown}</text>
+    const dBox = `<g transform="translate(${X1 + 13},${by})">
+      <rect x="-8.5" y="-8.5" width="17" height="17" rx="2.8" fill="#14181E" stroke="#FFD84A" stroke-width="1.8"/>
+      <text y="0" dy="0.35em" text-anchor="middle" font-size="12" font-weight="900" fill="#FFE259">${s.ndown}</text>
     </g>`;
     const firstRod = s.nfirst < 100
-      ? `<line x1="${X1 + 8}" y1="${by}" x2="${X1 + 8}" y2="${fy}" stroke="#DCE6F0" stroke-width="1.6" stroke-dasharray="3 2.5" opacity=".85"/>
-         <g transform="translate(${X1 + 8},${fy})"><circle r="6" fill="#FF5A00" stroke="#FFF2CC" stroke-width="1.5"/><circle r="2.2" fill="#FFE259"/></g>`
+      ? `<line x1="${X1 + 13}" y1="${by}" x2="${X1 + 13}" y2="${fy}" stroke="#DCE6F0" stroke-width="1.8" stroke-dasharray="3 2.5" opacity=".88"/>
+         <g transform="translate(${X1 + 13},${fy})"><circle r="6.5" fill="#FF5A00" stroke="#FFF2CC" stroke-width="1.6"/><circle r="2.4" fill="#FFE259"/></g>`
       : '';
     chainHtml = firstRod + dBox;
   }
 
-  // Painted-into-the-grass End Zones: upright horizontal player names spray-painted directly onto lush green mowed grass!
+  // Painted-into-the-grass End Zones: upright horizontal player names vertically centered onto lush green mowed grass
   const renderEZ = (side, name) => {
     const yTop = side === 1 ? Y0 : 715, cy = yTop + 31.5;
     const up = name.toUpperCase();
-    const fs = up.length <= 4 ? 44 : up.length <= 5 ? 39 : 32;
-    const ls = up.length <= 4 ? 6 : up.length <= 5 ? 4.5 : 2.5;
+    const fs = up.length <= 4 ? 48 : up.length <= 5 ? 42 : 36;
+    const ls = up.length <= 4 ? 7 : up.length <= 5 ? 5 : 3;
     const teamCol = side === 0 ? '#1258CC' : '#CE192B';
     const trimCol = side === 0 ? '#F7CC38' : '#F2F6FA';
     const tdGlow = s.nphase === 'pat' && ((side === 1 && s.turn === 0) || (side === 0 && s.turn === 1));
     const slash = (xLeft) => `<g filter="url(#nflPaintTurf)" opacity=".82">
-      ${[7, 25, 43].map((dy, k) => `<polygon points="${xLeft},${yTop + dy + 10} ${xLeft + 16},${yTop + dy} ${xLeft + 16},${yTop + dy + 9} ${xLeft},${yTop + dy + 19}" fill="${k % 2 ? trimCol : teamCol}" stroke="#F4FAF4" stroke-width="1"/>`).join('')}
+      ${[7, 25, 43].map((dy, k) => `<polygon points="${xLeft},${yTop + dy + 10} ${xLeft + 18},${yTop + dy} ${xLeft + 18},${yTop + dy + 9} ${xLeft},${yTop + dy + 19}" fill="${k % 2 ? trimCol : teamCol}" stroke="#F4FAF4" stroke-width="1"/>`).join('')}
     </g>`;
     return `<g>
       ${tdGlow ? `<rect x="${X0}" y="${yTop}" width="${XW}" height="63" fill="#FFD84A" fill-opacity=".24"/>` : ''}
-      ${slash(X0 + 6)}${slash(X1 - 22)}
-      <g transform="translate(${XM},${cy})" filter="url(#nflPaintTurf)" font-family="'Impact','Arial Black','Barlow Condensed',sans-serif" font-size="${fs}" font-weight="900" letter-spacing="${ls}" text-anchor="middle" dominant-baseline="central">
-        <text x="2" y="2.5" fill="#06220D" fill-opacity=".55">${up}</text>
-        <text fill="none" stroke="${trimCol}" stroke-width="12" stroke-linejoin="round" stroke-opacity=".86">${up}</text>
-        <text fill="none" stroke="${teamCol}" stroke-width="7" stroke-linejoin="round" stroke-opacity=".92">${up}</text>
-        <text fill="#F6FAF6" fill-opacity=".92">${up}</text>
+      ${slash(X0 + 8)}${slash(X1 - 26)}
+      <g transform="translate(${XM},${cy})" filter="url(#nflPaintTurf)" font-family="'Impact','Arial Black','Barlow Condensed',sans-serif" font-size="${fs}" font-weight="900" letter-spacing="${ls}" text-anchor="middle">
+        <text x="2" y="2.5" dy="0.35em" fill="#06220D" fill-opacity=".55">${up}</text>
+        <text y="0" dy="0.35em" fill="none" stroke="${trimCol}" stroke-width="12" stroke-linejoin="round" stroke-opacity=".86">${up}</text>
+        <text y="0" dy="0.35em" fill="none" stroke="${teamCol}" stroke-width="7" stroke-linejoin="round" stroke-opacity=".92">${up}</text>
+        <text y="0" dy="0.35em" fill="#F6FAF6" fill-opacity=".92">${up}</text>
       </g>
     </g>`;
   };
@@ -4743,55 +4756,169 @@ function nflFieldSvg() {
     arcHtml = `<g transform="translate(${XM},${by})"><circle r="24" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="6 4" opacity=".9"/></g>`;
   }
 
-  // Chalkboard O's (Offense) & X's (Defense) + live Play-Call Route Diagram (Vertical!)
+  // Chalkboard O's (Offense) & X's (Defense) + live Play-Call Formation & Route Diagram (11-on-11!)
   const drawO = (x, y, qb = false) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
-    <circle r="${qb ? 9.5 : 8}" fill="rgba(6,24,14,.84)" stroke="${qb ? '#FFD84A' : '#FFFFFF'}" stroke-width="${qb ? 3.2 : 2.8}"/>
-    <circle r="${qb ? 5.2 : 4}" fill="none" stroke="${offStroke}" stroke-width="1.6" opacity=".88"/>
+    <circle r="${qb ? 9 : 7.5}" fill="rgba(6,24,14,.86)" stroke="${qb ? '#FFD84A' : '#FFFFFF'}" stroke-width="${qb ? 3 : 2.5}"/>
+    <circle r="${qb ? 4.8 : 3.6}" fill="none" stroke="${offStroke}" stroke-width="1.5" opacity=".9"/>
   </g>`;
   const drawX = (x, y, hot = false) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
-    <path d="M-7 -7L7 7M7 -7L-7 7" stroke="#06140C" stroke-width="6.2" stroke-linecap="round"/>
-    <path d="M-7 -7L7 7M7 -7L-7 7" stroke="${hot ? '#FF3B4E' : defStroke}" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M-6.5 -6.5L6.5 6.5M6.5 -6.5L-6.5 6.5" stroke="#06140C" stroke-width="5.8" stroke-linecap="round"/>
+    <path d="M-6.5 -6.5L6.5 6.5M6.5 -6.5L-6.5 6.5" stroke="${hot ? '#FF3B4E' : defStroke}" stroke-width="3" stroke-linecap="round"/>
   </g>`;
+  const arrowTip = (x, y, dx, dy, col) => {
+    const len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, px = -uy, py = ux;
+    return `<polygon points="${x.toFixed(1)},${y.toFixed(1)} ${(x - ux * 10 + px * 5.5).toFixed(1)},${(y - uy * 10 + py * 5.5).toFixed(1)} ${(x - ux * 10 - px * 5.5).toFixed(1)},${(y - uy * 10 - py * 5.5).toFixed(1)}" fill="${col}"/>`;
+  };
   let formHtml = '', routeHtml = '';
-  const clampY = (v) => Math.max(38, Math.min(762, v));
+  const clampY = (v) => Math.max(34, Math.min(766, v));
+  const clampX = (v) => Math.max(X0 + 14, Math.min(X1 - 14, v));
+  // Helper: place player using (dx from center XM, dy downfield along dirY where - is backfield, + is defense side)
+  const pt = (dx, dy) => [clampX(XM + dx), clampY(by + dirY * dy)];
+  const placeO = (list, qbIdx = -1) => list.map(([dx, dy], i) => {
+    const [x, y] = pt(dx, dy);
+    return drawO(x, y, i === qbIdx);
+  }).join('');
+  const placeX = (list, hotSet = new Set()) => list.map(([dx, dy], i) => {
+    const [x, y] = pt(dx, dy);
+    return drawX(x, y, hotSet.has(i));
+  }).join('');
+  const lineOL = [[-44, -14], [-22, -14], [0, -14], [22, -14], [44, -14]];
+  const drawRoute = (pts, col, w = 3.2, op = '.94') => {
+    const coords = pts.map(([dx, dy]) => pt(dx, dy));
+    if (coords.length < 2) return '';
+    const d = coords.length === 2
+      ? `M${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)} L${coords[1][0].toFixed(1)} ${coords[1][1].toFixed(1)}`
+      : `M${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)} Q${coords[1][0].toFixed(1)} ${coords[1][1].toFixed(1)} ${coords[2][0].toFixed(1)} ${coords[2][1].toFixed(1)}`;
+    const last = coords[coords.length - 1], prev = coords[coords.length - 2];
+    return `<path class="nflroute" d="${d}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${op}"/>${arrowTip(last[0], last[1], last[0] - prev[0], last[1] - prev[1], col)}`;
+  };
+
   if (s.nphase === 'drive') {
     const play = nflPlaySpec();
-    const isDeep = play.cat === 'pass' && play.yds >= 15;
-    const isRun = play.cat === 'run';
-    const oLine = [-44, -22, 0, 22, 44].map((dx) => drawO(XM + dx, clampY(by - dirY * 14))).join('');
-    const qbY = clampY(by - dirY * 34), rbY = clampY(by - dirY * 52), wrY = clampY(by - dirY * 16);
-    const oBacks = drawO(XM, qbY, true) + drawO(XM + 20, rbY) + drawO(X0 + 30, wrY) + drawO(X1 - 30, wrY);
-    const dlY = clampY(by + dirY * 15);
-    const lbY = clampY(by + dirY * (isRun ? 32 : 46));
-    const cbY = clampY(by + dirY * (isDeep ? 64 : 34));
-    const fsY = clampY(by + dirY * (isDeep ? 110 : isRun ? 54 : 78));
-    const dFront = [-38, -13, 13, 38].map((dx) => drawX(XM + dx, dlY)).join('');
-    const dBack7 = drawX(XM - 30, lbY) + drawX(XM + 30, lbY) + drawX(X0 + 30, cbY, play.danger > 0) + drawX(X1 - 30, cbY, play.danger > 0) + drawX(XM, fsY, play.danger >= 3);
-    formHtml = oLine + oBacks + dFront + dBack7;
+    const reach = Math.min(220, Math.max(26, play.yds * 6.3));
+    let off = [], def = [], hot = new Set(), routes = '';
 
-    const arrowTip = (x, y, dx, dy, col) => {
-      const len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, px = -uy, py = ux;
-      return `<polygon points="${x},${y} ${x - ux * 11 + px * 6},${y - uy * 11 + py * 6} ${x - ux * 11 - px * 6},${y - uy * 11 - py * 6}" fill="${col}"/>`;
-    };
-    const reach = Math.min(200, Math.max(28, play.yds * 6.3));
     if (play.cat === 'run') {
-      const ty = clampY(by + dirY * reach);
-      const curveX = play.yds >= 10 ? XM + 52 : XM;
-      routeHtml = `<path class="nflroute" d="M${XM + 20} ${rbY} Q${curveX} ${by + dirY * (reach * 0.25)} ${play.yds >= 10 ? XM + 26 : XM} ${ty}" fill="none" stroke="#68FF9A" stroke-width="3.6"/>${arrowTip(play.yds >= 10 ? XM + 26 : XM, ty, 0, dirY, '#68FF9A')}`;
+      if (play.yds <= 3) {
+        // Goal Line / Heavy Jumbo I-Form Dive vs 5-3 Loaded Box
+        off = [...lineOL, [-66, -14], [66, -14], [78, -26], [0, -24], [0, -44], [0, -62]];
+        def = [[-52, 14], [-26, 14], [0, 14], [26, 14], [52, 14], [-44, 34], [0, 34], [44, 34], [-98, 24], [98, 24], [0, 54]];
+        hot = new Set([6]);
+        routes = drawRoute([[0, -62], [6, -10], [0, reach]], '#68FF9A', 3.8);
+      } else if (play.yds <= 5) {
+        // I-Formation Power Off-Tackle vs 4-3 Base
+        off = [...lineOL, [66, -14], [-130, -16], [130, -16], [0, -24], [14, -44], [0, -64]];
+        def = [[-42, 14], [-14, 14], [14, 14], [42, 14], [-44, 38], [0, 38], [44, 38], [-130, 32], [130, 32], [24, 60], [-24, 78]];
+        hot = new Set([6, 9]);
+        routes = drawRoute([[0, -64], [38, -8], [32, reach]], '#68FF9A', 3.8)
+          + drawRoute([[14, -44], [34, -8], [46, 22]], '#A6FFBE', 2.2, '.65');
+      } else if (play.yds <= 10) {
+        // Shotgun Spread Read-Option / Sweep vs Nickel 4-2-5
+        off = [...lineOL, [-136, -16], [-96, -18], [84, -18], [136, -16], [0, -40], [-24, -44]];
+        def = [[-44, 14], [-14, 14], [14, 14], [44, 14], [-28, 38], [28, 38], [-136, 36], [-96, 36], [136, 36], [52, 66], [-10, 92]];
+        hot = new Set([5, 8]);
+        routes = drawRoute([[-24, -44], [74, -6], [88, reach]], '#68FF9A', 3.6);
+      } else if (play.yds <= 20) {
+        // Pistol Trips Right Counter vs 3-3-5 Stack / Two-High
+        off = [...lineOL, [-136, -16], [82, -18], [110, -16], [138, -18], [0, -36], [0, -62]];
+        def = [[-34, 14], [0, 14], [34, 14], [-48, 36], [0, 36], [48, 36], [-136, 38], [88, 36], [136, 40], [-50, 84], [50, 84]];
+        hot = new Set([3, 6, 9]);
+        routes = drawRoute([[0, -62], [-86, 4], [-74, reach]], '#68FF9A', 3.6)
+          + drawRoute([[82, -18], [62, 16], [44, 48]], '#A6FFBE', 2.2, '.6');
+      } else {
+        // 5-Wide Empty QB Draw vs Dime 3-2-6
+        off = [...lineOL, [-138, -16], [-104, -18], [-72, -16], [102, -18], [138, -16], [0, -42]];
+        def = [[-36, 14], [0, 14], [36, 14], [-24, 40], [24, 40], [-138, 38], [-96, 42], [102, 42], [138, 38], [-48, 98], [48, 98]];
+        hot = new Set([9, 10]);
+        routes = drawRoute([[0, -42], [20, 42], [0, reach]], '#68FF9A', 3.8)
+          + drawRoute([[-138, -16], [-138, 60]], '#7CE0FF', 2.2, '.6')
+          + drawRoute([[138, -16], [138, 60]], '#7CE0FF', 2.2, '.6');
+      }
+      const qbIdx = play.yds <= 5 ? 8 : play.yds <= 20 ? 9 : 10;
+      formHtml = placeO(off, qbIdx) + placeX(def, hot);
     } else if (play.cat === 'pass') {
-      const ty = clampY(by + dirY * reach);
-      routeHtml = `<path class="nflroute" d="M${X0 + 30} ${wrY} Q${X0 + 22} ${clampY(by + dirY * (reach * 0.5))} ${XM - 28} ${ty}" fill="none" stroke="#FFE259" stroke-width="3.4"/>${arrowTip(XM - 28, ty, 0.35, dirY, '#FFE259')}
-        <path class="nflroute" d="M${X1 - 30} ${wrY} Q${X1 - 22} ${clampY(by + dirY * (reach * 0.5))} ${XM + 28} ${ty}" fill="none" stroke="${play.danger >= 3 ? '#FF7A88' : '#7CE0FF'}" stroke-width="2.8" opacity=".88"/>${arrowTip(XM + 28, ty, -0.35, dirY, play.danger >= 3 ? '#FF7A88' : '#7CE0FF')}`;
+      if (play.yds <= 5) {
+        // Short West Coast / Quick Slants vs 4-3 Press Man
+        off = [...lineOL, [68, -16], [-134, -16], [-96, -18], [134, -16], [0, -38], [24, -40]];
+        def = [[-42, 14], [-14, 14], [14, 14], [42, 14], [-46, 32], [0, 32], [46, 32], [-134, 24], [134, 24], [-92, 32], [0, 76]];
+        hot = new Set([7, 8]);
+        routes = drawRoute([[-134, -16], [-116, 10], [-74, reach]], '#FFE259', 3.4)
+          + drawRoute([[134, -16], [116, 10], [74, reach]], '#7CE0FF', 3.0)
+          + drawRoute([[24, -40], [72, -16], [108, 12]], '#7CE0FF', 2.4, '.72');
+        formHtml = placeO(off, 9) + placeX(def, hot);
+      } else if (play.yds <= 10) {
+        // Shotgun Trips Right Out & Dig vs Nickel 4-2-5 Zone
+        off = [...lineOL, [-134, -16], [78, -18], [108, -16], [136, -18], [0, -42], [-22, -44]];
+        def = [[-44, 14], [-14, 14], [14, 14], [44, 14], [-26, 38], [26, 38], [-134, 42], [80, 36], [134, 42], [-44, 82], [44, 82]];
+        hot = new Set([6, 8]);
+        routes = drawRoute([[-134, -16], [-134, reach], [-58, reach]], '#FFE259', 3.4)
+          + drawRoute([[108, -16], [108, reach * 0.72], [138, reach * 0.85]], '#7CE0FF', 3.0)
+          + drawRoute([[78, -18], [62, reach * 0.45], [22, reach]], '#7CE0FF', 2.6, '.78');
+        formHtml = placeO(off, 9) + placeX(def, hot);
+      } else if (play.yds <= 15) {
+        // Spread 2x2 Deep Seam & Post vs Cover 2 / Dime
+        off = [...lineOL, [-136, -16], [-96, -18], [96, -18], [136, -16], [0, -44], [22, -46]];
+        def = [[-44, 14], [-14, 14], [14, 14], [44, 14], [-28, 40], [28, 40], [-136, 44], [-94, 40], [136, 44], [-56, 104], [56, 104]];
+        hot = new Set([6, 8, 9, 10]);
+        routes = drawRoute([[-96, -18], [-82, reach * 0.55], [-26, reach]], '#FFE259', 3.4)
+          + drawRoute([[96, -18], [82, reach * 0.55], [26, reach]], '#7CE0FF', 3.0)
+          + drawRoute([[-136, -16], [-136, reach * 0.75]], '#7CE0FF', 2.5, '.72')
+          + drawRoute([[136, -16], [136, reach * 0.75]], '#7CE0FF', 2.5, '.72');
+        formHtml = placeO(off, 9) + placeX(def, hot);
+      } else if (play.yds <= 20) {
+        // Bunch Right Max-Protect Deep Post vs Cover 3
+        off = [...lineOL, [-66, -18], [-136, -16], [90, -18], [116, -24], [136, -16], [0, -48], [-20, -46]];
+        def = [[-44, 14], [-14, 14], [14, 14], [44, 14], [-48, 36], [0, 36], [48, 36], [-134, 60], [134, 60], [72, 78], [0, 126]];
+        hot = new Set([7, 8, 10]);
+        routes = drawRoute([[-136, -16], [-136, reach * 0.62], [-34, reach]], '#FFE259', 3.4)
+          + drawRoute([[116, -24], [130, reach * 0.55], [76, reach]], '#FF7A88', 3.0, '.9');
+        formHtml = placeO(off, 10) + placeX(def, hot);
+      } else {
+        // Empty 5-Wide Hail Mary vs Prevent 3-Deep Umbrella!
+        off = [...lineOL, [-138, -16], [-104, -18], [-72, -16], [96, -18], [136, -16], [0, -50]];
+        def = [[-38, 14], [0, 14], [38, 14], [-58, 54], [0, 54], [58, 54], [-126, 118], [126, 118], [-62, 150], [0, 164], [62, 150]];
+        hot = new Set([6, 7, 8, 9, 10]);
+        routes = drawRoute([[-138, -16], [-130, reach * 0.58], [-44, reach]], '#FFE259', 3.3)
+          + drawRoute([[-104, -18], [-86, reach * 0.6], [-8, reach]], '#FF7A88', 3.0, '.92')
+          + drawRoute([[136, -16], [128, reach * 0.58], [46, reach]], '#FF7A88', 3.0, '.92')
+          + drawRoute([[96, -18], [96, reach * 0.85]], '#7CE0FF', 2.4, '.75');
+        formHtml = placeO(off, 10) + placeX(def, hot);
+      }
     } else if (play.cat === 'punt') {
-      const ty = clampY(by + dirY * 195);
-      routeHtml = `<path class="nflroute" d="M${XM} ${qbY} Q${XM + 44} ${(qbY + ty) / 2} ${XM} ${ty}" fill="none" stroke="#7CE0FF" stroke-width="3.5"/>${arrowTip(XM, ty, -0.3, dirY, '#7CE0FF')}`;
+      // Punt Shield Formation vs 6-man Rush & Deep Returner
+      off = [[0, -14], [-44, -14], [-22, -14], [22, -14], [44, -14], [-136, -16], [136, -16], [-26, -42], [0, -42], [26, -42], [0, -78]];
+      def = [[-56, 14], [-34, 14], [-12, 14], [12, 14], [34, 14], [56, 14], [-130, 26], [130, 26], [-32, 90], [32, 90], [0, 190]];
+      hot = new Set([10]);
+      routes = drawRoute([[0, -78], [44, 58], [0, 195]], '#7CE0FF', 3.5);
+      formHtml = placeO(off, 10) + placeX(def, hot);
     } else if (play.cat === 'fg') {
+      // Field Goal Heavy Wing Protection vs 9-man Block Wall
+      off = [[0, -14], [-44, -14], [-22, -14], [22, -14], [44, -14], [-68, -18], [68, -18], [-86, -28], [86, -28], [6, -48], [-12, -66]];
+      def = [[-80, 14], [-60, 14], [-40, 14], [-20, 14], [0, 14], [20, 14], [40, 14], [60, 14], [80, 14], [-108, 20], [108, 20]];
       const postY = t === 0 ? 18 : 782;
-      routeHtml = `<path class="nflroute" d="M${XM} ${qbY} Q${XM + 36} ${(qbY + postY) / 2} ${XM} ${postY}" fill="none" stroke="#FFD84A" stroke-width="3.6"/>${arrowTip(XM, postY, -0.15, dirY, '#FFD84A')}`;
+      const [, ky] = pt(-12, -66);
+      routes = `<path class="nflroute" d="M${XM - 12} ${ky} Q${XM + 34} ${(ky + postY) / 2} ${XM} ${postY}" fill="none" stroke="#FFD84A" stroke-width="3.8"/>${arrowTip(XM, postY, -0.15, dirY, '#FFD84A')}`;
+      formHtml = placeO(off, 10) + placeX(def, hot);
     }
+    routeHtml = routes;
   } else if (s.nphase === 'pat') {
     const postY = t === 0 ? 18 : 782, kickY = t === 0 ? 148 : 652;
-    routeHtml = `<path class="nflroute" d="M${XM} ${kickY} Q${XM + 32} ${(kickY + postY) / 2} ${XM} ${postY}" fill="none" stroke="#FFD84A" stroke-width="4"/>`;
+    if (s.npat === 'two') {
+      // 2-Point Try: Goal Line Heavy Spread Look
+      const off = [...lineOL, [-66, -14], [66, -14], [-124, -16], [124, -16], [0, -28], [0, -48]];
+      const def = [[-52, 14], [-26, 14], [0, 14], [26, 14], [52, 14], [-44, 30], [0, 30], [44, 30], [-120, 22], [120, 22], [0, 48]];
+      formHtml = placeO(off, 9) + placeX(def, new Set([6, 8, 9]));
+      routeHtml = drawRoute([[-124, -16], [-116, 12], [-56, 36]], '#FFE259', 3.4)
+        + drawRoute([[0, -48], [26, -6], [22, 34]], '#68FF9A', 3.4);
+    } else {
+      // Extra Point Kick Formation
+      const off = [[0, -14], [-44, -14], [-22, -14], [22, -14], [44, -14], [-68, -18], [68, -18], [-86, -28], [86, -28], [6, -48], [-12, -66]];
+      const def = [[-80, 14], [-60, 14], [-40, 14], [-20, 14], [0, 14], [20, 14], [40, 14], [60, 14], [80, 14], [-108, 20], [108, 20]];
+      formHtml = placeO(off, 10) + placeX(def, new Set());
+      routeHtml = `<path class="nflroute" d="M${XM - 12} ${kickY} Q${XM + 34} ${(kickY + postY) / 2} ${XM} ${postY}" fill="none" stroke="#FFD84A" stroke-width="4"/>${arrowTip(XM, postY, -0.15, dirY, '#FFD84A')}`;
+    }
+  } else if (s.nphase === 'kickoff') {
+    routeHtml = `<path class="nflroute" d="M${XM} ${clampY(by)} Q${XM + 44} ${clampY(by + dirY * 120)} ${XM} ${clampY(by + dirY * 240)}" fill="none" stroke="#7CE0FF" stroke-width="3.6" opacity=".88"/>${arrowTip(XM, clampY(by + dirY * 240), -0.25, dirY, '#7CE0FF')}`;
   }
 
   const ballSvg = `<g transform="translate(${XM},${by})"><g class="${ballDy ? 'nflball-fly' : ''}" style="--dy:${ballDy}px;--liftx:${ballLiftX}px">
@@ -4818,18 +4945,17 @@ function nflFieldSvg() {
       <filter id="nflTurfTex" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="3" seed="11" result="n"/><feColorMatrix type="saturate" values="0" in="n" result="g"/><feComponentTransfer in="g"><feFuncA type="linear" slope="0.22"/></feComponentTransfer></filter>
       <filter id="nflPaintTurf" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
     </defs>
-    <rect width="380" height="800" fill="#0B1610"/>
-    ${NFL_CROWD_HTML}
-    <!-- Outer grass sideline apron + white NFL restraint borders -->
-    <rect x="${X0 - 8}" y="${Y0 - 10}" width="${XW + 16}" height="${YH + 20}" fill="#145628"/>
+    <rect width="380" height="800" fill="#0F4420"/>
+    <!-- Outer grass sideline apron + white restraint borders -->
+    <rect x="${X0 - 18}" y="${Y0 - 16}" width="${XW + 36}" height="${YH + 32}" fill="#145628"/>
     <line x1="${X0 - 4}" y1="${Y0}" x2="${X0 - 4}" y2="${Y1}" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="10 8" opacity=".32"/>
     <line x1="${X1 + 4}" y1="${Y0}" x2="${X1 + 4}" y2="${Y1}" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="10 8" opacity=".32"/>
     <!-- Continuous 120-yard horizontal mowed grass strips (including BOTH end zones!) -->
     ${stripes}
     <!-- Painted end zones & upright player names directly on the mowed turf -->
     ${renderEZ(1, nm(1))}${renderEZ(0, nm(0))}
-    <!-- Painted NFL field markers: 5-yd lines, inner & sideline hashes, 2-pt try marks, arrowed yard numbers & midfield shield -->
-    ${yardLines}${hashes}${tryMarks}${nums}${shield}
+    <!-- Painted field markers: 5-yd lines, inner & sideline hashes, 2-pt try marks & arrowed yard numbers -->
+    ${yardLines}${hashes}${tryMarks}${nums}
     <!-- Thick white NFL sidelines, end lines & goal lines -->
     <rect x="${X0}" y="${Y0}" width="${XW}" height="${YH}" fill="none" stroke="#F6FAF6" stroke-width="4.6"/>
     <line x1="${X0}" y1="85" x2="${X1}" y2="85" stroke="#F6FAF6" stroke-width="4.4"/>
@@ -4875,12 +5001,10 @@ function nflBoardSvg() {
       const d = i * 18, pale = i % 2 === 1;
       const yBed = pale ? '#FFE85E' : '#FFD41A', yRing = pale ? '#F7B814' : '#E39400';
       if (play.ringOnly) {
-        const [gx, gy] = polar(0, 0, 120, d).split(' ');
         return `<g>
           <path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="#0A1018" fill-opacity=".42"/>
           <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="#FFE44D" stroke="#FFF9C4" stroke-width="2.6"/>
           <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="#FFE44D" stroke="#FFF9C4" stroke-width="2.6"/>
-          <text x="${gx}" y="${+gy + 6}" text-anchor="middle" font-size="18" font-weight="900" fill="#FFE86B" stroke="#261400" stroke-width="3.8" paint-order="stroke" style="pointer-events:none">D/T</text>
         </g>`;
       }
       return `<g>
@@ -4891,20 +5015,16 @@ function nflBoardSvg() {
       </g>`;
     }).join('');
     const large = slices * 18 > 180 ? 1 : 0;
-    const gMidDeg = (s.nzstart + slices / 2 - 0.5) * 18;
-    const [gx, gy] = polar(0, 0, 118, gMidDeg).split(' ');
     const yOut = play.ringOnly ? ''
-      : `<path d="M${polar(0, 0, 22, yStart)}L${polar(0, 0, 158, yStart)}A158 158 0 ${large} 1 ${polar(0, 0, 158, yEnd)}L${polar(0, 0, 22, yEnd)}A22 22 0 ${large} 0 ${polar(0, 0, 22, yStart)}Z" fill="none" stroke="#FFF9C8" stroke-width="4.5" stroke-linejoin="round"/>
-         <text x="${gx}" y="${+gy + 7}" text-anchor="middle" font-size="${slices === 1 ? 16 : 22}" font-weight="900" fill="#2A1600" stroke="#FFF8C4" stroke-width="3.6" paint-order="stroke" style="pointer-events:none">+${play.yds}Y</text>`;
+      : `<path d="M${polar(0, 0, 22, yStart)}L${polar(0, 0, 158, yStart)}A158 158 0 ${large} 1 ${polar(0, 0, 158, yEnd)}L${polar(0, 0, 22, yEnd)}A22 22 0 ${large} 0 ${polar(0, 0, 22, yStart)}Z" fill="none" stroke="#FFF9C8" stroke-width="4.5" stroke-linejoin="round"/>`;
 
-    // Yellow Penalty Flag PASS INTERFERENCE slice on passes
+    // Yellow Penalty Flag PASS INTERFERENCE slice on passes (color-coded, label in key)
     const piHtml = z.piIdx.map((i) => {
-      const d = i * 18, [px, py] = polar(0, 0, 118, d).split(' ');
-      return `<g><path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="#F5C000" fill-opacity=".64" stroke="#FFF49A" stroke-width="2.8" stroke-dasharray="6 4"/>
-        <text x="${px}" y="${+py + 7}" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFBE0" stroke="#4A2E00" stroke-width="4" paint-order="stroke" style="pointer-events:none">PI</text></g>`;
+      const d = i * 18;
+      return `<g><path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="#F5C000" fill-opacity=".64" stroke="#FFF49A" stroke-width="2.8" stroke-dasharray="6 4"/></g>`;
     }).join('');
 
-    // Flanking Danger Turnover wings (Orange-Red FUM! on Run, Crimson INT! on Pass) hugging BOTH sides of target!
+    // Flanking Danger Turnover wings (Orange Fumble on Run, Crimson INT on Pass; label in key)
     const drawWing = (list) => {
       if (!list.length) return '';
       const wStart = list[0], len = list.length;
@@ -4915,16 +5035,13 @@ function nflBoardSvg() {
         return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${f}" fill-opacity=".90" stroke="${isFum ? '#FFD4A3' : '#FF94A0'}" stroke-width="1.5"/>`;
       }).join('');
       const dLarge = len * 18 > 180 ? 1 : 0;
-      const dMidDeg = (wStart + len / 2 - 0.5) * 18;
-      const [ix, iy] = polar(0, 0, 118, dMidDeg).split(' ');
       return `<g class="nflint-pulse">${dWedges}
         <path d="M${polar(0, 0, 22, dA)}L${polar(0, 0, 158, dA)}A158 158 0 ${dLarge} 1 ${polar(0, 0, 158, dB)}L${polar(0, 0, 22, dB)}A22 22 0 ${dLarge} 0 ${polar(0, 0, 22, dA)}Z" fill="none" stroke="${isFum ? '#FFD4A3' : '#FFA0AC'}" stroke-width="3.4" stroke-linejoin="round"/>
-        <text x="${ix}" y="${+iy + 7}" text-anchor="middle" font-size="${len === 1 ? 17 : 22}" font-weight="900" fill="#FFF6F6" stroke="#4A0608" stroke-width="4" paint-order="stroke" style="pointer-events:none">${isFum ? 'FUM!' : 'INT!'}</text>
       </g>`;
     };
     const dangerHtml = drawWing(z.leftD) + drawWing(z.rightD);
 
-    // Electric-Purple SACK! zone on Pass plays (bigger & more dangerous on longer passing plays!)
+    // Electric-Purple Sack zone on Pass plays (label in key)
     let sackHtml = '';
     if (z.sackIdx.length) {
       const sStart = z.sackIdx[0], sLen = z.sackIdx.length;
@@ -4934,11 +5051,8 @@ function nflBoardSvg() {
         return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${pale ? '#9438FF' : '#6418C4'}" fill-opacity=".88" stroke="#E8C8FF" stroke-width="1.5"/>`;
       }).join('');
       const sLarge = sLen * 18 > 180 ? 1 : 0;
-      const sMidDeg = (sStart + sLen / 2 - 0.5) * 18;
-      const [sx, sy] = polar(0, 0, 118, sMidDeg).split(' ');
       sackHtml = `<g class="nflint-pulse">${sWedges}
         <path d="M${polar(0, 0, 22, sA)}L${polar(0, 0, 158, sA)}A158 158 0 ${sLarge} 1 ${polar(0, 0, 158, sB)}L${polar(0, 0, 22, sB)}A22 22 0 ${sLarge} 0 ${polar(0, 0, 22, sA)}Z" fill="none" stroke="#ECCEFF" stroke-width="3.4" stroke-linejoin="round"/>
-        <text x="${sx}" y="${+sy + 7}" text-anchor="middle" font-size="${sLen === 1 ? 16 : 22}" font-weight="900" fill="#FFF8FF" stroke="#2A0554" stroke-width="4" paint-order="stroke" style="pointer-events:none">SACK!</text>
       </g>`;
     }
 
@@ -5019,10 +5133,10 @@ function nflScreen() {
   const fg = nflFgInfo(s.nball);
   const play = nflPlaySpec();
   const catBtn = (id, label, sub, cls) => btn('nflcat:' + id, `<b>${label}</b><small>${sub}</small>`, `nflcat ${cls}${s.ncat === id ? ' on' : ''}`);
-  const actBtn = (action, title, sub, cls) => btn(action, `<b>${title}</b><small>${sub}</small>`, `nflact ${cls}`);
+  const keyItem = (swatch, title, sub) => `<div class="nflkey-item"><span class="nflkey-swatch ${swatch}"></span><div class="nflkey-txt"><b>${title}</b><small>${sub}</small></div></div>`;
   const bannerPill = s.nbanner ? `<span class="nflcall ${s.nbanner.tone}">${s.nbanner.text}</span>` : '';
 
-  let bookHead = '', bookBody = '', actsHtml = '';
+  let bookHead = '', bookBody = '', keyTitle = 'Board Key', keyList = '', missAction = 'nflhit:0', missLabel = 'Miss (0)';
   if (s.nphase === 'kickoff') {
     bookHead = `<h2>${nm(t)} · Kickoff Return</h2>${bannerPill || '<span class="nflcall blue">THROW 1 DART TO RETURN</span>'}`;
     bookBody = `<div class="nflkguide">
@@ -5030,12 +5144,14 @@ function nflScreen() {
       <div><b>20–35 pts</b><span>Own 29–42</span></div>
       <div><b>Bull / T20</b><span>Opp 45–37!</span></div>
     </div>`;
-    actsHtml = `<div class="nflactlbl">Tap Board or Quick Return</div>
-      ${actBtn('nflscore:T20', 'TRIPLE 20 (60)', 'Return to Opp 37!', 'gold')}
-      ${actBtn('nflscore:Bull', 'BULLSEYE (50)', 'Return to Opp 45!', 'gold')}
-      ${actBtn('nflscore:S25', 'OUTER BULL (25)', 'Return to Own 33', 'blue')}
-      ${actBtn('nflscore:S20', 'SINGLE 20', 'Return to Own 29', 'blue')}
-      ${actBtn('nflscore:0', 'MISS (0)', 'Start at Own 12', 'miss')}`;
+    keyTitle = 'Kickoff Key';
+    keyList = [
+      keyItem('gold', 'Tap Dart Hit', 'Higher = better spot'),
+      keyItem('blue', 'T20 / Bull', 'Opp 37 / Opp 45'),
+      keyItem('miss', 'Miss (0)', 'Start at Own 12')
+    ].join('');
+    missAction = 'nflscore:0';
+    missLabel = 'Miss (0)';
   } else if (s.nphase === 'pat') {
     const pat = NFL_PATS[s.npat] || NFL_PATS.xp;
     const patBtn = (id, label, sub, cls) => btn('nflpat:' + id, `<b>${label}</b><small>${sub}</small>`, `nflcat ${cls}${s.npat === id ? ' on' : ''}`);
@@ -5044,9 +5160,13 @@ function nflScreen() {
       ${patBtn('xp', 'Extra Point (+1)', 'Need 18+ pts (1 dart)', 'cspec')}
       ${patBtn('two', '2-Pt Try (+2)', 'Need 36+ pts (1 dart)', 'cpass')}
     </div>`;
-    actsHtml = `<div class="nflactlbl">Tap Gold Bed or Result</div>
-      ${actBtn('nflscore:GOOD', `IT'S GOOD! (+${pat.pts})`, `Hit ${pat.need}+ pts on board`, 'gold')}
-      ${actBtn('nflscore:0', 'NO GOOD (MISS)', '0 points · Kickoff next', 'red')}`;
+    keyTitle = 'Kick Key';
+    keyList = [
+      keyItem('gold', `Good (+${pat.pts})`, `Hit ${pat.need}+ pts bed`),
+      keyItem('miss', 'No Good', 'Kickoff next')
+    ].join('');
+    missAction = 'nflscore:0';
+    missLabel = 'No Good / Miss';
   } else {
     bookHead = `<h2>${nm(t)} · Call Play</h2>${bannerPill}`;
     const tabs = `<div class="nflcats">
@@ -5069,31 +5189,45 @@ function nflScreen() {
       if (play.cat === 'pass') {
         const sNums = z.sackIdx.map((i) => RING[i]).join(', ');
         const piNums = z.piIdx.map((i) => RING[i]).join(', ');
-        actsHtml = `<div class="nflactlbl">Tap Board or Outcome</div>
-          ${actBtn('nflhit:1', `COMPLETE +${play.yds} YDS`, play.ringOnly ? `Hit D/T ${gNums}` : `Gold: ${gNums}`, 'gold')}
-          ${actBtn('nflhit:0', 'INCOMPLETE', 'Miss · No gain (0:30)', 'miss')}
-          ${actBtn('nflhit:2', 'INTERCEPTION', `Turnover · ${dNums}`, 'red')}
-          ${actBtn('nflhit:5', `SACKED -${play.sackLoss} YDS`, `Lose ${play.sackLoss} · ${sNums}`, 'purp')}
-          ${actBtn('nflhit:4', 'PASS INTERF.', `Auto 1st Down · #${piNums}`, 'pi')}`;
+        keyTitle = 'Pass Key';
+        keyList = [
+          keyItem('gold', `Complete +${play.yds}`, play.ringOnly ? `D/T: ${gNums}` : `#${gNums}`),
+          keyItem('pi', 'Pass Interf.', `1st Down · #${piNums}`),
+          keyItem('red', 'Interception', `Turnover · #${dNums}`),
+          keyItem('purp', `Sack -${play.sackLoss}`, `#${sNums}`),
+          keyItem('miss', 'Incomplete', 'No gain (0:30)')
+        ].join('');
+        missAction = 'nflhit:0';
+        missLabel = 'Incomplete / Miss';
       } else {
-        actsHtml = `<div class="nflactlbl">Tap Board or Outcome</div>
-          ${actBtn('nflhit:1', `GOOD RUN +${play.yds} YDS`, play.ringOnly ? `Hit D/T ${gNums}` : `Gold: ${gNums}`, 'gold')}
-          ${actBtn('nflhit:0', 'STUFFED', 'Miss · No gain (1:30)', 'miss')}
-          ${actBtn('nflhit:3', 'FUMBLE!', `Turnover · ${dNums}`, 'org')}`;
+        keyTitle = 'Run Key';
+        keyList = [
+          keyItem('gold', `Gain +${play.yds}`, play.ringOnly ? `D/T: ${gNums}` : `#${gNums}`),
+          keyItem('org', 'Fumble', `Turnover · #${dNums}`),
+          keyItem('miss', 'Stuffed', 'No gain (1:30)')
+        ].join('');
+        missAction = 'nflhit:0';
+        missLabel = 'Stuffed / Miss';
       }
     } else if (play.cat === 'punt') {
       bookBody = `${tabs}<div class="nflspecbox"><strong>PUNT FROM ${nflSpotText(s.nball)}</strong><p>Travels <b>20 + dart score</b> yards</p></div>`;
-      actsHtml = `<div class="nflactlbl">Tap Board or Quick Punt</div>
-        ${actBtn('nflscore:T20', 'TRIPLE 20 (60)', '80-yd Bomb!', 'gold')}
-        ${actBtn('nflscore:Bull', 'BULLSEYE (50)', '70-yd Bomb!', 'gold')}
-        ${actBtn('nflscore:S25', 'OUTER BULL (25)', '45-yd Punt', 'blue')}
-        ${actBtn('nflscore:S20', 'SINGLE 20', '40-yd Punt', 'blue')}
-        ${actBtn('nflscore:0', 'SHANK / MISS', '15-yd Short Punt', 'miss')}`;
+      keyTitle = 'Punt Key';
+      keyList = [
+        keyItem('gold', 'Tap Dart Hit', '20 + dart score yds'),
+        keyItem('blue', 'T20 / Bull', '80-yd / 70-yd bomb'),
+        keyItem('miss', 'Shank / Miss', '15-yd short punt')
+      ].join('');
+      missAction = 'nflscore:0';
+      missLabel = 'Shank / Miss';
     } else {
       bookBody = `${tabs}<div class="nflspecbox"><strong>${fg.yds}-YD FIELD GOAL (+3)</strong><p>Hit any <b>gold bed (${fg.need}+ pts)</b></p></div>`;
-      actsHtml = `<div class="nflactlbl">Tap Gold Bed or Result</div>
-        ${actBtn('nflscore:GOOD', `FIELD GOAL GOOD!`, `+3 Points · Hit ${fg.need}+`, 'gold')}
-        ${actBtn('nflscore:0', 'NO GOOD (MISS)', 'Turnover at the spot', 'red')}`;
+      keyTitle = 'Field Goal Key';
+      keyList = [
+        keyItem('gold', 'Good (+3)', `Hit ${fg.need}+ pts bed`),
+        keyItem('miss', 'No Good', 'Turnover at spot')
+      ].join('');
+      missAction = 'nflscore:0';
+      missLabel = 'No Good / Miss';
     }
   }
 
@@ -5119,11 +5253,15 @@ function nflScreen() {
       <div class="nflright">
         <div class="nflbook">
           <div class="nflbhead">${bookHead}</div>
-          ${bookBody}
+          <div class="nflbookbody">${bookBody}</div>
         </div>
         <div class="nflplayarea">
           <div class="nflbwrap">${nflBoardSvg()}</div>
-          <div class="nflacts">${actsHtml}</div>
+          <div class="nflkey">
+            <div class="nflkey-title">${keyTitle}</div>
+            <div class="nflkey-list">${keyList}</div>
+            ${btn(missAction, missLabel, 'nflkey-miss')}
+          </div>
         </div>
       </div>
     </div>
@@ -5528,74 +5666,209 @@ function sqXY(n) {
   const [r, c] = SNL_POS[n];
   return [c * 100 + 50, r * 100 + 50];
 }
-function snakeD(a, b) {
-  const [x1, y1] = sqXY(a), [x2, y2] = sqXY(b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, px = -uy, py = ux, N = Math.max(16, Math.round(len / 12));
-  const amp = Math.min(26, Math.max(14, len / 14)), waves = Math.max(2, Math.round(len / 140));
-  return Array.from({ length: N + 1 }, (_, i) => { const t = i / N, o = amp * Math.sin(t * waves * Math.PI); return (i ? 'L' : 'M') + (x1 + dx * t + px * o).toFixed(1) + ' ' + (y1 + dy * t + py * o).toFixed(1); }).join('');
+// Distinct rich palettes for each snake on the board (body, outline, stripe, belly)
+const SNAKE_PAL = [
+  ['#1E9E68', '#0A402A', '#8AE8B0', '#C4F7D8'], // emerald viper
+  ['#E0523C', '#5C180E', '#FFD08A', '#FFE8C8'], // coral python
+  ['#3B78D8', '#122E60', '#96C8FF', '#D6ECFF'], // sapphire mamba
+  ['#8E44CC', '#3A145E', '#E4B8FF', '#F2DCFF'], // royal boa
+  ['#E0961A', '#5C3806', '#FFE684', '#FFF4C8'], // amber cobra
+  ['#58B828', '#224E0A', '#D0FF8E', '#ECFFD0']  // lime tree snake
+];
+function snakePts(a, b, idx) {
+  const [x1, y1] = sqXY(a), [x2, y2] = sqXY(b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+  const ux = dx / len, uy = dy / len, px = -uy, py = ux;
+  const N = Math.max(24, Math.round(len / 8));
+  const amp = Math.min(30, Math.max(16, len / 12));
+  const waves = Math.max(2, Math.round(len / 135));
+  const flip = idx % 2 === 0 ? 1 : -1;
+  return Array.from({ length: N + 1 }, (_, i) => {
+    const t = i / N;
+    // Ease wave amplitude to zero cleanly at the head & tail
+    const env = Math.sin(t * Math.PI);
+    const o = flip * amp * (0.25 + 0.75 * env) * Math.sin(t * waves * Math.PI);
+    return [x1 + dx * t + px * o, y1 + dy * t + py * o];
+  });
+}
+function renderSnake(a, b, idx) {
+  const pts = snakePts(+a, +b, idx);
+  const [col, dark, stripe, belly] = SNAKE_PAL[idx % SNAKE_PAL.length];
+  const n = pts.length;
+  // Build a smooth tapered ribbon polygon (thick behind head -> sharp tail tip)
+  const left = [], right = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const pPrev = pts[Math.max(0, i - 1)], pNext = pts[Math.min(n - 1, i + 1)];
+    const tx = pNext[0] - pPrev[0], ty = pNext[1] - pPrev[1];
+    const tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl;
+    const w = (1 - Math.pow(t, 1.35)) * 13.5 + 1.4;
+    left.push(`${(pts[i][0] + nx * w).toFixed(1)},${(pts[i][1] + ny * w).toFixed(1)}`);
+    right.push(`${(pts[i][0] - nx * w).toFixed(1)},${(pts[i][1] - ny * w).toFixed(1)}`);
+  }
+  const poly = `M${left.join('L')}L${right.reverse().join('L')}Z`;
+  const spine = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+  // Alternating diamond/scale stripes along the spine
+  let marks = '';
+  for (let i = 3; i < n - 3; i += 4) {
+    const t = i / (n - 1);
+    const [cx, cy] = pts[i];
+    const pPrev = pts[i - 1], pNext = pts[i + 1];
+    const ang = Math.atan2(pNext[1] - pPrev[1], pNext[0] - pPrev[0]) * 180 / Math.PI;
+    const rw = (1 - t * 0.72) * 8.5;
+    const rh = (1 - t * 0.72) * 5.2;
+    marks += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rh.toFixed(1)}" ry="${rw.toFixed(1)}" transform="rotate(${ang.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${stripe}" opacity=".78"/>`;
+  }
+  // Sculpted snake head oriented outward from the neck
+  const [hx, hy] = pts[0], [nx2, ny2] = pts[2];
+  const hAng = Math.atan2(hy - ny2, hx - nx2) * 180 / Math.PI;
+  const head = `<g transform="translate(${hx.toFixed(1)},${hy.toFixed(1)}) rotate(${hAng.toFixed(1)})">
+    <path d="M16 0L27 -5.5L23.5 0L27 5.5Z" fill="#FF3B4E" stroke="#7A0B14" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M-12 -11C-4 -17 12 -14 19 -5C22 -2 22 2 19 5C12 14 -4 17 -12 11C-17 7 -17 -7 -12 -11Z" fill="${col}" stroke="${dark}" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M-6 -6C2 -10 11 -7 15 -2" fill="none" stroke="${belly}" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <circle cx="4" cy="-7" r="4.6" fill="#FFE86B" stroke="${dark}" stroke-width="1.8"/>
+    <ellipse cx="4.8" cy="-7" rx="1.6" ry="3.2" fill="#0B0F10"/>
+    <circle cx="3.2" cy="-8.6" r="1.1" fill="#fff"/>
+    <circle cx="4" cy="7" r="4.6" fill="#FFE86B" stroke="${dark}" stroke-width="1.8"/>
+    <ellipse cx="4.8" cy="7" rx="1.6" ry="3.2" fill="#0B0F10"/>
+    <circle cx="3.2" cy="5.4" r="1.1" fill="#fff"/>
+    <circle cx="15" cy="-2.8" r="1.3" fill="${dark}"/>
+    <circle cx="15" cy="2.8" r="1.3" fill="${dark}"/>
+  </g>`;
+  return `<g>
+    <path d="${poly}" fill="rgba(10,24,16,.24)" transform="translate(4,6)"/>
+    <path d="${poly}" fill="${col}" stroke="${dark}" stroke-width="3.2" stroke-linejoin="round"/>
+    ${marks}
+    <path d="${spine}" fill="none" stroke="${belly}" stroke-width="3.2" stroke-linecap="round" opacity=".28"/>
+    ${head}
+  </g>`;
+}
+function renderLadder(a, b) {
+  const [x1, y1] = sqXY(+a), [x2, y2] = sqXY(+b);
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+  const px = -dy / len * 15, py = dx / len * 15;
+  const rungs = Math.max(4, Math.floor(len / 34));
+  const rail = (ox, oy) => `
+    <line x1="${(x1 + ox).toFixed(1)}" y1="${(y1 + oy).toFixed(1)}" x2="${(x2 + ox).toFixed(1)}" y2="${(y2 + oy).toFixed(1)}" stroke="#5A2F10" stroke-width="12" stroke-linecap="round"/>
+    <line x1="${(x1 + ox).toFixed(1)}" y1="${(y1 + oy).toFixed(1)}" x2="${(x2 + ox).toFixed(1)}" y2="${(y2 + oy).toFixed(1)}" stroke="#C67B30" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="${(x1 + ox).toFixed(1)}" y1="${(y1 + oy).toFixed(1)}" x2="${(x2 + ox).toFixed(1)}" y2="${(y2 + oy).toFixed(1)}" stroke="#F0C27A" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>`;
+  const rungHtml = Array.from({ length: rungs }, (_, i) => {
+    const f = (i + 0.5) / rungs;
+    const rx = x1 + dx * f, ry = y1 + dy * f;
+    return `<g>
+      <line x1="${(rx + px).toFixed(1)}" y1="${(ry + py).toFixed(1)}" x2="${(rx - px).toFixed(1)}" y2="${(ry - py).toFixed(1)}" stroke="#4D260A" stroke-width="10" stroke-linecap="round"/>
+      <line x1="${(rx + px).toFixed(1)}" y1="${(ry + py).toFixed(1)}" x2="${(rx - px).toFixed(1)}" y2="${(ry - py).toFixed(1)}" stroke="#D89242" stroke-width="6" stroke-linecap="round"/>
+      <line x1="${(rx + px).toFixed(1)}" y1="${(ry + py).toFixed(1)}" x2="${(rx - px).toFixed(1)}" y2="${(ry - py).toFixed(1)}" stroke="#FFE0A6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <circle cx="${(rx + px).toFixed(1)}" cy="${(ry + py).toFixed(1)}" r="2" fill="#4A2B12"/>
+      <circle cx="${(rx - px).toFixed(1)}" cy="${(ry - py).toFixed(1)}" r="2" fill="#4A2B12"/>
+    </g>`;
+  }).join('');
+  return `<g>
+    <g opacity=".22" transform="translate(5,7)">
+      <line x1="${(x1 + px).toFixed(1)}" y1="${(y1 + py).toFixed(1)}" x2="${(x2 + px).toFixed(1)}" y2="${(y2 + py).toFixed(1)}" stroke="#1A0E06" stroke-width="12" stroke-linecap="round"/>
+      <line x1="${(x1 - px).toFixed(1)}" y1="${(y1 - py).toFixed(1)}" x2="${(x2 - px).toFixed(1)}" y2="${(y2 - py).toFixed(1)}" stroke="#1A0E06" stroke-width="12" stroke-linecap="round"/>
+    </g>
+    ${rungHtml}${rail(px, py)}${rail(-px, -py)}
+  </g>`;
 }
 function snakesBoard(now) {
   const t = s.turn;
   const cells = Object.entries(SNL_POS).map(([k, [r, c]]) => {
     const n = +k, w = (n === 13 || n === 62) ? 200 : 100;
     const alt = (r + c) % 2 === 0;
-    const fill = n === 13 || n === 62 ? '#F6F3F9' : alt ? '#EFE467' : '#F4F1EA';
-    return `<rect x="${c * 100}" y="${r * 100}" width="${w}" height="100" fill="${fill}" stroke="#C9B84A" stroke-width="2"/>`;
+    const fill = n === 64 ? '#FFF2B2' : alt ? '#DCEFD2' : '#FFFDF4';
+    return `<rect x="${c * 100}" y="${r * 100}" width="${w}" height="100" fill="${fill}" stroke="#A6C49A" stroke-width="2"/>`;
   }).join('');
-  const labels = `<rect x="0" y="500" width="200" height="100" fill="#FBF6DC" stroke="#C9B84A" stroke-width="2"/>
-    <text x="58" y="544" text-anchor="middle" font-size="24" font-weight="700" fill="#6B5A12">START</text>
-    <text x="58" y="572" text-anchor="middle" font-size="24" font-weight="700" fill="#6B5A12">HERE</text>
-    <path d="M108 550H174M162 538L176 550L162 562" fill="none" stroke="#C9A82E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="0" y="200" width="100" height="100" fill="#F6F3F9" stroke="#C9B84A" stroke-width="2"/>
-    <text x="50" y="242" text-anchor="middle" font-size="18" font-weight="700" fill="#3B1E6E">MONTY</text>
-    <text x="50" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#5A3A8A">PYTHON</text>
-    <rect x="1000" y="100" width="100" height="100" fill="#F6F3F9" stroke="#C9B84A" stroke-width="2"/>
-    <text x="1050" y="142" text-anchor="middle" font-size="18" font-weight="700" fill="#3B1E6E">JAKE</text>
-    <text x="1050" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#5A3A8A">SNAKE</text>
-    <rect x="0" y="0" width="200" height="100" fill="#F6F3F9" stroke="#C9B84A" stroke-width="2"/>
-    <text x="100" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#C9A82E">CHAMPION</text>
-    <text x="100" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#6B5A12">FINISH 64</text>
-    <text x="1116" y="442" text-anchor="middle" font-size="20" font-weight="700" fill="#9E2A5C">STAIRWAY</text>
-    <text x="1116" y="468" text-anchor="middle" font-size="20" font-weight="700" fill="#9E2A5C">TO HEAVEN</text>
-    <text x="514" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#3B1E6E">BIG MAMBA</text>`;
-  const center = [2,3].flatMap((r)=>[5,6,7].map((c)=>`<rect x="${c*100}" y="${r*100}" width="100" height="100" fill="${(r+c)%2===0?'#EFE467':'#F4F1EA'}" stroke="#C9B84A" stroke-width="2"/>`)).join('');
-  const ladders = Object.entries(LADDERS).map(([a, b]) => {
-    const [x1, y1] = sqXY(+a), [x2, y2] = sqXY(+b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), px = -dy / len * 11, py = dx / len * 11, rungs = Math.max(3, Math.floor(len / 28));
-    return `<g stroke-linecap="round"><path d="M${x1 + px} ${y1 + py}L${x2 + px} ${y2 + py}M${x1 - px} ${y1 - py}L${x2 - px} ${y2 - py}" stroke="#E04352" stroke-width="6"/>${Array.from({ length: rungs }, (_, i) => { const f = (i + .5) / rungs; return `<path d="M${x1 + dx * f + px} ${y1 + dy * f + py}L${x1 + dx * f - px} ${y1 + dy * f - py}" stroke="#E04352" stroke-width="5"/>`; }).join('')}</g>`;
-  }).join('');
-  const snakes = Object.entries(SNAKES).map(([a, b]) => {
-    const [x, y] = sqXY(+a), d = snakeD(+a, +b);
-    return `<path d="${d}" fill="none" stroke="#0F5A50" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#22A896" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="13" fill="#22A896" stroke="#0F5A50" stroke-width="3.5"/><circle cx="${x - 4.5}" cy="${y - 3.5}" r="3" fill="#fff"/><circle cx="${x + 4.5}" cy="${y - 3.5}" r="3" fill="#fff"/><circle cx="${x - 4.5}" cy="${y - 3.5}" r="1.4" fill="#0A0A0A"/><circle cx="${x + 4.5}" cy="${y - 3.5}" r="1.4" fill="#0A0A0A"/>`;
-  }).join('');
+  const center = [2, 3].flatMap((r) => [5, 6, 7].map((c) => `<rect x="${c * 100}" y="${r * 100}" width="100" height="100" fill="${(r + c) % 2 === 0 ? '#DCEFD2' : '#FFFDF4'}" stroke="#A6C49A" stroke-width="2"/>`)).join('');
+  const fillers = `<rect x="0" y="200" width="100" height="100" fill="#F2F7EE" stroke="#A6C49A" stroke-width="2"/>
+    <rect x="1000" y="100" width="100" height="100" fill="#F2F7EE" stroke="#A6C49A" stroke-width="2"/>`;
+  const startBadge = `<rect x="0" y="500" width="200" height="100" fill="#1F8A56" stroke="#0F5232" stroke-width="3"/>
+    <text x="80" y="534" text-anchor="middle" font-size="28" font-weight="800" fill="#FFFFFF" letter-spacing="1.5">START</text>
+    <path d="M138 525H182M170 513L184 525L170 537" fill="none" stroke="#FFE259" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const finishChecks = [0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) => `<rect x="${c * 25}" y="${r * 25}" width="25" height="25" fill="${(r + c) % 2 ? '#FFFFFF' : '#1E2420'}" opacity=".22"/>`)).join('');
+  const finishBadge = `<rect x="0" y="0" width="200" height="100" fill="#F7C938" stroke="#A67408" stroke-width="3"/>
+    ${finishChecks}
+    <text x="100" y="46" text-anchor="middle" font-size="30" font-weight="900" fill="#2A1800" stroke="#FFF9D2" stroke-width="4" paint-order="stroke">FINISH</text>
+    <text x="100" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="#5A3600">SQUARE 64</text>`;
+  const ladders = Object.entries(LADDERS).map(([a, b]) => renderLadder(a, b)).join('');
+  const snakes = Object.entries(SNAKES).map(([a, b], i) => renderSnake(a, b, i)).join('');
   const nums = Object.entries(SNL_POS).map(([k, [r, c]]) => {
-    const n = +k, x = c * 100 + 10, y = r * 100 + 30;
-    return `<text x="${x}" y="${y}" font-size="26" font-weight="700" fill="#5A4A10" stroke="#FFFBE6" stroke-width="4" paint-order="stroke">${n}</text>`;
+    const n = +k, x = c * 100 + 12, y = r * 100 + 30;
+    return `<text x="${x}" y="${y}" font-size="26" font-weight="800" fill="#223B28" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">${n}</text>`;
   }).join('');
-  const spots = [[-16, -14], [16, -14], [-16, 16], [16, 16]];
+  const spots = [[-18, -14], [18, -14], [-18, 16], [18, 16]];
   const tokens = s.players.map((_, i) => {
-    const p = now.pos[i], on = i === t && now.won === null, [bx, by] = p ? sqXY(p) : [46 + i * 36, 550], [ox, oy] = p ? spots[i] : [0, 0];
-    return `<g class="${on ? 'kpopin' : ''}"><circle cx="${bx + ox}" cy="${by + oy}" r="${on ? 19 : 16}" fill="${KCOL[s.players[i]]}" stroke="#0A0A0A" stroke-width="${on ? 5 : 3.5}"/>${on ? `<circle cx="${bx + ox}" cy="${by + oy}" r="24" fill="none" stroke="#FF2D87" stroke-width="3.5"/>` : ''}<text x="${bx + ox}" y="${by + oy + 7}" text-anchor="middle" font-size="18" font-weight="700" fill="#0A0A0A">${nm(i)[0]}</text></g>`;
+    const p = now.pos[i], on = i === t && now.won === null;
+    const [bx, by] = p ? sqXY(p) : [44 + i * 38, 571];
+    const [ox, oy] = p ? spots[i] : [0, 0];
+    const tx = bx + ox, ty = by + oy, r = p ? (on ? 21 : 17) : (on ? 17 : 15);
+    return `<g class="${on ? 'kpopin' : ''}">
+      <circle cx="${tx + 2}" cy="${ty + 3}" r="${r}" fill="rgba(0,0,0,.32)"/>
+      ${on ? `<circle cx="${tx}" cy="${ty}" r="${r + 5}" fill="none" stroke="#FFE259" stroke-width="4.5"/>` : ''}
+      <circle cx="${tx}" cy="${ty}" r="${r}" fill="${KCOL[s.players[i]]}" stroke="#FFFFFF" stroke-width="3.2"/>
+      <ellipse cx="${tx - r * 0.22}" cy="${ty - r * 0.28}" rx="${r * 0.42}" ry="${r * 0.22}" fill="#FFFFFF" opacity=".32"/>
+      <text x="${tx}" y="${ty + 1}" dy="0.35em" text-anchor="middle" font-size="${p ? (on ? 20 : 17) : 16}" font-weight="900" fill="#0B120E">${nm(i)[0]}</text>
+    </g>`;
   }).join('');
-  return `<svg class="kboard sboard" viewBox="0 0 1300 600" preserveAspectRatio="none" role="img" aria-label="Snakes and ladders board">${cells}${labels}${center}${ladders}${snakes}${nums}${tokens}</svg>`;
+  return `<svg class="sboard" viewBox="0 0 1300 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Snakes and ladders board">${cells}${fillers}${center}${startBadge}${finishBadge}${ladders}${snakes}${nums}${tokens}</svg>`;
 }
 
-// The dartboard as dice: tap the ring the dart landed in. Tapping outside the board is a miss.
-function diceBoard(over) {
-  const R = [0, 32, 64, 100, 136, 168, 198], fills = ['#E0312B', '#1FA04B', '#EFE6CF', '#E0312B', '#EFE6CF', '#1FA04B'], inks = ['#fff', '#fff', '#0A0A0A', '#fff', '#0A0A0A', '#fff'];
-  const ring = (r0, r1) => r0 ? `M${r1} 0A${r1} ${r1} 0 1 1 ${-r1} 0A${r1} ${r1} 0 1 1 ${r1} 0ZM${r0} 0A${r0} ${r0} 0 1 0 ${-r0} 0A${r0} ${r0} 0 1 0 ${r0} 0Z` : `M${r1} 0A${r1} ${r1} 0 1 1 ${-r1} 0A${r1} ${r1} 0 1 1 ${r1} 0Z`;
-  const tap = (id, name) => over ? 'aria-disabled="true"' : `role="button" tabindex="0" data-a="sroll:${id}" aria-label="${name}"`;
-  const zones = ZONES.slice(0, 6).map(([id, name, roll], i) => `<g ${tap(id, name + ', ' + roll)}><path d="${ring(R[i], R[i + 1])}" fill="${fills[i]}" fill-rule="evenodd" stroke="#0A0A0A" stroke-width="3"/><text x="0" y="${-(R[i] + R[i + 1]) / 2 + 13}" text-anchor="middle" font-size="${i ? 38 : 42}" font-weight="700" fill="${inks[i]}">${roll}</text></g>`).join('');
-  return `<svg class="sdice${over ? ' full' : ''}" viewBox="-210 -210 420 420" role="group" aria-label="Tap the ring your dart landed in"><g ${tap('miss', 'Miss, 0')}><rect x="-210" y="-210" width="420" height="420" rx="26" fill="#1E2123"/><text x="-196" y="-176" font-size="34" font-weight="700" fill="#B4B8BC">MISS</text></g>${zones}</svg>`;
+// Crisp white die face SVG for each roll (0 = Miss X, 1..6 = real pips)
+function dieFaceSvg(roll) {
+  if (roll === 0) {
+    return `<svg class="dieface" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#2A3038" stroke="#9AA6B2" stroke-width="3"/><path d="M15 15L33 33M33 15L15 33" stroke="#FF8A95" stroke-width="5.5" stroke-linecap="round"/></svg>`;
+  }
+  const pips = {
+    1: [[24, 24]],
+    2: [[14, 14], [34, 34]],
+    3: [[14, 14], [24, 24], [34, 34]],
+    4: [[14, 14], [34, 14], [14, 34], [34, 34]],
+    5: [[14, 14], [34, 14], [24, 24], [14, 34], [34, 34]],
+    6: [[14, 12], [34, 12], [14, 24], [34, 24], [14, 36], [34, 36]]
+  }[roll] || [];
+  return `<svg class="dieface" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#FFFFFF" stroke="#283028" stroke-width="3"/>${pips.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="4.4" fill="${roll === 6 ? '#D92638' : '#182018'}"/>`).join('')}</svg>`;
 }
 function snakesScreen() {
   const now = snlNow(), t = s.turn, n = s.players.length, next = (t + 1) % n, ev = now.events.at(-1);
   const hot = now.won !== null || !!ev?.jump;
-  const say2 = now.won !== null ? nm(t) + ' wins!' : ev ? (ev.roll ? `Rolled ${ev.roll}` : 'Missed') + (ev.jump ? (ev.jump.up ? ' · Ladder up to ' : ' · Snake down to ') + ev.jump.to : ev.roll ? ' → ' + ev.to : '') : `${nm(t)} is up`;
-  const round = s.round > SNL_ROUNDS ? 'Tie-break round' : `Round ${s.round} of ${SNL_ROUNDS}`;
-  const rows = s.players.map((_, i) => kRow(i, now.pos[i] || '–', i === t && now.won === null ? ' on' : '', '')).join('');
-  const status = `${diceBoard(now.over)}<p class="kstat${hot ? ' hot' : ''}">${say2}<small>${round} · dart ${Math.min(3, s.sdarts.length + 1)} of 3</small></p>`;
+  const bad = !!ev?.jump && !ev.jump.up;
+  const say2 = now.won !== null ? `${nm(t)} wins!`
+    : ev ? (ev.roll ? `Rolled ${ev.roll}` : 'Missed') + (ev.jump ? (ev.jump.up ? ` · Ladder to ${ev.jump.to}!` : ` · Snake to ${ev.jump.to}!`) : ev.roll ? ` → Square ${ev.to}` : '')
+    : `${nm(t)}'s turn · tap where each dart landed`;
+  const round = s.round > SNL_ROUNDS ? 'Tie-break' : `${s.round} of ${SNL_ROUNDS}`;
+  const playersHtml = s.players.map((_, i) => {
+    const on = i === t && now.won === null;
+    return `<div class="snlpl${on ? ' on' : ''}" style="--c:${KCOL[s.players[i]]}"><div class="snlwho"><i class="snldot"></i><span>${nm(i)}</span></div><b>${now.pos[i] || '—'}</b></div>`;
+  }).join('');
   const top = btn('leave', 'Menu', 'line') + (s.sdarts.length ? btn('unsdart', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length)));
-  const go = now.won !== null ? nm(t) + ' wins!' : 'Next: ' + nm(next);
-  return `<div class="kbox kfull ksn">${kLeft(top, rows, status, btn('ssave', go, hot || now.over ? 'yellow kgo' : 'white kgo'))}${snakesBoard(now)}</div>`;
+  const rollOrder = [
+    ['miss', 'Miss', 0, 'sroll-miss'],
+    ['dbl', 'Double', 1, 'zdbl'],
+    ['out', 'Outer 1x', 2, 'zout'],
+    ['tri', 'Triple', 3, 'ztri'],
+    ['in', 'Inner 1x', 4, 'zin'],
+    ['obull', 'Outer Bull', 5, 'zobull'],
+    ['bull', 'Bullseye', 6, 'zbull']
+  ];
+  const diceBtns = rollOrder.map(([id, lbl, roll, cls]) =>
+    btn(`sroll:${id}`, `${dieFaceSvg(roll)}<strong>${roll}</strong><small>${lbl}</small>`, `snldiebtn ${cls}`, off(now.over) + ` aria-label="${lbl}, roll ${roll}"`)
+  ).join('');
+  const dartLbl = now.over ? '3 of 3 darts' : `Dart ${Math.min(3, s.sdarts.length + 1)} of 3`;
+  const goLabel = now.won !== null ? `${nm(t)} wins!` : `Next: ${nm(next)}<small>${dartLbl}</small>`;
+  return `<div class="snlscene">
+    <div class="snltop">
+      <div class="snlbtns">${top}</div>
+      <div class="snlplayers">${playersHtml}</div>
+      <div class="snlround"><small>ROUND</small><b>${round}</b></div>
+    </div>
+    <div class="snlboardwrap">${snakesBoard(now)}</div>
+    <div class="snldock">
+      <div class="snlrollbox">
+        <div class="snlrollhead"><b>Tap dart ring to roll</b><span class="${bad ? 'bad' : hot ? 'hot' : ''}">${say2}</span></div>
+        <div class="snldicerow">${diceBtns}</div>
+      </div>
+      ${btn('ssave', goLabel, (hot || now.over ? 'yellow' : 'white') + ' snlgo')}
+    </div>
+  </div>`;
 }
 
 // One left column for picking numbers and for playing: top buttons, a card per player, a status line, a big button
@@ -5635,7 +5908,7 @@ const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
 
-  info: () => { const g = GAMES[s.infoid], list = RULES[s.infoid] || [], inGame = s.infoback && s.infoback !== 'menu'; return `<div class="bar"><h1>How to play: ${g.name}</h1>${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back' : 'Menu', 'line')}</div><div class="infocard"><div class="infoicon">${ICON[s.infoid]}</div><ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul></div><div class="foot ${inGame ? '' : 'half'}">${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back to game' : 'Back', inGame ? 'yellow' : 'line undo')}${inGame ? '' : btn('game:' + s.infoid, 'Play ' + g.name, 'yellow')}</div>`; },
+  info: () => { const g = GAMES[s.infoid], list = RULES[s.infoid] || [], inGame = s.infoback && s.infoback !== 'menu', compact = list.join(' ').length > 260 ? ' compact' : ''; return `<div class="bar"><h1>How to play: ${g.name}</h1>${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back' : 'Menu', 'line')}</div><div class="infocard${compact}"><div class="infoicon">${ICON[s.infoid]}</div><ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul></div><div class="foot ${inGame ? '' : 'half'}">${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back to game' : 'Back', inGame ? 'yellow' : 'line undo')}${inGame ? '' : btn('game:' + s.infoid, 'Play ' + g.name, 'yellow')}</div>`; },
   stats: statsScreen,
   online: () => `<div class="bar mid1"><h1>Online backup</h1></div>
     <label for="pass" class="passlabel">Family passcode</label>

@@ -7,7 +7,8 @@ Rules and design notes are in `docs/spec.md`.
 
 ## Deploying
 
-- Push to `main`. Cloudflare Workers Builds deploys it with `npx wrangler deploy`, usually within a minute.
+- **Always commit and push changes to `main` when done** so the user can test on the live site (after updating the version with `node scripts/version.mjs minor` or `major` and confirming `node scripts/version.mjs check` passes).
+- Pushing to `main` triggers Cloudflare Workers Builds to deploy with `npx wrangler deploy`, usually within a minute.
 - `name` in `wrangler.jsonc` must stay `dartsscoring`, the Worker's name in Cloudflare.
 - Never commit tokens or secrets. This repo has been public.
 
