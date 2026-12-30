@@ -39,50 +39,70 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .d501sub{font-size:calc(var(--u)*34);color:var(--mut);font-weight:600;margin-top:calc(var(--u)*-18)}
 .save501{flex:none;height:calc(var(--u)*92);font-size:calc(var(--u)*46);border-radius:calc(var(--u)*18)}
 /* Classy 501 Championship Oche polish (scoped to .x501) */
-.x501{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*20) calc(var(--u)*26);display:flex;flex-direction:column;gap:calc(var(--u)*14);overflow:hidden;background:radial-gradient(ellipse at 26% 48%,#162742 0%,#0B121F 52%,#06090F 100%)}
-.x501::after{content:'';position:absolute;inset:calc(var(--u)*8);border:calc(var(--u)*2) solid rgba(120,170,235,.15);border-radius:calc(var(--u)*22);pointer-events:none;z-index:0}
+/* ---------- 501 (Professional Pub Darts Scoreboard — Restrained Blue/Red Identity + Tactile Cream Keypad) ---------- */
+.x501{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:0 0 calc(var(--u)*14);display:flex;flex-direction:column;gap:calc(var(--u)*12);overflow:hidden;background:radial-gradient(ellipse 30% 68% at 0% 54%,var(--aglow2) 0%,transparent 72%),radial-gradient(ellipse 30% 68% at 100% 54%,var(--oglow2) 0%,transparent 72%),linear-gradient(180deg,#090C12 0%,#06080D 100%)}
 .x501>*{position:relative;z-index:1}
-.x501 .top{height:calc(var(--u)*88);margin-bottom:0;gap:calc(var(--u)*16)}
-.x501 .name{font-size:calc(var(--u)*92);line-height:.9;display:flex;align-items:center;gap:calc(var(--u)*14);color:#F8FBFF;text-shadow:0 calc(var(--u)*3) calc(var(--u)*14) rgba(0,0,0,.45)}
-.x501 .name::before{content:'';width:calc(var(--u)*10);height:calc(var(--u)*64);border-radius:99px;background:linear-gradient(180deg,#FFE05C,#E6A800);box-shadow:0 0 calc(var(--u)*14) rgba(255,213,0,.45)}
-.x501 .mini{gap:calc(var(--u)*10)}
-.x501 .mini button{width:auto;min-width:calc(var(--u)*116);height:calc(var(--u)*70);padding:0 calc(var(--u)*20);font-size:calc(var(--u)*34);border-radius:calc(var(--u)*16);background:rgba(140,185,245,.10);border:calc(var(--u)*2) solid rgba(140,185,245,.28);color:#EEF5FF}
-.x501 .mini button:disabled{opacity:.36;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
-.x501 .other{justify-content:flex-end;align-items:center;gap:calc(var(--u)*16);padding:calc(var(--u)*8) calc(var(--u)*20);border-radius:calc(var(--u)*18);background:rgba(255,255,255,.05);border:calc(var(--u)*2) solid rgba(140,185,245,.20);justify-self:end}
-.x501 .other .oppwho{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*2);line-height:1}
-.x501 .other .oppwho strong{font-size:calc(var(--u)*42);color:#DCE7F7;font-weight:700}
-.x501 .other .d501{font-size:calc(var(--u)*24);color:#8BA4C4;font-weight:600}
-.x501 .other b{font-size:calc(var(--u)*78);line-height:.85;color:#B8CCE6}
-.x501 .mid{gap:calc(var(--u)*24)}
-.x501 .mid .left{padding-top:0;gap:calc(var(--u)*14);justify-content:flex-end}
-.x501 .num{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;top:0;line-height:.82;font-size:calc(var(--u)*440);color:#FFFFFF;text-shadow:0 calc(var(--u)*8) calc(var(--u)*32) rgba(0,0,0,.55),0 0 calc(var(--u)*42) rgba(90,155,245,.16)}
-.fin .x501 .num{font-size:calc(var(--u)*315)}
-.x501 .out{height:calc(var(--u)*104);flex:none}.x501 .out>b{font-size:calc(var(--u)*66)}.x501 .out .next{gap:calc(var(--u)*2);font-size:calc(var(--u)*24)}.x501 .out .next b{font-size:calc(var(--u)*64)}
-.x501 .left .slots div{height:calc(var(--u)*76);background:rgba(12,20,34,.72);border:calc(var(--u)*2.5) solid rgba(140,185,245,.24);color:#7E96B6;border-radius:calc(var(--u)*18)}
-.x501 .left .slots .next{border-color:#FFD500;color:#FFE270;background:rgba(255,213,0,.08);box-shadow:0 0 calc(var(--u)*16) rgba(255,213,0,.18)}
-.x501 .left .slots .got{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.45);color:#FFFFFF}
-.x501 .left .slots .got.db-blk{background:linear-gradient(180deg,#23262C 0%,#121418 100%);border-color:rgba(215,222,232,.48);color:#FFFFFF}
-.x501 .left .slots .got.db-crm{background:linear-gradient(180deg,#F5EEDB 0%,#E2D4B4 100%);border-color:#FFF7E4;color:#141518}
-.x501 .left .slots .got.db-red{background:linear-gradient(180deg,#E03030 0%,#AD1919 100%);border-color:rgba(255,170,170,.55);color:#FFFFFF}
-.x501 .left .slots .got.db-grn{background:linear-gradient(180deg,#1EA04D 0%,#127235 100%);border-color:rgba(150,255,185,.50);color:#FFFFFF}
-.x501 .right{width:calc(var(--u)*578);padding:calc(var(--u)*12);border-radius:calc(var(--u)*24);background:linear-gradient(180deg,rgba(140,185,245,.09) 0%,rgba(8,14,24,.58) 100%);border:calc(var(--u)*2) solid rgba(140,185,245,.20);box-shadow:0 calc(var(--u)*12) calc(var(--u)*32) rgba(0,0,0,.42)}
-.x501 .kinds3{height:calc(var(--u)*82);gap:calc(var(--u)*9)}
-.x501 .kinds3 button{font-size:calc(var(--u)*46);border-radius:calc(var(--u)*15);background:linear-gradient(180deg,#263142 0%,#1A2230 100%);border:calc(var(--u)*2) solid rgba(150,195,255,.18);color:#DCE7F5}
-.x501 .kinds3 button.yellow{background:linear-gradient(180deg,#FFE052 0%,#EAB308 100%);border-color:#FFF3B0;color:#141002;box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(255,213,0,.28)}
+/* Header strip: angled active player banner (left), separated controls (center), angled opponent banner (right) */
+.x501 .top{flex:none;height:calc(var(--u)*86);margin:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:calc(var(--u)*10);background:linear-gradient(180deg,#121720 0%,#090C12 100%);border-bottom:calc(var(--u)*2) solid rgba(180,196,218,.2);box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.55)}
+.x501 .pbanner{position:relative;display:flex;align-items:center;gap:calc(var(--u)*14);padding:0 calc(var(--u)*42) 0 calc(var(--u)*18);background:linear-gradient(180deg,var(--abg1) 0%,var(--abg2) 100%);clip-path:polygon(0 0,100% 0,calc(100% - calc(var(--u)*28)) 100%,0 100%);box-shadow:inset 0 calc(var(--u)*-3) 0 var(--abdr),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.16);min-width:0}
+.x501 .pbanner::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.06) 0%,transparent 55%);pointer-events:none}
+.x501 .x501emblem{flex:none;width:calc(var(--u)*60);height:calc(var(--u)*60);display:block;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.7))}
+.x501 .pbar{flex:none;width:calc(var(--u)*7);height:calc(var(--u)*56);border-radius:99px;background:var(--abar);box-shadow:0 0 calc(var(--u)*10) var(--aglow)}
+.x501 .name{font-size:calc(var(--u)*58);font-weight:800;line-height:1;letter-spacing:-.01em;color:#F8FBFF;text-shadow:0 calc(var(--u)*2) calc(var(--u)*10) rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x501 .mini{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*4)}
+.x501 .mini button{position:relative;flex-direction:row;width:auto;min-width:calc(var(--u)*86);height:calc(var(--u)*56);padding:0 calc(var(--u)*16);font-size:calc(var(--u)*24);font-weight:700;border-radius:calc(var(--u)*12);background:linear-gradient(180deg,#262E3B 0%,#151A24 100%);border:calc(var(--u)*1.8) solid rgba(172,190,216,.30);color:#EEF4FC;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*7);box-shadow:0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.48),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.16);white-space:nowrap}
+.x501 .mini button:active{transform:translateY(calc(var(--u)*1.5))}
+.x501 .mini button:disabled{opacity:.46;box-shadow:none;background:linear-gradient(180deg,#1B202A 0%,#11151D 100%);border-color:rgba(166,184,210,.18);color:#90A0B8}
+.x501 .mini .x501sep{width:calc(var(--u)*1.5);height:calc(var(--u)*34);background:rgba(176,194,220,.24);margin:0 calc(var(--u)*3);border-radius:99px}
+.x501 .mini .x501udart{margin-right:calc(var(--u)*4)}
+.x501 .mini .x501udart:not(:disabled){border-color:var(--abdr);color:#FFFFFF;box-shadow:0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.48),0 0 calc(var(--u)*8) var(--aglow2),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.22)}
+.x501 .mini .x501graph{background:linear-gradient(180deg,#1C222C 0%,#11151D 100%);border-color:rgba(148,170,200,.22);color:#B8C9DF;font-size:calc(var(--u)*22);padding:0 calc(var(--u)*14)}
+.x501 .mini .x501graph svg{width:calc(var(--u)*20);height:calc(var(--u)*20);flex:none;display:block}
+.x501 .obanner{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--u)*16);padding:0 calc(var(--u)*22) 0 calc(var(--u)*42);background:linear-gradient(180deg,var(--obg1) 0%,var(--obg2) 100%);clip-path:polygon(calc(var(--u)*28) 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 calc(var(--u)*-3) 0 var(--obdr),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.14);min-width:0}
+.x501 .obanner .oppwho{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*2);line-height:1}
+.x501 .obanner .oppwho strong{font-size:calc(var(--u)*34);color:#F5F8FC;font-weight:800;text-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.5)}
+.x501 .obanner .d501{font-size:calc(var(--u)*20);color:rgba(235,242,252,.72);font-weight:600}
+.x501 .obanner .odiv{width:calc(var(--u)*1.8);height:calc(var(--u)*52);background:rgba(255,255,255,.22);border-radius:99px;flex:none}
+.x501 .obanner b{font-size:calc(var(--u)*66);font-weight:800;line-height:.88;color:#FFFFFF;font-variant-numeric:tabular-nums;text-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,0,0,.55)}
+/* Main body: two recessed satin-steel pub scoreboard panels */
+.x501 .mid{flex:1;min-height:0;padding:0 calc(var(--u)*16);gap:calc(var(--u)*14)}
+.x501 .mid .left{position:relative;flex:1;min-width:0;padding:calc(var(--u)*12);border-radius:calc(var(--u)*20);background:linear-gradient(180deg,#121721 0%,#0A0E16 100%);border:calc(var(--u)*2) solid rgba(180,196,218,.28);box-shadow:0 calc(var(--u)*10) calc(var(--u)*28) rgba(0,0,0,.62),calc(var(--u)*-6) 0 calc(var(--u)*22) var(--aglow2),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.16);gap:calc(var(--u)*11);justify-content:flex-end;overflow:hidden}
+/* Hero score panel with darkened bristle dartboard backdrop */
+.x501 .hero{position:relative;flex:1;min-height:0;width:100%;border-radius:calc(var(--u)*14);overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(8,12,20,.04) 0%,rgba(8,12,20,.28) 52%,rgba(8,12,20,.78) 100%),url('x501-bg.jpg') left center / cover no-repeat,#0A0E15;border:calc(var(--u)*1.5) solid rgba(175,194,220,.18);box-shadow:inset 0 calc(var(--u)*4) calc(var(--u)*18) rgba(0,0,0,.68)}
+.x501 .hero::after{content:'';position:absolute;left:6%;right:6%;bottom:calc(var(--u)*12);height:calc(var(--u)*3);border-radius:99px;background:linear-gradient(90deg,transparent 0%,var(--abdr) 38%,var(--abar) 54%,transparent 100%);opacity:.48;box-shadow:0 0 calc(var(--u)*12) var(--aglow);pointer-events:none}
+.x501 .num{position:relative;z-index:1;width:100%;display:flex;align-items:center;justify-content:center;top:0;line-height:.84;font-size:calc(var(--u)*368);font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 58%,#DCE6F2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.85)) drop-shadow(0 calc(var(--u)*2) calc(var(--u)*4) rgba(0,0,0,.9))}
+.fin .x501 .num{font-size:calc(var(--u)*264)}
+.x501 .out{height:calc(var(--u)*94);flex:none;border-radius:calc(var(--u)*14);box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(0,0,0,.45)}.x501 .out>b{font-size:calc(var(--u)*58)}.x501 .out .next{gap:calc(var(--u)*2);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*10)}.x501 .out .next b{font-size:calc(var(--u)*56)}
+/* Dart 1, 2, 3 tracking slots */
+.x501 .left .slots{flex:none;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*10)}
+.x501 .left .slots div{height:calc(var(--u)*72);background:linear-gradient(180deg,#1F2633 0%,#131822 100%);border:calc(var(--u)*2) solid rgba(164,182,208,.22);color:#C5D2E4;font-size:calc(var(--u)*32);font-weight:700;border-radius:calc(var(--u)*13);box-shadow:inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.12),0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.42)}
+.x501 .left .slots .next{background:linear-gradient(180deg,var(--achip1) 0%,var(--achip2) 100%);border-color:var(--abdr);color:#FFFFFF;box-shadow:0 0 calc(var(--u)*16) var(--aglow),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.32)}
+.x501 .left .slots .got{font-size:calc(var(--u)*44);font-weight:800;background:linear-gradient(180deg,#2C3546 0%,#1C2330 100%);border-color:rgba(215,226,242,.42);color:#FFFFFF}
+.x501 .left .slots .got.db-blk{background:linear-gradient(180deg,#262A32 0%,#14161B 100%);border-color:rgba(210,218,230,.46);color:#FFFFFF}
+.x501 .left .slots .got.db-crm{background:linear-gradient(180deg,#F5E8C8 0%,#DEC692 100%);border-color:#FFF5DC;color:#141518}
+.x501 .left .slots .got.db-red{background:linear-gradient(180deg,#D4302C 0%,#9E1B18 100%);border-color:rgba(255,172,172,.52);color:#FFFFFF}
+.x501 .left .slots .got.db-grn{background:linear-gradient(180deg,#2A983C 0%,#1A6E28 100%);border-color:rgba(150,245,170,.48);color:#FFFFFF}
+/* Visit Score / Submit bar */
+.x501 .save501{flex:none;width:100%;height:calc(var(--u)*76);font-size:calc(var(--u)*42);font-weight:800;border-radius:calc(var(--u)*14);letter-spacing:.01em}
+.x501 .save501.line{background:linear-gradient(180deg,#1F2633 0%,#121721 100%);border:calc(var(--u)*2) solid rgba(164,182,208,.26);color:#F0F5FC;box-shadow:inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.14),0 calc(var(--u)*4) calc(var(--u)*12) rgba(0,0,0,.45)}
+.x501 .save501.white{background:linear-gradient(180deg,#F8FAFD 0%,#DDE6F2 100%);border:calc(var(--u)*2) solid #FFFFFF;color:#0E1624;box-shadow:0 calc(var(--u)*5) calc(var(--u)*16) rgba(0,0,0,.48),0 0 calc(var(--u)*12) var(--aglow2)}
+.x501 .save501.yellow{background:linear-gradient(180deg,#FFE25C 0%,#E5AD08 100%);border:calc(var(--u)*2) solid #FFF4B8;color:#1A1000;box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(245,195,20,.34)}
+/* Right tactile cream keypad panel */
+.x501 .right{width:calc(var(--u)*556);padding:calc(var(--u)*12);border-radius:calc(var(--u)*20);background:linear-gradient(180deg,#141922 0%,#0B0F17 100%);border:calc(var(--u)*2) solid rgba(180,196,218,.28);box-shadow:0 calc(var(--u)*10) calc(var(--u)*28) rgba(0,0,0,.62),calc(var(--u)*6) 0 calc(var(--u)*22) var(--oglow2),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.16);gap:calc(var(--u)*10)}
+.x501 .kinds3{height:calc(var(--u)*76);gap:calc(var(--u)*9)}
+.x501 .kinds3 button{font-size:calc(var(--u)*36);font-weight:700;border-radius:calc(var(--u)*13);background:linear-gradient(180deg,#252C38 0%,#151A23 100%);border:calc(var(--u)*2) solid rgba(164,182,208,.24);color:#DDE6F4;box-shadow:inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.14),0 calc(var(--u)*3) calc(var(--u)*6) rgba(0,0,0,.42)}
+.x501 .kinds3 button.kact{background:linear-gradient(180deg,var(--achip1) 0%,var(--achip2) 100%);border-color:var(--abdr);color:#FFFFFF;box-shadow:0 0 calc(var(--u)*14) var(--aglow),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.32)}
 .x501 .keys{gap:calc(var(--u)*9)}
-.x501 .keys button{font-size:calc(var(--u)*66);border-radius:calc(var(--u)*16);background:linear-gradient(180deg,#273244 0%,#1B2331 100%);border:calc(var(--u)*1.8) solid rgba(150,195,255,.18);color:#F6FAFF;box-shadow:0 calc(var(--u)*4) 0 rgba(4,8,16,.55)}
-.x501 .keys .db-blk{background:linear-gradient(180deg,#24272D 0%,#121418 100%);border-color:rgba(210,218,228,.34);color:#FFFFFF}
-.x501 .keys .db-crm{background:linear-gradient(180deg,#F5EEDB 0%,#E2D4B4 100%);border-color:rgba(255,248,230,.68);color:#141518;box-shadow:0 calc(var(--u)*4) 0 rgba(4,8,16,.42)}
-.x501 .keys .db-red{background:linear-gradient(180deg,#E23232 0%,#AE1919 100%);border-color:rgba(255,175,175,.42);color:#FFFFFF}
-.x501 .keys .db-grn{background:linear-gradient(180deg,#1FA34F 0%,#127336 100%);border-color:rgba(150,255,190,.40);color:#FFFFFF}
-.x501 .keys button:disabled{opacity:.42;box-shadow:none}
-.x501 .keys .w{font-size:calc(var(--u)*42);background:linear-gradient(180deg,#2B3340 0%,#1C222B 100%);color:#C5D3E6}
-.x501 .keys .bull25{background:linear-gradient(180deg,#1B964C 0%,#116D36 100%);border-color:rgba(130,255,180,.28);color:#fff}
-.x501 .keys .bull50{background:linear-gradient(180deg,#D92B2B 0%,#A61B1B 100%);border-color:rgba(255,150,150,.28);font-size:calc(var(--u)*52);color:#fff}
-.x501 .save501{width:100%;height:calc(var(--u)*86);font-size:calc(var(--u)*46);border-radius:calc(var(--u)*18)}
-.x501 .save501.line{background:rgba(140,185,245,.12);border:calc(var(--u)*2.5) solid rgba(140,185,245,.34);color:#DCE9FA}
-.x501 .save501.white{background:linear-gradient(180deg,#FFFFFF 0%,#E6F0FC 100%);color:#0B1628;box-shadow:0 calc(var(--u)*6) calc(var(--u)*20) rgba(0,0,0,.4)}
-.x501 .save501.yellow{background:linear-gradient(180deg,#FFE25C 0%,#EAB308 100%);color:#1A1000;box-shadow:0 calc(var(--u)*6) calc(var(--u)*22) rgba(255,213,0,.35)}
+.x501 .keys button{font-size:calc(var(--u)*56);font-weight:800;border-radius:calc(var(--u)*13);transition:transform .06s ease}
+.x501 .keys button:active{transform:translateY(calc(var(--u)*2))}
+/* Tactile cream-ivory numbered keys 1..20 */
+.x501 .keys .knum{background:linear-gradient(180deg,#F6EAC8 0%,#E8D3A4 68%,#D7BC86 100%);border:calc(var(--u)*1.8) solid rgba(255,248,228,.85);color:#14161A;box-shadow:0 calc(var(--u)*4) calc(var(--u)*7) rgba(0,0,0,.46),inset 0 calc(var(--u)*2) 0 rgba(255,253,242,.88),inset 0 calc(var(--u)*-3) 0 rgba(124,94,44,.32)}
+.x501.k-dbl .keys .knum{border-color:#5FD482;box-shadow:0 calc(var(--u)*4) calc(var(--u)*7) rgba(0,0,0,.46),inset 0 calc(var(--u)*4) 0 #269B48,inset 0 calc(var(--u)*-3) 0 rgba(124,94,44,.3)}
+.x501.k-tri .keys .knum{border-color:#F06E6E;box-shadow:0 calc(var(--u)*4) calc(var(--u)*7) rgba(0,0,0,.46),inset 0 calc(var(--u)*4) 0 #D42C2C,inset 0 calc(var(--u)*-3) 0 rgba(124,94,44,.3)}
+.x501 .keys button:disabled{opacity:.38;box-shadow:none}
+.x501 .keys .w{font-size:calc(var(--u)*34);font-weight:700;background:linear-gradient(180deg,#29313E 0%,#181D26 100%);border:calc(var(--u)*1.8) solid rgba(164,182,208,.28);color:#DCE6F4;box-shadow:0 calc(var(--u)*4) calc(var(--u)*7) rgba(0,0,0,.48),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.15),inset 0 calc(var(--u)*-3) 0 rgba(0,0,0,.35)}
+.x501 .keys .bull25{background:linear-gradient(180deg,#349F44 0%,#20752D 62%,#15541F 100%);border:calc(var(--u)*1.8) solid rgba(138,236,154,.44);color:#FFFFFF;font-size:calc(var(--u)*60);box-shadow:0 calc(var(--u)*4) calc(var(--u)*8) rgba(0,0,0,.5),inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.28),inset 0 calc(var(--u)*-3) 0 rgba(8,42,14,.42)}
+.x501 .keys .bull50{background:linear-gradient(180deg,#D8342C 0%,#A81E19 62%,#7D1310 100%);border:calc(var(--u)*1.8) solid rgba(255,152,148,.42);font-size:calc(var(--u)*46);color:#FFFFFF;box-shadow:0 calc(var(--u)*4) calc(var(--u)*8) rgba(0,0,0,.5),inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.26),inset 0 calc(var(--u)*-3) 0 rgba(62,8,6,.45)}
 .top{margin-bottom:calc(var(--u)*6)}
 .mid .left{justify-content:space-between;padding-top:calc(var(--u)*28)}
 .mid{flex:1;min-height:0;display:flex;gap:calc(var(--u)*28)}
@@ -1090,7 +1110,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.20', BUILT = 'Dec 30, 2026, 10:09 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.21', BUILT = 'Dec 30, 2026, 10:17 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -6194,17 +6214,35 @@ const screens = {
     const m = ' SDT'[s.kind], lock = off(g.over);
     const bedCol = (n, kind) => { const pale = RING.indexOf(n) % 2 === 1; return kind > 1 ? (pale ? 'db-grn' : 'db-red') : (pale ? 'db-crm' : 'db-blk'); };
     const dartCol = (d) => !d || d === 'Miss' ? '' : d === 'Bull' ? ' db-red' : d === 'S25' ? ' db-grn' : ' ' + bedCol(Number(d.slice(1)), d[0] === 'S' ? 1 : 2);
-    const kinds = [1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'yellow' : '', `aria-pressed="${s.kind === n}"`)).join('');
-    const keys = Array.from({ length: 20 }, (_, i) => btn(`shot:${m}${i + 1}`, i + 1, bedCol(i + 1, s.kind), lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
+    // Blue for Aaron (or Player 1), Red for Paul (or Player 2) — flips dynamically on turn change
+    const pPal = [
+      { bg1: '#153A7C', bg2: '#0B1F48', bdr: '#4C96F0', glow: 'rgba(54,132,240,.36)', glow2: 'rgba(54,132,240,.18)', bar: '#5EB0FF', chip1: '#1E54B6', chip2: '#12367A' },
+      { bg1: '#781A20', bg2: '#420B0F', bdr: '#DA4A52', glow: 'rgba(218,56,66,.36)', glow2: 'rgba(218,56,66,.18)', bar: '#F0646A', chip1: '#A8242B', chip2: '#6B1318' }
+    ];
+    const themeIdx = (p) => (s.players.includes(2) && s.players.includes(0)) ? (s.players[p] === 0 ? 1 : 0) : p % 2;
+    const act = pPal[themeIdx(s.turn)], opp = pPal[themeIdx(them)];
+    const themeStyle = `--abg1:${act.bg1};--abg2:${act.bg2};--abdr:${act.bdr};--aglow:${act.glow};--aglow2:${act.glow2};--abar:${act.bar};--achip1:${act.chip1};--achip2:${act.chip2};--obg1:${opp.bg1};--obg2:${opp.bg2};--obdr:${opp.bdr};--oglow2:${opp.glow2}`;
+    const kinds = [1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'kact' : '', `aria-pressed="${s.kind === n}"`)).join('');
+    const keys = Array.from({ length: 20 }, (_, i) => btn(`shot:${m}${i + 1}`, i + 1, 'knum', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
       + btn('shot:Miss', 'Miss', 'w', lock) + btn('shot:S25', '25', 'bull25', lock + ' aria-label="Outer bull, 25"') + btn('shot:Bull', 'Bull 50', 'bull50', lock);
     const dartSlots = `<div class="slots">${[0, 1, 2].map((i) => { const d = s.shots[i]; return `<div class="${d ? 'got' + dartCol(d) : i === s.shots.length && !g.over ? 'next' : ''}">${d ? (d === 'Miss' ? d : short(d)) : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>`;
     const dCount = (p) => (s.rec?.turns || []).filter((t) => t.p === p).reduce((a, t) => a + (t.darts?.length || 0), 0) + (p === s.turn ? s.shots.length : 0);
     const dLabel = (n) => `${n} dart${n === 1 ? '' : 's'}`;
-    const saveLabel = g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : 'Score ' + g.scored;
+    const saveLabel = g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Save bust' : 'Score: ' + g.scored;
     const saveBtn = btn('endturn', saveLabel, (g.won ? 'yellow' : g.over || s.shots.length ? 'white' : 'line') + ' save501');
-    return `<div class="x501"><div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${btn('unshot', 'Undo dart', 'line undo', off(!s.shots.length))}${undoBtn()}${btn('view:graph', 'Graph', 'line undo')}</div><div class="other"><div class="oppwho"><strong>${nm(them)}</strong><small class="d501">${dLabel(dCount(them))}</small></div><b>${s.scores[them]}</b></div></div>
-      <div class="mid"><div class="left"><div class="num">${g.bust ? g.start : g.left}</div>${out}${dartSlots}${saveBtn}</div>
-        <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div></div></div></div>`;
+    const graphIcon = '<svg viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="12" width="4.5" height="8" rx="1.2" fill="#63B3ED"/><rect x="8.8" y="7" width="4.5" height="13" rx="1.2" fill="#63B3ED"/><rect x="15.5" y="3" width="4.5" height="17" rx="1.2" fill="#90CDF4"/></svg>';
+    const kCls = s.kind === 2 ? ' k-dbl' : s.kind === 3 ? ' k-tri' : '';
+    return `<div class="x501${kCls}" style="${themeStyle}">
+      <div class="top">
+        <div class="pbanner">${snlDartboardSvg({ classic: true, cls: 'x501emblem' })}<i class="pbar"></i><h1 class="name">${nm(s.turn)}</h1></div>
+        <div class="mini">${btn('leave', 'Menu', '')}<i class="x501sep"></i>${btn('unshot', 'Undo dart', 'x501udart', off(!s.shots.length))}${btn('undo', 'Undo', '', off(!s.log.length))}<i class="x501sep"></i>${btn('view:graph', `${graphIcon}Graph`, 'x501graph')}</div>
+        <div class="obanner"><div class="oppwho"><strong>${nm(them)}</strong><small class="d501">${dLabel(dCount(them))}</small></div><i class="odiv"></i><b>${s.scores[them]}</b></div>
+      </div>
+      <div class="mid">
+        <div class="left"><div class="hero"><div class="num">${g.bust ? g.start : g.left}</div></div>${out}${dartSlots}${saveBtn}</div>
+        <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div></div>
+      </div>
+    </div>`;
   },
 
   win: () => finale({ names: [nm(s.turn)], line: `wins 501!<br>${nm(1 - s.turn)} had ${s.scores[1 - s.turn]} left`, again: 'Play again', graph: true }),
