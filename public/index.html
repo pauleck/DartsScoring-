@@ -350,6 +350,36 @@ button:disabled .new{background:var(--yel)}
 @keyframes khalo{from{transform:translateY(0)}to{transform:translateY(-5px)}}
 @keyframes kspark{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
 @keyframes kwave{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+.kghost.armed{animation:karmpop 2.5s cubic-bezier(.22,1.15,.36,1) forwards}
+.kghost.lost{animation:klostpop 2.5s cubic-bezier(.22,.85,.36,1) forwards}
+.kghost .kcape{transform-box:fill-box;transform-origin:top center;animation:kcape .28s ease-in-out infinite alternate}
+.kghost .kcrownin{transform-box:fill-box;transform-origin:bottom center;animation:kcrownin .6s cubic-bezier(.2,1.4,.4,1) both}
+.kghost .kcrownoff{transform-box:fill-box;transform-origin:center;animation:kcrownoff 2.2s ease-out forwards}
+.kghost .kdizzy{transform-box:view-box;transform-origin:100px 52px;animation:kdizzy 1.6s linear infinite}
+@keyframes karmpop{
+  0%{transform:scale(.25) translateY(calc(var(--u)*70)) rotate(-10deg);opacity:0}
+  18%{transform:scale(1.12) translateY(calc(var(--u)*-10)) rotate(4deg);opacity:1}
+  32%{transform:scale(1) translateY(0) rotate(-2deg);opacity:1}
+  78%{transform:scale(1.03) translateY(calc(var(--u)*-8)) rotate(1deg);opacity:1}
+  100%{transform:scale(.82) translateY(calc(var(--u)*-54)) rotate(0);opacity:0}
+}
+@keyframes klostpop{
+  0%{transform:scale(.4) translateY(calc(var(--u)*-40));opacity:0}
+  16%{transform:scale(1.06) translateY(calc(var(--u)*6)) rotate(-6deg);opacity:1}
+  30%{transform:scale(1) translateY(0) rotate(5deg);opacity:1}
+  44%{transform:scale(1) translateY(0) rotate(-3deg);opacity:1}
+  78%{transform:scale(1) translateY(calc(var(--u)*8)) rotate(1deg);opacity:1}
+  100%{transform:scale(.84) translateY(calc(var(--u)*44));opacity:0}
+}
+@keyframes kcape{from{transform:skewX(-7deg) scaleY(.96)}to{transform:skewX(7deg) scaleY(1.04)}}
+@keyframes kcrownin{from{transform:translateY(-28px) scale(.5) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes kcrownoff{
+  0%{transform:translate(0,0) rotate(0);opacity:1}
+  28%{transform:translate(22px,-26px) rotate(28deg);opacity:1}
+  70%{transform:translate(52px,10px) rotate(88deg);opacity:.9}
+  100%{transform:translate(70px,54px) rotate(135deg);opacity:0}
+}
+@keyframes kdizzy{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 /* ---------- Snakes and Ladders ---------- */
 .sboard text{pointer-events:none}
 .ksn .kp span{font-size:calc(var(--u)*34)}.ksn .kp b{font-size:calc(var(--u)*44)}.ksn .kp{max-height:calc(var(--u)*64)}
@@ -733,7 +763,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.10', BUILT = 'Dec 29, 2026, 9:39 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.11', BUILT = 'Dec 29, 2026, 10:01 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -3492,7 +3522,11 @@ const act = {
     s.kdarts.push([i, 1]);
     const after = killerNow();
     if (before.lives[i] > 0 && after.lives[i] === 0) {
-      s.kghost = { name: nm(i), col: KCOL[s.players[i]], num: s.nums[i], id: Date.now() + Math.random() };
+      s.kghost = { kind: 'out', name: nm(i), col: KCOL[s.players[i]], num: s.nums[i], id: Date.now() + Math.random() };
+    } else if (before.arm[i] < 3 && after.arm[i] === 3) {
+      s.kghost = { kind: 'armed', name: nm(i), col: KCOL[s.players[i]], num: s.nums[i], id: Date.now() + Math.random() };
+    } else if (before.arm[i] === 3 && after.arm[i] < 3) {
+      s.kghost = { kind: 'lost', name: nm(i), col: KCOL[s.players[i]], num: s.nums[i], id: Date.now() + Math.random() };
     }
   },
   kmiss: () => { if (!killerNow().over) { s.kdarts.push([-1, 0]); s.kind = 1; } },
@@ -4470,18 +4504,95 @@ let kghostShown = 0;
 function playKillerGhost(g) {
   if (!g || g.id === kghostShown || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   kghostShown = g.id;
+  const kind = g.kind || 'out';
+  const col = g.col || '#FFD84A';
+  const uid = Math.floor(Math.random() * 1e6);
   const wrap = document.createElement('div');
   wrap.className = 'kghostwrap';
   wrap.setAttribute('aria-hidden', 'true');
-  wrap.style.setProperty('--gc', g.col || '#FFD84A');
-  wrap.innerHTML = `<div class="kghost">
-    <svg viewBox="0 0 200 200">
+  wrap.style.setProperty('--gc', col);
+  let art = '', title = '', sub = '', dur = 2950;
+  if (kind === 'armed') {
+    dur = 2650;
+    title = `${g.name} is a Killer!`;
+    sub = 'Watch out, everyone! &#x1F451;';
+    art = `<svg viewBox="0 0 200 200">
       <defs>
-        <radialGradient id="ghAura" cx="50%" cy="52%" r="48%"><stop offset="0%" stop-color="${g.col || '#FFD84A'}" stop-opacity=".48"/><stop offset="100%" stop-color="${g.col || '#FFD84A'}" stop-opacity="0"/></radialGradient>
-        <linearGradient id="ghBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="80%" stop-color="#F6EEFF"/><stop offset="100%" stop-color="#E8D8FA"/></linearGradient>
+        <radialGradient id="ka${uid}" cx="50%" cy="54%" r="48%"><stop offset="0%" stop-color="${col}" stop-opacity=".55"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></radialGradient>
+        <linearGradient id="kb${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#FFEAD2"/></linearGradient>
       </defs>
-      <circle cx="100" cy="106" r="82" fill="url(#ghAura)"/>
-      <!-- Twinkling stars & pastel poof bubbles -->
+      <circle cx="100" cy="108" r="84" fill="url(#ka${uid})"/>
+      <!-- Bursting golden stars -->
+      <g class="gspark" fill="#FFD84A">
+        <path d="M32 48l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/>
+        <path d="M168 42l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/>
+        <path d="M166 138l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+        <circle cx="38" cy="144" r="5" fill="#FFF4B8"/>
+      </g>
+      <!-- Fluttering crimson hero cape -->
+      <path class="kcape" d="M62 112 L34 166 Q66 156 100 166 Q134 156 166 166 L138 112 Z" fill="#E02042" stroke="#8C0D24" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Plump cheeky lil' mascot body -->
+      <circle cx="100" cy="112" r="50" fill="url(#kb${uid})" stroke="${col}" stroke-width="4"/>
+      <!-- Cute playful bandit eye-mask -->
+      <path d="M56 102 Q78 90 100 102 Q122 90 144 102 Q142 120 120 120 Q108 120 100 112 Q92 120 80 120 Q58 120 56 102 Z" fill="#3B0B1A"/>
+      <!-- Sparkling mischievous eyes + rosy cheeks + cheeky grin -->
+      <circle cx="82" cy="106" r="7.5" fill="#FFFFFF"/><circle cx="84" cy="106" r="4" fill="#1C0812"/><circle cx="85.5" cy="104" r="1.6" fill="#FFFFFF"/>
+      <circle cx="118" cy="106" r="7.5" fill="#FFFFFF"/><circle cx="120" cy="106" r="4" fill="#1C0812"/><circle cx="121.5" cy="104" r="1.6" fill="#FFFFFF"/>
+      <ellipse cx="68" cy="124" rx="8.5" ry="5" fill="#FF7A9E" opacity=".68"/>
+      <ellipse cx="132" cy="124" rx="8.5" ry="5" fill="#FF7A9E" opacity=".68"/>
+      <path d="M84 126 Q100 142 116 126" fill="none" stroke="#3B0B1A" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Gleaming golden crown dropping onto head! -->
+      <g class="kcrownin">
+        <path d="M68 68 L74 36 L90 52 L100 28 L110 52 L126 36 L132 68 Z" fill="#FFD84A" stroke="#9C6200" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="100" cy="54" r="5" fill="#E82242"/><circle cx="82" cy="57" r="3.8" fill="#389BFF"/><circle cx="118" cy="57" r="3.8" fill="#3DDC6B"/>
+      </g>
+    </svg>`;
+  } else if (kind === 'lost') {
+    dur = 2650;
+    title = `Oops! ${g.name} lost Killer!`;
+    sub = 'Crown knocked off! &#x1F4AB;';
+    art = `<svg viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="kl${uid}" cx="50%" cy="56%" r="46%"><stop offset="0%" stop-color="${col}" stop-opacity=".42"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></radialGradient>
+        <linearGradient id="klb${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#F2E4FA"/></linearGradient>
+      </defs>
+      <circle cx="100" cy="112" r="80" fill="url(#kl${uid})"/>
+      <!-- Orbiting cartoon dizzy stars above head -->
+      <g class="kdizzy" style="transform-origin:100px 52px">
+        <ellipse cx="100" cy="52" rx="44" ry="12" fill="none" stroke="#FFE27A" stroke-width="2.5" stroke-dasharray="6 6" opacity=".75"/>
+        <path d="M56 44l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#FFD84A"/>
+        <path d="M144 44l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#FFD84A"/>
+        <circle cx="100" cy="40" r="4" fill="#FFF4B8"/>
+      </g>
+      <!-- Tumbling golden crown flying off! -->
+      <g class="kcrownoff">
+        <path d="M74 68 L79 42 L92 54 L100 34 L108 54 L121 42 L126 68 Z" fill="#FFD84A" stroke="#9C6200" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+      <!-- Cute round surprised mascot with sweatdrop & band-aid -->
+      <circle cx="100" cy="116" r="48" fill="url(#klb${uid})" stroke="${col}" stroke-width="4"/>
+      <!-- Little cartoon sweatdrop -->
+      <path d="M138 78 Q148 92 138 98 Q128 92 138 78 Z" fill="#6EC6FF" stroke="#1E7AD6" stroke-width="2"/>
+      <!-- Rosy blush + wide surprised 'uh-oh' eyes + squiggly mouth -->
+      <ellipse cx="70" cy="124" rx="8.5" ry="5" fill="#FF85A8" opacity=".62"/>
+      <ellipse cx="130" cy="124" rx="8.5" ry="5" fill="#FF85A8" opacity=".62"/>
+      <circle cx="82" cy="108" r="9" fill="#FFFFFF" stroke="#3B0B1A" stroke-width="2.5"/><circle cx="82" cy="108" r="3.2" fill="#2A0E24"/>
+      <circle cx="118" cy="108" r="9" fill="#FFFFFF" stroke="#3B0B1A" stroke-width="2.5"/><circle cx="118" cy="108" r="3.2" fill="#2A0E24"/>
+      <path d="M84 134 Q92 126 100 134 Q108 142 116 134" fill="none" stroke="#3B0B1A" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- Cute little pastel band-aid on forehead -->
+      <g transform="translate(68,84) rotate(-22)">
+        <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#FFD3B6" stroke="#C8825E" stroke-width="1.8"/>
+        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFF0E6"/>
+      </g>
+    </svg>`;
+  } else {
+    title = `Bye-bye, ${g.name}!`;
+    sub = 'Floated off to dart heaven &#x2728;';
+    art = `<svg viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="gh${uid}" cx="50%" cy="52%" r="48%"><stop offset="0%" stop-color="${col}" stop-opacity=".48"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gb${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="80%" stop-color="#F6EEFF"/><stop offset="100%" stop-color="#E8D8FA"/></linearGradient>
+      </defs>
+      <circle cx="100" cy="106" r="82" fill="url(#gh${uid})"/>
       <g class="gspark" fill="#FFD84A">
         <path d="M36 52l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/>
         <path d="M166 44l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
@@ -4489,30 +4600,25 @@ function playKillerGhost(g) {
         <circle cx="38" cy="144" r="6" fill="#FFFFFF" opacity=".8"/>
         <circle cx="148" cy="158" r="3.5" fill="#FFFFFF" opacity=".7"/>
       </g>
-      <!-- Tiny fluttering angel wings -->
-      <path class="gwingL" d="M56 106 C30 92 22 70 36 64 C46 60 54 74 58 84 C38 80 30 94 42 104 C48 108 54 110 56 106 Z" fill="#FFFDF8" stroke="${g.col || '#FFD84A'}" stroke-width="2.5"/>
-      <path class="gwingR" d="M144 106 C170 92 178 70 164 64 C154 60 146 74 142 84 C162 80 170 94 158 104 C152 108 146 110 144 106 Z" fill="#FFFDF8" stroke="${g.col || '#FFD84A'}" stroke-width="2.5"/>
-      <!-- Bobbing golden halo -->
+      <path class="gwingL" d="M56 106 C30 92 22 70 36 64 C46 60 54 74 58 84 C38 80 30 94 42 104 C48 108 54 110 56 106 Z" fill="#FFFDF8" stroke="${col}" stroke-width="2.5"/>
+      <path class="gwingR" d="M144 106 C170 92 178 70 164 64 C154 60 146 74 142 84 C162 80 170 94 158 104 C152 108 146 110 144 106 Z" fill="#FFFDF8" stroke="${col}" stroke-width="2.5"/>
       <g class="ghalo">
         <ellipse cx="100" cy="34" rx="28" ry="8.5" fill="none" stroke="#FFD84A" stroke-width="6"/>
         <ellipse cx="100" cy="34" rx="28" ry="8.5" fill="none" stroke="#FFF9D2" stroke-width="2.2"/>
       </g>
-      <!-- Plump friendly cartoon ghost -->
-      <path d="M54 148 L54 96 C54 64 74 46 100 46 C126 46 146 64 146 96 L146 148 Q136 135 126 148 Q114 135 100 148 Q86 135 74 148 Q64 135 54 148 Z" fill="url(#ghBody)" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-      <!-- Cute waving hand -->
+      <path d="M54 148 L54 96 C54 64 74 46 100 46 C126 46 146 64 146 96 L146 148 Q136 135 126 148 Q114 135 100 148 Q86 135 74 148 Q64 135 54 148 Z" fill="url(#gb${uid})" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
       <path class="gwave" d="M142 106 C154 98 162 90 158 84 C154 78 144 86 138 96" fill="#FFFFFF" stroke="#E2D2F5" stroke-width="2.5" stroke-linecap="round"/>
-      <!-- Rosy blush cheeks, big adorable eyes & playful 'ooh' mouth -->
       <ellipse cx="75" cy="106" rx="9" ry="5.5" fill="#FF85A8" opacity=".65"/>
       <ellipse cx="125" cy="106" rx="9" ry="5.5" fill="#FF85A8" opacity=".65"/>
       <circle cx="84" cy="92" r="8" fill="#2A0E24"/><circle cx="86.5" cy="89" r="3" fill="#FFFFFF"/><circle cx="81.5" cy="95" r="1.4" fill="#FFFFFF"/>
       <circle cx="116" cy="92" r="8" fill="#2A0E24"/><circle cx="118.5" cy="89" r="3" fill="#FFFFFF"/><circle cx="113.5" cy="95" r="1.4" fill="#FFFFFF"/>
       <ellipse cx="100" cy="110" rx="6.5" ry="8" fill="#3A1432"/>
       <ellipse cx="100" cy="114" rx="4" ry="2.6" fill="#FF85A8"/>
-    </svg>
-    <div class="kghosttag"><b>Bye-bye, ${g.name}!</b><small>Floated off to dart heaven &#x2728;</small></div>
-  </div>`;
+    </svg>`;
+  }
+  wrap.innerHTML = `<div class="kghost ${kind}">${art}<div class="kghosttag"><b>${title}</b><small>${sub}</small></div></div>`;
   document.body.appendChild(wrap);
-  setTimeout(() => wrap.remove(), 2950);
+  setTimeout(() => wrap.remove(), dur);
 }
 let spoken = '';
 function draw() {
