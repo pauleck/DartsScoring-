@@ -430,53 +430,65 @@ button:disabled .new{background:var(--yel)}
   100%{transform:translate(70px,54px) rotate(135deg);opacity:0}
 }
 @keyframes kdizzy{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-/* ---------- Snakes and Ladders (Full-Width Jungle Board + Big Dice Buttons) ---------- */
-.snlscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*10);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(62,172,118,.34) 0%,rgba(12,48,38,.96) 68%),linear-gradient(180deg,#0E3D2E 0%,#08231B 100%)}
-.snltop{flex:none;height:calc(var(--u)*72);display:flex;align-items:center;gap:calc(var(--u)*10)}
+/* ---------- Snakes and Ladders (Pub Arcade Neon + Wood-Framed Checkerboard + Glossy Console Dock) ---------- */
+.snlscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*8) calc(var(--u)*14) calc(var(--u)*8);display:flex;flex-direction:column;gap:calc(var(--u)*7);overflow:hidden;background:radial-gradient(ellipse 22% 76% at 1.5% 50%,rgba(24,132,255,.55) 0%,transparent 72%),radial-gradient(ellipse 22% 76% at 98.5% 50%,rgba(255,24,36,.55) 0%,transparent 72%),linear-gradient(180deg,rgba(6,8,12,.62) 0%,rgba(6,8,12,.14) 18%,rgba(6,8,12,.18) 78%,rgba(4,5,8,.88) 100%),url('snl-bg.jpg') center center / cover no-repeat,#07090D}
+.snltop{position:relative;z-index:2;flex:none;height:calc(var(--u)*66);display:flex;align-items:center;gap:calc(var(--u)*10);padding:0 calc(var(--u)*4)}
 .snlbtns{flex:none;display:flex;gap:calc(var(--u)*8);height:100%}
-.snlbtns button{height:100%;padding:0 calc(var(--u)*18);font-size:calc(var(--u)*26);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.12);border:calc(var(--u)*2) solid rgba(255,255,255,.28);color:#F4FFF8}
-.snlbtns button:disabled{opacity:.36}
-.snlplayers{flex:1;min-width:0;height:100%;display:flex;gap:calc(var(--u)*8);align-items:stretch}
-.snlpl{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8);padding:0 calc(var(--u)*14);border-radius:calc(var(--u)*16);background:rgba(8,32,24,.72);border:calc(var(--u)*2.5) solid rgba(255,255,255,.16);box-shadow:inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.08);position:relative;overflow:hidden}
-.snlpl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*7);background:var(--c)}
-.snlpl.on{background:linear-gradient(180deg,rgba(255,248,220,.96) 0%,rgba(248,232,168,.94) 100%);border-color:#FFD84A;box-shadow:0 0 calc(var(--u)*16) rgba(255,216,74,.45)}
-.snlpl .snlwho{display:flex;align-items:center;gap:calc(var(--u)*8);min-width:0;padding-left:calc(var(--u)*4)}
-.snlpl .snldot{flex:none;width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;background:var(--c);border:calc(var(--u)*2.5) solid #fff;box-shadow:0 calc(var(--u)*1) calc(var(--u)*4) rgba(0,0,0,.35)}
-.snlpl span{font-size:calc(var(--u)*30);font-weight:700;color:#ECFDF3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.snlpl.on span{color:#1E2A14}
-.snlpl b{font-size:calc(var(--u)*38);font-weight:700;color:#FFE46B;line-height:1;font-variant-numeric:tabular-nums}
-.snlpl.on b{color:#0F4A38}
-.snlround{flex:none;height:100%;padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*14);background:rgba(6,24,18,.78);border:calc(var(--u)*2) solid rgba(255,216,74,.38);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);min-width:calc(var(--u)*128)}
-.snlround small{font-size:calc(var(--u)*15);font-weight:700;letter-spacing:.08em;color:#A8DEC4;text-transform:uppercase;line-height:1}
-.snlround b{font-size:calc(var(--u)*26);color:#FFE25C;line-height:1;white-space:nowrap}
-/* Full-width framed board */
-.snlboardwrap{flex:1;min-height:0;padding:calc(var(--u)*8);border-radius:calc(var(--u)*22);background:linear-gradient(180deg,#7B4A22 0%,#4F2B10 100%);border:calc(var(--u)*3) solid #C9964C;box-shadow:0 calc(var(--u)*12) calc(var(--u)*30) rgba(0,0,0,.52),inset 0 calc(var(--u)*2) 0 rgba(255,228,168,.38);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.sboard{width:100%;height:100%;display:block;border-radius:calc(var(--u)*14)}
+.snlbtns button{position:relative;height:100%;min-width:calc(var(--u)*82);padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:calc(var(--u)*14);background:linear-gradient(180deg,#253B56 0%,#121C2A 46%,#070A0F 52%,#0B0F17 100%);border:calc(var(--u)*2) solid rgba(164,198,236,.48);color:#F4F8FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) rgba(0,0,0,.68),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.34);overflow:hidden}
+.snlbtns button::before{content:'';position:absolute;left:4%;right:4%;top:2%;height:42%;border-radius:calc(var(--u)*10);background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 100%);pointer-events:none}
+.snlbtns button svg{width:calc(var(--u)*26);height:calc(var(--u)*22);flex:none;display:block}
+.snlbtns button span{font-size:calc(var(--u)*16);font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.snlbtns button:disabled{opacity:.52}
+.snlplayers{flex:1;min-width:0;height:100%;display:flex;gap:calc(var(--u)*14);align-items:stretch;padding:0 calc(var(--u)*6)}
+.snlpl{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);padding:0 calc(var(--u)*22) 0 calc(var(--u)*5);border-radius:calc(var(--u)*34) calc(var(--u)*14) calc(var(--u)*14) calc(var(--u)*34);background:linear-gradient(180deg,var(--ptop) 0%,var(--pmid) 50%,var(--pbot) 100%);border:calc(var(--u)*2.5) solid var(--pbdr);box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.62),0 0 calc(var(--u)*14) var(--pglow),inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.3),inset 0 calc(var(--u)*-2) calc(var(--u)*6) rgba(0,0,0,.45);position:relative;overflow:hidden;opacity:.9;transition:box-shadow .18s ease,border-color .18s ease,opacity .18s ease}
+.snlpl::before{content:'';position:absolute;left:2%;right:2%;top:2%;height:44%;border-radius:calc(var(--u)*26) calc(var(--u)*10) calc(var(--u)*10) calc(var(--u)*26);background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 100%);pointer-events:none}
+.snlpl.on{opacity:1;border-color:var(--pon);box-shadow:0 calc(var(--u)*4) calc(var(--u)*18) rgba(0,0,0,.68),0 0 calc(var(--u)*24) var(--pglowhi),inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.48)}
+.snlpl .snlwho{display:flex;align-items:center;gap:calc(var(--u)*12);min-width:0;position:relative;z-index:1}
+.snlpl .snldartemblem{flex:none;width:calc(var(--u)*54);height:calc(var(--u)*54);display:block;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*4) rgba(0,0,0,.68))}
+.snlpl span{font-size:calc(var(--u)*30);font-weight:800;color:#FFFFFF;text-shadow:0 calc(var(--u)*2) calc(var(--u)*5) rgba(0,0,0,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.snlpl b{position:relative;z-index:1;font-size:calc(var(--u)*36);font-weight:800;color:#FFFFFF;text-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.75);line-height:1;font-variant-numeric:tabular-nums}
+.snlpl.on b{color:#FFF4B8}
+.snlround{position:relative;flex:none;height:100%;padding:0 calc(var(--u)*22);border-radius:calc(var(--u)*14);background:linear-gradient(180deg,#252830 0%,#121418 48%,#08090C 52%,#0D0F13 100%);border:calc(var(--u)*2) solid rgba(196,204,218,.44);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1);min-width:calc(var(--u)*134);box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(0,0,0,.68),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.3);overflow:hidden}
+.snlround::before{content:'';position:absolute;left:4%;right:4%;top:2%;height:42%;border-radius:calc(var(--u)*10);background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 100%);pointer-events:none}
+.snlround small{font-size:calc(var(--u)*14);font-weight:800;letter-spacing:.1em;color:#E6ECF4;text-transform:uppercase;line-height:1}
+.snlround b{font-size:calc(var(--u)*28);font-weight:800;color:#FAD75A;text-shadow:0 0 calc(var(--u)*10) rgba(248,200,64,.48),0 calc(var(--u)*2) calc(var(--u)*4) rgba(0,0,0,.8);line-height:1.05;white-space:nowrap}
+/* Framed wood board centered with pub dartboards & intense blue/red neon visible on flanks */
+.snlboardwrap{position:relative;z-index:2;flex:1;min-height:0;margin:0 calc(var(--u)*42);display:flex;align-items:center;justify-content:center;overflow:visible}
+.snlboardframe{position:relative;height:100%;max-width:100%;aspect-ratio:1376/676;display:flex;align-items:center;justify-content:center;border-radius:calc(var(--u)*18);box-shadow:calc(var(--u)*-26) 0 calc(var(--u)*48) rgba(24,136,255,.68),calc(var(--u)*26) 0 calc(var(--u)*48) rgba(255,28,40,.68),0 calc(var(--u)*14) calc(var(--u)*34) rgba(0,0,0,.88)}
+.sboard{width:100%;height:100%;display:block;border-radius:calc(var(--u)*16);overflow:hidden}
 .sboard text{pointer-events:none}
-/* Bottom easy roll bar */
-.snldock{flex:none;height:calc(var(--u)*168);display:flex;gap:calc(var(--u)*10);align-items:stretch}
-.snlrollbox{flex:1;min-width:0;border-radius:calc(var(--u)*20);background:rgba(8,32,24,.78);border:calc(var(--u)*2.5) solid rgba(255,216,74,.32);padding:calc(var(--u)*8) calc(var(--u)*10);display:flex;flex-direction:column;gap:calc(var(--u)*6);box-shadow:0 calc(var(--u)*8) calc(var(--u)*20) rgba(0,0,0,.38)}
-.snlrollhead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12);padding:0 calc(var(--u)*4)}
-.snlrollhead b{font-size:calc(var(--u)*20);letter-spacing:.06em;text-transform:uppercase;color:#A8DEC4}
-.snlrollhead span{font-size:calc(var(--u)*22);font-weight:700;color:#FFE46B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Bottom dark metallic arcade console dock */
+.snldock{position:relative;z-index:2;flex:none;height:calc(var(--u)*160);border-radius:calc(var(--u)*18);background:linear-gradient(180deg,#20252E 0%,#0E1015 16%,#06070A 100%);border:calc(var(--u)*2) solid rgba(182,198,222,.38);padding:calc(var(--u)*7) calc(var(--u)*10) calc(var(--u)*9);display:flex;gap:calc(var(--u)*10);align-items:stretch;box-shadow:0 calc(var(--u)*-4) calc(var(--u)*20) rgba(0,0,0,.8),inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.24)}
+.snlconsole{flex:1;min-width:0;display:flex;align-items:stretch;gap:calc(var(--u)*8)}
+.snlminiboard{flex:none;width:calc(var(--u)*60);display:flex;align-items:flex-start;justify-content:center;padding-top:calc(var(--u)*4)}
+.snlminiboard svg{width:calc(var(--u)*56);height:calc(var(--u)*56);display:block;filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*6) rgba(0,0,0,.85))}
+.snlrollbox{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*6)}
+.snlrollhead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12);padding:0 calc(var(--u)*2)}
+.snlrollhead b{font-size:calc(var(--u)*19);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#F4F7FB;text-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.8)}
+.snlrollhead span{font-size:calc(var(--u)*20);font-weight:700;color:#F7D868;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.8)}
 .snlrollhead span.hot{color:#7CFF8B}
-.snlrollhead span.bad{color:#FF929E}
+.snlrollhead span.bad{color:#FF8B94}
 .snldicerow{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(var(--u)*8)}
-.snldiebtn{height:100%;padding:calc(var(--u)*6) calc(var(--u)*4);border-radius:calc(var(--u)*14);background:var(--db,#1E4E3E);border:calc(var(--u)*2.5) solid var(--dbdr,rgba(255,255,255,.32));color:var(--dink,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);box-shadow:0 calc(var(--u)*4) 0 rgba(0,0,0,.32)}
-.snldiebtn:active{transform:translateY(calc(var(--u)*2));box-shadow:0 calc(var(--u)*1) 0 rgba(0,0,0,.32)}
+.snldiebtn{position:relative;height:100%;padding:calc(var(--u)*5) calc(var(--u)*4) calc(var(--u)*6);border-radius:calc(var(--u)*14);background:var(--db);border:calc(var(--u)*2.5) solid var(--dbdr);color:var(--dink,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);box-shadow:0 calc(var(--u)*4) calc(var(--u)*8) rgba(0,0,0,.55),inset 0 calc(var(--u)*2) 0 rgba(255,255,255,.42),inset 0 calc(var(--u)*-4) calc(var(--u)*8) rgba(0,0,0,.28);overflow:hidden}
+.snldiebtn::before{content:'';position:absolute;left:3%;right:3%;top:2%;height:42%;border-radius:calc(var(--u)*10);background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.02) 100%);pointer-events:none}
+.snldiebtn:active{transform:translateY(calc(var(--u)*2));box-shadow:0 calc(var(--u)*1) calc(var(--u)*4) rgba(0,0,0,.55),inset 0 calc(var(--u)*1) 0 rgba(255,255,255,.25)}
 .snldiebtn:disabled{opacity:.38;box-shadow:none}
-.snldiebtn .dieface{width:calc(var(--u)*44);height:calc(var(--u)*44);flex:none;display:block}
-.snldiebtn strong{font-size:calc(var(--u)*26);line-height:.95;font-weight:800}
-.snldiebtn small{font-size:calc(var(--u)*15);line-height:1;font-weight:700;opacity:.92;white-space:nowrap}
-.snldiebtn.zmiss{--db:linear-gradient(180deg,#3C444E,#22272E);--dbdr:#788492;--dink:#F0F4F8}
-.snldiebtn.zdbl{--db:linear-gradient(180deg,#26B862,#157A3F);--dbdr:#90FFB8;--dink:#fff}
-.snldiebtn.zout{--db:linear-gradient(180deg,#FFF8E4,#E5D4A8);--dbdr:#C8A858;--dink:#281C08}
-.snldiebtn.ztri{--db:linear-gradient(180deg,#E83A44,#A41620);--dbdr:#FF9AA2;--dink:#fff}
-.snldiebtn.zin{--db:linear-gradient(180deg,#FFF4D2,#E8C87A);--dbdr:#C69A32;--dink:#281C08}
-.snldiebtn.zobull{--db:linear-gradient(180deg,#1FA858,#0F6E36);--dbdr:#92FFB8;--dink:#fff}
-.snldiebtn.zbull{--db:linear-gradient(180deg,#EE2E3B,#9E121C);--dbdr:#FFE25C;--dink:#FFF8D6}
-.snlgo{flex:none;width:calc(var(--u)*216);height:100%;border-radius:calc(var(--u)*20);font-size:calc(var(--u)*34);line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);box-shadow:0 calc(var(--u)*8) calc(var(--u)*20) rgba(0,0,0,.4)}
-.snlgo small{font-size:calc(var(--u)*19);font-weight:700;opacity:.85}
+.snldiebtn .dieface{position:relative;z-index:1;width:calc(var(--u)*38);height:calc(var(--u)*38);flex:none;display:block;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*3) rgba(0,0,0,.42))}
+.snldiebtn strong{position:relative;z-index:1;font-size:calc(var(--u)*26);line-height:1;font-weight:900;text-shadow:var(--dtsh,0 calc(var(--u)*1.5) calc(var(--u)*3) rgba(0,0,0,.55))}
+.snldiebtn small{position:relative;z-index:1;font-size:calc(var(--u)*14);line-height:1.05;font-weight:700;opacity:.95;white-space:nowrap;text-shadow:var(--dtsh,0 calc(var(--u)*1) calc(var(--u)*2) rgba(0,0,0,.55))}
+.snldiebtn.snlmiss{--db:linear-gradient(180deg,#3C4454 0%,#262C37 52%,#171B22 100%);--dbdr:#707B8E;--dink:#F2F6FA}
+.snldiebtn.zdbl{--db:linear-gradient(180deg,#52BC52 0%,#2E9638 52%,#1A6B24 100%);--dbdr:#9AF096;--dink:#FFFFFF}
+.snldiebtn.zout{--db:linear-gradient(180deg,#FBE5A4 0%,#E8C268 54%,#C2943C 100%);--dbdr:#FFF2C8;--dink:#1E1608;--dtsh:0 calc(var(--u)*1) 0 rgba(255,248,220,.5)}
+.snldiebtn.ztri{--db:linear-gradient(180deg,#EB4446 0%,#C82228 54%,#8C1217 100%);--dbdr:#FF9498;--dink:#FFFFFF}
+.snldiebtn.zin{--db:linear-gradient(180deg,#FBE39E 0%,#E5BE62 54%,#BD8F36 100%);--dbdr:#FFF0C2;--dink:#1E1608;--dtsh:0 calc(var(--u)*1) 0 rgba(255,248,220,.5)}
+.snldiebtn.zobull{--db:linear-gradient(180deg,#52BC54 0%,#2D9538 52%,#1A6924 100%);--dbdr:#9CF29A;--dink:#FFFFFF}
+.snldiebtn.zbull{--db:linear-gradient(180deg,#EE4648 0%,#CA2228 54%,#8E1217 100%);--dbdr:#FF969A;--dink:#FFFFFF}
+.snlgo{position:relative;flex:none;width:calc(var(--u)*204);height:100%;border-radius:calc(var(--u)*16);background:linear-gradient(180deg,#233C68 0%,#122342 48%,#081224 100%);border:calc(var(--u)*2.5) solid #5282C4;color:#FFFFFF;font-size:calc(var(--u)*28);font-weight:800;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.65),inset 0 calc(var(--u)*2) 0 rgba(160,205,255,.38);overflow:hidden}
+.snlgo::before{content:'';position:absolute;left:3%;right:3%;top:2%;height:42%;border-radius:calc(var(--u)*12);background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 100%);pointer-events:none}
+.snlgo .snlgobg{position:absolute;right:calc(var(--u)*-18);top:calc(var(--u)*-18);width:calc(var(--u)*128);height:calc(var(--u)*128);opacity:.16;pointer-events:none}
+.snlgo strong{position:relative;z-index:1;font-size:calc(var(--u)*28);font-weight:800;color:#FFFFFF;text-shadow:0 calc(var(--u)*2) calc(var(--u)*5) rgba(0,0,0,.85);white-space:nowrap}
+.snlgo small{position:relative;z-index:1;font-size:calc(var(--u)*19);font-weight:800;color:#F8D458;text-shadow:0 calc(var(--u)*1.5) calc(var(--u)*4) rgba(0,0,0,.85)}
+.snlgo.ready{background:linear-gradient(180deg,#2D5596 0%,#163262 50%,#0B1C3A 100%);border-color:#F8D458;box-shadow:0 0 calc(var(--u)*22) rgba(248,212,88,.48),0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.65),inset 0 calc(var(--u)*2) 0 rgba(255,244,188,.5)}
 .i-snakes{perspective:240px}
 .i-snakes .sn{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .i-snakes .sdie{transform-box:fill-box;transform-origin:center;animation:droll3d 2.8s cubic-bezier(.25,.6,.35,1) infinite}
@@ -1078,7 +1090,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.19', BUILT = 'Dec 30, 2026, 9:44 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.20', BUILT = 'Dec 30, 2026, 10:09 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5757,7 +5769,7 @@ function runDeal(svg) {
   dealAnim = requestAnimationFrame(tick);
 }
 
-/* ----- Snakes and Ladders drawing: Flight Club 13x6 board with 3x2 center panel ----- */
+/* ----- Snakes and Ladders drawing: Pub Arcade Wood-Framed 13x6 Checkerboard ----- */
 const SNL_POS = {
   1:[5,2],2:[5,3],3:[5,4],4:[5,5],5:[5,6],6:[5,7],7:[5,8],8:[5,9],9:[5,10],10:[5,11],11:[5,12],
   12:[4,12],13:[4,10],14:[4,9],15:[4,8],16:[4,7],17:[4,6],18:[4,5],19:[4,4],20:[4,3],21:[4,2],22:[4,1],23:[4,0],
@@ -5770,166 +5782,294 @@ function sqXY(n) {
   const [r, c] = SNL_POS[n];
   return [c * 100 + 50, r * 100 + 50];
 }
-// Distinct rich palettes for each snake on the board (body, outline, stripe, belly)
-const SNAKE_PAL = [
-  ['#1E9E68', '#0A402A', '#8AE8B0', '#C4F7D8'], // emerald viper
-  ['#E0523C', '#5C180E', '#FFD08A', '#FFE8C8'], // coral python
-  ['#3B78D8', '#122E60', '#96C8FF', '#D6ECFF'], // sapphire mamba
-  ['#8E44CC', '#3A145E', '#E4B8FF', '#F2DCFF'], // royal boa
-  ['#E0961A', '#5C3806', '#FFE684', '#FFF4C8'], // amber cobra
-  ['#58B828', '#224E0A', '#D0FF8E', '#ECFFD0']  // lime tree snake
+// Rich arcade player capsule & dart themes by player slot (Blue, Red, Emerald, Gold)
+const SNL_THEMES = [
+  { ptop: '#1C4CAE', pmid: '#0F2A6B', pbot: '#07173E', pbdr: '#4AA4FF', pon: '#7CC8FF', pglow: 'rgba(30,130,255,.45)', pglowhi: 'rgba(55,158,255,.82)', ring: '#1F6CE4', ring2: '#64B6FF', dart: '#2A8BFF', dartDk: '#0C3C9A', dartHi: '#8ED4FF' },
+  { ptop: '#7E161A', pmid: '#4E0A0E', pbot: '#2B0507', pbdr: '#DD3A42', pon: '#FF6B72', pglow: 'rgba(225,35,45,.42)', pglowhi: 'rgba(255,58,68,.82)', ring: '#C91D26', ring2: '#FF6A70', dart: '#E62C36', dartDk: '#780C12', dartHi: '#FF8C90' },
+  { ptop: '#146E3E', pmid: '#0A4626', pbot: '#052413', pbdr: '#38CC78', pon: '#74F6AA', pglow: 'rgba(32,200,110,.42)', pglowhi: 'rgba(58,238,136,.78)', ring: '#1CA054', ring2: '#6AE89C', dart: '#24C662', dartDk: '#0B5A28', dartHi: '#88F5B2' },
+  { ptop: '#8C560E', pmid: '#5A3607', pbot: '#321D03', pbdr: '#EAB434', pon: '#FFE074', pglow: 'rgba(235,175,38,.42)', pglowhi: 'rgba(255,205,68,.82)', ring: '#C88412', ring2: '#FAD264', dart: '#F5A623', dartDk: '#8A4E04', dartHi: '#FFE28A' }
 ];
-function snakePts(a, b, idx) {
-  const [x1, y1] = sqXY(a), [x2, y2] = sqXY(b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
-  const ux = dx / len, uy = dy / len, px = -uy, py = ux;
-  const N = Math.max(24, Math.round(len / 8));
-  const amp = Math.min(30, Math.max(16, len / 12));
-  const waves = Math.max(2, Math.round(len / 135));
-  const flip = idx % 2 === 0 ? 1 : -1;
-  return Array.from({ length: N + 1 }, (_, i) => {
-    const t = i / N;
-    // Ease wave amplitude to zero cleanly at the head & tail
-    const env = Math.sin(t * Math.PI);
-    const o = flip * amp * (0.25 + 0.75 * env) * Math.sin(t * waves * Math.PI);
-    return [x1 + dx * t + px * o, y1 + dy * t + py * o];
-  });
+// Painted 3D illustrated viper sprites mapped head(hx,hy)->sqXY(a), tail(tx,ty)->sqXY(b) with slim factor
+const SNAKE_SPRITES = {
+  16: { src: 'snl-snake-teal.webp',   w: 447, h: 460, hx: 349, hy: 54, tx: 33,  ty: 441, slim: 0.84, ox1: 18, oy1: 10,  ox2: 12,  oy2: 12 },
+  30: { src: 'snl-snake-red.webp',    w: 322, h: 460, hx: 126, hy: 53, tx: 270, ty: 441, slim: 0.78, ox1: 14, oy1: 14,  ox2: 14,  oy2: 16 },
+  42: { src: 'snl-snake-blue.webp',   w: 359, h: 460, hx: 121, hy: 59, tx: 265, ty: 439, slim: 0.74, ox1: 22, oy1: 20,  ox2: 26,  oy2: 8  },
+  53: { src: 'snl-snake-purple.webp', w: 319, h: 460, hx: 150, hy: 56, tx: 257, ty: 442, slim: 0.78, ox1: 16, oy1: 18,  ox2: 4,   oy2: 14 },
+  60: { src: 'snl-snake-gold.webp',   w: 384, h: 460, hx: 233, hy: 58, tx: 184, ty: 437, slim: 0.76, ox1: 4,  oy1: 6,   ox2: 36,  oy2: 26 },
+  62: { src: 'snl-snake-green.webp',  w: 138, h: 460, hx: 59,  hy: 48, tx: 32,  ty: 439, slim: 0.96, ox1: 22, oy1: 14,  ox2: -8,  oy2: 10 }
+};
+// Circular dartboard SVG (either player-tinted for top pills or full classic colors for console dock)
+function snlDartboardSvg(opts = {}) {
+  const { tint, tint2, classic, cls = '' } = opts;
+  const cx = 50, cy = 50;
+  let wedges = '';
+  for (let i = 0; i < 20; i++) {
+    const a1 = (i * 18 - 99) * Math.PI / 180, a2 = ((i + 1) * 18 - 99) * Math.PI / 180;
+    const even = i % 2 === 0;
+    const arc = (r1, r2, fill) => {
+      const x1 = cx + r2 * Math.cos(a1), y1 = cy + r2 * Math.sin(a1);
+      const x2 = cx + r2 * Math.cos(a2), y2 = cy + r2 * Math.sin(a2);
+      const x3 = cx + r1 * Math.cos(a2), y3 = cy + r1 * Math.sin(a2);
+      const x4 = cx + r1 * Math.cos(a1), y4 = cy + r1 * Math.sin(a1);
+      return `<path d="M${x1.toFixed(1)},${y1.toFixed(1)}A${r2},${r2} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)}L${x3.toFixed(1)},${y3.toFixed(1)}A${r1},${r1} 0 0,0 ${x4.toFixed(1)},${y4.toFixed(1)}Z" fill="${fill}"/>`;
+    };
+    if (classic) {
+      wedges += arc(9, 25, even ? '#141518' : '#EFE2C6');
+      wedges += arc(25, 29.5, even ? '#D9262E' : '#1E8A38');
+      wedges += arc(29.5, 40, even ? '#141518' : '#EFE2C6');
+      wedges += arc(40, 44.5, even ? '#D9262E' : '#1E8A38');
+    } else {
+      wedges += arc(8, 25, even ? tint : '#E8F0FA');
+      wedges += arc(25, 30, even ? '#FFFFFF' : tint2);
+      wedges += arc(30, 40, even ? tint : '#E8F0FA');
+      wedges += arc(40, 45, even ? '#FFFFFF' : tint2);
+    }
+  }
+  const wires = Array.from({ length: 20 }, (_, i) => {
+    const a = (i * 18 - 99) * Math.PI / 180;
+    return `<line x1="${(cx + 8.5 * Math.cos(a)).toFixed(1)}" y1="${(cy + 8.5 * Math.sin(a)).toFixed(1)}" x2="${(cx + 44.5 * Math.cos(a)).toFixed(1)}" y2="${(cy + 44.5 * Math.sin(a)).toFixed(1)}" stroke="${classic ? 'rgba(220,226,234,.55)' : 'rgba(255,255,255,.55)'}" stroke-width=".9"/>`;
+  }).join('');
+  const outerStroke = classic ? '#C4CCD6' : tint2;
+  const outerFill = classic ? '#0E1014' : tint;
+  const bull1 = classic ? '#1E8A38' : tint2;
+  const bull2 = classic ? '#D9262E' : '#FFFFFF';
+  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="${outerFill}" stroke="${outerStroke}" stroke-width="2.5"/>
+    <circle cx="50" cy="50" r="45.2" fill="#0B0D10"/>
+    ${wedges}${wires}
+    <circle cx="50" cy="50" r="44.5" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.1"/>
+    <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".9"/>
+    <circle cx="50" cy="50" r="29.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".9"/>
+    <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".9"/>
+    <circle cx="50" cy="50" r="9" fill="${bull1}" stroke="rgba(255,255,255,.7)" stroke-width="1"/>
+    <circle cx="50" cy="50" r="4.4" fill="${bull2}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>
+    <ellipse cx="38" cy="24" rx="22" ry="10" fill="#FFFFFF" opacity=".16" transform="rotate(-18 38 24)"/>
+  </svg>`;
 }
-function renderSnake(a, b, idx) {
-  const pts = snakePts(+a, +b, idx);
-  const [col, dark, stripe, belly] = SNAKE_PAL[idx % SNAKE_PAL.length];
-  const n = pts.length;
-  // Build a smooth tapered ribbon polygon (thick behind head -> sharp tail tip)
-  const left = [], right = [];
-  for (let i = 0; i < n; i++) {
-    const t = i / (n - 1);
-    const pPrev = pts[Math.max(0, i - 1)], pNext = pts[Math.min(n - 1, i + 1)];
-    const tx = pNext[0] - pPrev[0], ty = pNext[1] - pPrev[1];
-    const tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl;
-    const w = (1 - Math.pow(t, 1.35)) * 13.5 + 1.4;
-    left.push(`${(pts[i][0] + nx * w).toFixed(1)},${(pts[i][1] + ny * w).toFixed(1)}`);
-    right.push(`${(pts[i][0] - nx * w).toFixed(1)},${(pts[i][1] - ny * w).toFixed(1)}`);
-  }
-  const poly = `M${left.join('L')}L${right.reverse().join('L')}Z`;
-  const spine = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
-  // Alternating diamond/scale stripes along the spine
-  let marks = '';
-  for (let i = 3; i < n - 3; i += 4) {
-    const t = i / (n - 1);
-    const [cx, cy] = pts[i];
-    const pPrev = pts[i - 1], pNext = pts[i + 1];
-    const ang = Math.atan2(pNext[1] - pPrev[1], pNext[0] - pPrev[0]) * 180 / Math.PI;
-    const rw = (1 - t * 0.72) * 8.5;
-    const rh = (1 - t * 0.72) * 5.2;
-    marks += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rh.toFixed(1)}" ry="${rw.toFixed(1)}" transform="rotate(${ang.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${stripe}" opacity=".78"/>`;
-  }
-  // Sculpted snake head oriented outward from the neck
-  const [hx, hy] = pts[0], [nx2, ny2] = pts[2];
-  const hAng = Math.atan2(hy - ny2, hx - nx2) * 180 / Math.PI;
-  const head = `<g transform="translate(${hx.toFixed(1)},${hy.toFixed(1)}) rotate(${hAng.toFixed(1)})">
-    <path d="M16 0L27 -5.5L23.5 0L27 5.5Z" fill="#FF3B4E" stroke="#7A0B14" stroke-width="1" stroke-linejoin="round"/>
-    <path d="M-12 -11C-4 -17 12 -14 19 -5C22 -2 22 2 19 5C12 14 -4 17 -12 11C-17 7 -17 -7 -12 -11Z" fill="${col}" stroke="${dark}" stroke-width="3.2" stroke-linejoin="round"/>
-    <path d="M-6 -6C2 -10 11 -7 15 -2" fill="none" stroke="${belly}" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-    <circle cx="4" cy="-7" r="4.6" fill="#FFE86B" stroke="${dark}" stroke-width="1.8"/>
-    <ellipse cx="4.8" cy="-7" rx="1.6" ry="3.2" fill="#0B0F10"/>
-    <circle cx="3.2" cy="-8.6" r="1.1" fill="#fff"/>
-    <circle cx="4" cy="7" r="4.6" fill="#FFE86B" stroke="${dark}" stroke-width="1.8"/>
-    <ellipse cx="4.8" cy="7" rx="1.6" ry="3.2" fill="#0B0F10"/>
-    <circle cx="3.2" cy="5.4" r="1.1" fill="#fff"/>
-    <circle cx="15" cy="-2.8" r="1.3" fill="${dark}"/>
-    <circle cx="15" cy="2.8" r="1.3" fill="${dark}"/>
-  </g>`;
-  return `<g>
-    <path d="${poly}" fill="rgba(10,24,16,.24)" transform="translate(4,6)"/>
-    <path d="${poly}" fill="${col}" stroke="${dark}" stroke-width="3.2" stroke-linejoin="round"/>
-    ${marks}
-    <path d="${spine}" fill="none" stroke="${belly}" stroke-width="3.2" stroke-linecap="round" opacity=".28"/>
-    ${head}
-  </g>`;
+function renderSnake(a, b) {
+  const sp = SNAKE_SPRITES[+a] || SNAKE_SPRITES[62];
+  const [bx1, by1] = sqXY(+a), [bx2, by2] = sqXY(+b);
+  const x1 = bx1 + (sp.ox1 || 0), y1 = by1 + (sp.oy1 || 0);
+  const x2 = bx2 + (sp.ox2 || 0), y2 = by2 + (sp.oy2 || 0);
+  const vx = sp.tx - sp.hx, vy = sp.ty - sp.hy, vLen = Math.hypot(vx, vy);
+  const Vx = x2 - x1, Vy = y2 - y1, VLen = Math.hypot(Vx, Vy);
+  const L = VLen / vLen, slim = sp.slim || 1;
+  const aV = Math.atan2(Vy, Vx) * 180 / Math.PI;
+  const av = Math.atan2(vy, vx) * 180 / Math.PI;
+  const xform = `translate(${x1.toFixed(1)},${y1.toFixed(1)}) rotate(${aV.toFixed(2)}) scale(${L.toFixed(4)},${(L * slim).toFixed(4)}) rotate(${(-av).toFixed(2)}) translate(${(-sp.hx).toFixed(1)},${(-sp.hy).toFixed(1)})`;
+  return `<g filter="url(#snlSnakeDrop)"><image href="${sp.src}" width="${sp.w}" height="${sp.h}" transform="${xform}"/></g>`;
 }
 function renderLadder(a, b) {
   const [x1, y1] = sqXY(+a), [x2, y2] = sqXY(+b);
   const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
-  const px = -dy / len * 15, py = dx / len * 15;
-  const rungs = Math.max(4, Math.floor(len / 34));
-  const rail = (ox, oy) => `
-    <line x1="${(x1 + ox).toFixed(1)}" y1="${(y1 + oy).toFixed(1)}" x2="${(x2 + ox).toFixed(1)}" y2="${(y2 + oy).toFixed(1)}" stroke="#5A2F10" stroke-width="12" stroke-linecap="round"/>
-    <line x1="${(x1 + ox).toFixed(1)}" y1="${(y1 + oy).toFixed(1)}" x2="${(x2 + ox).toFixed(1)}" y2="${(y2 + oy).toFixed(1)}" stroke="#C67B30" stroke-width="7.5" stroke-linecap="round"/>
-    <line x1="${(x1 + ox).toFixed(1)}" y1="${(y1 + oy).toFixed(1)}" x2="${(x2 + ox).toFixed(1)}" y2="${(y2 + oy).toFixed(1)}" stroke="#F0C27A" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>`;
+  const slim = Math.abs(dx) < 15;
+  const halfW = slim ? 14 : 17.5;
+  const px = -dy / len * halfW, py = dx / len * halfW;
+  const rungs = Math.max(4, Math.floor(len / (slim ? 34 : 36)));
+  const railW = slim ? 13 : 15;
+  const rail = (ox, oy) => {
+    const ax = (x1 + ox).toFixed(1), ay = (y1 + oy).toFixed(1), bx = (x2 + ox).toFixed(1), by = (y2 + oy).toFixed(1);
+    return `<g>
+      <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#260E03" stroke-width="${railW}" stroke-linecap="round"/>
+      <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#7A3C12" stroke-width="${railW - 4.2}" stroke-linecap="round"/>
+      <line x1="${(x1 + ox - 1.4).toFixed(1)}" y1="${(y1 + oy - 1.4).toFixed(1)}" x2="${(x2 + ox - 1.4).toFixed(1)}" y2="${(y2 + oy - 1.4).toFixed(1)}" stroke="#C97F36" stroke-width="${railW - 9.2}" stroke-linecap="round"/>
+      <line x1="${(x1 + ox - 2.4).toFixed(1)}" y1="${(y1 + oy - 2.4).toFixed(1)}" x2="${(x2 + ox - 2.4).toFixed(1)}" y2="${(y2 + oy - 2.4).toFixed(1)}" stroke="#F7CD88" stroke-width="1.9" stroke-linecap="round" opacity=".84"/>
+    </g>`;
+  };
   const rungHtml = Array.from({ length: rungs }, (_, i) => {
     const f = (i + 0.5) / rungs;
     const rx = x1 + dx * f, ry = y1 + dy * f;
+    const ax = (rx + px).toFixed(1), ay = (ry + py).toFixed(1), bx = (rx - px).toFixed(1), by = (ry - py).toFixed(1);
     return `<g>
-      <line x1="${(rx + px).toFixed(1)}" y1="${(ry + py).toFixed(1)}" x2="${(rx - px).toFixed(1)}" y2="${(ry - py).toFixed(1)}" stroke="#4D260A" stroke-width="10" stroke-linecap="round"/>
-      <line x1="${(rx + px).toFixed(1)}" y1="${(ry + py).toFixed(1)}" x2="${(rx - px).toFixed(1)}" y2="${(ry - py).toFixed(1)}" stroke="#D89242" stroke-width="6" stroke-linecap="round"/>
-      <line x1="${(rx + px).toFixed(1)}" y1="${(ry + py).toFixed(1)}" x2="${(rx - px).toFixed(1)}" y2="${(ry - py).toFixed(1)}" stroke="#FFE0A6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-      <circle cx="${(rx + px).toFixed(1)}" cy="${(ry + py).toFixed(1)}" r="2" fill="#4A2B12"/>
-      <circle cx="${(rx - px).toFixed(1)}" cy="${(ry - py).toFixed(1)}" r="2" fill="#4A2B12"/>
+      <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#240D03" stroke-width="11.5" stroke-linecap="round"/>
+      <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#96501B" stroke-width="7.6" stroke-linecap="round"/>
+      <line x1="${(rx + px - 1.1).toFixed(1)}" y1="${(ry + py - 1.1).toFixed(1)}" x2="${(rx - px - 1.1).toFixed(1)}" y2="${(ry - py - 1.1).toFixed(1)}" stroke="#DF994C" stroke-width="3.8" stroke-linecap="round"/>
+      <line x1="${(rx + px - 1.9).toFixed(1)}" y1="${(ry + py - 1.9).toFixed(1)}" x2="${(rx - px - 1.9).toFixed(1)}" y2="${(ry - py - 1.9).toFixed(1)}" stroke="#FFE4AC" stroke-width="1.5" stroke-linecap="round" opacity=".82"/>
+      <circle cx="${ax}" cy="${ay}" r="2.6" fill="#240D03" opacity=".68"/>
+      <circle cx="${bx}" cy="${by}" r="2.6" fill="#240D03" opacity=".68"/>
     </g>`;
   }).join('');
-  return `<g>
-    <g opacity=".22" transform="translate(5,7)">
-      <line x1="${(x1 + px).toFixed(1)}" y1="${(y1 + py).toFixed(1)}" x2="${(x2 + px).toFixed(1)}" y2="${(y2 + py).toFixed(1)}" stroke="#1A0E06" stroke-width="12" stroke-linecap="round"/>
-      <line x1="${(x1 - px).toFixed(1)}" y1="${(y1 - py).toFixed(1)}" x2="${(x2 - px).toFixed(1)}" y2="${(y2 - py).toFixed(1)}" stroke="#1A0E06" stroke-width="12" stroke-linecap="round"/>
+  return `<g filter="url(#snlLadDrop)">${rungHtml}${rail(px, py)}${rail(-px, -py)}</g>`;
+}
+// Angled 3D dart icon for players waiting in START box (matches reference darts)
+function renderStartDart(x, y, theme, active) {
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(-38)">
+    ${active ? `<ellipse cx="0" cy="0" rx="22" ry="11" fill="#FFE048" opacity=".28"/>` : ''}
+    <g transform="translate(2,3)" opacity=".45"><path d="M-20,0 L16,0 M4,-7 L16,-8 L11,0 L16,8 L4,7 Z" fill="#000" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/></g>
+    <line x1="-20" y1="0" x2="-9" y2="0" stroke="#D8E2EC" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="-9" y="-2.8" width="12" height="5.6" rx="2.4" fill="#9AA6B4" stroke="#1E242B" stroke-width="1"/>
+    <rect x="-8" y="-2" width="10" height="1.8" rx="1" fill="#FFFFFF" opacity=".6"/>
+    <rect x="2.5" y="-1.8" width="9" height="3.6" rx="1.2" fill="${theme.dart}" stroke="${theme.dartDk}" stroke-width=".9"/>
+    <path d="M5,-2 L16,-9 L18,-6 L12,0 L18,6 L16,9 L5,2 Z" fill="${theme.dart}" stroke="${theme.dartDk}" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M6,-2 L15,-8 L13,-2 Z" fill="${theme.dartHi}" opacity=".75"/>
+  </g>`;
+}
+// 3D metallic corner screw embedded in wooden board frame
+function renderWoodScrew(x, y, ang) {
+  return `<g transform="translate(${x},${y})">
+    <circle r="11.8" fill="#1F0C03" opacity=".76"/>
+    <circle r="9.6" fill="url(#snlMetal)" stroke="#1E140E" stroke-width="1.4"/>
+    <circle r="7.2" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+    <g transform="rotate(${ang})">
+      <rect x="-7.4" y="-1.5" width="14.8" height="3" rx="1.1" fill="#23272D"/>
+      <line x1="-6.8" y1="1.6" x2="6.8" y2="1.6" stroke="rgba(255,255,255,.58)" stroke-width=".9"/>
     </g>
-    ${rungHtml}${rail(px, py)}${rail(-px, -py)}
   </g>`;
 }
 function snakesBoard(now) {
   const t = s.turn;
-  const cells = Object.entries(SNL_POS).map(([k, [r, c]]) => {
-    const n = +k, w = (n === 13 || n === 62) ? 200 : 100;
-    const alt = (r + c) % 2 === 0;
-    const fill = n === 64 ? '#FFF2B2' : alt ? '#DCEFD2' : '#FFFDF4';
-    return `<rect x="${c * 100}" y="${r * 100}" width="${w}" height="100" fill="${fill}" stroke="#A6C49A" stroke-width="2"/>`;
-  }).join('');
-  const center = [2, 3].flatMap((r) => [5, 6, 7].map((c) => `<rect x="${c * 100}" y="${r * 100}" width="100" height="100" fill="${(r + c) % 2 === 0 ? '#DCEFD2' : '#FFFDF4'}" stroke="#A6C49A" stroke-width="2"/>`)).join('');
-  const fillers = `<rect x="0" y="200" width="100" height="100" fill="#F2F7EE" stroke="#A6C49A" stroke-width="2"/>
-    <rect x="1000" y="100" width="100" height="100" fill="#F2F7EE" stroke="#A6C49A" stroke-width="2"/>`;
-  const startBadge = `<rect x="0" y="500" width="200" height="100" fill="#1F8A56" stroke="#0F5232" stroke-width="3"/>
-    <text x="80" y="534" text-anchor="middle" font-size="28" font-weight="800" fill="#FFFFFF" letter-spacing="1.5">START</text>
-    <path d="M138 525H182M170 513L184 525L170 537" fill="none" stroke="#FFE259" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const finishChecks = [0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) => `<rect x="${c * 25}" y="${r * 25}" width="25" height="25" fill="${(r + c) % 2 ? '#FFFFFF' : '#1E2420'}" opacity=".22"/>`)).join('');
-  const finishBadge = `<rect x="0" y="0" width="200" height="100" fill="#F7C938" stroke="#A67408" stroke-width="3"/>
-    ${finishChecks}
-    <text x="100" y="46" text-anchor="middle" font-size="30" font-weight="900" fill="#2A1800" stroke="#FFF9D2" stroke-width="4" paint-order="stroke">FINISH</text>
-    <text x="100" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="#5A3600">SQUARE 64</text>`;
-  const ladders = Object.entries(LADDERS).map(([a, b]) => renderLadder(a, b)).join('');
-  const snakes = Object.entries(SNAKES).map(([a, b], i) => renderSnake(a, b, i)).join('');
+  // Pure 13x6 alternating textured cream & dark-charcoal checkerboard
+  let cells = '';
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 13; c++) {
+      const cream = (r + c) % 2 === 1;
+      cells += `<rect x="${c * 100}" y="${r * 100}" width="100" height="100" fill="url(#${cream ? 'snlCreamTile' : 'snlDarkTile'})" stroke="#0B0C0F" stroke-width="2.4"/>`;
+    }
+  }
+  // Real tactile fine linen/parchment & matte charcoal leather grain overlay across entire checkerboard
+  const grainOverlay = `<rect x="0" y="0" width="1300" height="600" filter="url(#snlBoardGrain)" opacity=".17" style="mix-blend-mode:overlay"/>`;
+  // Board numbers printed crisply in top-left of each numbered square (underneath 3D snakes & ladders)
   const nums = Object.entries(SNL_POS).map(([k, [r, c]]) => {
-    const n = +k, x = c * 100 + 12, y = r * 100 + 30;
-    return `<text x="${x}" y="${y}" font-size="26" font-weight="800" fill="#223B28" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">${n}</text>`;
+    const n = +k, cream = (r + c) % 2 === 1;
+    const x = c * 100 + 10, y = r * 100 + 32;
+    const fill = n === 64 ? '#FFD858' : cream ? '#141518' : '#F3EDE2';
+    return `<text x="${x}" y="${y}" font-size="29" font-weight="900" fill="${fill}" letter-spacing="-0.5">${n}</text>`;
   }).join('');
-  const spots = [[-18, -14], [18, -14], [-18, 16], [18, 16]];
+  // Green 3D beveled START square (bottom-left, 2 cols wide)
+  const startBadge = `<g>
+    <rect x="2" y="502" width="196" height="96" rx="8" fill="url(#snlStartGrad)" stroke="#0C2A09" stroke-width="3.5"/>
+    <rect x="6" y="506" width="188" height="88" rx="6" fill="none" stroke="#7AE060" stroke-width="2.2" opacity=".78"/>
+    <text x="74" y="544" text-anchor="middle" font-size="31" font-weight="900" fill="#0B2A08" opacity=".55" transform="translate(2,2)">START</text>
+    <text x="74" y="544" text-anchor="middle" font-size="31" font-weight="900" fill="#FFFFFF" letter-spacing=".8">START</text>
+    <g transform="translate(0,2)">
+      <path d="M134 533H175M163 521L177 533L163 545" fill="none" stroke="#183A0E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M134 533H175M163 521L177 533L163 545" fill="none" stroke="#FFE046" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>`;
+  // Golden checkered flag FINISH trophy square (top-left, 2 cols wide)
+  const finishChecks = [0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) =>
+    `<rect x="${c * 25}" y="${r * 25}" width="25" height="25" fill="${(r + c) % 2 ? '#14110D' : '#E6A734'}"/>`
+  )).join('');
+  const finishBadge = `<g>
+    <clipPath id="snlFinClip"><rect x="2" y="2" width="196" height="96" rx="5"/></clipPath>
+    <g clip-path="url(#snlFinClip)">
+      ${finishChecks}
+      <rect x="0" y="0" width="200" height="100" fill="url(#snlFinGlow)"/>
+    </g>
+    <rect x="2" y="2" width="196" height="96" rx="5" fill="none" stroke="#B87A18" stroke-width="3"/>
+    <g transform="translate(100,32) scale(1.2)" filter="url(#snlDrop)">
+      <path d="M-19,-14 C-29,-14 -31,-1 -17,3 C-14,4 -11,3 -10,0" fill="none" stroke="#EAB438" stroke-width="4" stroke-linecap="round"/>
+      <path d="M19,-14 C29,-14 31,-1 17,3 C14,4 11,3 10,0" fill="none" stroke="#EAB438" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-19,-18 L19,-18 L15,1 C13,10 6,14 0,14 C-6,14 -13,10 -15,1 Z" fill="url(#snlGoldCup)" stroke="#5E3506" stroke-width="1.8" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-18" rx="19" ry="3.2" fill="#FFF3B0" stroke="#7A4808" stroke-width="1.4"/>
+      <path d="M-9,-14 L-6,4 C-5,7 -2,9 -1,9 L-3,-14 Z" fill="#FFFFFF" opacity=".56"/>
+      <rect x="-4" y="13" width="8" height="8" rx="1.5" fill="url(#snlGoldCup)" stroke="#5E3506" stroke-width="1.4"/>
+      <path d="M-13,21 L13,21 L16,27 L-16,27 Z" fill="#8C540B" stroke="#3E2002" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="-12" y="22.5" width="24" height="2.2" fill="#F8D258" opacity=".78"/>
+    </g>
+    <rect x="36" y="64" width="128" height="28" rx="7" fill="rgba(10,8,5,.78)"/>
+    <text x="100" y="85" text-anchor="middle" font-size="25" font-weight="900" fill="#FFFFFF" letter-spacing="1.6">FINISH</text>
+  </g>`;
+  const ladders = Object.entries(LADDERS).map(([a, b]) => renderLadder(a, b)).join('');
+  const snakes = Object.entries(SNAKES).map(([a, b]) => renderSnake(a, b)).join('');
+  // Player tokens: angled 3D darts when at START (0), glossy 3D metallic dart-pucks on squares 1..64
+  const spots = [[-19, -14], [19, -14], [-19, 17], [19, 17]];
+  const waitPlayers = s.players.map((_, i) => i).filter((i) => !now.pos[i]);
   const tokens = s.players.map((_, i) => {
     const p = now.pos[i], on = i === t && now.won === null;
-    const [bx, by] = p ? sqXY(p) : [44 + i * 38, 571];
-    const [ox, oy] = p ? spots[i] : [0, 0];
-    const tx = bx + ox, ty = by + oy, r = p ? (on ? 21 : 17) : (on ? 17 : 15);
-    return `<g class="${on ? 'kpopin' : ''}">
-      <circle cx="${tx + 2}" cy="${ty + 3}" r="${r}" fill="rgba(0,0,0,.32)"/>
-      ${on ? `<circle cx="${tx}" cy="${ty}" r="${r + 5}" fill="none" stroke="#FFE259" stroke-width="4.5"/>` : ''}
-      <circle cx="${tx}" cy="${ty}" r="${r}" fill="${KCOL[s.players[i]]}" stroke="#FFFFFF" stroke-width="3.2"/>
-      <ellipse cx="${tx - r * 0.22}" cy="${ty - r * 0.28}" rx="${r * 0.42}" ry="${r * 0.22}" fill="#FFFFFF" opacity=".32"/>
-      <text x="${tx}" y="${ty + 1}" dy="0.35em" text-anchor="middle" font-size="${p ? (on ? 20 : 17) : 16}" font-weight="900" fill="#0B120E">${nm(i)[0]}</text>
+    const theme = SNL_THEMES[i % SNL_THEMES.length];
+    if (!p) {
+      const wi = waitPlayers.indexOf(i), wn = waitPlayers.length;
+      const sx = 100 + (wi - (wn - 1) / 2) * (wn <= 2 ? 42 : 34);
+      return `<g class="${on ? 'kpopin' : ''}">${renderStartDart(sx, 576, theme, on)}</g>`;
+    }
+    const [bx, by] = sqXY(p), [ox, oy] = spots[i];
+    const tx = bx + ox, ty = by + oy, r = on ? 22 : 18;
+    return `<g class="${on ? 'kpopin' : ''}" filter="url(#snlDrop)">
+      ${on ? `<circle cx="${tx}" cy="${ty}" r="${r + 5.5}" fill="none" stroke="#FFE252" stroke-width="4.5"/>` : ''}
+      <circle cx="${tx}" cy="${ty}" r="${r}" fill="${theme.dart}" stroke="#FFFFFF" stroke-width="3.2"/>
+      <circle cx="${tx}" cy="${ty}" r="${r - 3.5}" fill="none" stroke="${theme.dartDk}" stroke-width="2" opacity=".6"/>
+      <ellipse cx="${tx - r * 0.2}" cy="${ty - r * 0.3}" rx="${r * 0.48}" ry="${r * 0.24}" fill="#FFFFFF" opacity=".42"/>
+      <text x="${tx}" y="${ty + 1}" dy="0.35em" text-anchor="middle" font-size="${on ? 21 : 17}" font-weight="900" fill="#FFFFFF" stroke="rgba(0,0,0,.55)" stroke-width="2.2" paint-order="stroke">${nm(i)[0]}</text>
     </g>`;
   }).join('');
-  return `<svg class="sboard" viewBox="0 0 1300 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Snakes and ladders board">${cells}${fillers}${center}${startBadge}${finishBadge}${ladders}${snakes}${nums}${tokens}</svg>`;
+  // Real photographic varnished oak/walnut mitered wood frame (horizontal grain top/bottom, vertical grain left/right)
+  const woodFrame = `<g>
+    <clipPath id="snlFrameClip"><rect x="0" y="0" width="1376" height="676" rx="22"/></clipPath>
+    <g clip-path="url(#snlFrameClip)">
+      <polygon points="0,0 1376,0 1338,38 38,38" fill="url(#snlWoodTexH)"/>
+      <polygon points="0,676 1376,676 1338,638 38,638" fill="url(#snlWoodTexH)"/>
+      <polygon points="0,0 38,38 38,638 0,676" fill="url(#snlWoodTexV)"/>
+      <polygon points="1376,0 1338,38 1338,638 1376,676" fill="url(#snlWoodTexV)"/>
+      <polygon points="0,0 1376,0 1338,38 38,38" fill="url(#snlBevelTop)"/>
+      <polygon points="0,676 1376,676 1338,638 38,638" fill="url(#snlBevelBot)"/>
+      <polygon points="0,0 38,38 38,638 0,676" fill="url(#snlBevelLeft)"/>
+      <polygon points="1376,0 1338,38 1338,638 1376,676" fill="url(#snlBevelRight)"/>
+    </g>
+    <rect x="2" y="2" width="1372" height="672" rx="20" fill="none" stroke="rgba(255,222,182,.58)" stroke-width="3"/>
+    <rect x="6" y="6" width="1364" height="664" rx="17" fill="none" stroke="rgba(28,12,4,.54)" stroke-width="2"/>
+    <line x1="3" y1="3" x2="38" y2="38" stroke="rgba(24,10,3,.34)" stroke-width="1.8"/>
+    <line x1="1373" y1="3" x2="1338" y2="38" stroke="rgba(24,10,3,.34)" stroke-width="1.8"/>
+    <line x1="3" y1="673" x2="38" y2="638" stroke="rgba(24,10,3,.34)" stroke-width="1.8"/>
+    <line x1="1373" y1="673" x2="1338" y2="638" stroke="rgba(24,10,3,.34)" stroke-width="1.8"/>
+    <rect x="33" y="33" width="1310" height="610" rx="5" fill="#100703"/>
+    <rect x="35" y="35" width="1306" height="606" rx="3" fill="none" stroke="rgba(255,204,148,.32)" stroke-width="2"/>
+    ${renderWoodScrew(19, 19, -35)}
+    ${renderWoodScrew(1357, 19, 42)}
+    ${renderWoodScrew(19, 657, 28)}
+    ${renderWoodScrew(1357, 657, -50)}
+  </g>`;
+  const defs = `<defs>
+    <filter id="snlDrop" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="4" dy="7" stdDeviation="4.5" flood-color="#000000" flood-opacity=".58"/></filter>
+    <filter id="snlSnakeDrop" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="5" dy="8" stdDeviation="5" flood-color="#000000" flood-opacity=".68"/></filter>
+    <filter id="snlLadDrop" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="6" dy="9" stdDeviation="4.5" flood-color="#000000" flood-opacity=".64"/></filter>
+    <filter id="snlBoardGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="n"/><feColorMatrix type="saturate" values="0"/></filter>
+    <pattern id="snlWoodTexH" width="640" height="360" patternUnits="userSpaceOnUse"><image href="snl-wood.jpg" width="640" height="360" preserveAspectRatio="xMidYMid slice"/></pattern>
+    <pattern id="snlWoodTexV" width="360" height="640" patternUnits="userSpaceOnUse"><image href="snl-wood.jpg" width="640" height="360" preserveAspectRatio="xMidYMid slice" transform="translate(360,0) rotate(90)"/></pattern>
+    <linearGradient id="snlBevelTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE6C2" stop-opacity=".42"/><stop offset="45%" stop-color="#B06830" stop-opacity=".08"/><stop offset="100%" stop-color="#1E0A02" stop-opacity=".46"/></linearGradient>
+    <linearGradient id="snlBevelBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A0802" stop-opacity=".48"/><stop offset="52%" stop-color="#E29A52" stop-opacity=".18"/><stop offset="100%" stop-color="#2A1004" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="snlBevelLeft" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#52B8FF" stop-opacity=".48"/><stop offset="18%" stop-color="#FFE0B8" stop-opacity=".2"/><stop offset="78%" stop-color="#000000" stop-opacity=".12"/><stop offset="100%" stop-color="#1A0802" stop-opacity=".48"/></linearGradient>
+    <linearGradient id="snlBevelRight" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1A0802" stop-opacity=".48"/><stop offset="22%" stop-color="#000000" stop-opacity=".12"/><stop offset="82%" stop-color="#FFD0A8" stop-opacity=".18"/><stop offset="100%" stop-color="#FF3842" stop-opacity=".5"/></linearGradient>
+    <radialGradient id="snlMetal" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#F6F8FA"/><stop offset="48%" stop-color="#9EA6B2"/><stop offset="100%" stop-color="#424852"/></radialGradient>
+    <linearGradient id="snlCreamTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EFE0C6"/><stop offset="55%" stop-color="#E5D1B2"/><stop offset="100%" stop-color="#D7C09C"/></linearGradient>
+    <linearGradient id="snlDarkTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2B2D33"/><stop offset="55%" stop-color="#1F2126"/><stop offset="100%" stop-color="#15171B"/></linearGradient>
+    <linearGradient id="snlStartGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3E9A2C"/><stop offset="55%" stop-color="#256D1B"/><stop offset="100%" stop-color="#184C10"/></linearGradient>
+    <radialGradient id="snlFinGlow" cx="50%" cy="32%" r="68%"><stop offset="0%" stop-color="#FFE680" stop-opacity=".44"/><stop offset="65%" stop-color="#000000" stop-opacity=".12"/><stop offset="100%" stop-color="#000000" stop-opacity=".48"/></radialGradient>
+    <linearGradient id="snlGoldCup" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#B06C10"/><stop offset="28%" stop-color="#FFF09C"/><stop offset="55%" stop-color="#F2BA34"/><stop offset="82%" stop-color="#C98014"/><stop offset="100%" stop-color="#8A4D06"/></linearGradient>
+  </defs>`;
+  return `<svg class="sboard" viewBox="0 0 1376 676" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Snakes and ladders board">
+    ${defs}
+    ${woodFrame}
+    <g transform="translate(38,38)">
+      ${cells}${grainOverlay}${nums}${startBadge}${finishBadge}${ladders}${snakes}${tokens}
+      <rect x="0" y="0" width="1300" height="600" fill="none" stroke="rgba(0,0,0,.64)" stroke-width="6"/>
+    </g>
+  </svg>`;
 }
 
-// Crisp white die face SVG for each roll (0 = Miss X, 1..6 = real pips)
+// Crisp glossy 3D die face SVG for each roll (0 = glowing red X, 1..6 = 3D white die pips)
 function dieFaceSvg(roll) {
   if (roll === 0) {
-    return `<svg class="dieface" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#2A3038" stroke="#9AA6B2" stroke-width="3"/><path d="M15 15L33 33M33 15L15 33" stroke="#FF8A95" stroke-width="5.5" stroke-linecap="round"/></svg>`;
+    return `<svg class="dieface" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M12 12L36 36M36 12L12 36" stroke="#4D0A10" stroke-width="11" stroke-linecap="round"/>
+      <path d="M12 12L36 36M36 12L12 36" stroke="#EE454E" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M13 11.5L35 33.5M35 11.5L13 33.5" stroke="#FF9298" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    </svg>`;
   }
   const pips = {
     1: [[24, 24]],
-    2: [[14, 14], [34, 34]],
+    2: [[14.5, 14.5], [33.5, 33.5]],
     3: [[14, 14], [24, 24], [34, 34]],
-    4: [[14, 14], [34, 14], [14, 34], [34, 34]],
-    5: [[14, 14], [34, 14], [24, 24], [14, 34], [34, 34]],
-    6: [[14, 12], [34, 12], [14, 24], [34, 24], [14, 36], [34, 36]]
+    4: [[14.5, 14.5], [33.5, 14.5], [14.5, 33.5], [33.5, 33.5]],
+    5: [[14.5, 14.5], [33.5, 14.5], [24, 24], [14.5, 33.5], [33.5, 33.5]],
+    6: [[14.5, 12], [33.5, 12], [14.5, 24], [33.5, 24], [14.5, 36], [33.5, 36]]
   }[roll] || [];
-  return `<svg class="dieface" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#FFFFFF" stroke="#283028" stroke-width="3"/>${pips.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="4.4" fill="${roll === 6 ? '#D92638' : '#182018'}"/>`).join('')}</svg>`;
+  return `<svg class="dieface" viewBox="0 0 48 48" aria-hidden="true">
+    <defs><linearGradient id="dfg${roll}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DDE2EA"/></linearGradient></defs>
+    <rect x="3" y="3" width="42" height="42" rx="9" fill="url(#dfg${roll})" stroke="#1E242B" stroke-width="2.6"/>
+    <rect x="5.5" y="5.5" width="37" height="37" rx="6.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".8"/>
+    ${pips.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="4.3" fill="${roll === 6 ? '#D9222C' : '#161A20'}"/>`).join('')}
+  </svg>`;
 }
 function snakesScreen() {
   const now = snlNow(), t = s.turn, n = s.players.length, next = (t + 1) % n, ev = now.events.at(-1);
@@ -5937,15 +6077,19 @@ function snakesScreen() {
   const bad = !!ev?.jump && !ev.jump.up;
   const say2 = now.won !== null ? `${nm(t)} wins!`
     : ev ? (ev.roll ? `Rolled ${ev.roll}` : 'Missed') + (ev.jump ? (ev.jump.up ? ` · Ladder to ${ev.jump.to}!` : ` · Snake to ${ev.jump.to}!`) : ev.roll ? ` → Square ${ev.to}` : '')
-    : `${nm(t)}'s turn · tap where each dart landed`;
+    : '';
   const round = s.round > SNL_ROUNDS ? 'Tie-break' : `${s.round} of ${SNL_ROUNDS}`;
   const playersHtml = s.players.map((_, i) => {
     const on = i === t && now.won === null;
-    return `<div class="snlpl${on ? ' on' : ''}" style="--c:${KCOL[s.players[i]]}"><div class="snlwho"><i class="snldot"></i><span>${nm(i)}</span></div><b>${now.pos[i] || '—'}</b></div>`;
+    const th = SNL_THEMES[i % SNL_THEMES.length];
+    const style = `--ptop:${th.ptop};--pmid:${th.pmid};--pbot:${th.pbot};--pbdr:${th.pbdr};--pon:${th.pon};--pglow:${th.pglow};--pglowhi:${th.pglowhi}`;
+    return `<div class="snlpl${on ? ' on' : ''}" style="${style}"><div class="snlwho">${snlDartboardSvg({ tint: th.ring, tint2: th.ring2, cls: 'snldartemblem' })}<span>${nm(i)}</span></div><b>${now.pos[i] || '–'}</b></div>`;
   }).join('');
-  const top = btn('leave', 'Menu', 'line') + (s.sdarts.length ? btn('unsdart', 'Undo dart', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length)));
+  const menuIcon = '<svg viewBox="0 0 28 22" aria-hidden="true"><rect x="3" y="3" width="22" height="3.6" rx="1.8" fill="#FFFFFF"/><rect x="3" y="10" width="22" height="3.6" rx="1.8" fill="#FFFFFF"/><rect x="3" y="17" width="22" height="3.6" rx="1.8" fill="#FFFFFF"/></svg>';
+  const undoIcon = '<svg viewBox="0 0 28 22" aria-hidden="true"><path d="M12 4L4 10.5L12 17V13C17.5 13 21.2 14.5 24 19C23.2 12.2 19.2 8.2 12 8V4Z" fill="#FFFFFF"/></svg>';
+  const top = btn('leave', `${menuIcon}<span>Menu</span>`, '') + (s.sdarts.length ? btn('unsdart', `${undoIcon}<span>Undo dart</span>`, '') : btn('undo', `${undoIcon}<span>Undo</span>`, '', off(!s.log.length)));
   const rollOrder = [
-    ['miss', 'Miss', 0, 'sroll-miss'],
+    ['miss', 'Miss', 0, 'snlmiss'],
     ['dbl', 'Double', 1, 'zdbl'],
     ['out', 'Outer 1x', 2, 'zout'],
     ['tri', 'Triple', 3, 'ztri'],
@@ -5957,20 +6101,24 @@ function snakesScreen() {
     btn(`sroll:${id}`, `${dieFaceSvg(roll)}<strong>${roll}</strong><small>${lbl}</small>`, `snldiebtn ${cls}`, off(now.over) + ` aria-label="${lbl}, roll ${roll}"`)
   ).join('');
   const dartLbl = now.over ? '3 of 3 darts' : `Dart ${Math.min(3, s.sdarts.length + 1)} of 3`;
-  const goLabel = now.won !== null ? `${nm(t)} wins!` : `Next: ${nm(next)}<small>${dartLbl}</small>`;
+  const goWatermark = snlDartboardSvg({ classic: true, cls: 'snlgobg' });
+  const goLabel = now.won !== null ? `${goWatermark}<strong>${nm(t)} wins!</strong><small>Finish game</small>` : `${goWatermark}<strong>Next: ${nm(next)}</strong><small>${dartLbl}</small>`;
   return `<div class="snlscene">
     <div class="snltop">
       <div class="snlbtns">${top}</div>
       <div class="snlplayers">${playersHtml}</div>
       <div class="snlround"><small>ROUND</small><b>${round}</b></div>
     </div>
-    <div class="snlboardwrap">${snakesBoard(now)}</div>
+    <div class="snlboardwrap"><div class="snlboardframe">${snakesBoard(now)}</div></div>
     <div class="snldock">
-      <div class="snlrollbox">
-        <div class="snlrollhead"><b>Tap dart ring to roll</b><span class="${bad ? 'bad' : hot ? 'hot' : ''}">${say2}</span></div>
-        <div class="snldicerow">${diceBtns}</div>
+      <div class="snlconsole">
+        <div class="snlminiboard">${snlDartboardSvg({ classic: true })}</div>
+        <div class="snlrollbox">
+          <div class="snlrollhead"><b>Tap dart ring to roll</b>${say2 ? `<span class="${bad ? 'bad' : hot ? 'hot' : ''}">${say2}</span>` : ''}</div>
+          <div class="snldicerow">${diceBtns}</div>
+        </div>
       </div>
-      ${btn('ssave', goLabel, (hot || now.over ? 'yellow' : 'white') + ' snlgo')}
+      ${btn('ssave', goLabel, 'snlgo' + (hot || now.over ? ' ready' : ''))}
     </div>
   </div>`;
 }
