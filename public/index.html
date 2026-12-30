@@ -140,6 +140,7 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .games button[data-a="game:snakes"] b{color:#2E1E0A;text-shadow:none}.games button[data-a="game:snakes"] span{color:#4A3A12}
 .games button[data-a="game:limbo"]{background:linear-gradient(160deg,#B83E76,#6E2144);border-color:#FF99C8;color:#7CE0FF}
 .games button[data-a="game:shrink"]{background:linear-gradient(160deg,#C87D0A,#7A4904);border-color:#FFD500;color:#FF4D4D}
+.games button[data-a="game:nfl"]{background:linear-gradient(160deg,#167038,#093318);border-color:#FFFFFF;color:#FFD84A}
 .people button{font-size:calc(var(--u)*110)}
 .people small{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*40);font-weight:600}
 .ask{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*28)}
@@ -591,6 +592,70 @@ button:disabled .new{background:var(--yel)}
 .zgo{height:calc(var(--u)*82);font-size:calc(var(--u)*36);border-radius:calc(var(--u)*16)}
 .i-shrink .zslice{transform-box:view-box;transform-origin:50px 50px;animation:zicon 4s ease-in-out infinite}
 @keyframes zicon{0%,100%{transform:rotate(0)}50%{transform:rotate(180deg)}}
+/* ---------- NFL Darts (Top-Down Broadcast Stadium Theme) ---------- */
+.i-nfl .nball{transform-box:view-box;transform-origin:50px 50px;animation:nfly 3.2s ease-in-out infinite}
+@keyframes nfly{0%,100%{transform:translate(-18px,4px) rotate(-18deg) scale(.92)}50%{transform:translate(18px,-8px) rotate(16deg) scale(1.12)}}
+.nflscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*12) calc(var(--u)*16);display:flex;flex-direction:column;gap:calc(var(--u)*10);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(44,122,72,.34) 0%,rgba(10,18,28,.96) 62%),linear-gradient(180deg,#0D1A26 0%,#081018 100%)}
+.nflbug{flex:none;height:calc(var(--u)*66);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:calc(var(--u)*12)}
+.nflbug .nbpair{display:flex;gap:calc(var(--u)*8);height:100%}
+.nflbug .nbpair button{height:100%;padding:0 calc(var(--u)*20);font-size:calc(var(--u)*28);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.10);border:calc(var(--u)*2) solid rgba(255,255,255,.26);color:#F0F6FC}
+.nflbug .nbpair button:disabled{opacity:.36}
+.nflscore{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;border-radius:calc(var(--u)*16);overflow:hidden;background:#0F1722;border:calc(var(--u)*2.5) solid rgba(255,255,255,.26);box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(0,0,0,.45)}
+.nfltm{display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*16);gap:calc(var(--u)*10);font-weight:700;position:relative}
+.nfltm.t0{background:linear-gradient(90deg,#0C4AA0 0%,#123468 100%);border-right:calc(var(--u)*2) solid rgba(255,255,255,.2)}
+.nfltm.t1{background:linear-gradient(90deg,#6E111B 0%,#AC1B2A 100%);border-left:calc(var(--u)*2) solid rgba(255,255,255,.2);flex-direction:row-reverse}
+.nfltm.on{box-shadow:inset 0 0 0 calc(var(--u)*3) #FFD84A}
+.nfltm .ntwho{display:flex;align-items:center;gap:calc(var(--u)*8);min-width:0}
+.nfltm.t1 .ntwho{flex-direction:row-reverse}
+.nfltm span{font-size:calc(var(--u)*34);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nfltm b{font-size:calc(var(--u)*48);line-height:.9;color:#FFE46B;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.nfltm .nposs{font-size:calc(var(--u)*24);filter:drop-shadow(0 0 6px rgba(255,216,74,.75))}
+.nflmidbug{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 calc(var(--u)*18);background:#0A1018;min-width:calc(var(--u)*240)}
+.nflmidbug strong{font-size:calc(var(--u)*28);color:#FFD84A;letter-spacing:.04em;line-height:1.05}
+.nflmidbug small{font-size:calc(var(--u)*20);color:#B8CCE2;letter-spacing:.04em;line-height:1.05}
+.nflfieldcard{flex:none;height:calc(var(--u)*252);border-radius:calc(var(--u)*20);background:#0A1610;border:calc(var(--u)*2.5) solid rgba(255,255,255,.24);box-shadow:0 calc(var(--u)*10) calc(var(--u)*28) rgba(0,0,0,.5);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.nflfield{width:100%;height:100%;display:block}
+.nflcall{position:absolute;top:calc(var(--u)*4);left:50%;transform:translateX(-50%);padding:calc(var(--u)*2) calc(var(--u)*18);border-radius:99px;font-size:calc(var(--u)*21);font-weight:700;letter-spacing:.04em;white-space:nowrap;pointer-events:none;box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(0,0,0,.55);border:calc(var(--u)*2) solid rgba(255,255,255,.45)}
+.nflcall.gold{background:linear-gradient(180deg,#FFE259,#E5A20B);color:#201100;border-color:#FFF7B8}
+.nflcall.grn{background:linear-gradient(180deg,#24B858,#147A38);color:#fff;border-color:#98FFB8}
+.nflcall.red{background:linear-gradient(180deg,#DF2E38,#9E141C);color:#fff;border-color:#FF9AA2}
+.nflcall.blue{background:linear-gradient(180deg,#1D78E8,#0D4AA2);color:#fff;border-color:#9AD0FF}
+.nflbot{flex:1;min-height:0;display:flex;gap:calc(var(--u)*14);align-items:stretch}
+.nflbook{flex:1;min-width:0;border-radius:calc(var(--u)*22);background:linear-gradient(180deg,rgba(24,38,56,.92) 0%,rgba(11,18,28,.96) 100%);border:calc(var(--u)*2.5) solid rgba(150,195,255,.26);padding:calc(var(--u)*12) calc(var(--u)*14);display:flex;flex-direction:column;gap:calc(var(--u)*9);box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) rgba(0,0,0,.45)}
+.nflbhead{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);padding-bottom:calc(var(--u)*6);border-bottom:calc(var(--u)*2) solid rgba(255,255,255,.14)}
+.nflbhead h2{margin:0;font-size:calc(var(--u)*34);color:#fff;line-height:1}
+.nflbhead .nbtag{padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:99px;background:rgba(255,216,74,.18);border:calc(var(--u)*1.8) solid rgba(255,216,74,.55);color:#FFE26A;font-size:calc(var(--u)*23);font-weight:700;white-space:nowrap}
+.nflrows{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8);justify-content:center}
+.nflgrp{display:grid;gap:calc(var(--u)*8)}
+.nflgrp.g2{grid-template-columns:1fr 1fr}
+.nflgrp.g3{grid-template-columns:1fr 1fr 1fr}
+.nflpbtn{height:calc(var(--u)*82);padding:calc(var(--u)*6) calc(var(--u)*10);border-radius:calc(var(--u)*15);border:calc(var(--u)*2.5) solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#F4F8FF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);transition:transform .12s,box-shadow .15s}
+.nflpbtn b{font-size:calc(var(--u)*30);line-height:1}
+.nflpbtn small{font-size:calc(var(--u)*21);color:#B8CCE2;font-weight:600;line-height:1}
+.nflpbtn.run{border-color:rgba(61,220,107,.38);background:linear-gradient(180deg,rgba(30,138,72,.30),rgba(14,68,36,.42))}
+.nflpbtn.pass{border-color:rgba(77,166,255,.40);background:linear-gradient(180deg,rgba(24,104,204,.32),rgba(12,50,108,.44))}
+.nflpbtn.spec{border-color:rgba(255,216,74,.42);background:linear-gradient(180deg,rgba(186,128,16,.30),rgba(92,58,8,.42))}
+.nflpbtn.on{border-color:#FFD84A;background:linear-gradient(180deg,#FFE25C 0%,#EAB012 100%);color:#1C1000;box-shadow:0 0 calc(var(--u)*18) rgba(255,216,74,.45)}
+.nflpbtn.on small{color:#3A2200}
+.nflkickbox{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*12);padding:calc(var(--u)*6) calc(var(--u)*4)}
+.nflkguide{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
+.nflkguide div{padding:calc(var(--u)*10);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.07);border:calc(var(--u)*1.8) solid rgba(255,255,255,.16);text-align:center}
+.nflkguide b{display:block;font-size:calc(var(--u)*28);color:#FFD84A;line-height:1.05}
+.nflkguide span{font-size:calc(var(--u)*21);color:#CBE0F5}
+.nflqrow{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*8)}
+.nflqrow button{height:calc(var(--u)*62);font-size:calc(var(--u)*26);border-radius:calc(var(--u)*14);background:rgba(255,255,255,.12);border:calc(var(--u)*2) solid rgba(255,255,255,.28);color:#fff}
+.nflpatgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*14);flex:1;align-items:center}
+.nflpatgrid .nflpbtn{height:calc(var(--u)*144)}
+.nflpatgrid .nflpbtn b{font-size:calc(var(--u)*40)}
+.nflpatgrid .nflpbtn small{font-size:calc(var(--u)*25)}
+.nflfootbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);padding-top:calc(var(--u)*6);border-top:calc(var(--u)*2) solid rgba(255,255,255,.12)}
+.nflhint{font-size:calc(var(--u)*24);color:#CFE2F8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nflhint b{color:#FFD84A}
+.nflmissbtn{flex:none;height:calc(var(--u)*56);padding:0 calc(var(--u)*24);font-size:calc(var(--u)*28);border-radius:calc(var(--u)*14);background:linear-gradient(180deg,#5C2028,#381016);border:calc(var(--u)*2) solid rgba(255,130,140,.42);color:#FFE2E6}
+.nflbwrap{width:calc(var(--u)*448);flex:none;border-radius:calc(var(--u)*22);background:radial-gradient(circle at 50% 50%,rgba(28,58,44,.52) 0%,rgba(10,18,26,.92) 74%);border:calc(var(--u)*2.5) solid rgba(255,216,74,.32);padding:calc(var(--u)*8);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 calc(var(--u)*10) calc(var(--u)*26) rgba(0,0,0,.45)}
+.nflboard{width:100%;height:100%;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.55))}
+.nflboard [data-a]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.nflboard [data-a]:active path,.nflboard [data-a]:active circle{opacity:.78}
 /* ---------- Stats ---------- */
 .stpick{display:flex;gap:calc(var(--u)*10);height:calc(var(--u)*76)}
 .stpick button{height:100%;padding:0 calc(var(--u)*24);font-size:calc(var(--u)*34);border-radius:calc(var(--u)*16)}
@@ -848,7 +913,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.19', BUILT = 'Dec 29, 2026, 11:49 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.0', BUILT = 'Dec 30, 2026, 12:00 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -862,7 +927,20 @@ const GAMES = {
   killer: { name: 'Killer', sub: '2 to 4 players<br>Last one standing', min: 2, max: 4, ready: true },
   snakes: { name: 'Snakes & Ladders', sub: '2 to 4 players<br>Darts are the dice', min: 2, max: 4, ready: true },
   limbo: { name: 'Limbo', sub: '2 to 4 players<br>Stay under the bar', min: 2, max: 4, ready: true },
-  shrink: { name: 'Shrink Zone', sub: '2 to 4 players<br>Yellow shrinks each round', min: 2, max: 4, ready: true }
+  shrink: { name: 'Shrink Zone', sub: '2 to 4 players<br>Yellow shrinks each round', min: 2, max: 4, ready: true },
+  nfl: { name: 'NFL Darts', sub: '2 players<br>Drive for the touchdown', min: 2, max: 2, ready: true }
+};
+const RULES = {
+  x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
+  race: ['Each player picks a horse, jockey color, and dartboard number.', 'Hit your number to gallop forward; hit an opponent\'s number to push them back!', 'First horse to cross the checkered finish line wins.'],
+  sweep: ['Hit every number from 1 to 20 three times each (60 hits total).', 'Singles count 1, Doubles count 2, Triples count 3.', 'First player to sweep the whole board wins.'],
+  cricket: ['Close 20, 19, 18, 17, 16, 15, and Bull with 3 hits each.', 'Extra hits on a number you closed score points until everyone closes it.', 'Highest score once all numbers are locked wins.'],
+  pie: ['Each round serves a 5-slice Wigan pie on the board.', 'Aim for the middle number (5 pts) and outer slices (4 & 3 pts); doubles/triples multiply!', 'First player to reach 200 points wins.'],
+  killer: ['Hit your assigned number 3 times to become a Killer.', 'Once armed, hit other players\' numbers to knock them out.', 'Last player standing wins!'],
+  snakes: ['The dartboard acts as a 6-sided die — outer rings roll higher numbers.', 'Climb ladders up and slide down snakes across 64 squares.', 'First to reach 64 (or leader after 6 rounds) wins.'],
+  limbo: ['Start with 3 lives and a bar at 60.', 'Throw 3 darts to score strictly under the bar — your score becomes the new lower bar!', 'Hit or go over the bar to lose a life (misses add +25). Last standing wins.'],
+  shrink: ['6 rounds: the glowing yellow zone shrinks from 10 slices down to 1!', 'Score +1 point for every dart that lands in the yellow zone.', 'Highest total after 6 rounds wins.'],
+  nfl: ['Starts with a Kickoff — higher dart score returns the ball further downfield!', 'Each dart is 1 down: pick Run (+3/+5), Pass (+10/+20/+30), Punt, or Field Goal.', 'Bigger yardage plays highlight fewer slices on the dartboard; Field Goals need more points the further away you are.', 'Stay on offense as long as you keep getting 1st downs! Most points after 4 quarters wins.']
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
 const NO_FINISH = [169, 168, 166, 165, 163, 162, 159];           // under 170 but not possible in 3 darts
@@ -1484,6 +1562,168 @@ function saveShrink() {
     s.round++;
   }
   s.zstart = Math.floor(Math.random() * 20); s.zspin++;
+}
+
+/* ================= NFL Darts rules =================
+   2 players, 4 Quarters (8 total drives: 4 possessions each; matching OT drives if tied).
+   Starts with a Kickoff: 1 dart score determines starting field position.
+   Offense calls each play (1 dart = 1 down): Run (+3/+5), Pass (+10/+20/+30), Punt, or Field Goal.
+   More aggressive plays highlight fewer yellow slices; FG needs more points the further out you are.
+   Offense stays up until they score (TD + PAT/2-pt, or FG), punt, or turn over on downs! */
+const NFL_DRIVES = 8;
+const NFL_PLAYS = {
+  run3:   { name: 'Short Run',  cat: 'run',  yds: 3,  slices: 10, desc: '+3 yds · 10 slices' },
+  run5:   { name: 'Power Run',  cat: 'run',  yds: 5,  slices: 7,  desc: '+5 yds · 7 slices' },
+  pass10: { name: 'Quick Pass', cat: 'pass', yds: 10, slices: 5,  desc: '+10 yds · 5 slices' },
+  pass20: { name: 'Deep Pass',  cat: 'pass', yds: 20, slices: 3,  desc: '+20 yds · 3 slices' },
+  pass30: { name: 'Hail Mary',  cat: 'pass', yds: 30, slices: 2,  desc: '+30 yds · 2 slices' },
+  punt:   { name: 'Punt',       cat: 'spec', yds: 0,  slices: 0,  desc: '20 + dart pts' },
+  fg:     { name: 'Field Goal', cat: 'spec', yds: 0,  slices: 0,  desc: '3 pts kick' }
+};
+const NFL_PATS = {
+  xp:  { name: 'Extra Point',     pts: 1, need: 12, desc: '+1 pt · Need 12+ pts' },
+  two: { name: '2-Pt Conversion', pts: 2, need: 30, desc: '+2 pts · Need 30+ pts' }
+};
+const nflFgInfo = (ball) => {
+  const yds = (100 - ball) + 17;
+  const need = Math.min(54, Math.max(8, Math.round((yds - 15) * 0.9)));
+  return { yds, need };
+};
+const nflFieldX = (offense, ball) => offense === 0 ? ball : (100 - ball);
+const nflSpotText = (ball) => ball === 50 ? '50 YD LINE' : ball < 50 ? `OWN ${ball}` : `OPP ${100 - ball}`;
+const nflQuarter = (drive) => drive <= 8 ? 'Q' + Math.ceil(drive / 2) : 'OT' + Math.ceil((drive - 8) / 2);
+function nflSnap() {
+  return {
+    pts: [...s.pts], turn: s.turn, nphase: s.nphase, nball: s.nball, ndown: s.ndown,
+    nfirst: s.nfirst, ndrive: s.ndrive, nplay: s.nplay, nzstart: s.nzstart,
+    narc: s.narc ? { ...s.narc } : null, nbanner: s.nbanner ? { ...s.nbanner } : null, ndarts: s.ndarts
+  };
+}
+function startNfl() {
+  s.pts = [0, 0]; s.turn = 0; s.ndrive = 1; s.nphase = 'kickoff'; s.nball = 25; s.ndown = 1; s.nfirst = 35;
+  s.nplay = 'run5'; s.nzstart = Math.floor(Math.random() * 20); s.narc = null; s.ndarts = 0;
+  s.nbanner = { text: `KICKOFF TO ${nm(0).toUpperCase()}!`, tone: 'blue' };
+  s.log = []; s.champ = null; s.screen = 'nfl'; newRecord();
+}
+function nflEndDrive(isKickoffNext, newBall, bannerText, bannerTone, arc) {
+  const nextDrive = s.ndrive + 1;
+  const gameDone = nextDrive > NFL_DRIVES && nextDrive % 2 === 1 && s.pts[0] !== s.pts[1];
+  s.narc = arc;
+  s.nbanner = { text: bannerText, tone: bannerTone };
+  if (gameDone) {
+    const winIdx = s.pts[0] > s.pts[1] ? 0 : 1;
+    s.champ = winIdx; closeRecord(winIdx); s.screen = 'nwin'; return;
+  }
+  s.ndrive = nextDrive;
+  s.turn = 1 - s.turn;
+  s.ndarts = 0;
+  s.nzstart = Math.floor(Math.random() * 20);
+  if (isKickoffNext) {
+    s.nphase = 'kickoff'; s.nball = 25; s.ndown = 1; s.nfirst = 35; s.nplay = 'run5';
+  } else {
+    s.nphase = 'drive'; s.nball = Math.max(1, Math.min(99, newBall)); s.ndown = 1;
+    s.nfirst = Math.min(100, s.nball + 10); s.nplay = 'run5';
+  }
+}
+function nflThrow(mode, arg) {
+  s.log.push(nflSnap());
+  const t = s.turn;
+  if (s.nphase === 'kickoff') {
+    const code = arg === '0' ? 'Miss' : arg;
+    const pts = val(code);
+    collect(t, [code], true);
+    const startYd = Math.min(95, 15 + Math.round(pts * 1.25));
+    const fromX = nflFieldX(t, 0), toX = nflFieldX(t, startYd);
+    s.nphase = 'drive'; s.nball = startYd; s.ndown = 1; s.nfirst = Math.min(100, startYd + 10);
+    s.nplay = 'run5'; s.nzstart = Math.floor(Math.random() * 20); s.ndarts = 1;
+    s.narc = { fromX, toX, good: pts > 0, kind: 'kick' };
+    s.nbanner = { text: pts ? `KICKOFF RETURN (${pts} PTS) → ${nflSpotText(startYd)}!` : `SHORT KICKOFF → OWN 15`, tone: pts >= 30 ? 'gold' : 'blue' };
+    return;
+  }
+  if (s.nphase === 'pat') {
+    const pat = NFL_PATS[s.nplay] || NFL_PATS.xp;
+    const code = arg === '0' ? 'Miss' : arg;
+    const pts = val(code);
+    collect(t, [code], true);
+    const good = pts >= pat.need;
+    if (good) s.pts[t] += pat.pts;
+    const fromX = nflFieldX(t, 92), toX = nflFieldX(t, 100);
+    const msg = good ? `${pat.name.toUpperCase()} GOOD! +${pat.pts} (${pts} pts)` : `${pat.name.toUpperCase()} NO GOOD (${pts} / ${pat.need})`;
+    nflEndDrive(true, 25, msg, good ? 'gold' : 'red', { fromX, toX, good, kind: 'fg' });
+    return;
+  }
+  // Offense drive play
+  s.ndarts++;
+  const play = NFL_PLAYS[s.nplay] || NFL_PLAYS.run5;
+  if (s.nplay === 'punt') {
+    const code = arg === '0' ? 'Miss' : arg;
+    const pts = val(code);
+    collect(t, [code], true);
+    const dist = pts === 0 ? 15 : 20 + pts;
+    const land = s.nball + dist;
+    const fromX = nflFieldX(t, s.nball), toX = nflFieldX(t, Math.min(100, land));
+    if (land >= 100) {
+      nflEndDrive(false, 20, `${dist}-YD PUNT — TOUCHBACK!`, 'blue', { fromX, toX, good: true, kind: 'punt' });
+    } else {
+      const oppBall = 100 - land;
+      nflEndDrive(false, oppBall, `${dist}-YD PUNT → ${nm(1 - t).toUpperCase()} OWN ${oppBall}`, 'blue', { fromX, toX, good: true, kind: 'punt' });
+    }
+    return;
+  }
+  if (s.nplay === 'fg') {
+    const { yds, need } = nflFgInfo(s.nball);
+    const code = arg === '0' ? 'Miss' : arg;
+    const pts = val(code);
+    collect(t, [code], true);
+    const fromX = nflFieldX(t, s.nball), toX = nflFieldX(t, 100);
+    if (pts >= need) {
+      s.pts[t] += 3;
+      nflEndDrive(true, 25, `${yds}-YD FIELD GOAL IS GOOD! +3 (${pts} pts)`, 'gold', { fromX, toX, good: true, kind: 'fg' });
+    } else {
+      const oppBall = Math.max(20, 100 - s.nball);
+      nflEndDrive(false, oppBall, `${yds}-YD FG NO GOOD (${pts} / ${need})!`, 'red', { fromX, toX, good: false, kind: 'fg' });
+    }
+    return;
+  }
+  // Run or Pass play (hit = 1 or miss = 0)
+  const hit = Number(arg) === 1;
+  collect(t, [hit ? play.name : 'Miss'], true);
+  const fromX = nflFieldX(t, s.nball);
+  if (hit) {
+    const newBall = s.nball + play.yds;
+    const toX = nflFieldX(t, Math.min(100, newBall));
+    s.narc = { fromX, toX, good: true, kind: play.cat };
+    if (newBall >= 100) {
+      s.pts[t] += 6; s.nball = 100; s.nphase = 'pat'; s.nplay = 'xp';
+      s.nbanner = { text: `TOUCHDOWN ${nm(t).toUpperCase()}! +6 PTS!`, tone: 'gold' };
+      return;
+    }
+    s.nball = newBall;
+    s.nzstart = Math.floor(Math.random() * 20);
+    if (newBall >= s.nfirst) {
+      s.ndown = 1; s.nfirst = Math.min(100, newBall + 10);
+      s.nbanner = { text: `${play.name.toUpperCase()} +${play.yds} YDS — FIRST DOWN!`, tone: 'grn' };
+    } else {
+      s.ndown++;
+      if (s.ndown > 4) {
+        nflEndDrive(false, 100 - newBall, `SHORT ON 4TH DOWN! TURNOVER!`, 'red', { fromX, toX, good: false, kind: 'miss' });
+      } else {
+        const toGo = s.nfirst >= 100 ? 'GOAL' : (s.nfirst - newBall);
+        s.nbanner = { text: `${play.name.toUpperCase()} +${play.yds} YDS · ${nth(s.ndown).toUpperCase()} & ${toGo}`, tone: 'grn' };
+      }
+    }
+  } else {
+    s.ndown++;
+    s.nzstart = Math.floor(Math.random() * 20);
+    const missVerb = play.cat === 'run' ? 'STUFFED!' : 'INCOMPLETE!';
+    if (s.ndown > 4) {
+      nflEndDrive(false, 100 - s.nball, `${missVerb} TURNOVER ON DOWNS!`, 'red', { fromX, toX: fromX, good: false, kind: 'miss' });
+    } else {
+      s.narc = { fromX, toX: fromX, good: false, kind: 'miss' };
+      const toGo = s.nfirst >= 100 ? 'GOAL' : (s.nfirst - s.nball);
+      s.nbanner = { text: `${missVerb} ${nth(s.ndown).toUpperCase()} & ${toGo}`, tone: 'red' };
+    }
+  }
 }
 
 /* ================= Experimental 3D Horse Race (Three.js) ================= */
@@ -3503,7 +3743,7 @@ const begin = () => {
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
 };
-const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : startMarks();
+const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'nfl' ? startNfl() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
   // menu and picking players
@@ -3520,7 +3760,8 @@ const act = {
   nobody: () => { s.players = []; },
   go: () => { stayAwake(); begin(); },
   menu: () => { s.screen = 'menu'; s.log = []; backup(); },
-  info: (id) => { s.infoid = id; s.screen = 'info'; },
+  info: (id) => { s.infoback = s.screen === 'menu' ? 'menu' : s.screen; s.infoid = id; s.screen = 'info'; },
+  infoback: () => { s.screen = s.infoback || 'menu'; },
   stats: () => { s.spick = s.spick || [0]; s.stab = 'overview'; s.screen = 'stats'; syncGamesDB(); },
   stab: (v) => { s.stab = v; },
   spick: (i) => { i = Number(i); const cur = s.spick || []; if (cur.includes(i)) s.spick = cur.filter((x) => x !== i); else if (cur.length < 2) s.spick = [...cur, i]; else s.spick = [cur[1], i]; s.stab = 'overview'; },
@@ -3562,6 +3803,7 @@ const act = {
     uncollect();
     if (s.game === 'killer') { s.arm = t.arm; s.lives = t.lives; s.out = t.out; s.turn = t.turn; s.round = t.round; s.champ = null; s.kdarts = []; s.kind = 1; s.kghost = null; s.screen = 'killer'; return; }
     if (s.game === 'shrink') { s.pts = t.pts; s.turn = t.turn; s.round = t.round; s.zstart = t.zstart; s.zdarts = []; s.champ = s.tied = null; s.screen = 'shrink'; return; }
+    if (s.game === 'nfl') { Object.assign(s, t); s.champ = null; s.screen = 'nfl'; return; }
     if (s.game === 'limbo') { s.lives = t.lives; s.bar = t.bar; s.turn = t.turn; s.champ = null; s.lshots = []; s.kind = 1; s.screen = 'limbo'; return; }
     if (s.game === 'snakes') { s.pos = t.pos; s.turn = t.turn; s.round = t.round; s.champ = null; s.sdarts = []; s.screen = 'snakes'; return; }
     if (s.game === 'pie') { s.champ = null; s.pts = t.pts; s.turn = t.turn; s.bites = []; s.spun = round(); s.screen = 'chart'; return; }
@@ -3654,6 +3896,10 @@ const act = {
   zhit: (v) => { if (!shrinkNow().over) s.zdarts.push(Number(v)); },
   unzhit: () => { s.zdarts.pop(); },
   zsave: saveShrink,
+  // NFL Darts
+  nflplay: (id) => { s.nplay = id; },
+  nflhit: (v) => nflThrow('hit', v),
+  nflscore: (code) => nflThrow('score', code),
   // Limbo
   lshot: (d) => { if (!limboNow().over) { s.lshots.push(d); s.kind = 1; } },
   unlshot: () => { s.lshots.pop(); s.kind = 1; },
@@ -3714,6 +3960,7 @@ const ICON = {
 ICON.snakes = '<svg class="i-snakes" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="#E04352" stroke-width="6" stroke-linecap="round"><path d="M12 88L12 14M32 88L32 14"/><path d="M12 74H32M12 56H32M12 38H32M12 22H32" stroke-width="5"/></g><g><path class="sn" stroke="#0F5A50" stroke-width="14" d="M84 12C62 24 96 38 72 50C50 62 92 74 66 90"/><path class="sn" stroke="#22A896" stroke-width="9" d="M84 12C62 24 96 38 72 50C50 62 92 74 66 90"/></g><circle cx="84" cy="12" r="8" fill="#22A896" stroke="#0F5A50" stroke-width="2.5"/><circle cx="81" cy="10" r="2" fill="#fff"/><circle cx="87" cy="10" r="2" fill="#fff"/><g class="sdie"><rect x="37" y="42" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#2E1E0A" stroke-width="2.5"/><g fill="#2E1E0A"><g class="df df1"><circle cx="50" cy="55" r="2.6"/></g><g class="df df2"><circle cx="44" cy="49" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df3"><circle cx="44" cy="49" r="2.3"/><circle cx="50" cy="55" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df4"><circle cx="44" cy="49" r="2.3"/><circle cx="56" cy="49" r="2.3"/><circle cx="44" cy="61" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df5"><circle cx="44" cy="49" r="2.3"/><circle cx="56" cy="49" r="2.3"/><circle cx="50" cy="55" r="2.3"/><circle cx="44" cy="61" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df6"><circle cx="44" cy="48" r="2.2"/><circle cx="56" cy="48" r="2.2"/><circle cx="44" cy="55" r="2.2"/><circle cx="56" cy="55" r="2.2"/><circle cx="44" cy="62" r="2.2"/><circle cx="56" cy="62" r="2.2"/></g></g></g></svg>';
 ICON.limbo = '<svg class="i-limbo" aria-hidden="true" viewBox="0 0 100 100"><path d="M24 90L24 38L34 38L36 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><path d="M12 90C12 72 16 62 24 62L32 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><circle cx="24" cy="74" r="3.5" fill="#C47824"/><circle cx="29" cy="52" r="2.8" fill="#C47824"/><path d="M24 38C24 28 36 26 42 32C44 36 38 40 30 38Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.2"/><ellipse cx="40" cy="34" rx="4.5" ry="3.5" fill="#DCEAF4" stroke="#5A3E14" stroke-width="1.5"/><circle cx="33" cy="31" r="1.8" fill="#0A0A0A"/><g transform="translate(29,22) rotate(-14)"><rect x="-6" y="-8" width="12" height="10" fill="#1E7AD6" stroke="#10447A" stroke-width="1.5"/><rect x="-9" y="1" width="18" height="3.5" rx="1.5" fill="#2A93F5"/></g><line class="lbar" x1="20" y1="58" x2="90" y2="58" stroke="#7CE0FF" stroke-width="7" stroke-linecap="round"/><line x1="82" y1="88" x2="82" y2="30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><text x="60" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">LIMBO</text></svg>';
 ICON.shrink = '<svg class="i-shrink" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#C4231E" stroke="#0A0A0A" stroke-width="6"/><path class="zslice" d="M50 50L50 8A42 42 0 0 1 92 50Z" fill="#FFD500"/><circle cx="50" cy="50" r="9" fill="#0A0A0A"/></svg>';
+ICON.nfl = '<svg class="i-nfl" aria-hidden="true" viewBox="0 0 100 100"><rect x="6" y="18" width="88" height="64" rx="10" fill="#187639" stroke="#FFFFFF" stroke-width="3.5"/><rect x="8" y="20" width="14" height="60" rx="6" fill="#1155B8"/><rect x="78" y="20" width="14" height="60" rx="6" fill="#C41E2E"/><g stroke="#FFFFFF" stroke-width="1.8" opacity=".82"><line x1="22" y1="20" x2="22" y2="80"/><line x1="36" y1="20" x2="36" y2="80"/><line x1="50" y1="20" x2="50" y2="80"/><line x1="64" y1="20" x2="64" y2="80"/><line x1="78" y1="20" x2="78" y2="80"/></g><line x1="64" y1="20" x2="64" y2="80" stroke="#FFD84A" stroke-width="3"/><g class="nball"><ellipse cx="50" cy="50" rx="16" ry="10" fill="#8C4214" stroke="#3E1A04" stroke-width="2.2"/><path d="M39 42Q43 50 39 58M61 42Q57 50 61 58" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><line x1="44" y1="50" x2="56" y2="50" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><line x1="47" y1="47" x2="47" y2="53" stroke="#FFFFFF" stroke-width="1.6"/><line x1="50" y1="47" x2="50" y2="53" stroke="#FFFFFF" stroke-width="1.6"/><line x1="53" y1="47" x2="53" y2="53" stroke="#FFFFFF" stroke-width="1.6"/></g></svg>';
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
 const topBar = (right) => `<div class="top"><h1 class="name">${nm(s.turn)}</h1><div class="mini">${btn('leave', 'Menu', 'line undo')}${undoBtn()}</div><div class="other">${right}</div></div>`;
 
@@ -4104,6 +4351,262 @@ function shrinkScreen() {
         ${btn('zsave', s.round >= SHRINK_SIZES.length && t === n - 1 ? 'Finish game' : (n === 1 ? 'Next round' : 'Next: ' + nm(next)), (now.over ? 'yellow' : 'white') + ' zgo')}
       </div>
     </div></div>`;
+}
+
+/* ================= NFL Darts Drawing ================= */
+function nflFieldSvg() {
+  const t = s.turn, dir = t === 0 ? 1 : -1;
+  const xOf = (fx) => 120 + fx * 9.2;   // fx in [0..100] -> [120..1040]
+  const ballFx = nflFieldX(t, s.nball);
+  const firstFx = nflFieldX(t, s.nfirst);
+  const bx = xOf(ballFx), fx = xOf(firstFx);
+  const col0 = '#1259BE', col1 = '#B81D2B';
+  const offCol = t === 0 ? '#2E8BFF' : '#FF4757', defCol = t === 0 ? '#FF4757' : '#2E8BFF';
+  // 10 mowed turf bands
+  const stripes = Array.from({ length: 10 }, (_, i) =>
+    `<rect x="${120 + i * 92}" y="22" width="92" height="226" fill="${i % 2 ? '#1B7738' : '#218741'}"/>`
+  ).join('');
+  // 5-yard lines & 1-yard hash marks
+  const yardLines = Array.from({ length: 19 }, (_, i) => {
+    const x = 120 + (i + 1) * 46, maj = (i + 1) % 2 === 0;
+    return `<line x1="${x}" y1="22" x2="${x}" y2="248" stroke="#FFFFFF" stroke-width="${maj ? 2.4 : 1.3}" opacity="${maj ? .88 : .42}"/>`;
+  }).join('');
+  const hashes = Array.from({ length: 99 }, (_, i) => {
+    const x = 120 + (i + 1) * 9.2;
+    return `<line x1="${x}" y1="88" x2="${x}" y2="95" stroke="#FFFFFF" stroke-width="1.4" opacity=".62"/><line x1="${x}" y1="175" x2="${x}" y2="182" stroke="#FFFFFF" stroke-width="1.4" opacity=".62"/>`;
+  }).join('');
+  // Field yard numbers (10,20,30,40,50,40,30,20,10)
+  const nums = [10, 20, 30, 40, 50, 40, 30, 20, 10].map((v, i) => {
+    const x = 120 + (i + 1) * 92;
+    return `<text x="${x}" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" opacity=".76" letter-spacing="2">${v}</text>
+      <text x="${x}" y="232" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" opacity=".76" letter-spacing="2">${v}</text>`;
+  }).join('');
+  // Midfield shield emblem
+  const shield = `<g transform="translate(580,135)" opacity=".28">
+    <path d="M0 -34L28 -22V4C28 22 0 36 0 36C0 36 -28 22 -28 4V-22Z" fill="#0B2D66" stroke="#FFFFFF" stroke-width="3.5"/>
+    <path d="M-24 -6H24" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text y="20" text-anchor="middle" font-size="20" font-weight="700" fill="#FFD84A">NFL</text>
+  </g>`;
+  // Last-play flight/rush arc
+  let arcHtml = '';
+  if (s.narc && Math.abs(s.narc.toX - s.narc.fromX) > 0.5) {
+    const ax1 = xOf(s.narc.fromX), ax2 = xOf(s.narc.toX), midX = (ax1 + ax2) / 2;
+    const lift = Math.min(78, 22 + Math.abs(ax2 - ax1) * 0.24);
+    const col = s.narc.kind === 'punt' || s.narc.kind === 'kick' ? '#7CE0FF' : s.narc.good ? '#FFE259' : '#FF5C6C';
+    arcHtml = `<path d="M${ax1} 135 Q${midX} ${135 - lift} ${ax2} 135" fill="none" stroke="${col}" stroke-width="4.5" stroke-dasharray="10 7" stroke-linecap="round" opacity=".92"/>
+      <circle cx="${ax1}" cy="135" r="5.5" fill="${col}" opacity=".8"/>`;
+  }
+  // Top-down player formation dots around Line of Scrimmage during drive
+  let formHtml = '';
+  if (s.nphase === 'drive') {
+    const oLine = [-34, -17, 0, 17, 34].map((dy) => `<circle cx="${bx - dir * 10}" cy="${135 + dy}" r="5.2" fill="${offCol}" stroke="#FFFFFF" stroke-width="1.6"/>`).join('');
+    const backs = `<circle cx="${bx - dir * 24}" cy="135" r="5.6" fill="${offCol}" stroke="#FFD84A" stroke-width="2"/>
+      <circle cx="${bx - dir * 14}" cy="70" r="5.2" fill="${offCol}" stroke="#FFFFFF" stroke-width="1.6"/>
+      <circle cx="${bx - dir * 14}" cy="200" r="5.2" fill="${offCol}" stroke="#FFFFFF" stroke-width="1.6"/>`;
+    const dLine = [-36, -12, 12, 36].map((dy) => `<circle cx="${bx + dir * 11}" cy="${135 + dy}" r="5.2" fill="${defCol}" stroke="#FFFFFF" stroke-width="1.6"/>`).join('');
+    const dBacks = `<circle cx="${bx + dir * 28}" cy="100" r="5" fill="${defCol}" stroke="#FFFFFF" stroke-width="1.4"/>
+      <circle cx="${bx + dir * 28}" cy="170" r="5" fill="${defCol}" stroke="#FFFFFF" stroke-width="1.4"/>`;
+    formHtml = oLine + backs + dLine + dBacks;
+  }
+  // Direction indicator arrow
+  const arrowX = Math.max(150, Math.min(1010, bx + dir * 56));
+  const dirArrow = s.nphase === 'drive'
+    ? `<path d="M${arrowX - dir * 18} 135 H${arrowX} M${arrowX - dir * 10} 126 L${arrowX} 135 L${arrowX - dir * 10} 144" fill="none" stroke="#FFE46B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>` : '';
+  // Football icon on ball yard line
+  const ballSvg = `<g transform="translate(${bx},135)">
+    <circle r="21" fill="rgba(255,216,74,.24)" stroke="#FFD84A" stroke-width="2.5"/>
+    <ellipse rx="14.5" ry="9" fill="#8C4214" stroke="#361404" stroke-width="2.2"/>
+    <path d="M-9 -7 Q-6 0 -9 7 M9 -7 Q6 0 9 7" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="-5" y1="0" x2="5" y2="0" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-3" y1="-3" x2="-3" y2="3" stroke="#FFFFFF" stroke-width="1.4"/>
+    <line x1="0" y1="-3" x2="0" y2="3" stroke="#FFFFFF" stroke-width="1.4"/>
+    <line x1="3" y1="-3" x2="3" y2="3" stroke="#FFFFFF" stroke-width="1.4"/>
+  </g>`;
+  // Goalposts at both end lines
+  const posts = `<g stroke="#FFD84A" stroke-width="4.5" stroke-linecap="round">
+    <line x1="22" y1="104" x2="22" y2="166"/><line x1="22" y1="104" x2="30" y2="104"/><line x1="22" y1="166" x2="30" y2="166"/>
+    <line x1="1138" y1="104" x2="1138" y2="166"/><line x1="1138" y1="104" x2="1130" y2="104"/><line x1="1138" y1="166" x2="1130" y2="166"/>
+  </g>`;
+  return `<svg class="nflfield" viewBox="0 0 1160 270" preserveAspectRatio="xMidYMid meet" role="img" aria-label="NFL Field, ball on ${nflSpotText(s.nball)}">
+    <rect width="1160" height="270" fill="#0B1911"/>
+    <!-- Coaching sidelines -->
+    <rect x="28" y="8" width="1104" height="10" rx="3" fill="#173021"/><rect x="28" y="252" width="1104" height="10" rx="3" fill="#173021"/>
+    <!-- Left & Right painted team endzones -->
+    <rect x="28" y="22" width="92" height="226" fill="${col0}"/>
+    <rect x="1040" y="22" width="92" height="226" fill="${col1}"/>
+    <text x="74" y="135" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 74 135)" font-size="38" font-weight="700" fill="#FFFFFF" opacity=".9" letter-spacing="5">${nm(0).toUpperCase()}</text>
+    <text x="1086" y="135" text-anchor="middle" dominant-baseline="central" transform="rotate(90 1086 135)" font-size="38" font-weight="700" fill="#FFFFFF" opacity=".9" letter-spacing="5">${nm(1).toUpperCase()}</text>
+    <!-- Mowed grass turf, yard lines, hashes, numbers & midfield shield -->
+    ${stripes}${yardLines}${hashes}${nums}${shield}
+    <!-- Crisp white outer boundary & goal lines -->
+    <rect x="28" y="22" width="1104" height="226" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+    <line x1="120" y1="22" x2="120" y2="248" stroke="#FFFFFF" stroke-width="4"/>
+    <line x1="1040" y1="22" x2="1040" y2="248" stroke="#FFFFFF" stroke-width="4"/>
+    ${posts}
+    <!-- Line of scrimmage (blue) & 1st down line (yellow) -->
+    ${s.nphase === 'drive' ? `<line x1="${bx}" y1="22" x2="${bx}" y2="248" stroke="#38A8FF" stroke-width="4.5" opacity=".95"/>` : ''}
+    ${s.nphase === 'drive' && s.nfirst < 100 ? `<line x1="${fx}" y1="22" x2="${fx}" y2="248" stroke="#FFE033" stroke-width="5" opacity=".96"/>` : ''}
+    ${arcHtml}${dirArrow}${formHtml}${ballSvg}
+  </svg>`;
+}
+
+function nflBoardSvg() {
+  const mode = s.nphase === 'kickoff' || s.nplay === 'punt' ? 'score'
+    : (s.nphase === 'pat' || s.nplay === 'fg') ? 'need' : 'zone';
+  const need = s.nphase === 'pat' ? (NFL_PATS[s.nplay]?.need || 12) : s.nplay === 'fg' ? nflFgInfo(s.nball).need : 0;
+  const slices = mode === 'zone' ? (NFL_PLAYS[s.nplay]?.slices || 5) : 0;
+  const isInY = (i) => (i - s.nzstart + 20) % 20 < slices;
+
+  if (mode === 'zone') {
+    const baseWedges = RING.map((n, i) => {
+      const d = i * 18, pale = i % 2 === 1;
+      const single = pale ? '#EFE6CF' : '#1B1C1F', ringCol = pale ? '#1E9E49' : '#D92B2B';
+      return `<g>
+        <path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="${single}" stroke="#D2D6DC" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="${ringCol}" stroke="#D2D6DC" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 98, 142, d - 9, d + 9)}" fill="${single}" stroke="#D2D6DC" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="${ringCol}" stroke="#D2D6DC" stroke-width="1.3"/>
+      </g>`;
+    }).join('');
+    const yStart = s.nzstart * 18 - 9, yEnd = (s.nzstart + slices) * 18 - 9;
+    const yellowWedges = Array.from({ length: slices }, (_, k) => {
+      const i = (s.nzstart + k) % 20, d = i * 18, pale = i % 2 === 1;
+      const yBed = pale ? '#FFE85E' : '#FFD41A', yRing = pale ? '#F7B814' : '#E39400';
+      return `<g>
+        <path d="${wedge(0, 0, 22, 82, d - 9, d + 9)}" fill="${yBed}" fill-opacity=".93" stroke="#7A4B00" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 82, 98, d - 9, d + 9)}" fill="${yRing}" fill-opacity=".96" stroke="#7A4B00" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 98, 142, d - 9, d + 9)}" fill="${yBed}" fill-opacity=".93" stroke="#7A4B00" stroke-width="1.3"/>
+        <path d="${wedge(0, 0, 142, 158, d - 9, d + 9)}" fill="${yRing}" fill-opacity=".96" stroke="#7A4B00" stroke-width="1.3"/>
+      </g>`;
+    }).join('');
+    const large = slices * 18 > 180 ? 1 : 0;
+    const yOut = `<path d="M${polar(0, 0, 22, yStart)}L${polar(0, 0, 158, yStart)}A158 158 0 ${large} 1 ${polar(0, 0, 158, yEnd)}L${polar(0, 0, 22, yEnd)}A22 22 0 ${large} 0 ${polar(0, 0, 22, yStart)}Z" fill="none" stroke="#FFF7B8" stroke-width="4" stroke-linejoin="round"/>`;
+    const hits = RING.map((n, i) => {
+      const inY = isInY(i), d = i * 18, [tx, ty] = polar(0, 0, 179, d).split(' ');
+      return `<g role="button" tabindex="0" data-a="nflhit:${inY ? 1 : 0}" aria-label="${n} ${inY ? 'Complete' : 'Miss'}">
+        ${inY ? `<path d="${wedge(0, 0, 160, 198, d - 9, d + 9)}" fill="rgba(255,216,56,.22)"/>` : ''}
+        <path d="${wedge(0, 0, 22, 198, d - 9, d + 9)}" fill="transparent"/>
+        <text x="${tx}" y="${+ty + 8}" text-anchor="middle" font-size="23" font-weight="700" fill="${inY ? '#FFE44D' : '#F2F4F7'}" style="pointer-events:none">${n}</text>
+      </g>`;
+    }).join('');
+    return `<svg class="nflboard" viewBox="-212 -212 424 424" role="img" aria-label="Target dartboard, ${slices} yellow slices">
+      <circle r="208" fill="#1C242C" stroke="#FFD84A" stroke-width="3.5"/>
+      <circle r="199" fill="#111316" stroke="#2D3238" stroke-width="2"/>
+      ${baseWedges}${yellowWedges}${yOut}
+      <circle r="158" fill="none" stroke="#D2D6DC" stroke-width="2"/>
+      ${hits}
+      <g role="button" tabindex="0" data-a="nflhit:0" aria-label="Bullseye miss"><circle r="22" fill="#1E9E49" stroke="#D2D6DC" stroke-width="2"/><circle r="10" fill="#D92B2B" stroke="#D2D6DC" stroke-width="1.6"/></g>
+    </svg>`;
+  }
+
+  // Score mode (Kickoff / Punt) or Need mode (Field Goal / Extra Point / 2-Pt): every bed individually clickable!
+  const segs = RING.map((n, i) => {
+    const d = i * 18, pale = i % 2 === 1, [tx, ty] = polar(0, 0, 179, d).split(' ');
+    const beds = [
+      ['S', 22, 78, n, pale ? '#EFE6CF' : '#1B1C1F'],
+      ['T', 78, 98, n * 3, pale ? '#1E9E49' : '#D92B2B'],
+      ['S', 98, 138, n, pale ? '#EFE6CF' : '#1B1C1F'],
+      ['D', 138, 158, n * 2, pale ? '#1E9E49' : '#D92B2B']
+    ];
+    const anyGood = mode === 'need' && (n * 3 >= need);
+    const bedHtml = beds.map(([m, a, b, pts, baseCol]) => {
+      const good = mode === 'need' && pts >= need;
+      const fill = mode === 'need' ? (good ? (m === 'S' ? '#FFE45C' : '#F2A900') : baseCol) : baseCol;
+      const op = mode === 'need' && !good ? '.32' : '1';
+      const stroke = good ? '#FFF7B8' : '#C8CED6';
+      return `<g role="button" tabindex="0" data-a="nflscore:${m}${n}" aria-label="${m}${n}, ${pts} points"><path d="${wedge(0, 0, a, b, d - 9, d + 9)}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${good ? 2 : 1.3}"/></g>`;
+    }).join('');
+    return `${bedHtml}<g role="button" tabindex="0" data-a="nflscore:S${n}" aria-label="Single ${n}, ${n} points">
+      <path d="${wedge(0, 0, 158, 198, d - 9, d + 9)}" fill="${anyGood ? 'rgba(255,216,56,.14)' : 'transparent'}"/>
+      <text x="${tx}" y="${+ty + 8}" text-anchor="middle" font-size="23" font-weight="700" fill="${mode === 'need' ? (anyGood ? '#FFE44D' : '#8A94A0') : '#F2F4F7'}" style="pointer-events:none">${n}</text>
+    </g>`;
+  }).join('');
+  const b25Good = mode === 'need' && 25 >= need;
+  const b50Good = mode === 'need' && 50 >= need;
+  return `<svg class="nflboard" viewBox="-212 -212 424 424" role="img" aria-label="${mode === 'need' ? `Field goal target, need ${need} points` : 'Tap dartboard score'}">
+    <circle r="208" fill="#1C242C" stroke="#FFD84A" stroke-width="3.5"/>
+    <circle r="199" fill="#111316" stroke="#2D3238" stroke-width="2"/>
+    ${segs}
+    <circle r="158" fill="none" stroke="#D2D6DC" stroke-width="2"/>
+    <g role="button" tabindex="0" data-a="nflscore:S25" aria-label="Outer bull, 25 points">
+      <circle r="22" fill="${b25Good ? '#F2B816' : '#1E9E49'}" fill-opacity="${mode === 'need' && !b25Good ? '.35' : '1'}" stroke="${b25Good ? '#FFF7B8' : '#D2D6DC'}" stroke-width="2.2"/>
+    </g>
+    <g role="button" tabindex="0" data-a="nflscore:Bull" aria-label="Bullseye, 50 points">
+      <circle r="11" fill="${b50Good ? '#FFE45C' : '#D92B2B'}" fill-opacity="${mode === 'need' && !b50Good ? '.35' : '1'}" stroke="${b50Good ? '#FFF7B8' : '#D2D6DC'}" stroke-width="2"/>
+    </g>
+  </svg>`;
+}
+
+function nflScreen() {
+  const t = s.turn, qtr = nflQuarter(s.ndrive);
+  const toGo = s.nfirst >= 100 ? 'GOAL' : (s.nfirst - s.nball);
+  const statusTop = s.nphase === 'kickoff' ? `${qtr} · KICKOFF` : s.nphase === 'pat' ? `${qtr} · EXTRA POINT` : `${qtr} · ${nth(s.ndown).toUpperCase()} & ${toGo}`;
+  const statusSub = s.nphase === 'kickoff' ? `${nm(t).toUpperCase()} RECEIVES` : s.nphase === 'pat' ? `TOUCHDOWN ${nm(t).toUpperCase()}` : `${nflSpotText(s.nball)} · DRIVE ${Math.ceil(s.ndrive / 2)}`;
+  const fg = nflFgInfo(s.nball);
+  const play = NFL_PLAYS[s.nplay] || NFL_PLAYS.run5;
+  const pBtn = (id, label, sub, cat) => btn('nflplay:' + id, `<b>${label}</b><small>${sub}</small>`, `nflpbtn ${cat}${s.nplay === id ? ' on' : ''}`);
+
+  let bookHead = '', bookBody = '', footHint = '', missAct = 'nflhit:0';
+  if (s.nphase === 'kickoff') {
+    missAct = 'nflscore:0';
+    bookHead = `<h2>Kickoff Return: ${nm(t)}</h2><span class="nbtag">THROW 1 DART</span>`;
+    bookBody = `<div class="nflkickbox">
+      <div class="nflkguide">
+        <div><b>0–15 pts</b><span>Own 15–34</span></div>
+        <div><b>20–35 pts</b><span>Own 40 – Opp 41</span></div>
+        <div><b>Bull / T20</b><span>Opp 22 – Opp 10!</span></div>
+      </div>
+      <div class="nflqrow">
+        ${btn('nflscore:S20', '20 pts', '')}
+        ${btn('nflscore:S25', '25 pts', '')}
+        ${btn('nflscore:Bull', 'Bull 50', '')}
+        ${btn('nflscore:T20', 'T20 (60)', '')}
+      </div>
+    </div>`;
+    footHint = `Tap exact dart on the board (higher score = better field position!)`;
+  } else if (s.nphase === 'pat') {
+    missAct = 'nflscore:0';
+    const pat = NFL_PATS[s.nplay] || NFL_PATS.xp;
+    bookHead = `<h2>After Touchdown: ${nm(t)}</h2><span class="nbtag">NEED ${pat.need}+ PTS</span>`;
+    bookBody = `<div class="nflpatgrid">
+      ${pBtn('xp', 'Extra Point (+1)', 'Need 12+ pts (1 dart)', 'spec')}
+      ${pBtn('two', '2-Pt Conversion (+2)', 'Need 30+ pts (1 dart)', 'pass')}
+    </div>`;
+    footHint = `Hit any <b>gold bed (${pat.need}+ pts)</b> on the dartboard to convert!`;
+  } else {
+    missAct = (s.nplay === 'punt' || s.nplay === 'fg') ? 'nflscore:0' : 'nflhit:0';
+    const tag = s.nplay === 'fg' ? `${fg.yds}-YD FG · NEED ${fg.need}+` : s.nplay === 'punt' ? 'TAP DART SCORE' : `${play.slices} YELLOW SLICES`;
+    bookHead = `<h2>${nm(t)} Playbook</h2><span class="nbtag">${tag}</span>`;
+    bookBody = `<div class="nflrows">
+      <div class="nflgrp g2">${pBtn('run3', 'Short Run +3', '10 slices (50% board)', 'run')}${pBtn('run5', 'Power Run +5', '7 slices (35% board)', 'run')}</div>
+      <div class="nflgrp g3">${pBtn('pass10', 'Quick Pass +10', '5 slices (25%)', 'pass')}${pBtn('pass20', 'Deep Pass +20', '3 slices (15%)', 'pass')}${pBtn('pass30', 'Hail Mary +30', '2 slices (10%)', 'pass')}</div>
+      <div class="nflgrp g2">${pBtn('punt', 'Punt', '20 + dart pts downfield', 'spec')}${pBtn('fg', `Field Goal (${fg.yds} yds)`, `Need ${fg.need}+ pts for +3`, 'spec')}</div>
+    </div>`;
+    footHint = s.nplay === 'fg' ? `Hit any <b>gold bed (${fg.need}+ pts)</b> for a <b>${fg.yds}-yd FG (+3)</b>!`
+      : s.nplay === 'punt' ? `Tap your dart's bed on the board — <b>20 + score</b> yard punt!`
+      : `Hit any <b>${play.slices} yellow slices</b> for <b>+${play.yds} yds</b>!`;
+  }
+
+  return `<div class="nflscene">
+    <div class="nflbug">
+      <div class="nbpair">${btn('leave', 'Menu', 'line')}${undoBtn()}</div>
+      <div class="nflscore">
+        <div class="nfltm t0${t === 0 ? ' on' : ''}"><div class="ntwho"><span>${nm(0)}</span>${t === 0 ? '<em class="nposs">&#x1F3C8;</em>' : ''}</div><b>${s.pts[0]}</b></div>
+        <div class="nflmidbug"><strong>${statusTop}</strong><small>${statusSub}</small></div>
+        <div class="nfltm t1${t === 1 ? ' on' : ''}"><div class="ntwho"><span>${nm(1)}</span>${t === 1 ? '<em class="nposs">&#x1F3C8;</em>' : ''}</div><b>${s.pts[1]}</b></div>
+      </div>
+      <div class="nbpair">${btn('info:nfl', 'Rules', 'line')}</div>
+    </div>
+    <div class="nflfieldcard">${nflFieldSvg()}${s.nbanner ? `<div class="nflcall ${s.nbanner.tone}">${s.nbanner.text}</div>` : ''}</div>
+    <div class="nflbot">
+      <div class="nflbook">
+        <div class="nflbhead">${bookHead}</div>
+        ${bookBody}
+        <div class="nflfootbar"><span class="nflhint">${footHint}</span>${btn(missAct, 'Miss (0)', 'nflmissbtn')}</div>
+      </div>
+      <div class="nflbwrap">${nflBoardSvg()}</div>
+    </div>
+  </div>`;
 }
 
 /* ================= 501 Stats ================= */
@@ -4610,7 +5113,7 @@ const screens = {
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
 
-  info: () => { const g = GAMES[s.infoid], list = RULES[s.infoid] || []; return `<div class="bar"><h1>How to play: ${g.name}</h1>${btn('menu', 'Menu', 'line')}</div><div class="infocard"><div class="infoicon">${ICON[s.infoid]}</div><ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul></div><div class="foot half">${btn('menu', 'Back', 'line undo')}${btn('game:' + s.infoid, 'Play ' + g.name, 'yellow')}</div>`; },
+  info: () => { const g = GAMES[s.infoid], list = RULES[s.infoid] || [], inGame = s.infoback && s.infoback !== 'menu'; return `<div class="bar"><h1>How to play: ${g.name}</h1>${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back' : 'Menu', 'line')}</div><div class="infocard"><div class="infoicon">${ICON[s.infoid]}</div><ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul></div><div class="foot ${inGame ? '' : 'half'}">${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back to game' : 'Back', inGame ? 'yellow' : 'line undo')}${inGame ? '' : btn('game:' + s.infoid, 'Play ' + g.name, 'yellow')}</div>`; },
   stats: statsScreen,
   online: () => `<div class="bar mid1"><h1>Online backup</h1></div>
     <label for="pass" class="passlabel">Family passcode</label>
@@ -4785,6 +5288,13 @@ const screens = {
     return finale({ art: ICON.shrink, names: first.map(nm), line: first.length > 1 ? `tie with ${pts} pts!` : `wins with ${pts} pts!`, rest, again: 'Play again' });
   },
 
+  nfl: nflScreen,
+
+  nwin: () => {
+    const c = s.champ, o = 1 - c;
+    return finale({ art: ICON.nfl, intro: 'Final Score', names: [nm(c)], line: `wins ${s.pts[c]} – ${s.pts[o]}!`, rest: [[2, nm(o), s.pts[o] + ' pts']], again: 'Play again' });
+  },
+
   krules: () => `<div class="kscene"><div class="tombwrap"><div class="tomb">${skull()}<h1>HOW TO PLAY KILLER</h1>
       <p>Hit your assigned number 3 times<br>to become a Killer</p>${BONES}
       <p>Then hit other players' numbers<br>to try and knock 'em out</p>${BONES}
@@ -4821,7 +5331,8 @@ const SHAPES = {
   cricket: [[[-.8, -.8], [.8, .8]], [[.8, -.8], [-.8, .8]]],                    // X
   pie: [[[-1, -.7], [-.5, .7], [0, -.3], [.5, .7], [1, -.7]]],                  // W for Wigan
   race: [[[-.75, .95], ...arc(160, 380, .95), [.75, .95]]],                     // horseshoe
-  killer: [[...arc(150, 390, .62).map(([x, y]) => [x, y - .2]), [.32, .12], [.32, .34], [-.32, .34], [-.32, .12]], [[-.82, .48], [.82, .94]], [[.82, .48], [-.82, .94]]]   // skull and crossbones
+  killer: [[...arc(150, 390, .62).map(([x, y]) => [x, y - .2]), [.32, .12], [.32, .34], [-.32, .34], [-.32, .12]], [[-.82, .48], [.82, .94]], [[.82, .48], [-.82, .94]]],   // skull and crossbones
+  nfl: [[[-.6, -.9], [-.6, .1], [.6, .1], [.6, -.9]], [[0, .1], [0, .95]]]       // NFL goalpost
 };
 const SPARKS = ['#FFD500', '#FFFFFF', '#FF4B40', '#3DDC6B', '#4DA6FF', '#FF8A3D'];
 let show = 0;                                                // the running show; 0 when dark
@@ -4863,7 +5374,7 @@ function fireworks(shape) {
   }
   show = requestAnimationFrame(frame);
 }
-const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin'];
+const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'nwin'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let kghostShown = 0;
