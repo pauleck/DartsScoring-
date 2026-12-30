@@ -800,7 +800,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.14', BUILT = 'Dec 29, 2026, 10:13 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.15', BUILT = 'Dec 29, 2026, 10:19 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4042,6 +4042,74 @@ function whereBoard(c) {
     ${RING.map((_, i) => slice(i, 30, 280, 'fill="#04183B" stroke="#1E4B8A"')).join('')}<g class="slice">${RING.map((_, i) => near(i) > PIE_HALF ? '' : [[30, 140, 0], [140, 175, 1], [175, 245, 0], [245, 280, 1]].map(([a, b, ring]) => slice(i, a, b, `fill="${paint(i, ring)[0]}" stroke="#F0F5FC"`)).join('')).join('')}</g>
     ${RING.map((n, i) => { const [x, y] = polar(0, 0, 333, i * 18).split(' '); return `<text x="${x}" y="${+y + (near(i) ? 22 : 36)}" class="${near(i) > PIE_HALF ? '' : near(i) ? 'in' : 'in mid2'}">${n}</text>`; }).join('')}<circle r="30" fill="#0F3B7A" stroke="#E5A038" stroke-width="5"/></svg>`;
 }
+const CREST_SIZE = 224;
+const CREST_CORNER = ['BR', 'BR', 'BR', 'TR', 'TL', 'TL', 'BL', 'BR', 'TR', 'TR', 'TR', 'TL', 'TL', 'BL', 'BR', 'TR', 'TR', 'TL', 'BL', 'BL'];
+function wiganCrest(c) {
+  const cor = CREST_CORNER[c] || 'BR', pad = 6;
+  const x = cor[1] === 'L' ? pad : BOX - CREST_SIZE - pad;
+  const y = cor[0] === 'T' ? pad : TALL - CREST_SIZE - pad;
+  const star = (sx, sy) => `<polygon points="0,-9 2.6,-2.8 9,-2.8 3.8,1.2 5.6,7.6 0,3.8 -5.6,7.6 -3.8,1.2 -9,-2.8 -2.6,-2.8" transform="translate(${sx},${sy})" fill="#E5A21A" stroke="#003378" stroke-width="1"/>`;
+  const fleur = (fx, fy, sc, rot) => `<g transform="translate(${fx},${fy}) rotate(${rot}) scale(${sc})">
+    <path d="M0 -30C-7 -18 -7 -6 -3 2H3C7 -6 7 -18 0 -30Z" fill="url(#wGold)" stroke="#5A3204" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M-4 1C-14 -2 -20 -12 -14 -19C-9 -24 -4 -14 -4 -6Z" fill="url(#wGold)" stroke="#5A3204" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M4 1C14 -2 20 -12 14 -19C9 -24 4 -14 4 -6Z" fill="url(#wGold)" stroke="#5A3204" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect x="-8" y="-3" width="16" height="5" rx="2.5" fill="#FFE77A" stroke="#5A3204" stroke-width="2"/>
+  </g>`;
+  return `<svg class="wcrest" x="${x}" y="${y}" width="${CREST_SIZE}" height="${CREST_SIZE}" viewBox="-150 -150 300 300" aria-hidden="true">
+    <defs>
+      <radialGradient id="wBlue" cx="46%" cy="38%" r="60%"><stop offset="0%" stop-color="#1978E6"/><stop offset="65%" stop-color="#004AA4"/><stop offset="100%" stop-color="#002966"/></radialGradient>
+      <linearGradient id="wGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF099"/><stop offset="48%" stop-color="#F2B828"/><stop offset="100%" stop-color="#B8730B"/></linearGradient>
+      <linearGradient id="wLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3BD66E"/><stop offset="55%" stop-color="#199B48"/><stop offset="100%" stop-color="#0D642D"/></linearGradient>
+      <clipPath id="wMedClip"><circle r="97"/></clipPath>
+      <path id="wArcT" d="M -111 0 A 111 111 0 1 1 111 0"/>
+      <path id="wArcB" d="M -126 0 A 126 126 0 1 0 126 0"/>
+    </defs>
+    <!-- Outer roundel -->
+    <circle r="144" fill="#003884" stroke="#F0B932" stroke-width="4.5"/>
+    <circle r="136" fill="#FFFFFF" stroke="#003274" stroke-width="2.2"/>
+    <text fill="#003B8E" font-size="25" font-weight="800" letter-spacing="2.2"><textPath href="#wArcT" startOffset="50%">WIGAN ATHLETIC</textPath></text>
+    <text fill="#003B8E" font-size="23" font-weight="800" letter-spacing="3.2"><textPath href="#wArcB" startOffset="50%">EST. 1932</textPath></text>
+    ${star(-115, 22)}${star(115, 22)}
+    <!-- Inner royal-blue medallion with subtle Latics pitch stripes -->
+    <circle r="101" fill="url(#wBlue)" stroke="#F0B932" stroke-width="4"/>
+    <g clip-path="url(#wMedClip)" opacity=".11" fill="#FFFFFF"><rect x="-78" y="-100" width="26" height="200"/><rect x="-13" y="-100" width="26" height="200"/><rect x="52" y="-100" width="26" height="200"/></g>
+    <circle r="95" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.6"/>
+    <!-- Iconic Wiggin (Mountain Ash) Tree rising from the crown -->
+    <path d="M-8 44C-7 22 -7 8 -6 -8L-36 -22L-32 -28L-6 -16L-5 -32L-24 -48L-19 -53L-4 -39L0 -56L4 -39L19 -53L24 -48L5 -32L6 -16L32 -28L36 -22L6 -8C7 8 7 22 8 44Z" fill="url(#wGold)" stroke="#5A3204" stroke-width="2.4" stroke-linejoin="round"/>
+    <g stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M0 -84C13 -84 22 -74 20 -63C34 -68 48 -58 46 -44C60 -42 66 -26 57 -14C62 -2 50 11 36 8C26 14 14 12 8 4C3 8 -3 8 -8 4C-14 12 -26 14 -36 8C-50 11 -62 -2 -57 -14C-66 -26 -60 -42 -46 -44C-48 -58 -34 -68 -20 -63C-22 -74 -13 -84 0 -84Z" fill="url(#wLeaf)"/>
+    </g>
+    <!-- Sunlit foliage clusters & bright Mountain Ash rowan berries -->
+    <g fill="#5EE889" opacity=".62">
+      <circle cx="0" cy="-64" r="13"/><circle cx="-28" cy="-46" r="13"/><circle cx="28" cy="-46" r="13"/>
+      <circle cx="-40" cy="-18" r="12"/><circle cx="40" cy="-18" r="12"/><circle cx="0" cy="-34" r="14"/>
+    </g>
+    <g fill="#0E6C30" opacity=".42">
+      <path d="M-42 -6Q-22 6 0 -2Q22 6 42 -6Q24 10 0 4Q-24 10 -42 -6Z"/>
+    </g>
+    <g fill="#FF3B30" stroke="#7A0A08" stroke-width="1.2">
+      <circle cx="-26" cy="-54" r="4"/><circle cx="-21" cy="-48" r="3.6"/>
+      <circle cx="27" cy="-52" r="4"/><circle cx="22" cy="-46" r="3.6"/>
+      <circle cx="0" cy="-70" r="4.2"/><circle cx="-39" cy="-22" r="3.8"/><circle cx="39" cy="-22" r="3.8"/>
+    </g>
+    <!-- Golden Plantagenet Crown at the base of the tree -->
+    <g>
+      <path d="M-19 43L-22 25L-14 42Z M19 43L22 25L14 42Z" fill="url(#wGold)" stroke="#5A3204" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="-22" cy="23" r="4.4" fill="#FFF9DE" stroke="#5A3204" stroke-width="1.8"/>
+      <circle cx="22" cy="23" r="4.4" fill="#FFF9DE" stroke="#5A3204" stroke-width="1.8"/>
+      ${fleur(-37, 45, 0.72, -16)}${fleur(37, 45, 0.72, 16)}${fleur(0, 46, 0.88, 0)}
+      <path d="M-48 41Q0 54 48 41L44 63Q0 76 -44 63Z" fill="url(#wGold)" stroke="#5A3204" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M-44 48Q0 60 44 48" fill="none" stroke="#FFF4B8" stroke-width="2.2" opacity=".75"/>
+      <ellipse cx="0" cy="58" rx="6.5" ry="5" fill="#1878F0" stroke="#5A3204" stroke-width="1.8"/>
+      <circle cx="-22" cy="55" r="4.2" fill="#E6263A" stroke="#5A3204" stroke-width="1.6"/>
+      <circle cx="22" cy="55" r="4.2" fill="#E6263A" stroke="#5A3204" stroke-width="1.6"/>
+      <circle cx="-36" cy="52" r="3" fill="#FFF9DE" stroke="#5A3204" stroke-width="1.4"/>
+      <circle cx="36" cy="52" r="3" fill="#FFF9DE" stroke="#5A3204" stroke-width="1.4"/>
+    </g>
+    <!-- Glossy enamel badge sheen -->
+    <path d="M-82 -34A90 90 0 0 1 82 -34Q0 -8 -82 -34Z" fill="#FFFFFF" opacity=".09"/>
+  </svg>`;
+}
 function pieFan(c, serve, full) {
   const [X, Y] = pieSpot(c); let counts = '';
   const crustFrom = (c - PIE_HALF) * 18 - 9, crustTo = (c + PIE_HALF) * 18 + 9;
@@ -4059,7 +4127,7 @@ function pieFan(c, serve, full) {
       return `<g role="button" ${full ? 'aria-disabled="true"' : `tabindex="0" data-a="bite:${id}"`} aria-label="${kind} ${n}, ${pts} points${hits ? `, hit ${hits}` : ''}"><path class="bed4" d="${wedge(X, Y, a, b, d - 9, d + 9)}" fill="${fill}"/><text x="${x}" y="${+y + size * .36}" font-size="${size}" fill="${ink}">${pts}</text></g>`;
     }).join('') + badge;
   }).join('');
-  return `<svg class="fan ${serve ? 'spin' : ''}" viewBox="0 0 ${BOX} ${TALL}">${whereBoard(c)}<g class="${serve ? 'serve' : ''}" style="transform-origin:${X}px ${Y}px"><g class="${full ? 'full' : ''}">${crustRim}${pieces}</g>${counts}</g></svg>`;
+  return `<svg class="fan ${serve ? 'spin' : ''}" viewBox="0 0 ${BOX} ${TALL}">${whereBoard(c)}${wiganCrest(c)}<g class="${serve ? 'serve' : ''}" style="transform-origin:${X}px ${Y}px"><g class="${full ? 'full' : ''}">${crustRim}${pieces}</g>${counts}</g></svg>`;
 }
 // Every game ends here: the winner's name drops in letter by letter with fireworks, then the others from last place up.
 // rest is [[place, name, note]]
