@@ -325,6 +325,31 @@ button:disabled .new{background:var(--yel)}
 .kscene .tomb h1{color:#FFD84A;font-size:calc(var(--u)*58);text-shadow:0 calc(var(--u)*3) calc(var(--u)*12) rgba(0,0,0,.55)}
 .kscene .tomb p{font-size:calc(var(--u)*36)}
 .kscene .tomb .bones{color:#FF7C92}
+/* Whimsical Killer knockout ghost ascent animation */
+.kghostwrap{position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:center;justify-content:center;padding-left:calc(var(--u)*340);overflow:hidden}
+.kghost{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*6);animation:kghostrise 2.8s cubic-bezier(.22,.78,.32,1) forwards;will-change:transform,opacity}
+.kghost svg{width:calc(var(--u)*260);height:calc(var(--u)*260);filter:drop-shadow(0 calc(var(--u)*10) calc(var(--u)*24) var(--gc,#FFD84A))}
+.kghost .gwingL{transform-box:fill-box;transform-origin:right center;animation:kwflap .26s ease-in-out infinite alternate}
+.kghost .gwingR{transform-box:fill-box;transform-origin:left center;animation:kwflapR .26s ease-in-out infinite alternate}
+.kghost .ghalo{animation:khalo .9s ease-in-out infinite alternate}
+.kghost .gspark{animation:kspark 1.1s ease-in-out infinite alternate}
+.kghost .gwave{transform-box:fill-box;transform-origin:left bottom;animation:kwave .32s ease-in-out infinite alternate}
+.kghosttag{padding:calc(var(--u)*10) calc(var(--u)*28);border-radius:99px;background:rgba(28,8,16,.90);border:calc(var(--u)*3) solid var(--gc,#FFD84A);box-shadow:0 calc(var(--u)*8) calc(var(--u)*24) rgba(0,0,0,.55),0 0 calc(var(--u)*18) var(--gc,#FFD84A);text-align:center}
+.kghosttag b{display:block;font-size:calc(var(--u)*44);line-height:1;color:#FFFDF8;letter-spacing:.02em}
+.kghosttag small{display:block;margin-top:calc(var(--u)*4);font-size:calc(var(--u)*24);font-weight:600;color:#FFE28A}
+@keyframes kghostrise{
+  0%{transform:translate(0,calc(var(--u)*110)) scale(.35) rotate(-8deg);opacity:0}
+  16%{transform:translate(calc(var(--u)*-14),calc(var(--u)*20)) scale(1.08) rotate(5deg);opacity:1}
+  34%{transform:translate(calc(var(--u)*18),calc(var(--u)*-18)) scale(1) rotate(-4deg);opacity:1}
+  58%{transform:translate(calc(var(--u)*-16),calc(var(--u)*-72)) scale(1.02) rotate(4deg);opacity:1}
+  80%{transform:translate(calc(var(--u)*14),calc(var(--u)*-145)) scale(.96) rotate(-3deg);opacity:.92}
+  100%{transform:translate(0,calc(var(--u)*-260)) scale(.78) rotate(3deg);opacity:0}
+}
+@keyframes kwflap{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+@keyframes kwflapR{from{transform:rotate(18deg)}to{transform:rotate(-22deg)}}
+@keyframes khalo{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes kspark{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+@keyframes kwave{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
 /* ---------- Snakes and Ladders ---------- */
 .sboard text{pointer-events:none}
 .ksn .kp span{font-size:calc(var(--u)*34)}.ksn .kp b{font-size:calc(var(--u)*44)}.ksn .kp{max-height:calc(var(--u)*64)}
@@ -708,7 +733,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '16.9', BUILT = 'Dec 29, 2026, 8:36 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '16.10', BUILT = 'Dec 29, 2026, 9:39 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -3356,7 +3381,7 @@ const act = {
     if (undoTie()) return;
     const t = s.log.pop(); if (!t) return;
     uncollect();
-    if (s.game === 'killer') { s.arm = t.arm; s.lives = t.lives; s.out = t.out; s.turn = t.turn; s.round = t.round; s.champ = null; s.kdarts = []; s.kind = 1; s.screen = 'killer'; return; }
+    if (s.game === 'killer') { s.arm = t.arm; s.lives = t.lives; s.out = t.out; s.turn = t.turn; s.round = t.round; s.champ = null; s.kdarts = []; s.kind = 1; s.kghost = null; s.screen = 'killer'; return; }
     if (s.game === 'shrink') { s.pts = t.pts; s.turn = t.turn; s.round = t.round; s.zstart = t.zstart; s.zdarts = []; s.champ = s.tied = null; s.screen = 'shrink'; return; }
     if (s.game === 'limbo') { s.lives = t.lives; s.bar = t.bar; s.turn = t.turn; s.champ = null; s.lshots = []; s.kind = 1; s.screen = 'limbo'; return; }
     if (s.game === 'snakes') { s.pos = t.pos; s.turn = t.turn; s.round = t.round; s.champ = null; s.sdarts = []; s.screen = 'snakes'; return; }
@@ -3460,10 +3485,19 @@ const act = {
   ssave: saveSnakes,
   // Killer
   kstart: startKiller,
-  khit: (a) => { const i = Number(a.split('-')[0]); if (canHitPlayer(killerNow(), i)) s.kdarts.push([i, 1]); },
+  khit: (a) => {
+    const i = Number(a.split('-')[0]);
+    const before = killerNow();
+    if (!canHitPlayer(before, i)) return;
+    s.kdarts.push([i, 1]);
+    const after = killerNow();
+    if (before.lives[i] > 0 && after.lives[i] === 0) {
+      s.kghost = { name: nm(i), col: KCOL[s.players[i]], num: s.nums[i], id: Date.now() + Math.random() };
+    }
+  },
   kmiss: () => { if (!killerNow().over) { s.kdarts.push([-1, 0]); s.kind = 1; } },
-  unkdart: () => { s.kdarts.pop(); s.kind = 1; },
-  ksave: saveKiller,
+  unkdart: () => { s.kdarts.pop(); s.kind = 1; s.kghost = null; },
+  ksave: () => { s.kghost = null; saveKiller(); },
   krules: () => { s.kback = s.screen; if (s.screen === 'assign') s.dealt = true; s.screen = 'krules'; },
   kback: () => { s.screen = s.kback || 'killer'; },
   // graph
@@ -4432,6 +4466,54 @@ function fireworks(shape) {
 const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
+let kghostShown = 0;
+function playKillerGhost(g) {
+  if (!g || g.id === kghostShown || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  kghostShown = g.id;
+  const wrap = document.createElement('div');
+  wrap.className = 'kghostwrap';
+  wrap.setAttribute('aria-hidden', 'true');
+  wrap.style.setProperty('--gc', g.col || '#FFD84A');
+  wrap.innerHTML = `<div class="kghost">
+    <svg viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="ghAura" cx="50%" cy="52%" r="48%"><stop offset="0%" stop-color="${g.col || '#FFD84A'}" stop-opacity=".48"/><stop offset="100%" stop-color="${g.col || '#FFD84A'}" stop-opacity="0"/></radialGradient>
+        <linearGradient id="ghBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="80%" stop-color="#F6EEFF"/><stop offset="100%" stop-color="#E8D8FA"/></linearGradient>
+      </defs>
+      <circle cx="100" cy="106" r="82" fill="url(#ghAura)"/>
+      <!-- Twinkling stars & pastel poof bubbles -->
+      <g class="gspark" fill="#FFD84A">
+        <path d="M36 52l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/>
+        <path d="M166 44l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+        <circle cx="164" cy="138" r="5" fill="#FFF4B8"/>
+        <circle cx="38" cy="144" r="6" fill="#FFFFFF" opacity=".8"/>
+        <circle cx="148" cy="158" r="3.5" fill="#FFFFFF" opacity=".7"/>
+      </g>
+      <!-- Tiny fluttering angel wings -->
+      <path class="gwingL" d="M56 106 C30 92 22 70 36 64 C46 60 54 74 58 84 C38 80 30 94 42 104 C48 108 54 110 56 106 Z" fill="#FFFDF8" stroke="${g.col || '#FFD84A'}" stroke-width="2.5"/>
+      <path class="gwingR" d="M144 106 C170 92 178 70 164 64 C154 60 146 74 142 84 C162 80 170 94 158 104 C152 108 146 110 144 106 Z" fill="#FFFDF8" stroke="${g.col || '#FFD84A'}" stroke-width="2.5"/>
+      <!-- Bobbing golden halo -->
+      <g class="ghalo">
+        <ellipse cx="100" cy="34" rx="28" ry="8.5" fill="none" stroke="#FFD84A" stroke-width="6"/>
+        <ellipse cx="100" cy="34" rx="28" ry="8.5" fill="none" stroke="#FFF9D2" stroke-width="2.2"/>
+      </g>
+      <!-- Plump friendly cartoon ghost -->
+      <path d="M54 148 L54 96 C54 64 74 46 100 46 C126 46 146 64 146 96 L146 148 Q136 135 126 148 Q114 135 100 148 Q86 135 74 148 Q64 135 54 148 Z" fill="url(#ghBody)" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Cute waving hand -->
+      <path class="gwave" d="M142 106 C154 98 162 90 158 84 C154 78 144 86 138 96" fill="#FFFFFF" stroke="#E2D2F5" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Rosy blush cheeks, big adorable eyes & playful 'ooh' mouth -->
+      <ellipse cx="75" cy="106" rx="9" ry="5.5" fill="#FF85A8" opacity=".65"/>
+      <ellipse cx="125" cy="106" rx="9" ry="5.5" fill="#FF85A8" opacity=".65"/>
+      <circle cx="84" cy="92" r="8" fill="#2A0E24"/><circle cx="86.5" cy="89" r="3" fill="#FFFFFF"/><circle cx="81.5" cy="95" r="1.4" fill="#FFFFFF"/>
+      <circle cx="116" cy="92" r="8" fill="#2A0E24"/><circle cx="118.5" cy="89" r="3" fill="#FFFFFF"/><circle cx="113.5" cy="95" r="1.4" fill="#FFFFFF"/>
+      <ellipse cx="100" cy="110" rx="6.5" ry="8" fill="#3A1432"/>
+      <ellipse cx="100" cy="114" rx="4" ry="2.6" fill="#FF85A8"/>
+    </svg>
+    <div class="kghosttag"><b>Bye-bye, ${g.name}!</b><small>Floated off to dart heaven &#x2728;</small></div>
+  </div>`;
+  document.body.appendChild(wrap);
+  setTimeout(() => wrap.remove(), 2950);
+}
 let spoken = '';
 function draw() {
   const focus = document.activeElement?.dataset?.a;
@@ -4453,6 +4535,7 @@ function draw() {
   if (s.screen === 'graph') (s.look === 'added' ? addGraph : raceGraph)(app.querySelector('.plot svg'), graphData());
   if (s.screen === 'assign') runDeal(app.querySelector('.kboard')); else cancelAnimationFrame(dealAnim);
   if (s.screen === 'track') { const el = document.getElementById('h3dcanvas'); if (el) mountHorse3D(el); } else stopHorse3D();
+  if (s.screen === 'killer' && s.kghost) playKillerGhost(s.kghost);
   if (!ENDINGS.includes(s.screen)) { if (show) dark(); if (s.screen !== 'graph') cheered = false; }
   else if (!cheered) { cheered = true; fireworks(SHAPES[s.game]); }
   const line = SPEAK[s.screen]?.() || '';
