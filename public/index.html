@@ -324,7 +324,7 @@ button:disabled .new{background:var(--yel)}
 .kleft button{height:calc(var(--u)*76)}
 .kleft .kgo{height:calc(var(--u)*120);font-size:calc(var(--u)*42)}
 @keyframes kflash{0%,100%{opacity:1}50%{opacity:.35}}
-.kfl{animation:kflash 1s ease-in-out infinite}
+.kfl{opacity:1}
 /* Killer full-screen velvet-crimson gothic arcade theme (isolated from Snakes & Ladders) */
 .kscene{position:relative;flex:1;min-height:0;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*18) calc(var(--u)*22);display:flex;overflow:hidden;background:radial-gradient(ellipse at 66% 50%,rgba(204,24,54,.36) 0%,rgba(104,12,28,.28) 42%,rgba(14,4,8,.96) 82%),linear-gradient(155deg,#4E0918 0%,#22040A 54%,#0F0205 100%)}
 .kscene.karmed{background:radial-gradient(ellipse at 66% 50%,rgba(235,28,58,.48) 0%,rgba(128,12,32,.36) 44%,rgba(16,3,7,.96) 84%),linear-gradient(155deg,#660B1E 0%,#2A040C 52%,#120206 100%)}
@@ -719,14 +719,6 @@ button:disabled .new{background:var(--yel)}
 
 .nflroute{stroke-dasharray:8 6;animation:nflMarch 1.1s linear infinite}
 @keyframes nflMarch{to{stroke-dashoffset:-28}}
-.nflarc-draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:nflDraw .68s cubic-bezier(.22,.85,.35,1) forwards}
-@keyframes nflDraw{to{stroke-dashoffset:0}}
-.nflball-fly{animation:nflGlide .75s cubic-bezier(.22,.9,.32,1) both}
-@keyframes nflGlide{0%{transform:translate(0px,var(--dy,0px)) scale(.86)}48%{transform:translate(var(--liftx,32px),calc(var(--dy,0px) * .5)) scale(1.26)}100%{transform:translate(0px,0px) scale(1)}}
-.nflint-pulse{animation:nflIntP 1.5s ease-in-out infinite}
-@keyframes nflIntP{0%,100%{opacity:.94}50%{opacity:.72}}
-.nflflash{animation:nflCFlash 3.8s ease-in-out infinite}
-@keyframes nflCFlash{0%,88%,100%{opacity:0;transform:scale(.4)}93%{opacity:1;transform:scale(1.6)}}
 .nflfx{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:8;animation:nflFxFade 2.2s cubic-bezier(.18,.88,.28,1) forwards}
 @keyframes nflFxFade{0%{opacity:0;transform:scale(.62)}14%{opacity:1;transform:scale(1.06)}24%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04) translateY(-8px)}}
 .nflfxcard{display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*10) calc(var(--u)*26);border-radius:calc(var(--u)*20);box-shadow:0 calc(var(--u)*10) calc(var(--u)*30) rgba(0,0,0,.72);border:calc(var(--u)*3) solid #fff;backdrop-filter:blur(4px)}
@@ -1003,7 +995,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.13', BUILT = 'Dec 30, 2026, 8:51 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.14', BUILT = 'Dec 30, 2026, 8:57 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5006,7 +4998,7 @@ function nflBoardSvg() {
         return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${f}" fill-opacity=".90" stroke="${isFum ? '#FFD4A3' : '#FF94A0'}" stroke-width="1.5"/>`;
       }).join('');
       const dLarge = len * 18 > 180 ? 1 : 0;
-      return `<g class="nflint-pulse">${dWedges}
+      return `<g>${dWedges}
         <path d="M${polar(0, 0, 22, dA)}L${polar(0, 0, 158, dA)}A158 158 0 ${dLarge} 1 ${polar(0, 0, 158, dB)}L${polar(0, 0, 22, dB)}A22 22 0 ${dLarge} 0 ${polar(0, 0, 22, dA)}Z" fill="none" stroke="${isFum ? '#FFD4A3' : '#FFA0AC'}" stroke-width="3.4" stroke-linejoin="round"/>
       </g>`;
     };
@@ -5022,7 +5014,7 @@ function nflBoardSvg() {
         return `<path d="${wedge(0, 0, 22, 158, d - 9, d + 9)}" fill="${pale ? '#9438FF' : '#6418C4'}" fill-opacity=".88" stroke="#E8C8FF" stroke-width="1.5"/>`;
       }).join('');
       const sLarge = sLen * 18 > 180 ? 1 : 0;
-      sackHtml = `<g class="nflint-pulse">${sWedges}
+      sackHtml = `<g>${sWedges}
         <path d="M${polar(0, 0, 22, sA)}L${polar(0, 0, 158, sA)}A158 158 0 ${sLarge} 1 ${polar(0, 0, 158, sB)}L${polar(0, 0, 22, sB)}A22 22 0 ${sLarge} 0 ${polar(0, 0, 22, sA)}Z" fill="none" stroke="#ECCEFF" stroke-width="3.4" stroke-linejoin="round"/>
       </g>`;
     }
