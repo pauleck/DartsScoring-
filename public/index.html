@@ -1362,6 +1362,11 @@ button:disabled .new{background:var(--yel)}
 .tybtns button.tynextp{background:var(--c);color:#fff;text-shadow:0 2px 3px #000a}
 .tybtns button.tynextp.ready{box-shadow:0 0 0 calc(var(--u)*6) #fff}
 
+.tydeed{gap:calc(var(--u)*20)}
+.ridepic{margin:0;width:calc(var(--u)*540);display:flex;flex-direction:column;gap:calc(var(--u)*6)}
+.ridepic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--u)*24);border:calc(var(--u)*8) solid #F8F3E6;box-shadow:0 calc(var(--u)*20) calc(var(--u)*60) #000c}
+.ridepic figcaption{font-size:calc(var(--u)*20);color:#fff;text-align:center;text-shadow:0 1px 3px #000}
+
 /* every ride has a bar along the bottom: neutral with the price, or the owner's color with the rent */
 .tyboard .sq:not(.special) .cost{width:100%;margin-bottom:calc(var(--u)*-6);padding:calc(var(--u)*3) 0 calc(var(--u)*6);background:#CFC8B6;font-weight:800}
 .tyboard .sq.owned .cost{background:var(--oc);color:#fff;text-shadow:0 1px 3px #000c}
@@ -1394,7 +1399,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '20.2', BUILT = 'Dec 31, 2026, 3:34 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '20.3', BUILT = 'Dec 31, 2026, 3:35 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4627,6 +4632,8 @@ const TY_CARDS = {
     ['each', 20, 'Everyone chips in for your petrol'], ['pay', 50, 'Candyfloss stuck in your hair. Pay for a wash'], ['pay', 25, 'Parking at the park'],
     ['pay', 60, 'You bought the ride photo. And the keyring'], ['payeach', 15, 'You splashed everyone on the log flume. Pay each'], ['get', 75, 'Lost child returned. A reward from the park'] ] }
 };
+// ride photos are public/rides/{square}.jpg from Wikimedia Commons, cropped and resized; links in docs/photo-credits.md
+const TY_PHOTO = {1: "Martyn Davies, CC BY-SA 2.0", 2: "BenBowser, CC BY-SA 4.0", 3: "Wikimedia Commons, CC BY 4.0", 4: "Hywel Williams, CC BY-SA 2.0", 6: "Mitchellh1234, CC BY-SA 3.0", 7: "Suntooooth, CC BY-SA 4.0", 8: "Stefan Scheer, CC BY-SA 3.0", 9: "BlackpoolJC91, CC BY-SA 4.0", 10: "BlackpoolJ91, CC BY-SA 4.0", 11: "Anthony Foster, CC BY-SA 2.0", 12: "AAdamsRC, CC BY-SA 3.0", 13: "Gregory Deryckère, CC BY 2.5", 14: "Christian Benseler, CC BY 2.0", 15: "Jeremy Thompson, CC BY 2.0", 16: "Eric A. Soto, CC BY-SA 2.0", 17: "Eden, Janine and Jim from New York City, CC BY 2.0", 18: "DANIEL ALFARO C., CC BY-SA 3.0", 19: "Ricgarcia88, Public domain"};
 const TY_RIDE = {};
 TY_PARKS.forEach((park) => park.at.forEach((n, i) => { TY_RIDE[n] = { park, ride: park.rides[i] }; }));
 const gbp = (v) => '£' + v.toLocaleString('en-GB');
@@ -4651,6 +4658,7 @@ function startTycoon() {
   s.turn = 0; s.tdarts = []; s.toffer = null; s.tstop = false; s.kind = 1; s.tsay = 'Tap the square your dart hit'; s.duels = []; s.log = [];
   // each deck is shuffled once, so Undo and throwing again can't fish for a better card
   s.decks = Object.fromEntries(Object.entries(TY_CARDS).map(([k, d]) => [k, shuffle(d.cards.map((_, i) => i))])); s.drawn = { chance: 0, chest: 0 }; s.champ = s.tied = null; s.screen = 'tycoon'; newRecord();
+  for (const n in TY_PHOTO) new Image().src = `rides/${n}.jpg`;   // loaded now so a card never waits
 }
 function tyDart(n) {                                       // n = 0 is a miss
   if (tyDone() || s.toffer) return;
@@ -4865,7 +4873,8 @@ function tyDeed() {
     note = o.h ? `You have ${o.h} house${o.h > 1 ? 's' : ''}. Buy another?` : 'No houses yet. Buy one?';
     extra = `<div class="built" role="img" aria-label="${o.h} houses">${[0, 1, 2, 3].map((i) => `<i class="${i < o.h ? 'got' : ''}"></i>`).join('')}<i class="hotel"></i></div>` + who(t, `has ${gbp(s.cash[t])}`);
   }
-  return `<div class="tydeed"><div class="deed" role="dialog" aria-label="${title}" style="--pc:${park.col}">
+  const photo = `<figure class="ridepic"><img src="rides/${offer.n}.jpg" alt="${ride}" onerror="this.parentNode.remove()"><figcaption>Photo: ${TY_PHOTO[offer.n]}, cropped</figcaption></figure>`;
+  return `<div class="tydeed">${photo}<div class="deed" role="dialog" aria-label="${title}" style="--pc:${park.col}">
     <header><small>${park.name}</small><h2>${ride}</h2></header>
     <div class="rents">${rents}<p>${note}</p></div>${extra}
     <div class="deedbtns">${btn('undo', 'Undo', 'line')}${btn('tybuy:0', no, 'line')}${btn('tybuy:1', yes, 'yellow')}</div></div></div>`;
