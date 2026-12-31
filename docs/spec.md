@@ -111,7 +111,9 @@ Working name.
 
 ### Progress board
 
-- A large dartboard in real colors for the current player. Three bars by each number fill in with every hit, and a finished slice goes black and loses its number, with only the outer wire around the board still showing
+- Games-room look: wooden wall, lamps and floor (`sweep-bg.jpg`, `sweep-floor.jpg`), a blue-ringed board and a card per player in their own color
+- The number screen has no Miss button: darts not entered count (and are recorded) as misses
+- A large dartboard in real colors for the current player. A bar by each number appears with every hit, and a finished slice goes black and loses its number, with only the outer wire around the board still showing
 - The original number grid is kept in the code but not used (`SWEEP_LOOK`)
 - A side list shows every player's total out of 60 with a progress bar
 
