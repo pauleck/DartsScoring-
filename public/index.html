@@ -1324,6 +1324,12 @@ button:disabled .new{background:var(--yel)}
 .deedbtns button{height:calc(var(--u)*96);font-size:calc(var(--u)*42)}
 .deed .deedbtns .line{background:#2A2D31;color:#fff}
 
+/* the dart thrown into the board: a box whose top left corner sits on the dart's point, see tyThrow */
+.tydart{position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:calc(var(--u)*190);height:calc(var(--u)*190);margin:calc(var(--u)*-9.5) 0 0 calc(var(--u)*-9.5);transform-origin:calc(var(--u)*9.5) calc(var(--u)*9.5);filter:drop-shadow(0 calc(var(--u)*10) calc(var(--u)*8) #000a)}
+.tyring{position:fixed;left:0;top:0;z-index:29;pointer-events:none;width:calc(var(--u)*120);height:calc(var(--u)*120);margin:calc(var(--u)*-60) 0 0 calc(var(--u)*-60);border-radius:50%;border:calc(var(--u)*8) solid;box-shadow:0 0 calc(var(--u)*24) currentColor,inset 0 0 calc(var(--u)*18) currentColor}
+.tydeed.late{animation:tylate .25s ease-out .75s both}
+@keyframes tylate{from{opacity:0}}
+
 /* money on the move: notes fly between the bank (middle of the board) and the player cards */
 .tycash{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:calc(var(--u)*58);height:calc(var(--u)*58);margin:calc(var(--u)*-29) 0 0 calc(var(--u)*-29);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*42);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #fff;box-shadow:0 0 calc(var(--u)*18) currentColor,0 4px 10px #0008;background:#168A3E}
 .tycash.lose{background:#C62828}
@@ -1352,7 +1358,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '19.0', BUILT = 'Dec 31, 2026, 2:23 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '19.1', BUILT = 'Dec 31, 2026, 2:23 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4588,7 +4594,7 @@ const TY_KEYS = ['cash', 'own', 'hits', 'jail', 'tries', 'gone', 'turn', 'tdarts
 const tyKeep = () => s.log.push({ was: JSON.stringify(Object.fromEntries(TY_KEYS.map((k) => [k, s[k]]))), recLen: s.rec.turns.length });
 function tyUndo() {
   const t = s.log.pop(); if (!t) return;
-  tyMoves = []; tyClear(); Object.assign(s, JSON.parse(t.was)); s.rec.turns.length = t.recLen; s.rec.ended = s.rec.winner = null; delete s.rec.tied; s.champ = s.tied = null; saveGame(); s.screen = 'tycoon';
+  tyMoves = []; tyShot = null; tyClear(); Object.assign(s, JSON.parse(t.was)); s.rec.turns.length = t.recLen; s.rec.ended = s.rec.winner = null; delete s.rec.tied; s.champ = s.tied = null; saveGame(); s.screen = 'tycoon';
 }
 function startTycoon() {
   s.cash = s.players.map(() => TY_START); s.jail = s.players.map(() => false); s.gone = s.players.map(() => false); s.tries = s.players.map(() => 0); s.own = {}; s.hits = {};
@@ -4597,7 +4603,7 @@ function startTycoon() {
 function tyDart(n) {                                       // n = 0 is a miss
   if (tyDone() || s.toffer) return;
   tyKeep();
-  const t = s.turn, k = n ? s.kind : 1; s.kind = 1;
+  const t = s.turn, k = n ? s.kind : 1; s.kind = 1; tyShot = n || null;
   s.tdarts.push(n ? 'SDT'[k - 1] + n : 'Miss');
   if (s.jail[t]) {
     if (n === TY_JAIL) { s.jail[t] = false; s.tsay = 'You’re out of Jail!'; }
@@ -4675,13 +4681,32 @@ function tyEnd() {
   tyFinish(alive.filter((i) => tyWorth(i) === best));
 }
 /* Money animation. tyMoney queues a move (null is the bank); draw() plays it once the screen is up. Not saved, so Undo replays nothing. */
-let tyMoves = [];
+let tyMoves = [], tyShot = null;   // tyShot: the square the last dart hit, until its throw has been drawn
 const tyMoney = (from, to, amt) => { if (amt > 0) tyMoves.push({ from, to, amt }); };
-function tyClear() { document.querySelectorAll('.tycash,.tyamt').forEach((e) => e.remove()); }
+function tyClear() { document.querySelectorAll('.tycash,.tyamt,.tydart,.tyring').forEach((e) => e.remove()); }
+// the dart comes from in front of the screen: big and low, shrinking as it flies in, then it quivers in the square
+const TY_DART = '<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M5 5L26 22L22 26Z" fill="#E8EDF2"/><path d="M20 20L50 50" stroke="#B9C2CC" stroke-width="11" stroke-linecap="round"/><path d="M26 26L44 44" stroke="#59626E" stroke-width="12" stroke-dasharray="2.5 3"/><path d="M50 50L70 70" stroke="#2B2F36" stroke-width="6" stroke-linecap="round"/><g stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M64 64L68 40L92 46L94 70L76 72Z" fill="var(--c)"/><path d="M64 64L40 68L46 92L70 94L72 76Z" fill="var(--c)"/><path d="M66 66L94 94" stroke-width="5"/></g></svg>';
+function tyThrow(num, turn, at) {
+  const sq = app.querySelector(`.tyboard [data-a="tyhit:${num}"]`);
+  if (!sq) return;
+  const r = sq.getBoundingClientRect(), end = [r.left + r.width / 2, r.top + r.height * .45], color = LINES[s.players[s.turn]];
+  const u = Math.min(innerWidth, innerHeight) / 834, from = turn ? [end[0] - 260 * u, end[1] + 200 * u] : [end[0] + 200 * u, end[1] + 260 * u];
+  const tilt = turn ? ' rotate(90deg)' : '';
+  const make = (cls, html) => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; e.style.setProperty('--c', color); e.style.color = color; e.setAttribute('aria-hidden', 'true'); document.body.appendChild(e); return e; };
+  const pose = (p, size, spin, lean = 0) => `translate(${p[0]}px,${p[1]}px)${tilt} perspective(700px) rotateX(${lean}deg) rotate(${spin}deg) scale(${size})`;
+  const dart = make('tydart', TY_DART);
+  dart.animate([{ offset: 0, transform: pose(from, 4.2, -30, 40), opacity: 0 }, { offset: .06, opacity: 1 }, { offset: .3, transform: pose(end, .8, 0), easing: 'ease-out' },
+    { offset: .38, transform: pose(end, .86, 9) }, { offset: .46, transform: pose(end, .8, -6) }, { offset: .54, transform: pose(end, .82, 3) }, { offset: .62, transform: pose(end, .8, 0), opacity: 1 },
+    { offset: .84, transform: pose(end, .8, 0), opacity: 1 }, { offset: 1, transform: pose(end, .7, 0), opacity: 0 }], { duration: 1450, fill: 'both', easing: 'cubic-bezier(.35,0,.75,.6)' }).onfinish = () => dart.remove();
+  const ring = make('tyring', '');
+  ring.animate([{ transform: at(end, .1), opacity: 1 }, { transform: at(end, 1.7), opacity: 0 }], { duration: 550, delay: 420, fill: 'both', easing: 'ease-out' }).onfinish = () => ring.remove();
+  // the square takes the hit
+  sq.animate([{ transform: 'none' }, { transform: 'scale(.86)' }, { transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 320, delay: 420 });
+}
 function tyAnimate() {
-  const moves = tyMoves; tyMoves = [];
+  const moves = tyMoves, shot = tyShot; tyMoves = []; tyShot = null;
   const cards = app.querySelectorAll('.typ'), bank = app.querySelector('.tymid');
-  if (!moves.length || !bank) return;
+  if ((!moves.length && !shot) || !bank) return;
   tyClear();
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const turn = matchMedia('(orientation:portrait) and (pointer:coarse)').matches ? ' rotate(90deg)' : '';
@@ -4696,6 +4721,8 @@ function tyAnimate() {
     const [x, y] = mid(cards[i]);
     return { offset: o, opacity: k === 0 || k === 3 ? 0 : 1, transform: `${at([x, y - k * 8], k === 1 ? 1.2 : 1)} translate(-50%,-50%)` };
   }), { duration: 1700, delay });
+  if (shot && !still) { tyThrow(shot, turn, at); app.querySelector('.tydeed')?.classList.add('late'); }
+  const after = shot && !still ? 500 : 0;              // the money waits for the dart to land
   for (const { from, to, amt } of moves) {
     const a = mid(from === null ? bank : cards[from]), b = mid(to === null ? bank : cards[to]);
     const count = Math.min(14, 6 + Math.floor(amt / 40));
@@ -4703,10 +4730,10 @@ function tyAnimate() {
       // each note takes its own arc, so they stream rather than stack
       const spread = (Math.random() - .5) * 220, via = [(a[0] + b[0]) / 2 + spread * .4, (a[1] + b[1]) / 2 - 90 + spread];
       put('tycash' + (to === null ? ' lose' : ''), '£', [{ transform: at(a, .3), opacity: 0 }, { transform: at(a, 1), opacity: 1, offset: .12 }, { transform: at(via, 1.35), opacity: 1, offset: .55 }, { transform: at(b, .7), opacity: 1, offset: .93 }, { transform: at(b, .2), opacity: 0 }],
-        { duration: 1000, delay: k * 70, easing: 'ease-in-out' });
+        { duration: 1000, delay: after + k * 70, easing: 'ease-in-out' });
     }
-    if (from !== null) label(from, '−' + gbp(amt), true, 0);
-    if (to !== null) label(to, '+' + gbp(amt), false, still ? 0 : 700);
+    if (from !== null) label(from, '−' + gbp(amt), true, after);
+    if (to !== null) label(to, '+' + gbp(amt), false, still ? 0 : after + 700);
   }
 }
 // three dots for each player part way to buying a ride: two players on the left of the number, two on the right
@@ -7472,7 +7499,7 @@ function draw() {
   }
   app.className = '';
   app.innerHTML = screens[s.screen]();
-  if (s.screen === 'tycoon') tyAnimate(); else { tyMoves = []; tyClear(); }
+  if (s.screen === 'tycoon') tyAnimate(); else { tyMoves = []; tyShot = null; tyClear(); }
   if (focus) app.querySelector(`[data-a="${focus}"]`)?.focus({ preventScroll: true });
   if (s.screen === 'graph') (s.look === 'added' ? addGraph : raceGraph)(app.querySelector('.plot svg'), graphData());
   if (s.screen === 'assign') runDeal(app.querySelector('.kboard')); else cancelAnimationFrame(dealAnim);
