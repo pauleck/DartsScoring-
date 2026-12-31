@@ -1246,7 +1246,7 @@ button:disabled .new{background:var(--yel)}
 @media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.i-limbo *,.i-shrink *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
 /* ---------- Park Tycoon: theme park property game ---------- */
 .ty{flex:1;min-height:0;display:flex;justify-content:space-between;gap:calc(var(--u)*18)}
-.tyboard{flex:none;width:calc(var(--u)*786);height:calc(var(--u)*786);display:grid;grid-template:repeat(6,minmax(0,1fr))/repeat(6,minmax(0,1fr));gap:calc(var(--u)*5)}
+.tyboard{flex:1;container-type:size;height:calc(var(--u)*786);display:grid;grid-template:repeat(6,minmax(0,1fr))/repeat(6,minmax(0,1fr));gap:calc(var(--u)*5)}
 .tyboard .sq{position:relative;border-radius:calc(var(--u)*12);background:#F4EFE2;color:#141414;justify-content:space-between;overflow:hidden;line-height:1;padding:0 0 calc(var(--u)*6);gap:0}
 .tyboard .sq:disabled{opacity:1;cursor:default}
 .sq .band{width:100%;height:calc(var(--u)*24);background:var(--pc);color:#fff;font-size:calc(var(--u)*17);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*5);white-space:nowrap;text-shadow:0 1px 2px #0009}
@@ -1266,19 +1266,19 @@ button:disabled .new{background:var(--yel)}
 .tymid h1{font-size:calc(var(--u)*64);line-height:.95}
 .tymid .kinds{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*10)}
 .tymid .kinds button{height:calc(var(--u)*72);font-size:calc(var(--u)*36);border-radius:calc(var(--u)*14)}
-.tymid .slots{width:100%}
+.tymid .slots{width:100%}.tymid .slots div{flex:1;width:auto}
 .tysay{flex:1;min-height:0;display:flex;align-items:center;text-align:center;font-size:calc(var(--u)*36);line-height:1.1;color:#FFE66B}
 .tybtns{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:calc(var(--u)*10)}
 .tybtns button{height:calc(var(--u)*92);font-size:calc(var(--u)*38);border-radius:calc(var(--u)*16)}
-.tyside{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.tyside{flex:none;width:calc(var(--u)*334);display:flex;flex-direction:column;gap:calc(var(--u)*10)}
 .tytools{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
 .tytools button{height:calc(var(--u)*72);font-size:calc(var(--u)*30);border-radius:calc(var(--u)*14)}
 .typ{flex:1;min-height:0;max-height:calc(var(--u)*172);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*8);padding:calc(var(--u)*8) calc(var(--u)*14);border-radius:calc(var(--u)*16);background:#1B1D20;border:calc(var(--u)*3) solid #33373B;border-left:calc(var(--u)*14) solid var(--c)}
 .typ.on{border-color:var(--yel);border-left-color:var(--c);background:#2A2710}
 .typ.out{opacity:.4}
 .typ div{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*8)}
-.typ span{font-size:calc(var(--u)*40);white-space:nowrap}
-.typ b{font-size:calc(var(--u)*56);line-height:.95}
+.typ span{font-size:calc(var(--u)*36);white-space:nowrap}
+.typ b{font-size:calc(var(--u)*48);line-height:.95}
 .typ em{font-style:normal;font-size:calc(var(--u)*24);color:#FF9A3D}
 .typ .sets{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*6)}
 .sets u{display:flex;gap:1px;height:calc(var(--u)*30);border-radius:calc(var(--u)*5);border:calc(var(--u)*2) solid var(--pc);padding:1px;text-decoration:none}
@@ -1291,13 +1291,20 @@ button:disabled .new{background:var(--yel)}
 .typark::before,.typark::after{content:'';position:absolute;top:0;bottom:0;width:62%;background:url(tycoon-bg.jpg) left bottom/auto 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent);mask-image:linear-gradient(90deg,#000 72%,transparent)}
 .typark::before{left:0}
 .typark::after{right:0;background-position:right bottom;-webkit-mask-image:linear-gradient(270deg,#000 72%,transparent);mask-image:linear-gradient(270deg,#000 72%,transparent)}
-.typark .ty{position:relative;z-index:1;width:100%;max-width:calc(var(--u)*1520)}
+.typark .ty{position:relative;z-index:1;width:100%;max-width:calc(var(--u)*1700)}
 .typark .tymid{background:rgba(9,30,34,.6);border-color:#5CE1E6;box-shadow:0 0 calc(var(--u)*22) rgba(92,225,230,.35)}
 .typark .tytools button{background:rgba(10,14,32,.66);border-color:rgba(190,205,255,.45)}
 .typark .typ{background:rgba(12,18,40,.56);border-color:rgba(190,205,255,.28);border-left-color:var(--c);text-shadow:0 2px 4px #000}
 .typark .typ.on{background:rgba(64,50,8,.66);border-color:var(--yel);border-left-color:var(--c);box-shadow:0 0 calc(var(--u)*22) rgba(255,213,0,.35)}
 .typark .sets u{background:rgba(0,0,0,.35)}
 .tyboard .sq{box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) rgba(0,0,0,.5)}
+
+/* a wide screen makes wide squares, so their words can be bigger and stay on one line */
+@container (min-aspect-ratio:5/4){
+.sq .band{font-size:calc(var(--u)*19)}.sq .no{font-size:calc(var(--u)*44)}.sq .ride{font-size:calc(var(--u)*24);white-space:nowrap}.sq .cost{font-size:calc(var(--u)*21)}
+.sq.special .ride{font-size:calc(var(--u)*30)}
+.tymid h1{font-size:calc(var(--u)*84)}.tymid .kinds button{font-size:calc(var(--u)*46)}.tysay{font-size:calc(var(--u)*46)}.tybtns button{font-size:calc(var(--u)*48)}
+}
 
 /* money on the move: notes fly between the bank (middle of the board) and the player cards */
 .tycash{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:calc(var(--u)*58);height:calc(var(--u)*58);margin:calc(var(--u)*-29) 0 0 calc(var(--u)*-29);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*42);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #fff;box-shadow:0 0 calc(var(--u)*18) currentColor,0 4px 10px #0008;background:#168A3E}
@@ -1327,7 +1334,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '18.5', BUILT = 'Dec 31, 2026, 1:29 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '18.6', BUILT = 'Dec 31, 2026, 1:30 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
