@@ -227,7 +227,7 @@ Inspired by Killer at Flight Club.
 
 ## New Year's Eve
 
-On Dec 31 and Jan 1 (device date), small fireworks play over the menu and Last Orders only. Taps pass through; they are off with reduced motion.
+Small fireworks play behind Last Orders only, on any date (not on the menu or other games). Taps pass through; they are off with reduced motion.
 
 A drone show flies by itself behind the Last Orders screens on any date: 700 drones lift off, spell Paul, Keelie, Aaron and Karis, make a champagne toast (plus Happy New Year and the year on Dec 31 and Jan 1), land, and start again. No taps; off with reduced motion.
 
