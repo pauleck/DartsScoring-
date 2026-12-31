@@ -1426,15 +1426,24 @@ button:disabled .new{background:var(--yel)}
 .lo-duel .lo-dfoot button{flex:1;font-size:calc(var(--u)*40);font-weight:800;color:#E9C8FF;border:calc(var(--u)*3) solid #B77BE8;border-radius:calc(var(--u)*30);background:rgba(120,90,170,.4);box-shadow:0 0 calc(var(--u)*24) rgba(183,123,232,.7)}
 .lo-duel .lo-dfoot button:disabled{opacity:.7;box-shadow:none}
 .lo-duel .lo-dfoot button.lo-gold{color:#2A1600;border-color:#FFF0B0;background:linear-gradient(180deg,#FFE680,#F2A81D);box-shadow:0 0 calc(var(--u)*26) #FFB62E}
-.lo-duel.lo-dplay{flex-direction:row;padding:calc(var(--u)*24) calc(var(--u)*28)}
-.lo-dboard{height:100%;width:auto;max-width:60%;flex:none;touch-action:manipulation;filter:drop-shadow(0 0 calc(var(--u)*30) rgba(255,190,60,.6))}
-.lo-dboard [data-a]{cursor:pointer}.lo-dboard [data-a]:focus{outline:none}.lo-dboard [data-a]:active{filter:brightness(1.8)}
-.lo-dboard text{fill:#FFE27A;font-size:25px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.lo-dside{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*16)}
-.lo-duel .lo-dmissb{height:calc(var(--u)*104);font-size:calc(var(--u)*36);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #FF6F9C;border-radius:calc(var(--u)*28);background:rgba(120,30,80,.6);box-shadow:0 0 calc(var(--u)*22) rgba(255,111,156,.7)}
+.lo-duel.lo-dscore{gap:calc(var(--u)*14);padding-bottom:calc(var(--u)*24)}
+.lo-pads{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch;gap:calc(var(--u)*30)}
+.lo-pad{width:calc(var(--u)*350);min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8);padding:calc(var(--u)*18) calc(var(--u)*24);border:calc(var(--u)*4) solid var(--c);border-radius:calc(var(--u)*36);background:color-mix(in srgb,var(--c) 14%,rgba(24,14,56,.82));box-shadow:0 0 calc(var(--u)*26) var(--c)}
+.lo-pad h3{font-size:calc(var(--u)*42);line-height:1.1;color:color-mix(in srgb,var(--c) 85%,#fff)}
+.lo-pad output{display:block;font-size:calc(var(--u)*80);font-weight:800;line-height:1.25;border:calc(var(--u)*4) solid var(--c);border-radius:calc(var(--u)*20);background:rgba(10,4,30,.45)}
+.lo-pad>small{font-size:calc(var(--u)*24);color:#C9BFE0}
+.lo-keys{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:calc(var(--u)*10)}
+.lo-duel .lo-keys button{min-height:0;padding:0;font-size:calc(var(--u)*40);font-weight:800;color:#fff;border:calc(var(--u)*3) solid color-mix(in srgb,var(--c) 70%,transparent);border-radius:calc(var(--u)*16);background:color-mix(in srgb,var(--c) 24%,rgba(30,18,70,.8))}
+.lo-duel .lo-keys button.ok{background:var(--c);color:#1A0B30}.lo-duel .lo-keys button:active{filter:brightness(1.6)}.lo-duel .lo-keys button:disabled{opacity:.35}
+.lo-mid{width:calc(var(--u)*330);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(var(--u)*24)}
+.lo-mid i{margin:auto;width:calc(var(--u)*130);height:calc(var(--u)*130);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:calc(var(--u)*60);font-weight:900;color:#FFD84A;border:calc(var(--u)*5) solid #E9B949;border-radius:50%;background:rgba(60,30,60,.75);box-shadow:0 0 calc(var(--u)*26) #E9B949}
+.lo-mid strong{align-self:stretch;font-size:calc(var(--u)*40);padding:calc(var(--u)*14);border:calc(var(--u)*3) solid #E9B949;border-radius:calc(var(--u)*24);background:rgba(70,40,40,.8)}
+.lo-mid strong small{display:block;font-size:calc(var(--u)*24);font-weight:600;color:#E6DEF5}
+.lo-duel button.lo-submit{align-self:stretch;height:calc(var(--u)*150);font-size:calc(var(--u)*40);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #FFD27A;border-radius:calc(var(--u)*30);background:linear-gradient(180deg,rgba(150,100,190,.95),rgba(90,50,120,.95));box-shadow:0 0 calc(var(--u)*30) #FFB347}
+.lo-duel button.lo-submit:disabled{opacity:.45;box-shadow:none}
 .lo-dvs{display:flex;align-items:center;gap:calc(var(--u)*14)}.lo-dvs em{font-style:normal;font-size:calc(var(--u)*36);font-weight:800;color:#FFD84A}
 .lo-dvs>div{flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*30);background:color-mix(in srgb,var(--c) 16%,rgba(24,14,56,.8));font-size:calc(var(--u)*32);font-weight:700;opacity:.65}
-.lo-dvs>div.on,.lo-duel>.lo-dvs>div{opacity:1;box-shadow:0 0 calc(var(--u)*28) var(--c)}
+.lo-duel>.lo-dvs>div{opacity:1;box-shadow:0 0 calc(var(--u)*28) var(--c)}
 .lo-dvs b{font-size:calc(var(--u)*86);line-height:1.1}
 .lo-dverdict{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*6)}
 .lo-dverdict h1{font-size:calc(var(--u)*66)}
@@ -1453,7 +1462,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '22.0', BUILT = 'Dec 31, 2026, 5:56 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.0', BUILT = 'Dec 31, 2026, 6:00 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1473,7 +1482,7 @@ const GAMES = {
   duel: { name: 'Last Orders', sub: '2 to 4 players<br>Higher or lower drinking duel', min: 2, max: 4, ready: true }
 };
 const RULES = {
-  duel: ['Whoever is on the board picks a rival and calls Higher or Lower.', 'Both throw three darts. The best total for the call wins and stays on the board. The loser drinks.', 'A dart that misses the board counts 0 on Higher, 25 on Lower.', 'The same rival can’t be picked twice in a row (3 or more players).', 'Bonus sips for missing, losing to a bull, or losing to a champion on a roll. Soft drinks count too.'],
+  duel: ['Whoever is on the board picks a rival and calls Higher or Lower.', 'Both throw three darts, then type each final score and press Submit. The best score for the call wins and stays on the board. The loser drinks.', 'A dart that misses the board counts 0 on Higher, 25 on Lower: add it into the score.', 'The same rival can’t be picked twice in a row (3 or more players).', 'A bonus sip for losing to a champion on a roll. Soft drinks count too.'],
   tycoon: ['The number on each square is the dart you need. 20 is Pass Go (collect £200).', '50 draws a Chance card and 25 a Community Chest card: win or lose money, or go to Jail.', 'First to 3 hits on an unowned ride can buy it: single 1, double 2, triple 3. The dots show how close everyone is.', 'Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Own all 3 in a park, then any hit on one of them lets you add a house; after 4 houses, a hotel.', 'Double or treble someone else’s ride to duel for it: three darts each, beat the owner by enough and you buy it. Say no or lose and the rent is doubled or tripled. No duel or extra rent once they own the whole park.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
   x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
   race: ['Each player picks a horse, jockey color, and dartboard number.', 'Hit your number to gallop forward; hit an opponent\'s number to push them back!', 'First horse to cross the checkered finish line wins.'],
@@ -1506,6 +1515,7 @@ const nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
    Cricket is v 2: a turn has hits: ['20', '20', 'Bull'] instead of darts, one for every tap.
    In Pie each turn also has pie: the middle number of that round's pie. A dart outside the pie is a 'Miss'.
    In Park Tycoon a turn may have duels: [{ n: square, owner: index, scores: [owner's total, challenger's total], won }] (v 1 records had darts: [[3], [3]] instead).
+   Last Orders is v 2: a turn has no darts, only duel: { opp, call, scores: [champion's total, rival's], won, sips } (v 1 had darts).
    A turn with off: true is part of a bull-off after a tie; it also has darts. A shared win has winner null and tied: [names].
    Version 5 of Pie had no target and could end in a tie: winner null and tied: [names].
    A game with no 'ended' was left unfinished. */
@@ -1520,7 +1530,7 @@ function saveGame() {
 }
 function newRecord() {
   s.tied = s.off = null; s.offlog = []; s.bulls = [];
-  s.rec = { v: s.game === 'cricket' || s.game === 'tycoon' ? 2 : 1, id: stamp() + '-' + Math.random().toString(36).slice(2, 7), game: GAMES[s.game].name, app: VERSION, started: stamp(), ended: null, players: s.players.map((p) => FAMILY[p]), winner: null, turns: [] };
+  s.rec = { v: s.game === 'cricket' || s.game === 'tycoon' || s.game === 'duel' ? 2 : 1, id: stamp() + '-' + Math.random().toString(36).slice(2, 7), game: GAMES[s.game].name, app: VERSION, started: stamp(), ended: null, players: s.players.map((p) => FAMILY[p]), winner: null, turns: [] };
   if (s.game === 'race' || s.game === 'killer') s.rec.numbers = [...s.nums];
 }
 // done: the turn stopped early because the player won or got home, so missing darts were never thrown
@@ -5070,8 +5080,9 @@ const act = {
   // Last Orders
   dopp: (i) => { s.dopp = Number(i); s.screen = 'dcall'; },
   duelback: () => { s.screen = 'duel'; },
-  dcall: (c) => { s.dcall = c; s.dd = [[], []]; s.screen = 'dthrow'; },
-  ddart: (d) => duelDart(d === 'Miss' ? dmiss() : d === 'Bull' ? 50 : Number(d.slice(1)) * ({ D: 2, T: 3 }[d[0]] || 1), d),
+  dcall: (c) => { s.dcall = c; dclear(); s.screen = 'dthrow'; },
+  dkey: (a) => { const [k, key] = a.split('.'); duelKey(Number(k), key); },
+  dgo: duelScore,
   dnext: duelNext,
   dend: duelEnd,
   // 501
@@ -5215,44 +5226,48 @@ const act = {
 
 /* ================= Last Orders (higher or lower drinking duel) =================
    s.champ is the winner of the whole game, so the player on the board is s.turn. s.dlast is the rival just picked.
-   s.dd holds this duel's darts, [champion's, rival's], each { v, l }. Every finished duel is logged at once, so Undo can reopen it. */
+   s.dsc holds the locked scores, [champion's, rival's], and s.dtyp what has been typed. Every finished duel is logged at once, so Undo can reopen it. */
 const DCOL = ['#FF3D8B', '#2CE08B', '#FFD500', '#35B6FF'];
-const dsum = (k) => s.dd[k].reduce((a, d) => a + d.v, 0);
-const dmiss = () => s.dcall === 'hi' ? 0 : 25;
 function startDuel() {
-  s.turn = 0; s.log = []; s.champ = s.tied = null; s.dlast = null; s.dstreak = 0; s.dn = 3;
+  s.turn = 0; s.log = []; s.champ = s.tied = null; s.dlast = null; s.dstreak = 0;
   s.dsips = s.players.map(() => 0); s.dwins = s.players.map(() => 0); s.screen = 'duel'; newRecord();
 }
-function duelDart(v, l) {
+const dval = (k) => s.dsc[k] ?? (s.dtyp[k] === '' ? null : Number(s.dtyp[k]));
+const dclear = () => { s.dsc = [null, null]; s.dtyp = ['', '']; s.dlk = 0; };
+// A keypad press for player k: a digit, 'del' or 'ok' (which locks the score in)
+function duelKey(k, key) {
   if (s.screen !== 'dthrow') return;
-  const k = s.dd[0].length < s.dn ? 0 : 1;
-  s.dd[k].push({ v, l });
-  if (s.dd[1].length === s.dn) duelScore();
+  if (key === 'del') { s.dtyp[k] = s.dsc[k] === null ? s.dtyp[k].slice(0, -1) : String(s.dsc[k]); s.dsc[k] = null; }
+  else if (s.dsc[k] !== null) return;
+  else if (key === 'ok') { if (s.dtyp[k] === '') return; s.dsc[k] = Number(s.dtyp[k]); }
+  else { const next = String(Number(s.dtyp[k] + key)); if (Number(next) > 180) return; s.dtyp[k] = next; }
+  s.dlk = k;
 }
 function duelScore() {
-  const a = dsum(0), b = dsum(1), tie = a === b;
-  s.log.push({ turn: s.turn, dlast: s.dlast, dstreak: s.dstreak, dsips: [...s.dsips], dwins: [...s.dwins], dopp: s.dopp, dcall: s.dcall, dd: s.dd.map((x) => [...x]) });
-  const champWon = s.dcall === 'hi' ? a > b : a < b, w = champWon ? s.turn : s.dopp, l = champWon ? s.dopp : s.turn, k = champWon ? 1 : 0;
+  const a = dval(0), b = dval(1); if (s.screen !== 'dthrow' || a === null || b === null) return;
+  s.dsc = [a, b];
+  const tie = a === b;
+  s.log.push({ turn: s.turn, dlast: s.dlast, dstreak: s.dstreak, dsips: [...s.dsips], dwins: [...s.dwins], dopp: s.dopp, dcall: s.dcall, dsc: [a, b] });
+  const champWon = s.dcall === 'hi' ? a > b : a < b, w = champWon ? s.turn : s.dopp, l = champWon ? s.dopp : s.turn;
   let sips = 1; const why = [];
   if (tie) { s.dsips[s.turn]++; s.dsips[s.dopp]++; s.dres = { tie: true }; }
   else {
-    if (s.dd[k].some((d) => d.l === 'Miss')) { sips++; why.push('Missed the board: +1'); }
-    if (s.dd[1 - k].some((d) => d.l === 'Bull')) { sips++; why.push('Lost to a bullseye: +1'); }
     if (champWon && s.dstreak >= 2) { sips++; why.push('Champion on a roll: +1'); }
     s.dsips[l] += sips; s.dwins[w]++; s.dres = { w, l, sips, why };
   }
-  collect(s.turn, s.dd[0].map((d) => d.l), true, false, { duel: { opp: s.dopp, call: s.dcall, darts: s.dd[1].map((d) => d.l), won: tie ? null : w, sips: tie ? 1 : sips } });
+  collect(s.turn, [], true, false, { duel: { opp: s.dopp, call: s.dcall, scores: [a, b], won: tie ? null : w, sips: tie ? 1 : sips } });
   s.screen = 'dres';
 }
-// Takes back one dart, reopening the last duel if this one has none yet
+// Clears the score last typed; with nothing typed, reopens the last duel with its scores
 function duelUndo() {
-  if (s.screen === 'dthrow' && s.dd[0].length) { (s.dd[1].length ? s.dd[1] : s.dd[0]).pop(); return; }
+  if (s.screen === 'dthrow' && (dval(0) !== null || dval(1) !== null)) { const k = dval(s.dlk) !== null ? s.dlk : 1 - s.dlk; s.dsc[k] = null; s.dtyp[k] = ''; return; }
   const t = s.log.pop(); if (!t) return;
-  uncollect(); Object.assign(s, t); s.champ = s.tied = null; s.dd[1].pop(); s.screen = 'dthrow';
+  const { dsc, ...was } = t;
+  uncollect(); Object.assign(s, was); s.champ = s.tied = null; s.dsc = [null, null]; s.dtyp = dsc.map(String); s.dlk = 1; s.screen = 'dthrow';
 }
 function duelNext() {
   const r = s.dres;
-  if (r.tie) { s.dd = [[], []]; s.screen = 'dthrow'; return; }
+  if (r.tie) { dclear(); s.screen = 'dthrow'; return; }
   s.dstreak = r.w === s.turn ? s.dstreak + 1 : 1; s.dlast = s.dopp; s.turn = r.w; s.screen = 'duel';
 }
 // Fewest sips is the soberest and wins; a level score goes to whoever won more duels
@@ -5308,29 +5323,16 @@ function loGlass(p, cls = '') {
 const loArrow = (up) => `<svg class="lo-arrow" aria-hidden="true" viewBox="0 0 160 160"><defs><linearGradient id="lo${up ? 'Up' : 'Dn'}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${up ? '#B6FFD0' : '#9FF3FF'}"/><stop offset="1" stop-color="${up ? '#22B46A' : '#2479D8'}"/></linearGradient></defs>
   <g transform="${up ? '' : 'rotate(180 80 80)'}"><path d="M80 14L136 78Q139 85 130 85H108V140Q108 147 101 147H59Q52 147 52 140V85H30Q21 85 24 78Z" fill="url(#lo${up ? 'Up' : 'Dn'})" stroke="${up ? '#8CFFB8' : '#8AE8FF'}" stroke-width="5" stroke-linejoin="round"/><path d="M80 26L45 70M63 90V130" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5" fill="none"/></g>
   ${up ? loBurst(137, 30, 22, '#FFC766', 16) + '<circle cx="24" cy="120" r="9" fill="none" stroke="#B6FFD0" stroke-width="2"/><circle cx="34" cy="20" r="5" fill="none" stroke="#B6FFD0" stroke-width="2"/>' + loStar(140, 118, 8, '#FFE27A', 'tw') : loStar(140, 36, 14, '#8FE8FF', 'tw') + loStar(20, 124, 11, '#8FE8FF', 'tw') + loStar(146, 112, 7, '#8FE8FF', 'tw') + loStar(22, 40, 6, '#8FE8FF', 'tw')}</svg>`;
-// The party dartboard: midnight and champagne beds, ruby and emerald rings, gold wire and a rim of chasing bulbs
-function duelBoard() {
-  const at = (r, i) => { const a = (i * 18 - 9) * Math.PI / 180; return `${(r * Math.sin(a)).toFixed(1)} ${(-r * Math.cos(a)).toFixed(1)}`; };
-  const hit = (a, label) => `role="button" tabindex="0" data-a="ddart:${a}" aria-label="${label}"`;
-  const grad = (id, a, b) => `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="180"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
-  let out = `<svg class="lo-dboard" viewBox="-232 -232 464 464"><defs>${grad('loDark', '#3B2A7A', '#160C3D')}${grad('loPale', '#FFF9E3', '#F2CF85')}${grad('loRuby', '#FF6AAE', '#D5145F')}${grad('loJade', '#4BF0CF', '#079C86')}
-    <linearGradient id="loGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset=".5" stop-color="#D99A1E"/><stop offset="1" stop-color="#FFE27A"/></linearGradient></defs>
-    <circle r="226" fill="url(#loGold)"/><circle r="212" fill="#120A30" ${hit('Miss', 'Missed the board')}/>`;
-  for (let i = 0; i < 32; i++) { const a = i * Math.PI / 16; out += `<circle class="tw" style="animation-delay:-${i % 2 * .6}s" cx="${(219 * Math.sin(a)).toFixed(1)}" cy="${(-219 * Math.cos(a)).toFixed(1)}" r="5" fill="#FFFDF0" pointer-events="none"/>`; }
-  RING.forEach((n, i) => {
-    [[34, 92, 'S', 'Single'], [92, 120, 'T', 'Triple'], [120, 150, 'S', 'Single'], [150, 180, 'D', 'Double']].forEach(([r, R, m, word]) => {
-      const fill = m === 'S' ? (i % 2 ? 'loPale' : 'loDark') : (i % 2 ? 'loJade' : 'loRuby');
-      out += `<path d="M${at(r, i)}L${at(R, i)}A${R} ${R} 0 0 1 ${at(R, i + 1)}L${at(r, i + 1)}A${r} ${r} 0 0 0 ${at(r, i)}Z" fill="url(#${fill})" stroke="#E9B949" stroke-width="1.6" ${hit(m + n, word + ' ' + n)}/>`;
-    });
-    const a = i * Math.PI / 10;
-    out += `<text x="${(196 * Math.sin(a)).toFixed(1)}" y="${(-196 * Math.cos(a)).toFixed(1)}">${n}</text>`;
-  });
-  const star = Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, r = i % 2 ? 5 : 12; return `${(r * Math.sin(a)).toFixed(1)},${(-r * Math.cos(a)).toFixed(1)}`; }).join(' ');
-  return out + `<circle r="34" fill="url(#loJade)" stroke="#FFE27A" stroke-width="3" ${hit('S25', 'Outer bull, 25')}/><circle r="17" fill="url(#loRuby)" stroke="#FFE27A" stroke-width="3" ${hit('Bull', 'Bull, 50')}/><polygon points="${star}" fill="#FFF3B0" pointer-events="none"/></svg>`;
-}
-const duelTools = () => `<div class="lo-dtools">${btn('leave', 'Menu', 'line')}${btn('info:duel', 'Rules', 'line')}${btn('undo', 'Undo', 'line', off(!(s.log.length || (s.screen === 'dthrow' && s.dd[0].length))))}</div>`;
+const duelTools = () => `<div class="lo-dtools">${btn('leave', 'Menu', 'line')}${btn('info:duel', 'Rules', 'line')}${btn('undo', 'Undo', 'line', off(!(s.log.length || (s.screen === 'dthrow' && (dval(0) !== null || dval(1) !== null)))))}</div>`;
 const loName = (p) => `<b class="lo-name" style="${dpal(p)}">${nm(p)}</b>`;
-const duelVs = (live) => { const up = s.dd[0].length < s.dn ? 0 : 1; return `<div class="lo-dvs">${[s.turn, s.dopp].map((p, k) => `<div class="${live && k === up ? 'on' : ''}" style="${dpal(p)}"><span>${k ? '⚔️' : '👑'} ${nm(p)}</span><b>${s.dd[k].length ? dsum(k) : '–'}</b><small>${s.dd[k].map((d) => d.l).join(' · ') || '&nbsp;'}</small></div>`).join('<em>VS</em>')}</div>`; };
+const duelVs = () => `<div class="lo-dvs">${[s.turn, s.dopp].map((p, k) => `<div style="${dpal(p)}"><span>${k ? '⚔️' : '👑'} ${nm(p)}</span><b>${s.dsc[k]}</b></div>`).join('<em>VS</em>')}</div>`;
+// One player's score box and keypad on the Enter Final Score screen
+const duelPad = (p, k) => {
+  const done = s.dsc[k] !== null, v = dval(k);
+  const key = (a, label, cls = '', dis = false) => btn(`dkey:${k}.${a}`, label, cls, `aria-label="${nm(p)} ${label}" ${off(dis)}`);
+  return `<div class="lo-pad${done ? ' done' : ''}" style="${dpal(p)}"><h3>${k ? '' : '👑 '}${nm(p)}</h3><output>${v ?? '–'}</output><small>${done ? '✓ Locked in' : `${nm(p)}’s final score`}</small>
+    <div class="lo-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => key(n, n, '', done)).join('')}${key('del', 'DEL')}${key(0, 0, '', done)}${key('ok', 'OK', 'ok', done || v === null)}</div></div>`;
+};
 
 /* ================= pieces ================= */
 const btn = (a, label, cls = '', extra = '') => `<button data-a="${a}" class="${cls}" ${extra}>${label}</button>`;
@@ -7395,14 +7397,11 @@ const screens = {
   dcall: () => `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}<em>VS</em>${loName(s.dopp)}</h1><p>${nm(s.turn)}, make your call</p></div>${duelTools()}</div>
     <div class="lo-dpick lo-calls">${[['hi', 'HIGHER', 'Top score wins • miss = 0', '#4BE38C'], ['lo', 'LOWER', 'Low score wins • miss = 25', '#4CC3FF']].map(([c, word, note, col]) => btn('dcall:' + c, `${loArrow(c === 'hi')}<b>${word}</b><small>${note}</small>`, 'lo-dcard', `style="--c:${col}"`)).join('')}</div>
     <div class="lo-back">${btn('duelback', 'Back', '')}</div></div>`,
-  dthrow: () => {
-    const up = s.dd[0].length < s.dn ? 0 : 1, who = up ? s.dopp : s.turn;
-    return `<div class="lo-duel lo-dplay">${loScene()}${duelBoard()}<div class="lo-dside">${duelTools()}<h2>${s.dcall === 'hi' ? '⬆️ Higher wins' : '⬇️ Lower wins'}</h2>${duelVs(true)}
-      <p><strong style="${dpal(who)}">${nm(who)}</strong>, dart ${s.dd[up].length + 1} of ${s.dn}<br>Tap where it landed</p>${btn('ddart:Miss', `Missed the board (${dmiss()})`, 'white lo-dmissb')}</div></div>`;
-  },
+  dthrow: () => `<div class="lo-duel lo-dscore">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}<em>VS</em>${loName(s.dopp)}</h1><p>Enter Final Score</p></div>${duelTools()}</div>
+    <div class="lo-pads">${duelPad(s.turn, 0)}<div class="lo-mid"><i>VS</i><strong>${s.dcall === 'hi' ? '⬆️ Higher wins' : '⬇️ Lower wins'}<small>Missed dart = ${s.dcall === 'hi' ? 0 : 25}</small></strong>${btn('dgo', 'Submit Scores &amp; Finish', 'lo-submit', off(dval(0) === null || dval(1) === null))}</div>${duelPad(s.dopp, 1)}</div></div>`,
   dres: () => {
     const r = s.dres;
-    return `<div class="lo-duel">${loScene()}${duelTools()}${duelVs(false)}<div class="lo-dverdict">${r.tie ? `<div class="lo-cheers">${loGlass(s.turn, 'l')}${loGlass(s.dopp, 'r')}</div><h1>Dead heat!</h1><p>Both take a sip, then throw again.</p>`
+    return `<div class="lo-duel">${loScene()}${duelTools()}${duelVs()}<div class="lo-dverdict">${r.tie ? `<div class="lo-cheers">${loGlass(s.turn, 'l')}${loGlass(s.dopp, 'r')}</div><h1>Dead heat!</h1><p>Both take a sip, then throw again.</p>`
       : `<div class="lo-cheers">${loGlass(r.l)}</div><h1><strong style="${dpal(r.l)}">${nm(r.l)}</strong> drinks ${r.sips} sip${r.sips > 1 ? 's' : ''}!</h1><p>${nm(r.w)} stays on the board${r.why.length ? '<br><small>' + r.why.join(' · ') + '</small>' : ''}</p>`}</div>
       <div class="lo-dfoot">${btn('dnext', r.tie ? '🥂 Rematch' : 'Next duel ▶', 'lo-gold')}</div></div>`;
   },
@@ -7646,7 +7645,7 @@ const screens = {
   }
 };
 const SPEAK = {
-  duel: () => `${nm(s.turn)}, pick your rival`, dcall: () => 'Higher or lower?', dthrow: () => `${nm(s.dd[0].length < s.dn ? s.turn : s.dopp)} to throw`,
+  duel: () => `${nm(s.turn)}, pick your rival`, dcall: () => 'Higher or lower?', dthrow: () => `${nm(s.turn)} against ${nm(s.dopp)}: enter the scores`,
   dres: () => s.dres.tie ? 'Dead heat' : `${nm(s.dres.l)} drinks ${s.dres.sips}`, dwin: () => nm(s.champ) + ' wins Last Orders',
   tycoon: () => `${nm(s.turn)}. ${s.tsay}`, tyover: () => nm(s.champ) + ' wins',
   board: () => { const g = standing(); return g.won ? 'Finished' : g.bust ? 'Bust' : `${nm(s.turn)}, ${g.left} left, ${g.more} darts`; }, win: () => nm(s.turn) + ' wins',

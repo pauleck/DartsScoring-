@@ -216,12 +216,12 @@ Inspired by Killer at Flight Club.
 
 ## Game 8: Last Orders (higher or lower drinking duel)
 
-- Last on the menu. Its screens sit on a New Year's Eve scene (city, clock tower showing the real time, party lights, champagne) with a gold-rimmed party dartboard.
+- Last on the menu. Its screens sit on a New Year's Eve scene (city, clock tower showing the real time, party lights, champagne).
 
 - 2 to 4 players; throwing order is random, and the first one is on the board.
-- The player on the board picks a rival and calls Higher or Lower. Each always throws 3 darts and the totals are compared.
-- The winner stays on; the loser drinks 1 sip. +1 for missing the board, +1 for losing to a bull, +1 when a champion with 2 or more wins in a row wins again.
-- A miss scores 0 on Higher and 25 on Lower. A level score: both sip and throw again.
+- The player on the board picks a rival and calls Higher or Lower. Each throws 3 darts. Both final scores are typed on their own keypads (0 to 180) and Submit compares them.
+- The winner stays on; the loser drinks 1 sip. +1 when a champion with 2 or more wins in a row wins again.
+- A miss counts 0 on Higher and 25 on Lower; players add it into the score. A level score: both sip and throw again.
 - The rival just picked can't be picked next (3 or more players).
 - "Last orders! Finish" ends the game: fewest sips wins, then most duels won.
 
