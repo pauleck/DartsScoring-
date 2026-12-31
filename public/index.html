@@ -1286,6 +1286,12 @@ button:disabled .new{background:var(--yel)}
 .sets u i.got{background:var(--pc)}
 .sets u.full{box-shadow:0 0 0 calc(var(--u)*3) #fff}
 
+/* money on the move: notes fly between the bank (middle of the board) and the player cards */
+.tycash{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:calc(var(--u)*58);height:calc(var(--u)*58);margin:calc(var(--u)*-29) 0 0 calc(var(--u)*-29);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*42);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #fff;box-shadow:0 0 calc(var(--u)*18) currentColor,0 4px 10px #0008;background:#168A3E}
+.tycash.lose{background:#C62828}
+.tyamt{position:fixed;left:0;top:0;z-index:21;pointer-events:none;white-space:nowrap;font-size:calc(var(--u)*76);font-weight:800;color:#5CFF8A;text-shadow:0 0 8px #000,0 3px 6px #000,0 0 2px #000}
+.tyamt.lose{color:#FF6B61}
+
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
 :root{--u:min(100vh / 1194,100vw / 834)}
@@ -1302,7 +1308,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '18.0', BUILT = 'Dec 31, 2026, 10:49 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '18.1', BUILT = 'Dec 31, 2026, 11:09 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4538,7 +4544,7 @@ const TY_KEYS = ['cash', 'own', 'jail', 'gone', 'turn', 'tdarts', 'tsay', 'toffe
 const tyKeep = () => s.log.push({ was: JSON.stringify(Object.fromEntries(TY_KEYS.map((k) => [k, s[k]]))), recLen: s.rec.turns.length });
 function tyUndo() {
   const t = s.log.pop(); if (!t) return;
-  Object.assign(s, JSON.parse(t.was)); s.rec.turns.length = t.recLen; s.rec.ended = s.rec.winner = null; delete s.rec.tied; s.champ = s.tied = null; saveGame(); s.screen = 'tycoon';
+  tyMoves = []; tyClear(); Object.assign(s, JSON.parse(t.was)); s.rec.turns.length = t.recLen; s.rec.ended = s.rec.winner = null; delete s.rec.tied; s.champ = s.tied = null; saveGame(); s.screen = 'tycoon';
 }
 function startTycoon() {
   s.cash = s.players.map(() => TY_START); s.jail = s.players.map(() => false); s.gone = s.players.map(() => false); s.own = {};
@@ -4554,7 +4560,7 @@ function tyDart(n) {                                       // n = 0 is a miss
     return;
   }
   if (!n) s.tsay = 'Missed';
-  else if (n === 20) { s.cash[t] += TY_GO; s.tsay = `Pass Go! Collect ${gbp(TY_GO)}`; }
+  else if (n === 20) { s.cash[t] += TY_GO; tyMoney(null, t, TY_GO); s.tsay = `Pass Go! Collect ${gbp(TY_GO)}`; }
   else if (n === TY_JAIL) { s.jail[t] = true; s.tstop = true; s.tsay = 'Go to Jail! Turn over.'; }
   else {
     const { park, ride } = TY_RIDE[n], o = s.own[n];
@@ -4572,7 +4578,7 @@ function tyDart(n) {                                       // n = 0 is a miss
   }
 }
 function tyPay(t, to, rent, ride) {
-  const paid = Math.min(rent, s.cash[t]); s.cash[t] -= paid; s.cash[to] += paid;
+  const paid = Math.min(rent, s.cash[t]); s.cash[t] -= paid; s.cash[to] += paid; tyMoney(t, to, paid);
   if (paid === rent) { s.tsay = `${ride}: pay ${nm(to)} ${gbp(rent)} rent`; return; }
   s.gone[t] = true; s.tstop = true; s.tsay = `${nm(t)} can’t pay ${gbp(rent)} and is out!`;
   for (const n of Object.keys(s.own)) if (s.own[n].p === t) delete s.own[n];
@@ -4582,8 +4588,8 @@ function tyBuy(yes) {
   tyKeep(); s.toffer = null;
   const t = s.turn, { park, ride } = TY_RIDE[offer.n];
   if (!yes) { s.tsay = 'No thanks'; return; }
-  if (offer.buy) { s.cash[t] -= park.price; s.own[offer.n] = { p: t, h: 0 }; s.tsay = tyFull(park, t) ? `You own all of ${park.name}! Rent doubled.` : `${ride} is yours!`; }
-  else { s.cash[t] -= park.house; const h = ++s.own[offer.n].h; s.tsay = h === 5 ? `Hotel on ${ride}!` : `House ${h} on ${ride}`; }
+  if (offer.buy) { s.cash[t] -= park.price; tyMoney(t, null, park.price); s.own[offer.n] = { p: t, h: 0 }; s.tsay = tyFull(park, t) ? `You own all of ${park.name}! Rent doubled.` : `${ride} is yours!`; }
+  else { s.cash[t] -= park.house; tyMoney(t, null, park.house); const h = ++s.own[offer.n].h; s.tsay = h === 5 ? `Hotel on ${ride}!` : `House ${h} on ${ride}`; }
 }
 function tyFinish(winners) {
   s.champ = winners[0]; s.tied = winners.length > 1 ? winners : null;
@@ -4603,6 +4609,41 @@ function tyEnd() {
   tyKeep(); tyRecordTurn();
   const alive = s.players.map((_, i) => i).filter((i) => !s.gone[i]), best = Math.max(...alive.map(tyWorth));
   tyFinish(alive.filter((i) => tyWorth(i) === best));
+}
+/* Money animation. tyMoney queues a move (null is the bank); draw() plays it once the screen is up. Not saved, so Undo replays nothing. */
+let tyMoves = [];
+const tyMoney = (from, to, amt) => { if (amt > 0) tyMoves.push({ from, to, amt }); };
+function tyClear() { document.querySelectorAll('.tycash,.tyamt').forEach((e) => e.remove()); }
+function tyAnimate() {
+  const moves = tyMoves; tyMoves = [];
+  const cards = app.querySelectorAll('.typ'), bank = app.querySelector('.tymid');
+  if (!moves.length || !bank) return;
+  tyClear();
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const turn = matchMedia('(orientation:portrait) and (pointer:coarse)').matches ? ' rotate(90deg)' : '';
+  const mid = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const at = ([x, y], size = 1) => `translate(${x}px,${y}px)${turn} scale(${size})`;
+  const put = (cls, text, frames, opts) => {
+    const e = document.createElement('div'); e.className = cls; e.textContent = text; e.setAttribute('aria-hidden', 'true'); document.body.appendChild(e);
+    e.animate(frames, { fill: 'both', ...opts }).onfinish = () => e.remove();
+  };
+  // the amount floats up over a player's card
+  const label = (i, text, lose, delay) => put('tyamt' + (lose ? ' lose' : ''), text, [0, .15, .8, 1].map((o, k) => {
+    const [x, y] = mid(cards[i]);
+    return { offset: o, opacity: k === 0 || k === 3 ? 0 : 1, transform: `${at([x, y - k * 8], k === 1 ? 1.2 : 1)} translate(-50%,-50%)` };
+  }), { duration: 1700, delay });
+  for (const { from, to, amt } of moves) {
+    const a = mid(from === null ? bank : cards[from]), b = mid(to === null ? bank : cards[to]);
+    const count = Math.min(14, 6 + Math.floor(amt / 40));
+    if (!still) for (let k = 0; k < count; k++) {
+      // each note takes its own arc, so they stream rather than stack
+      const spread = (Math.random() - .5) * 220, via = [(a[0] + b[0]) / 2 + spread * .4, (a[1] + b[1]) / 2 - 90 + spread];
+      put('tycash' + (to === null ? ' lose' : ''), '£', [{ transform: at(a, .3), opacity: 0 }, { transform: at(a, 1), opacity: 1, offset: .12 }, { transform: at(via, 1.35), opacity: 1, offset: .55 }, { transform: at(b, .7), opacity: 1, offset: .93 }, { transform: at(b, .2), opacity: 0 }],
+        { duration: 1000, delay: k * 70, easing: 'ease-in-out' });
+    }
+    if (from !== null) label(from, '−' + gbp(amt), true, 0);
+    if (to !== null) label(to, '+' + gbp(amt), false, still ? 0 : 700);
+  }
 }
 function tycoonScreen() {
   const t = s.turn, n = s.players.length, col = (p) => LINES[s.players[p]], done = tyDone(), locked = done || !!s.toffer;
@@ -7355,6 +7396,7 @@ function draw() {
   }
   app.className = '';
   app.innerHTML = screens[s.screen]();
+  if (s.screen === 'tycoon') tyAnimate(); else { tyMoves = []; tyClear(); }
   if (focus) app.querySelector(`[data-a="${focus}"]`)?.focus({ preventScroll: true });
   if (s.screen === 'graph') (s.look === 'added' ? addGraph : raceGraph)(app.querySelector('.plot svg'), graphData());
   if (s.screen === 'assign') runDeal(app.querySelector('.kboard')); else cancelAnimationFrame(dealAnim);

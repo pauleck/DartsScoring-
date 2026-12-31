@@ -205,6 +205,7 @@ Inspired by Killer at Flight Club.
 - Hitting 5 sends you to Jail and ends the turn. Only a 5 gets you out, and the other darts that turn then count
 - Not enough money for the rent: pay what you have and you are out; your rides go back on sale
 - Last one standing wins. **Finish** ends early: richest (cash, rides, houses) wins
+- Money moving flies as £ notes: bank (middle of the board) to player, player to bank, or player to player for rent, with the amount over each card (`tyAnimate`)
 - Prices and rents are in `TY_PARKS`
 
 ## Endings (every game)
