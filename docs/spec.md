@@ -195,6 +195,18 @@ Inspired by Killer at Flight Club.
 - Left: a circular dartboard with only the assigned slices lit in each player's color, split into 3 concentric segments, with each player's number, name, skull badge (once a Killer) and 3 life bars outside their slice; the current thrower's slice pops out larger
 - Tap a player's name badge, or the inner, middle or outer band of their slice for 1, 2 or 3 hits. Segments show points; a Killer's slice flashes. Buttons sit in a left column (Menu, Undo, Miss, Next)
 
+## Game 7: Park Tycoon (first draft)
+
+- 2 to 4 players in a random order, three darts a turn, £1,500 each
+- A ring of 20 squares, one per dart number: 20 is Pass Go (£200), 5 is Jail, the other 18 are rides in six theme parks
+- Double or triple on an unowned ride: the chance to buy it. A single does nothing
+- Any hit on another player's ride: pay rent. A whole park doubles it; houses replace the doubling with bigger rent
+- Double or triple on your own ride: buy a house, then a hotel after four. A whole park is not needed
+- Hitting 5 sends you to Jail and ends the turn. Only a 5 gets you out, and the other darts that turn then count
+- Not enough money for the rent: pay what you have and you are out; your rides go back on sale
+- Last one standing wins. **Finish** ends early: richest (cash, rides, houses) wins
+- Prices and rents are in `TY_PARKS`
+
 ## Endings (every game)
 
 The winner's name drops in letter by letter, then the others slide in from last place up (`finale`). Fireworks go off behind for about 30 seconds, some in the game's own shape: X for Cricket, W for Pie, a horseshoe for Horse Race, a skull and crossbones for Killer, dartboards for all (`fireworks`). No motion when the device asks for less.

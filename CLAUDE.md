@@ -2,7 +2,7 @@
 
 Live site: https://dartsscoring.eccleston.workers.dev
 
-Scoreboard for an 11-inch tablet mounted beside a dartboard. Games: 501, Horse Race, Clean Sweep, Cricket, Pie, Killer.
+Scoreboard for an 11-inch tablet mounted beside a dartboard. Games: 501, Horse Race, Clean Sweep, Cricket, Pie, Killer, Park Tycoon.
 Rules and design notes are in `docs/spec.md`.
 
 ## Deploying

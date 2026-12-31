@@ -160,6 +160,7 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .games button[data-a="game:snakes"] b{color:#2E1E0A;text-shadow:none}.games button[data-a="game:snakes"] span{color:#4A3A12}
 .games button[data-a="game:limbo"]{background:linear-gradient(160deg,#B83E76,#6E2144);border-color:#FF99C8;color:#7CE0FF}
 .games button[data-a="game:shrink"]{background:linear-gradient(160deg,#C87D0A,#7A4904);border-color:#FFD500;color:#FF4D4D}
+.games button[data-a="game:tycoon"]{background:linear-gradient(160deg,#0E7C86,#053A40);border-color:#5CE1E6;color:#FFD84A}
 .games button[data-a="game:nfl"]{background:linear-gradient(160deg,#167038,#093318);border-color:#FFFFFF;color:#FFD84A}
 .people button{font-size:calc(var(--u)*110)}
 .people small{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*40);font-weight:600}
@@ -1243,6 +1244,48 @@ button:disabled .new{background:var(--yel)}
 .spin .in{animation:light .35s 2.72s both}@keyframes light{from{fill:#8E9499;font-size:62px}}
 .serve{animation:serve .45s 2.55s cubic-bezier(.3,1.4,.5,1) both}@keyframes serve{from{transform:scale(.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.games svg *,.i-pie *,.i-killer *,.i-snakes *,.i-limbo *,.i-shrink *,.kpopin,.spin *,.serve{animation:none!important}.games .wind,.i-pie .steam,.i-pie .bite{display:none}}
+/* ---------- Park Tycoon: theme park property game ---------- */
+.ty{flex:1;min-height:0;display:flex;justify-content:space-between;gap:calc(var(--u)*18)}
+.tyboard{flex:none;width:calc(var(--u)*786);height:calc(var(--u)*786);display:grid;grid-template:repeat(6,minmax(0,1fr))/repeat(6,minmax(0,1fr));gap:calc(var(--u)*5)}
+.tyboard .sq{position:relative;border-radius:calc(var(--u)*12);background:#F4EFE2;color:#141414;justify-content:space-between;overflow:hidden;line-height:1;padding:0 0 calc(var(--u)*6);gap:0}
+.tyboard .sq:disabled{opacity:1;cursor:default}
+.sq .band{width:100%;height:calc(var(--u)*24);background:var(--pc);color:#fff;font-size:calc(var(--u)*17);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*5);white-space:nowrap;text-shadow:0 1px 2px #0009}
+.sq .no{font-size:calc(var(--u)*46);line-height:.85}
+.sq .ride{font-size:calc(var(--u)*19);font-weight:700;padding:0 calc(var(--u)*3);line-height:.95}
+.sq .cost{font-size:calc(var(--u)*18);font-weight:600;white-space:nowrap}
+.sq.owned{box-shadow:inset 0 0 0 calc(var(--u)*6) var(--oc)}
+.sq.owned .cost{background:var(--oc);color:#fff;border-radius:99px;padding:calc(var(--u)*1) calc(var(--u)*8);text-shadow:0 1px 2px #0009}
+.sq .homes{position:absolute;right:calc(var(--u)*7);top:calc(var(--u)*27);display:flex;flex-direction:column;gap:calc(var(--u)*3)}
+.sq .homes i{width:calc(var(--u)*13);height:calc(var(--u)*13);background:#168A3E;border:calc(var(--u)*2) solid #fff;border-radius:2px}
+.sq .homes i.hotel{width:calc(var(--u)*18);height:calc(var(--u)*24);background:#D62828}
+.sq.special{background:#FFD500;justify-content:center;gap:calc(var(--u)*3);padding:0}
+.sq.special.jail{background:#F08A1D}
+.sq .who{position:absolute;left:calc(var(--u)*6);bottom:calc(var(--u)*5);display:flex;gap:2px}
+.sq .who i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:var(--c);border:2px solid #111}
+.tymid{grid-area:2/2/6/6;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);margin:calc(var(--u)*6);padding:calc(var(--u)*16);border-radius:calc(var(--u)*22);background:#10331F;border:calc(var(--u)*3) solid #3DDC6B}
+.tymid h1{font-size:calc(var(--u)*64);line-height:.95}
+.tymid .kinds{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*10)}
+.tymid .kinds button{height:calc(var(--u)*72);font-size:calc(var(--u)*36);border-radius:calc(var(--u)*14)}
+.tymid .slots{width:100%}
+.tysay{flex:1;min-height:0;display:flex;align-items:center;text-align:center;font-size:calc(var(--u)*36);line-height:1.1;color:#FFE66B}
+.tybtns{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:calc(var(--u)*10)}
+.tybtns button{height:calc(var(--u)*92);font-size:calc(var(--u)*38);border-radius:calc(var(--u)*16)}
+.tyside{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.tytools{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
+.tytools button{height:calc(var(--u)*72);font-size:calc(var(--u)*30);border-radius:calc(var(--u)*14)}
+.typ{flex:1;min-height:0;max-height:calc(var(--u)*172);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*8);padding:calc(var(--u)*8) calc(var(--u)*14);border-radius:calc(var(--u)*16);background:#1B1D20;border:calc(var(--u)*3) solid #33373B;border-left:calc(var(--u)*14) solid var(--c)}
+.typ.on{border-color:var(--yel);border-left-color:var(--c);background:#2A2710}
+.typ.out{opacity:.4}
+.typ div{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*8)}
+.typ span{font-size:calc(var(--u)*40);white-space:nowrap}
+.typ b{font-size:calc(var(--u)*56);line-height:.95}
+.typ em{font-style:normal;font-size:calc(var(--u)*24);color:#FF9A3D}
+.typ .sets{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*6)}
+.sets u{display:flex;gap:1px;height:calc(var(--u)*30);border-radius:calc(var(--u)*5);border:calc(var(--u)*2) solid var(--pc);padding:1px;text-decoration:none}
+.sets u i{flex:1;border-radius:2px}
+.sets u i.got{background:var(--pc)}
+.sets u.full{box-shadow:0 0 0 calc(var(--u)*3) #fff}
+
 /* Horizontal only. A phone or tablet held upright gets the same horizontal screen, turned on its side. */
 @media(orientation:portrait) and (pointer:coarse){
 :root{--u:min(100vh / 1194,100vw / 834)}
@@ -1259,7 +1302,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.26', BUILT = 'Dec 31, 2026, 10:36 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '18.0', BUILT = 'Dec 31, 2026, 10:49 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1274,9 +1317,11 @@ const GAMES = {
   snakes: { name: 'Snakes & Ladders', sub: '2 to 4 players<br>Darts are the dice', min: 2, max: 4, ready: true },
   limbo: { name: 'Limbo', sub: '2 to 4 players<br>Stay under the bar', min: 2, max: 4, ready: true },
   shrink: { name: 'Shrink Zone', sub: '2 to 4 players<br>Yellow shrinks each round', min: 2, max: 4, ready: true },
-  nfl: { name: 'Gridiron', sub: '2 players<br>Drive for the touchdown', min: 2, max: 2, ready: true }
+  nfl: { name: 'Gridiron', sub: '2 players<br>Drive for the touchdown', min: 2, max: 2, ready: true },
+  tycoon: { name: 'Park Tycoon', sub: '2 to 4 players<br>Buy the rides, charge the rent', min: 2, max: 4, ready: true }
 };
 const RULES = {
+  tycoon: ['The number on each square is the dart you need. 20 is Pass Go (collect £200).', 'Double or triple an unowned ride to buy it. Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Double or triple your own ride to add a house; after 4 houses, a hotel.', 'Hit 5 and you go to Jail: your turn ends, and only a 5 gets you out.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
   x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
   race: ['Each player picks a horse, jockey color, and dartboard number.', 'Hit your number to gallop forward; hit an opponent\'s number to push them back!', 'First horse to cross the checkered finish line wins.'],
   sweep: ['Hit every number from 1 to 20 three times each (60 hits total).', 'Singles count 1, Doubles count 2, Triples count 3.', 'First player to sweep the whole board wins.'],
@@ -4463,6 +4508,127 @@ function mountHorse3D(el) {
   tick();
 }
 
+/* ================= Park Tycoon rules =================
+   A property game on a ring of 20 squares, one for each number on the board: 20 is Pass Go, 5 is Jail, the other 18 are rides.
+   Six theme parks of three rides each. s.turn is a position in s.players. s.own[n] = { p: owner, h: houses (5 = hotel) }.
+   An unowned ride can only be bought with a double or triple; the same on your own ride adds a house. Any hit on someone else's ride
+   costs rent: doubled for a whole park with no houses, and houses multiply it. Hitting 5 sends you to jail and ends the turn;
+   only a 5 lets you out. Not enough for the rent: you are out and your rides go back. Every dart and choice can be undone. */
+const TY_START = 1500, TY_GO = 200, TY_JAIL = 5, TY_MULT = [1, 4, 8, 14, 20, 28];
+const TY_PARKS = [
+  { name: 'Chessington', col: '#2E9E4F', price: 60, rent: 15, house: 50, at: [1, 2, 3], rides: ['Dragon’s Fury', 'Vampire', 'Mandrill Mayhem'] },
+  { name: 'Thorpe Park', col: '#0E95A8', price: 100, rent: 25, house: 50, at: [4, 6, 7], rides: ['Stealth', 'The Swarm', 'Hyperia'] },
+  { name: 'Blackpool', col: '#D6338A', price: 140, rent: 35, house: 100, at: [8, 9, 10], rides: ['Grand National', 'Icon', 'The Big One'] },
+  { name: 'Alton Towers', col: '#7B46C7', price: 180, rent: 45, house: 100, at: [11, 12, 13], rides: ['Oblivion', 'The Smiler', 'Nemesis'] },
+  { name: 'Universal', col: '#D9480F', price: 240, rent: 60, house: 150, at: [14, 15, 16], rides: ['Hulk', 'Spider-Man', 'Veloci­Coaster'] },
+  { name: 'Magic Kingdom', col: '#2456C9', price: 320, rent: 80, house: 200, at: [17, 18, 19], rides: ['Haunted Mansion', 'Big Thunder', 'Space Mountain'] }
+];
+const TY_RIDE = {};
+TY_PARKS.forEach((park) => park.at.forEach((n, i) => { TY_RIDE[n] = { park, ride: park.rides[i] }; }));
+const gbp = (v) => '£' + v.toLocaleString('en-GB');
+const tyFull = (park, p) => park.at.every((n) => s.own[n]?.p === p);
+const tyRent = (n) => {
+  const { park } = TY_RIDE[n], o = s.own[n];
+  return park.rent * (o.h ? TY_MULT[o.h] : tyFull(park, o.p) ? 2 : 1);
+};
+const tyWorth = (p) => s.cash[p] + Object.entries(s.own).filter(([, o]) => o.p === p).reduce((a, [n, o]) => a + TY_RIDE[n].park.price + o.h * TY_RIDE[n].park.house, 0);
+const tyDone = () => s.tdarts.length >= 3 || s.tstop;
+const TY_KEYS = ['cash', 'own', 'jail', 'gone', 'turn', 'tdarts', 'tsay', 'toffer', 'tstop', 'kind'];
+// every dart and choice is one step back for Undo
+const tyKeep = () => s.log.push({ was: JSON.stringify(Object.fromEntries(TY_KEYS.map((k) => [k, s[k]]))), recLen: s.rec.turns.length });
+function tyUndo() {
+  const t = s.log.pop(); if (!t) return;
+  Object.assign(s, JSON.parse(t.was)); s.rec.turns.length = t.recLen; s.rec.ended = s.rec.winner = null; delete s.rec.tied; s.champ = s.tied = null; saveGame(); s.screen = 'tycoon';
+}
+function startTycoon() {
+  s.cash = s.players.map(() => TY_START); s.jail = s.players.map(() => false); s.gone = s.players.map(() => false); s.own = {};
+  s.turn = 0; s.tdarts = []; s.toffer = null; s.tstop = false; s.kind = 1; s.tsay = 'Tap the square your dart hit'; s.log = []; s.champ = s.tied = null; s.screen = 'tycoon'; newRecord();
+}
+function tyDart(n) {                                       // n = 0 is a miss
+  if (tyDone() || s.toffer) return;
+  tyKeep();
+  const t = s.turn, k = n ? s.kind : 1; s.kind = 1;
+  s.tdarts.push(n ? 'SDT'[k - 1] + n : 'Miss');
+  if (s.jail[t]) {
+    if (n === TY_JAIL) { s.jail[t] = false; s.tsay = 'You’re out of Jail!'; } else s.tsay = 'Still in Jail. You need a 5.';
+    return;
+  }
+  if (!n) s.tsay = 'Missed';
+  else if (n === 20) { s.cash[t] += TY_GO; s.tsay = `Pass Go! Collect ${gbp(TY_GO)}`; }
+  else if (n === TY_JAIL) { s.jail[t] = true; s.tstop = true; s.tsay = 'Go to Jail! Turn over.'; }
+  else {
+    const { park, ride } = TY_RIDE[n], o = s.own[n];
+    if (!o) {
+      if (k < 2) s.tsay = `${ride}: double or treble it to buy`;
+      else if (s.cash[t] < park.price) s.tsay = `Not enough money for ${ride}`;
+      else { s.toffer = { n, buy: true }; s.tsay = `Buy ${ride} for ${gbp(park.price)}?`; }
+    } else if (o.p === t) {
+      const what = o.h === 4 ? 'a hotel' : 'a house';
+      if (k < 2) s.tsay = `${ride} is yours`;
+      else if (o.h >= 5) s.tsay = `${ride} already has a hotel`;
+      else if (s.cash[t] < park.house) s.tsay = `Not enough money for ${what}`;
+      else { s.toffer = { n, buy: false }; s.tsay = `Add ${what} to ${ride} for ${gbp(park.house)}?`; }
+    } else tyPay(t, o.p, tyRent(n), ride);
+  }
+}
+function tyPay(t, to, rent, ride) {
+  const paid = Math.min(rent, s.cash[t]); s.cash[t] -= paid; s.cash[to] += paid;
+  if (paid === rent) { s.tsay = `${ride}: pay ${nm(to)} ${gbp(rent)} rent`; return; }
+  s.gone[t] = true; s.tstop = true; s.tsay = `${nm(t)} can’t pay ${gbp(rent)} and is out!`;
+  for (const n of Object.keys(s.own)) if (s.own[n].p === t) delete s.own[n];
+}
+function tyBuy(yes) {
+  const offer = s.toffer; if (!offer) return;
+  tyKeep(); s.toffer = null;
+  const t = s.turn, { park, ride } = TY_RIDE[offer.n];
+  if (!yes) { s.tsay = 'No thanks'; return; }
+  if (offer.buy) { s.cash[t] -= park.price; s.own[offer.n] = { p: t, h: 0 }; s.tsay = tyFull(park, t) ? `You own all of ${park.name}! Rent doubled.` : `${ride} is yours!`; }
+  else { s.cash[t] -= park.house; const h = ++s.own[offer.n].h; s.tsay = h === 5 ? `Hotel on ${ride}!` : `House ${h} on ${ride}`; }
+}
+function tyFinish(winners) {
+  s.champ = winners[0]; s.tied = winners.length > 1 ? winners : null;
+  if (s.tied) { s.rec.tied = s.tied.map(nm); closeRecord(null); } else closeRecord(s.champ);
+  s.screen = 'tyover';
+}
+function tyRecordTurn() { if (s.tdarts.length) { s.rec.turns.push({ p: s.turn, at: stamp(), darts: [...s.tdarts], cash: [...s.cash] }); saveGame(); } }
+function tyNext() {
+  if (s.toffer) return;
+  tyKeep(); tyRecordTurn();
+  const alive = s.players.map((_, i) => i).filter((i) => !s.gone[i]);
+  if (alive.length === 1) return tyFinish(alive);
+  do s.turn = (s.turn + 1) % s.players.length; while (s.gone[s.turn]);
+  s.tdarts = []; s.tstop = false; s.kind = 1; s.tsay = s.jail[s.turn] ? 'In Jail: hit a 5 to get out' : 'Tap the square your dart hit';
+}
+function tyEnd() {
+  tyKeep(); tyRecordTurn();
+  const alive = s.players.map((_, i) => i).filter((i) => !s.gone[i]), best = Math.max(...alive.map(tyWorth));
+  tyFinish(alive.filter((i) => tyWorth(i) === best));
+}
+function tycoonScreen() {
+  const t = s.turn, n = s.players.length, col = (p) => LINES[s.players[p]], done = tyDone(), locked = done || !!s.toffer;
+  let next = t; do next = (next + 1) % n; while (s.gone[next] && next !== t);
+  // squares run clockwise from Pass Go in the bottom right corner
+  const cell = (pos) => pos <= 5 ? [6, 6 - pos] : pos <= 10 ? [11 - pos, 1] : pos <= 15 ? [1, pos - 9] : [pos - 14, 6];
+  const squares = Array.from({ length: 20 }, (_, pos) => {
+    const num = pos || 20, [r, c] = cell(pos), at = `style="grid-area:${r}/${c};`, lock = off(locked);
+    if (num === 20) return btn('tyhit:20', `<span class="ride">PASS GO</span><span class="no">20</span><span class="cost">Collect ${gbp(TY_GO)}</span>`, 'sq special', at + `" ${lock}`);
+    if (num === TY_JAIL) return btn('tyhit:5', `<span class="ride">JAIL</span><span class="no">5</span><span class="cost">5 to get out</span><span class="who">${s.players.map((_, i) => s.jail[i] && !s.gone[i] ? `<i style="--c:${col(i)}"></i>` : '').join('')}</span>`, 'sq special jail', at + `" ${lock}`);
+    const { park, ride } = TY_RIDE[num], o = s.own[num];
+    const homes = !o || !o.h ? '' : `<span class="homes">${o.h === 5 ? '<i class="hotel"></i>' : '<i></i>'.repeat(o.h)}</span>`;
+    return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="cost">${o ? `${nm(o.p)} · ${gbp(tyRent(num))}` : `${gbp(park.price)} · ${gbp(park.rent)} rent`}</span>${homes}`,
+      'sq' + (o ? ' owned' : ''), at + `--pc:${park.col};${o ? `--oc:${col(o.p)}` : ''}" ${lock}`);
+  }).join('');
+  const kinds = [1, 2, 3].map((k) => btn('kind:' + k, KIND[k], s.kind === k ? 'yellow' : '', `aria-pressed="${s.kind === k}" ${off(locked)}`)).join('');
+  const darts = `<div class="slots">${[0, 1, 2].map((i) => { const d = s.tdarts[i]; return `<div class="${d ? 'got' : i === s.tdarts.length && !done ? 'next' : ''}">${d ? d === 'Miss' ? d : d[0] === 'S' ? d.slice(1) : d : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>`;
+  const last = s.players.filter((_, i) => !s.gone[i]).length === 1;
+  const acts = s.toffer ? btn('tybuy:1', s.toffer.buy ? 'Buy it' : 'Build', 'yellow') + btn('tybuy:0', 'No thanks', 'line')
+    : (done ? '' : btn('tyhit:0', 'Miss', 'line')) + btn('tynext', last ? 'See the winner' : 'Next: ' + nm(next), done ? 'yellow' : 'white');
+  const cards = s.players.map((_, i) => `<div class="typ${i === t ? ' on' : ''}${s.gone[i] ? ' out' : ''}" style="--c:${col(i)}"><div><span>${nm(i)} <em>${s.gone[i] ? 'Out' : s.jail[i] ? 'Jail' : ''}</em></span><b>${gbp(s.cash[i])}</b></div>
+    <div class="sets">${TY_PARKS.map((park) => `<u class="${tyFull(park, i) ? 'full' : ''}" style="--pc:${park.col}" title="${park.name}">${park.at.map((m) => `<i class="${s.own[m]?.p === i ? 'got' : ''}"></i>`).join('')}</u>`).join('')}</div></div>`).join('');
+  return `<div class="ty"><div class="tyboard">${squares}<div class="tymid"><h1>${nm(t)}</h1><div class="kinds">${kinds}</div>${darts}<p class="tysay">${s.tsay}</p><div class="tybtns">${acts}</div></div></div>
+    <div class="tyside"><div class="tytools">${btn('leave', 'Menu', 'line')}${btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:tyend', 'Finish', 'line', off(!!s.toffer))}</div>${cards}</div></div>`;
+}
+
 /* ================= button actions ================= */
 const begin = () => {
   if (s.game === 'x01') return start501();
@@ -4478,7 +4644,7 @@ const begin = () => {
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
 };
-const startGame = () => s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'nfl' ? startNfl() : startMarks();
+const startGame = () => s.game === 'tycoon' ? startTycoon() : s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'nfl' ? startNfl() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
   // menu and picking players
@@ -4533,6 +4699,7 @@ const act = {
   leave: () => { s.back = s.screen; s.screen = 'leave'; },
   stay: () => { s.screen = s.back; },
   undo: () => {
+    if (s.game === 'tycoon') return tyUndo();
     if (undoTie()) return;
     const t = s.log.pop(); if (!t) return;
     if (s.game === 'nfl') {
@@ -4633,6 +4800,11 @@ const act = {
   bite: (d) => { if (s.bites.length < 3) s.bites.push(d); },
   unbite: () => { s.bites.pop(); },
   eat: savePie,
+  // Park Tycoon
+  tyhit: (n) => tyDart(Number(n)),
+  tybuy: (v) => tyBuy(v === '1'),
+  tynext: tyNext,
+  tyend: tyEnd,
   // Shrink Zone
   zhit: (v) => { if (!shrinkNow().over) s.zdarts.push(Number(v)); },
   unzhit: () => { s.zdarts.pop(); },
@@ -4709,6 +4881,7 @@ const ICON = {
 };
 ICON.snakes = '<svg class="i-snakes" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="#E04352" stroke-width="6" stroke-linecap="round"><path d="M12 88L12 14M32 88L32 14"/><path d="M12 74H32M12 56H32M12 38H32M12 22H32" stroke-width="5"/></g><g><path class="sn" stroke="#0F5A50" stroke-width="14" d="M84 12C62 24 96 38 72 50C50 62 92 74 66 90"/><path class="sn" stroke="#22A896" stroke-width="9" d="M84 12C62 24 96 38 72 50C50 62 92 74 66 90"/></g><circle cx="84" cy="12" r="8" fill="#22A896" stroke="#0F5A50" stroke-width="2.5"/><circle cx="81" cy="10" r="2" fill="#fff"/><circle cx="87" cy="10" r="2" fill="#fff"/><g class="sdie"><rect x="37" y="42" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#2E1E0A" stroke-width="2.5"/><g fill="#2E1E0A"><g class="df df1"><circle cx="50" cy="55" r="2.6"/></g><g class="df df2"><circle cx="44" cy="49" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df3"><circle cx="44" cy="49" r="2.3"/><circle cx="50" cy="55" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df4"><circle cx="44" cy="49" r="2.3"/><circle cx="56" cy="49" r="2.3"/><circle cx="44" cy="61" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df5"><circle cx="44" cy="49" r="2.3"/><circle cx="56" cy="49" r="2.3"/><circle cx="50" cy="55" r="2.3"/><circle cx="44" cy="61" r="2.3"/><circle cx="56" cy="61" r="2.3"/></g><g class="df df6"><circle cx="44" cy="48" r="2.2"/><circle cx="56" cy="48" r="2.2"/><circle cx="44" cy="55" r="2.2"/><circle cx="56" cy="55" r="2.2"/><circle cx="44" cy="62" r="2.2"/><circle cx="56" cy="62" r="2.2"/></g></g></g></svg>';
 ICON.limbo = '<svg class="i-limbo" aria-hidden="true" viewBox="0 0 100 100"><path d="M24 90L24 38L34 38L36 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><path d="M12 90C12 72 16 62 24 62L32 90Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.5"/><circle cx="24" cy="74" r="3.5" fill="#C47824"/><circle cx="29" cy="52" r="2.8" fill="#C47824"/><path d="M24 38C24 28 36 26 42 32C44 36 38 40 30 38Z" fill="#F5CA3A" stroke="#5A3E14" stroke-width="2.2"/><ellipse cx="40" cy="34" rx="4.5" ry="3.5" fill="#DCEAF4" stroke="#5A3E14" stroke-width="1.5"/><circle cx="33" cy="31" r="1.8" fill="#0A0A0A"/><g transform="translate(29,22) rotate(-14)"><rect x="-6" y="-8" width="12" height="10" fill="#1E7AD6" stroke="#10447A" stroke-width="1.5"/><rect x="-9" y="1" width="18" height="3.5" rx="1.5" fill="#2A93F5"/></g><line class="lbar" x1="20" y1="58" x2="90" y2="58" stroke="#7CE0FF" stroke-width="7" stroke-linecap="round"/><line x1="82" y1="88" x2="82" y2="30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><text x="60" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">LIMBO</text></svg>';
+ICON.tycoon = '<svg class="i-tycoon" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="50" cy="44" r="36"/><path d="M50 8V80M14 44H86M25 19L75 69M75 19L25 69"/><path d="M50 44L30 94M50 44L70 94M20 94H80"/></g><circle cx="50" cy="44" r="10" fill="currentColor"/><g fill="#fff"><circle cx="50" cy="8" r="7"/><circle cx="86" cy="44" r="7"/><circle cx="14" cy="44" r="7"/><circle cx="75" cy="19" r="7"/><circle cx="25" cy="19" r="7"/><circle cx="75" cy="69" r="7"/><circle cx="25" cy="69" r="7"/></g></svg>';
 ICON.shrink = '<svg class="i-shrink" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#C4231E" stroke="#0A0A0A" stroke-width="6"/><path class="zslice" d="M50 50L50 8A42 42 0 0 1 92 50Z" fill="#FFD500"/><circle cx="50" cy="50" r="9" fill="#0A0A0A"/></svg>';
 ICON.nfl = '<svg class="i-nfl" aria-hidden="true" viewBox="0 0 100 100"><rect x="6" y="18" width="88" height="64" rx="10" fill="#187639" stroke="#FFFFFF" stroke-width="3.5"/><rect x="8" y="20" width="14" height="60" rx="6" fill="#1155B8"/><rect x="78" y="20" width="14" height="60" rx="6" fill="#C41E2E"/><g stroke="#FFFFFF" stroke-width="1.8" opacity=".82"><line x1="22" y1="20" x2="22" y2="80"/><line x1="36" y1="20" x2="36" y2="80"/><line x1="50" y1="20" x2="50" y2="80"/><line x1="64" y1="20" x2="64" y2="80"/><line x1="78" y1="20" x2="78" y2="80"/></g><line x1="64" y1="20" x2="64" y2="80" stroke="#FFD84A" stroke-width="3"/><g class="nball"><ellipse cx="50" cy="50" rx="16" ry="10" fill="#8C4214" stroke="#3E1A04" stroke-width="2.2"/><path d="M39 42Q43 50 39 58M61 42Q57 50 61 58" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><line x1="44" y1="50" x2="56" y2="50" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><line x1="47" y1="47" x2="47" y2="53" stroke="#FFFFFF" stroke-width="1.6"/><line x1="50" y1="47" x2="50" y2="53" stroke="#FFFFFF" stroke-width="1.6"/><line x1="53" y1="47" x2="53" y2="53" stroke="#FFFFFF" stroke-width="1.6"/></g></svg>';
 const undoBtn = () => btn('undo', 'Undo', 'line undo', off(!s.log.length));
@@ -6736,6 +6909,16 @@ const h3dHud = () => {
 };
 const h3dWin = () => s.replay ? '<div class="h3drepbadge"><i></i>DRONE REPLAY <span id="h3dreptime" class="h3dreptime">00:00.0</span><div id="h3drepord" class="h3drepord"></div></div>' : '';
 const screens = {
+  /* ----- Park Tycoon ----- */
+  tycoon: tycoonScreen,
+  tyend: () => `<div class="ask"><h1>Finish the game?</h1><p>The richest wins: cash plus rides and houses.</p></div>
+    <div class="foot two2">${btn('view:tycoon', 'Keep playing', 'white')}${btn('tyend', 'Finish now', 'yellow')}</div>`,
+  tyover: () => {
+    const first = s.tied || [s.champ];
+    const rest = s.players.map((_, i) => i).filter((i) => !first.includes(i)).sort((a, b) => s.gone[a] - s.gone[b] || tyWorth(b) - tyWorth(a))
+      .map((i, k) => [first.length + 1 + k, nm(i), s.gone[i] ? 'bankrupt' : gbp(tyWorth(i))]);
+    return finale({ art: ICON.tycoon, names: first.map(nm), line: `${first.length > 1 ? 'tie' : 'is the park tycoon'} with ${gbp(tyWorth(s.champ))}!`, rest, again: 'Play again' });
+  },
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
 
@@ -6961,6 +7144,7 @@ const screens = {
   }
 };
 const SPEAK = {
+  tycoon: () => `${nm(s.turn)}. ${s.tsay}`, tyover: () => nm(s.champ) + ' wins',
   board: () => { const g = standing(); return g.won ? 'Finished' : g.bust ? 'Bust' : `${nm(s.turn)}, ${g.left} left, ${g.more} darts`; }, win: () => nm(s.turn) + ' wins',
   choose: () => `${nm(s.nums.length)}, pick ${s.opts[s.nums.length].join(', ')}`,
   track: () => `${nm(s.turn)} to throw, hit ${s.nums[s.turn]}`, results: () => nm(s.places[0]) + ' wins the race',
@@ -7021,7 +7205,7 @@ function fireworks(shape) {
   }
   show = requestAnimationFrame(frame);
 }
-const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'nwin'];
+const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'nwin', 'tyover'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let kghostShown = 0;
