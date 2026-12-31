@@ -1335,6 +1335,7 @@ button:disabled .new{background:var(--yel)}
 .deed .built i.got{opacity:1}
 .deed .built i.hotel{width:calc(var(--u)*66);background:#C62828}
 .deed.duel{width:calc(var(--u)*820)}
+.deed .duelneed{font-size:calc(var(--u)*46);font-weight:700}.deed .duelneed b{display:block;font-size:calc(var(--u)*96);line-height:1;color:#C62828}
 .duel h2{font-size:calc(var(--u)*50)}
 .duel .sides{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*12)}
 .duel .side{display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*8);border-radius:calc(var(--u)*14);background:var(--c);color:#fff;font-size:calc(var(--u)*30);text-shadow:0 2px 3px #000a;opacity:.6}
@@ -1431,7 +1432,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '21.1', BUILT = 'Dec 31, 2026, 5:19 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '21.2', BUILT = 'Dec 31, 2026, 5:21 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4741,7 +4742,7 @@ function tyDuelDart(v) {                                  // v = 0 miss, 1 to 20
   if (offer.darts[1].length < 3) return;
   const t = s.turn, { park, ride } = TY_RIDE[offer.n], o = s.own[offer.n], owner = o.p, [a, b] = offer.darts.map(tyScore), won = b >= a + park.beat;
   s.toffer = null; s.duels.push({ n: offer.n, owner, darts: offer.darts.map((x) => x.map((d) => d[0])), won });
-  if (won) { s.cash[t] -= park.price; s.cash[owner] += park.price; tyMoney(t, owner, park.price); o.p = t; o.h = 0; s.tsay = `${nm(t)} wins ${b} to ${a} and buys ${ride}!`; }
+  if (won) { s.cash[t] -= park.price; s.cash[owner] += park.price; tyMoney(t, owner, park.price); o.p = t; o.h = 0; s.tsay = `${nm(t)} wins ${b} to ${a} and takes ${ride}!`; }
   else { tyPay(t, owner, tyDue(offer.n, offer.k), ride); if (!s.gone[t]) s.tsay = `${nm(owner)} keeps ${ride}, ${a} to ${b}. Rent paid.`; }
 }
 function tyCard(deck) {
@@ -4897,8 +4898,9 @@ function tyDeed() {
   const who = (p, note) => `<p class="buyer" style="--c:${LINES[s.players[p]]}"><strong>${nm(p)}</strong><span>${note}</span></p>`;
   let title, note, extra, no, yes;
   if (offer.duel) {
-    title = `Duel ${nm(o.p)} for ${ride}?`; no = 'Pay ' + gbp(tyDue(offer.n, offer.k)); yes = 'Duel ' + gbp(park.price);
-    note = `Three darts each. Beat ${nm(o.p)} by ${park.beat} or more to buy it for ${gbp(park.price)}. Say no or lose: ${offer.k === 2 ? 'double' : 'triple'} rent.`; extra = who(t, `has ${gbp(s.cash[t])}`);
+    title = `Duel ${nm(o.p)} for ${ride}?`; no = 'Pay ' + gbp(tyDue(offer.n, offer.k)); yes = `Duel: need +${park.beat}`;
+    note = `Three darts each, ${nm(o.p)} first. Win and you take the ride, paying ${nm(o.p)} ${gbp(park.price)}. Say no or lose: ${offer.k === 2 ? 'double' : 'triple'} rent.`;
+    extra = `<p class="duelneed">${nm(t)}, score <b>${park.beat} more</b> than ${nm(o.p)}</p>` + who(o.p, 'owns it');
   } else if (offer.buy) {
     title = `Buy ${ride}?`; no = 'Pass'; yes = 'Buy ' + gbp(park.price);
     note = `Houses ${gbp(park.house)} each. Hotel ${gbp(park.house)} after 4 houses.`; extra = who(t, `has ${gbp(s.cash[t])}`);
@@ -4910,7 +4912,7 @@ function tyDeed() {
   const photo = `<figure class="ridepic"><img src="rides/${offer.n}.jpg" alt="${ride}" onerror="this.parentNode.remove()"><figcaption>Photo: ${TY_PHOTO[offer.n]}, cropped</figcaption></figure>`;
   return `<div class="tydeed">${photo}<div class="deed" role="dialog" aria-label="${title}" style="--pc:${park.col}">
     <header><small>${park.name}</small><h2>${ride}</h2></header>
-    <div class="rents">${rents}<p>${note}</p></div>${extra}
+    <div class="rents">${offer.duel ? '' : rents}<p>${note}</p></div>${extra}
     <div class="deedbtns">${btn('undo', 'Undo', 'line')}${btn('tybuy:0', no, 'line')}${btn('tybuy:1', yes, 'yellow')}</div></div></div>`;
 }
 function tyDuel() {
@@ -4919,7 +4921,7 @@ function tyDuel() {
   const side = (p, i) => `<div class="side${i === up ? ' up' : ''}" style="--c:${LINES[s.players[p]]}"><strong>${nm(p)}</strong><span>${[0, 1, 2].map((k) => offer.darts[i][k]?.[0].replace('Bull', '50') || '–').join('  ')}</span><b>${tyScore(offer.darts[i])}</b></div>`;
   const pad = Array.from({ length: 20 }, (_, i) => btn('tyd:' + (i + 1), i + 1, 'line')).join('') + btn('tyd:25', '25', 'line') + btn('tyd:50', '50', 'line') + btn('tyd:0', 'Miss', 'line');
   return `<div class="tydeed"><div class="deed duel" role="dialog" aria-label="Duel for ${ride}" style="--pc:${park.col}">
-    <header><small>Duel for ${ride}</small><h2>${up ? `${nm(t)} needs ${a + park.beat}` : `${nm(owner)} to throw`}</h2></header>
+    <header><small>Duel for ${ride}</small><h2>${up ? `${nm(t)} needs ${a + park.beat}` : `${nm(owner)} to throw`}</h2><small>${nm(owner)} owns it · need +${park.beat}</small></header>
     <div class="sides">${side(owner, 0)}${side(t, 1)}</div>
     <div class="dkinds">${[1, 2, 3].map((k) => btn('kind:' + k, KIND[k], s.kind === k ? 'yellow' : 'line', `aria-pressed="${s.kind === k}"`)).join('')}</div>
     <div class="pad">${pad}</div>${btn('undo', 'Undo', 'line')}</div></div>`;
