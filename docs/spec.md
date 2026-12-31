@@ -206,6 +206,7 @@ Inspired by Killer at Flight Club.
 - Not enough money for the rent: pay what you have and you are out; your rides go back on sale
 - Last one standing wins. **Finish** ends early: richest (cash, rides, houses) wins
 - Money moving flies as £ notes: bank (middle of the board) to player, player to bank, or player to player for rent, with the amount over each card (`tyAnimate`)
+- Look: theme park at night (`tycoon-bg.jpg`) behind see-through panels, each side pinned to its own edge; layout no wider than 1520 design pixels
 - Prices and rents are in `TY_PARKS`
 
 ## Endings (every game)

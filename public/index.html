@@ -1253,7 +1253,7 @@ button:disabled .new{background:var(--yel)}
 .sq .no{font-size:calc(var(--u)*46);line-height:.85}
 .sq .ride{font-size:calc(var(--u)*19);font-weight:700;padding:0 calc(var(--u)*3);line-height:.95}
 .sq .cost{font-size:calc(var(--u)*18);font-weight:600;white-space:nowrap}
-.sq.owned{box-shadow:inset 0 0 0 calc(var(--u)*6) var(--oc)}
+.tyboard .sq.owned{box-shadow:inset 0 0 0 calc(var(--u)*6) var(--oc)}
 .sq.owned .cost{background:var(--oc);color:#fff;border-radius:99px;padding:calc(var(--u)*1) calc(var(--u)*8);text-shadow:0 1px 2px #0009}
 .sq .homes{position:absolute;right:calc(var(--u)*7);top:calc(var(--u)*27);display:flex;flex-direction:column;gap:calc(var(--u)*3)}
 .sq .homes i{width:calc(var(--u)*13);height:calc(var(--u)*13);background:#168A3E;border:calc(var(--u)*2) solid #fff;border-radius:2px}
@@ -1286,6 +1286,19 @@ button:disabled .new{background:var(--yel)}
 .sets u i.got{background:var(--pc)}
 .sets u.full{box-shadow:0 0 0 calc(var(--u)*3) #fff}
 
+/* the park at night. The picture's middle is plain sky, so each side is pinned to its own edge: the coasters and the wheel show on any shape of screen */
+.typark{position:relative;flex:1;min-height:0;display:flex;justify-content:center;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*24) calc(var(--u)*28);overflow:hidden;background:#0D1628}
+.typark::before,.typark::after{content:'';position:absolute;top:0;bottom:0;width:62%;background:url(tycoon-bg.jpg) left bottom/auto 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent);mask-image:linear-gradient(90deg,#000 72%,transparent)}
+.typark::before{left:0}
+.typark::after{right:0;background-position:right bottom;-webkit-mask-image:linear-gradient(270deg,#000 72%,transparent);mask-image:linear-gradient(270deg,#000 72%,transparent)}
+.typark .ty{position:relative;z-index:1;width:100%;max-width:calc(var(--u)*1520)}
+.typark .tymid{background:rgba(9,30,34,.6);border-color:#5CE1E6;box-shadow:0 0 calc(var(--u)*22) rgba(92,225,230,.35)}
+.typark .tytools button{background:rgba(10,14,32,.66);border-color:rgba(190,205,255,.45)}
+.typark .typ{background:rgba(12,18,40,.56);border-color:rgba(190,205,255,.28);border-left-color:var(--c);text-shadow:0 2px 4px #000}
+.typark .typ.on{background:rgba(64,50,8,.66);border-color:var(--yel);border-left-color:var(--c);box-shadow:0 0 calc(var(--u)*22) rgba(255,213,0,.35)}
+.typark .sets u{background:rgba(0,0,0,.35)}
+.tyboard .sq{box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) rgba(0,0,0,.5)}
+
 /* money on the move: notes fly between the bank (middle of the board) and the player cards */
 .tycash{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:calc(var(--u)*58);height:calc(var(--u)*58);margin:calc(var(--u)*-29) 0 0 calc(var(--u)*-29);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*42);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #fff;box-shadow:0 0 calc(var(--u)*18) currentColor,0 4px 10px #0008;background:#168A3E}
 .tycash.lose{background:#C62828}
@@ -1308,7 +1321,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '18.2', BUILT = 'Dec 31, 2026, 11:12 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '18.3', BUILT = 'Dec 31, 2026, 11:16 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4681,8 +4694,8 @@ function tycoonScreen() {
     : (done ? '' : btn('tyhit:0', 'Miss', 'line')) + btn('tynext', last ? 'See the winner' : 'Next: ' + nm(next), done ? 'yellow' : 'white');
   const cards = s.players.map((_, i) => `<div class="typ${i === t ? ' on' : ''}${s.gone[i] ? ' out' : ''}" style="--c:${col(i)}"><div><span>${nm(i)} <em>${s.gone[i] ? 'Out' : s.jail[i] ? 'Jail' : ''}</em></span><b>${gbp(s.cash[i])}</b></div>
     <div class="sets">${TY_PARKS.map((park) => `<u class="${tyFull(park, i) ? 'full' : ''}" style="--pc:${park.col}" title="${park.name}">${park.at.map((m) => `<i class="${s.own[m]?.p === i ? 'got' : ''}"></i>`).join('')}</u>`).join('')}</div></div>`).join('');
-  return `<div class="ty"><div class="tyboard">${squares}<div class="tymid"><h1>${nm(t)}</h1><div class="kinds">${kinds}</div>${darts}<p class="tysay">${s.tsay}</p><div class="tybtns">${acts}</div></div></div>
-    <div class="tyside"><div class="tytools">${btn('leave', 'Menu', 'line')}${btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:tyend', 'Finish', 'line', off(!!s.toffer))}</div>${cards}</div></div>`;
+  return `<div class="typark"><div class="ty"><div class="tyboard">${squares}<div class="tymid"><h1>${nm(t)}</h1><div class="kinds">${kinds}</div>${darts}<p class="tysay">${s.tsay}</p><div class="tybtns">${acts}</div></div></div>
+    <div class="tyside"><div class="tytools">${btn('leave', 'Menu', 'line')}${btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:tyend', 'Finish', 'line', off(!!s.toffer))}</div>${cards}</div></div></div>`;
 }
 
 /* ================= button actions ================= */
