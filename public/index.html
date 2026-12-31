@@ -1399,7 +1399,7 @@ button:disabled .new{background:var(--yel)}
 @keyframes flash{0%,35%,70%,100%{opacity:0}50%{opacity:1}}
 /* Last Orders: a party scene behind, frosted glass panels in front */
 .lo-duel{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*24);overflow:hidden;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*34) calc(var(--u)*44);text-align:center;font-family:-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif}
-.lo-duel>:not(.lo-scene){position:relative;z-index:1}.lo-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lo-duel>:not(.lo-scene):not(#drones){position:relative;z-index:1}.lo-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tw{animation:lotw 1.2s ease-in-out infinite alternate}@keyframes lotw{to{opacity:.3}}
 .lo-duel button{font-family:inherit}
 .lo-duel h1{display:flex;align-items:center;gap:calc(var(--u)*18);font-size:calc(var(--u)*68);line-height:1.1;white-space:nowrap}
@@ -1414,7 +1414,7 @@ button:disabled .new{background:var(--yel)}
 .lo-duel .lo-dtools button:disabled{opacity:.4}
 .lo-dpick{flex:1;min-height:0;display:flex;justify-content:center;gap:calc(var(--u)*34);padding:0 calc(var(--u)*24) calc(var(--u)*16)}
 .lo-dpick.n1{padding:0 calc(var(--u)*330)}
-.lo-duel button.lo-dcard{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*16);padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*40);color:#fff;background:color-mix(in srgb,var(--c) 16%,rgba(24,14,56,.72));box-shadow:0 0 calc(var(--u)*30) var(--c),inset 0 0 0 calc(var(--u)*8) rgba(10,6,30,.55),inset 0 0 0 calc(var(--u)*10) color-mix(in srgb,var(--c) 45%,transparent)}
+.lo-duel button.lo-dcard{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*16);padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*40);color:#fff;background:color-mix(in srgb,var(--c) 16%,rgba(24,14,56,.32));box-shadow:0 0 calc(var(--u)*30) var(--c),inset 0 0 0 calc(var(--u)*8) rgba(10,6,30,.55),inset 0 0 0 calc(var(--u)*10) color-mix(in srgb,var(--c) 45%,transparent)}
 .lo-dcard b{font-size:calc(var(--u)*74);line-height:1;color:color-mix(in srgb,var(--c) 85%,#fff);text-shadow:0 0 calc(var(--u)*20) var(--c)}
 .lo-dcard small{font-size:calc(var(--u)*25);font-weight:700;padding:calc(var(--u)*10) calc(var(--u)*22);border-radius:calc(var(--u)*16);border:calc(var(--u)*2) solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 20%,transparent);white-space:nowrap}
 .lo-duel button.lo-dcard:disabled{opacity:.35;box-shadow:none}
@@ -1429,7 +1429,7 @@ button:disabled .new{background:var(--yel)}
 .lo-duel.lo-dscore{gap:calc(var(--u)*14);padding-bottom:calc(var(--u)*24)}
 .lo-pads{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch;gap:calc(var(--u)*20);margin-top:calc(var(--u)*8)}
 .lo-dscore h1 em{border:0;box-shadow:none;padding:0;font-size:calc(var(--u)*56);color:#FF9BE0;text-shadow:0 0 calc(var(--u)*16) #FF5FB0}.lo-dscore .lo-dbar p{font-size:calc(var(--u)*44);font-weight:800;color:#fff}
-.lo-pad{justify-content:flex-start;width:calc(var(--u)*320);min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8);padding:calc(var(--u)*12) calc(var(--u)*20);border:calc(var(--u)*4) solid var(--c);border-radius:calc(var(--u)*36);background:color-mix(in srgb,var(--c) 14%,rgba(24,14,56,.82));box-shadow:0 0 calc(var(--u)*26) var(--c)}
+.lo-pad{justify-content:flex-start;width:calc(var(--u)*320);min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8);padding:calc(var(--u)*12) calc(var(--u)*20);border:calc(var(--u)*4) solid var(--c);border-radius:calc(var(--u)*36);background:color-mix(in srgb,var(--c) 14%,rgba(24,14,56,.38));box-shadow:0 0 calc(var(--u)*26) var(--c)}
 .lo-pad h3{margin:0;padding:0;flex:none;font-size:calc(var(--u)*42);line-height:1.1;color:color-mix(in srgb,var(--c) 85%,#fff)}
 .lo-pad output{display:block;flex:none;font-size:calc(var(--u)*66);font-weight:800;line-height:1.2;border:calc(var(--u)*4) solid var(--c);border-radius:calc(var(--u)*20);background:rgba(10,4,30,.45)}
 .lo-pad>small{font-size:calc(var(--u)*24);color:#C9BFE0}
@@ -1443,7 +1443,7 @@ button:disabled .new{background:var(--yel)}
 .lo-duel button.lo-submit{flex:none;align-self:center;width:calc(var(--u)*540);height:calc(var(--u)*92);font-size:calc(var(--u)*40);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #FFD27A;border-radius:calc(var(--u)*30);background:linear-gradient(180deg,rgba(150,100,190,.95),rgba(90,50,120,.95));box-shadow:0 0 calc(var(--u)*30) #FFB347}
 .lo-duel button.lo-submit:disabled{opacity:.45;box-shadow:none}
 .lo-dvs{display:flex;align-items:center;gap:calc(var(--u)*14)}.lo-dvs em{font-style:normal;font-size:calc(var(--u)*36);font-weight:800;color:#FFD84A}
-.lo-dvs>div{flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*30);background:color-mix(in srgb,var(--c) 16%,rgba(24,14,56,.8));font-size:calc(var(--u)*32);font-weight:700;opacity:.65}
+.lo-dvs>div{flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*30);background:color-mix(in srgb,var(--c) 16%,rgba(24,14,56,.45));font-size:calc(var(--u)*32);font-weight:700;opacity:.65}
 .lo-duel>.lo-dvs>div{opacity:1;box-shadow:0 0 calc(var(--u)*28) var(--c)}
 .lo-dvs b{font-size:calc(var(--u)*86);line-height:1.1}
 .lo-dverdict{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*6)}
@@ -1452,7 +1452,7 @@ button:disabled .new{background:var(--yel)}
 @keyframes dwob{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 @media(prefers-reduced-motion:reduce){.tw,.lo-glass,.lo-glass .bub{animation:none!important}}
 /* New Year's Eve: quiet fireworks over every screen, taps pass straight through */
-#drones{position:fixed;inset:0;width:100%;height:100%;z-index:20;padding:0;margin:0;border:0;border-radius:0;background:#04021A;cursor:pointer;animation:dronein .6s}#drones canvas{display:block;width:100%;height:100%}@keyframes dronein{from{opacity:0}}
+#drones{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #nye{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:.85}
 @media(prefers-reduced-motion:reduce){#nye{display:none}.i-duel *,.lo-dmug{animation:none!important}}
 </style>
@@ -1464,7 +1464,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.4', BUILT = 'Dec 31, 2026, 6:10 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.5', BUILT = 'Dec 31, 2026, 6:17 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5175,7 +5175,6 @@ const act = {
   tyok: () => tyOk(),
   tyd: tyDuelKey,
   tydgo: tyDuelGo,
-  drones: () => setTimeout(droneShow),
   tynext: tyNext,
   tyend: tyEnd,
   // Shrink Zone
@@ -5321,7 +5320,7 @@ function loGlass(p, cls = '') {
 const loArrow = (up) => `<svg class="lo-arrow" aria-hidden="true" viewBox="0 0 160 160"><defs><linearGradient id="lo${up ? 'Up' : 'Dn'}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${up ? '#B6FFD0' : '#9FF3FF'}"/><stop offset="1" stop-color="${up ? '#22B46A' : '#2479D8'}"/></linearGradient></defs>
   <g transform="${up ? '' : 'rotate(180 80 80)'}"><path d="M80 14L136 78Q139 85 130 85H108V140Q108 147 101 147H59Q52 147 52 140V85H30Q21 85 24 78Z" fill="url(#lo${up ? 'Up' : 'Dn'})" stroke="${up ? '#8CFFB8' : '#8AE8FF'}" stroke-width="5" stroke-linejoin="round"/><path d="M80 26L45 70M63 90V130" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5" fill="none"/></g>
   ${up ? loBurst(137, 30, 22, '#FFC766', 16) + '<circle cx="24" cy="120" r="9" fill="none" stroke="#B6FFD0" stroke-width="2"/><circle cx="34" cy="20" r="5" fill="none" stroke="#B6FFD0" stroke-width="2"/>' + loStar(140, 118, 8, '#FFE27A', 'tw') : loStar(140, 36, 14, '#8FE8FF', 'tw') + loStar(20, 124, 11, '#8FE8FF', 'tw') + loStar(146, 112, 7, '#8FE8FF', 'tw') + loStar(22, 40, 6, '#8FE8FF', 'tw')}</svg>`;
-const duelTools = (more = '') => `<div class="lo-dtools">${more}${btn('leave', 'Menu', 'line')}${btn('info:duel', 'Rules', 'line')}${btn('undo', 'Undo', 'line', off(!(s.log.length || (s.screen === 'dthrow' && (dval(0) !== null || dval(1) !== null)))))}</div>`;
+const duelTools = () => `<div class="lo-dtools">${btn('leave', 'Menu', 'line')}${btn('info:duel', 'Rules', 'line')}${btn('undo', 'Undo', 'line', off(!(s.log.length || (s.screen === 'dthrow' && (dval(0) !== null || dval(1) !== null)))))}</div>`;
 const loName = (p) => `<b class="lo-name" style="${dpal(p)}">${nm(p)}</b>`;
 const duelVs = () => `<div class="lo-dvs">${[s.turn, s.dopp].map((p, k) => `<div style="${dpal(p)}"><span>${k ? '⚔️' : '👑'} ${nm(p)}</span><b>${s.dsc[k]}</b></div>`).join('<em>VS</em>')}</div>`;
 // One player's score box and keypad on the Enter Final Score screen
@@ -7388,7 +7387,7 @@ const h3dWin = () => s.replay ? '<div class="h3drepbadge"><i></i>DRONE REPLAY <s
 const screens = {
   duel: () => {
     const solo = s.players.length < 3;
-    return `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}</h1><p>${s.dstreak > 1 ? `🔥 ${s.dstreak} wins in a row. ` : ''}Pick your rival</p></div>${duelTools(nyeDays() ? btn('drones', '✨ Drone show', 'line') : '')}</div>
+    return `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}</h1><p>${s.dstreak > 1 ? `🔥 ${s.dstreak} wins in a row. ` : ''}Pick your rival</p></div>${duelTools()}</div>
       <div class="lo-dpick n${s.players.length - 1}">${s.players.map((_, i) => { if (i === s.turn) return ''; const barred = !solo && i === s.dlast; return btn('dopp:' + i, `${loGlass(i)}<b>${nm(i)}</b><small>${barred ? '⏳ Just picked' : `🏆 ${s.dwins[i]} won ▪ ${s.dsips[i]} sips`}</small>`, 'lo-dcard', `style="${dpal(i)}" ${off(barred)}`); }).join('')}</div></div>`;
   },
   dcall: () => `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}<em>VS</em>${loName(s.dopp)}</h1><p>${nm(s.turn)}, make your call</p></div>${duelTools()}</div>
@@ -7854,6 +7853,7 @@ function draw() {
   }
   app.className = '';
   app.innerHTML = screens[s.screen]();
+  if (droneLayer) app.querySelector('.lo-scene')?.after(droneLayer);
   if (s.screen === 'tycoon') tyAnimate(); else { tyMoves = []; tyShot = null; tyClear(); }
   if (focus) app.querySelector(`[data-a="${focus}"]`)?.focus({ preventScroll: true });
   if (s.screen === 'graph') (s.look === 'added' ? addGraph : raceGraph)(app.querySelector('.plot svg'), graphData());
@@ -7917,18 +7917,17 @@ function newYear() {
 }
 newYear();
 
-/* ================= New Year drone show =================
-   A full-screen show over the menu and Last Orders: drones lift off, spell every name, toast the new year, land and start again.
-   It starts by itself when nobody has touched the screen for a while, from the Drone show button, and on the stroke of midnight. A tap closes it. */
-const nyeDays = () => { const d = new Date(); return (d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1); };
-let droneStop = null;
-function droneShow() {
-  if (droneStop || !nyeDays() || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const box = document.createElement('button'), c = document.createElement('canvas');
-  box.id = 'drones'; box.setAttribute('aria-label', 'Drone show. Tap to go back'); box.appendChild(c); document.body.appendChild(box); box.focus({ preventScroll: true });
+/* ================= drone show =================
+   Flies by itself in the background of Last Orders, on any date: drones lift off, spell every name, raise a toast, land and start again,
+   with fireworks behind the big moments. Around New Year they wish one too. draw() slips the canvas in behind the buttons */
+const droneLayer = (() => {
+  const c = document.createElement('canvas');
+  c.id = 'drones'; c.setAttribute('aria-hidden', 'true');
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return null;
   const g = c.getContext('2d'), N = 700, W = 1194, H = 700;           // the show is drawn on its own 1194x700 stage, then fitted to the screen
   const rnd = (a, b) => a + Math.random() * (b - a), ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const year = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
+  const today = new Date(), year = today.getFullYear() + (today.getMonth() === 11 ? 1 : 0);
+  const newYearTime = (today.getMonth() === 11 && today.getDate() === 31) || (today.getMonth() === 0 && today.getDate() === 1);
 
   // ---- formations: paint a picture off screen, then stand a drone on evenly spread points of it
   const shape = (paint) => {
@@ -7958,7 +7957,7 @@ function droneShow() {
   });
   const hny = shape((x) => { words(x, 'HAPPY', 120, 190, '#FFD500'); words(x, 'NEW YEAR', 315, 170, '#FF3D8B'); words(x, String(year), 500, 180, '#35D6FF'); });
   const pads = Array.from({ length: N }, (_, i) => ({ x: 97 + (i % 100) * 10.1, y: 640 + Math.floor(i / 100) * 7, col: '120,200,255' }));
-  const scenes = [...FAMILY.map((_, i) => ({ to: name(i), fly: 3.2, hold: 3 })), { to: toast, fly: 3, hold: 3.5, boom: true }, { to: hny, fly: 3.5, hold: 7, boom: true }, { to: pads, fly: 4.5, hold: 2 }];
+  const scenes = [...FAMILY.map((_, i) => ({ to: name(i), fly: 3.2, hold: 3 })), { to: toast, fly: 3, hold: 3.5, boom: true }, ...(newYearTime ? [{ to: hny, fly: 3.5, hold: 7, boom: true }] : []), { to: pads, fly: 4.5, hold: 2 }];
 
   // ---- one glowing dot per colour, drawn once
   const dots = new Map();
@@ -7985,38 +7984,27 @@ function droneShow() {
   };
   next();
 
-  // ---- the night behind them
-  const stars = Array.from({ length: 160 }, () => [rnd(0, W), rnd(0, 520), rnd(.6, 1.8), rnd(0, 7)]);
-  const towers = []; for (let x = 0; x < W; x += rnd(42, 80)) towers.push([x, rnd(40, 110), rnd(34, 62)]);
+  // ---- fireworks behind them
   const bits = []; let wait = 0;
   const burst = () => {
     const x = rnd(80, W - 80), y = rnd(60, 330), col = SPARKS[Math.floor(rnd(0, SPARKS.length))], R = rnd(180, 330);
     for (let i = 0; i < 90; i++) { const a = i / 90 * Math.PI * 2, v = R * (i % 3 ? rnd(.8, 1) : rnd(.35, .6)); bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, col }); }
   };
 
-  let raf = 0, last = performance.now();
+  let last = performance.now();
   const frame = (now) => {
-    raf = requestAnimationFrame(frame);
-    const dt = Math.min((now - last) / 1000, .05); if (now - last < 30) return; last = now;
+    requestAnimationFrame(frame);
+    if (now - last < 30) return;
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    if (!c.isConnected) return;                              // the show waits while another screen is up
     t += dt; total += dt;
     const sc = scenes[scene]; if (t > sc.fly + sc.hold) next();
     const cur = scenes[scene];
-    // fit the stage to the screen, turned on its side on an upright phone, like the rest of the app
-    const dpr = Math.min(devicePixelRatio || 1, 2), vw = innerWidth, vh = innerHeight;
-    if (c.width !== Math.round(vw * dpr) || c.height !== Math.round(vh * dpr)) { c.width = Math.round(vw * dpr); c.height = Math.round(vh * dpr); }
-    const upright = matchMedia('(orientation:portrait) and (pointer:coarse)').matches, sw = upright ? vh : vw, sh = upright ? vw : vh;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (upright) { g.translate(vw, 0); g.rotate(Math.PI / 2); }
-    const sky = g.createLinearGradient(0, 0, 0, sh); sky.addColorStop(0, '#04021A'); sky.addColorStop(.65, '#1B0B45'); sky.addColorStop(1, '#4A1C5E');
-    g.globalCompositeOperation = 'source-over'; g.fillStyle = sky; g.fillRect(0, 0, sw, sh);
+    // fit the stage to the screen behind the game
+    const dpr = Math.min(devicePixelRatio || 1, 2), sw = c.clientWidth, sh = c.clientHeight;
+    if (c.width !== Math.round(sw * dpr) || c.height !== Math.round(sh * dpr)) { c.width = Math.round(sw * dpr); c.height = Math.round(sh * dpr); }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, sw, sh);
     const k = Math.min(sw / W, sh / H); g.translate((sw - W * k) / 2, (sh - H * k) / 2); g.scale(k, k);
-    for (const [x, y, r, p] of stars) { g.globalAlpha = .35 + .5 * Math.abs(Math.sin(total * .8 + p)); g.fillStyle = '#FFF3DA'; g.fillRect(x, y, r, r); }
-    g.globalAlpha = 1; g.fillStyle = '#FFF2C4'; g.beginPath(); g.arc(1090, 90, 34, 0, 7); g.fill();
-    g.fillStyle = '#0B0624'; g.beginPath(); g.arc(1076, 80, 31, 0, 7); g.fill();
-    for (const [x, h, w] of towers) {
-      g.fillStyle = '#0D0724'; g.fillRect(x, H - h, w, h + 200);
-      g.fillStyle = 'rgba(255,200,110,.55)'; for (let y = H - h + 8; y < H - 6; y += 16) for (let i = x + 7; i < x + w - 8; i += 13) if ((i * 7 + y * 3) % 5 < 2) g.fillRect(i, y, 4, 6);
-    }
     g.globalCompositeOperation = 'lighter';
     // fireworks behind the big moments
     wait -= dt; if (cur.boom && t > cur.fly * .7 && wait <= 0) { burst(); wait = rnd(.2, .55); }
@@ -8031,31 +8019,18 @@ function droneShow() {
       const hover = p === 1 && cur.to !== pads ? 1.3 : 0;
       d.x = d.fx + (d.tx - d.fx) * p + arc * d.bend + Math.sin(total * 2 + d.seed) * hover;
       d.y = d.fy + (d.ty - d.fy) * p - arc * Math.abs(d.bend) * .6 + Math.cos(total * 1.7 + d.seed * 2) * hover;
-      const img = dot(p < .5 ? d.from : d.to), twinkle = .82 + .18 * Math.sin(total * 6 + d.seed * 5), size = cur.to === pads && p === 1 ? 9 : 15 + arc * 3;
+      const img = dot(p < .5 ? d.from : d.to), twinkle = .82 + .18 * Math.sin(total * 6 + d.seed * 5), size = cur.to === pads && p === 1 ? 9 : 19 + arc * 3;
       if (arc > .15) { g.globalAlpha = .3; g.drawImage(img, ox - 5, oy - 5, 10, 10); g.drawImage(img, (ox + d.x) / 2 - 6, (oy + d.y) / 2 - 6, 12, 12); }
       // once the picture is made, a band of light sweeps across it
       const glint = p === 1 && cur.to !== pads ? Math.max(0, 1 - Math.abs(d.x - ((t * 650) % 2000 - 300)) / 70) : 0;
       if (glint) { g.globalAlpha = glint; g.drawImage(dot('255,255,255'), d.x - 14, d.y - 14, 28, 28); }
       g.globalAlpha = twinkle; g.drawImage(img, d.x - size / 2, d.y - size / 2, size, size);
     }
-    g.globalAlpha = .6; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#CFC4EE'; g.font = '600 18px Arial, sans-serif'; g.textAlign = 'right'; g.fillText('Tap to go back', W - 16, 24); g.globalAlpha = 1;
+    g.globalAlpha = 1;
   };
-  raf = requestAnimationFrame(frame);
-  droneStop = () => { cancelAnimationFrame(raf); box.remove(); droneStop = null; };
-  box.addEventListener('click', () => droneStop());
-}
-// Starts the show when the menu or Last Orders has been left alone, and at midnight
-{
-  let touched = Date.now(), wasYear = new Date().getFullYear();
-  const poke = (e) => { touched = Date.now(); if (e.key === 'Escape') droneStop?.(); };
-  addEventListener('pointerdown', poke, true); addEventListener('keydown', poke, true);
-  setInterval(() => {
-    const party = s.screen === 'menu' || (s.game === 'duel' && ['duel', 'dcall', 'dthrow', 'dres'].includes(s.screen)), year = new Date().getFullYear();
-    const midnight = year !== wasYear; wasYear = year;
-    if (document.hidden || !party) { touched = Date.now(); return; }
-    if (midnight || Date.now() - touched > (s.screen === 'menu' ? 15000 : 45000)) droneShow();
-  }, 1000);
-}
+  requestAnimationFrame(frame);
+  return c;
+})();
 
 navigator.storage?.persist?.().catch(() => {});   // ask the browser not to clear the saved throws
 
