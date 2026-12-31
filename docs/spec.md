@@ -229,6 +229,8 @@ Inspired by Killer at Flight Club.
 
 On Dec 31 and Jan 1 (device date), small fireworks play over the menu and Last Orders only. Taps pass through; they are off with reduced motion.
 
+Also on those days, a full-screen drone show: 700 drones lift off, spell Paul, Keelie, Aaron and Karis, make a champagne toast, spell Happy New Year and the year with fireworks, land, and start again. It starts after 15 seconds untouched on the menu (45 in Last Orders), from the Drone show button on the pick-your-rival screen, and at midnight if the app is open. A tap closes it.
+
 ## Endings (every game)
 
 The winner's name drops in letter by letter, then the others slide in from last place up (`finale`). Fireworks go off behind for about 30 seconds, some in the game's own shape: X for Cricket, W for Pie, a horseshoe for Horse Race, a skull and crossbones for Killer, dartboards for all (`fireworks`). No motion when the device asks for less.
