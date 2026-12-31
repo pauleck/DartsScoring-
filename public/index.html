@@ -1334,20 +1334,19 @@ button:disabled .new{background:var(--yel)}
 .deed .built i{width:calc(var(--u)*46);height:calc(var(--u)*46);background:#1B7F3B;opacity:.22;clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%)}
 .deed .built i.got{opacity:1}
 .deed .built i.hotel{width:calc(var(--u)*66);background:#C62828}
-.deed.duel{width:calc(var(--u)*820)}
 .deed .duelneed+.buyer+.deedbtns button{height:calc(var(--u)*120)}
 .deed .duelneed{font-size:calc(var(--u)*46);font-weight:700}.deed .duelneed b{display:block;font-size:calc(var(--u)*96);line-height:1;color:#C62828}
-.duel h2{font-size:calc(var(--u)*50)}
-.duel .sides{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*12)}
-.duel .side{display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*8);border-radius:calc(var(--u)*14);background:var(--c);color:#fff;font-size:calc(var(--u)*30);text-shadow:0 2px 3px #000a;opacity:.6}
-.duel .side.up{opacity:1;box-shadow:0 0 0 calc(var(--u)*6) #141414}
-.duel .side b{font-size:calc(var(--u)*64);line-height:1}
-.duel .side span{white-space:pre}
-.duel .dkinds,.duel .pad{display:grid;gap:calc(var(--u)*8)}
-.duel .dkinds{grid-template-columns:repeat(3,1fr)}
-.duel .pad{grid-template-columns:repeat(8,1fr)}
-.duel button{height:calc(var(--u)*72);font-size:calc(var(--u)*36)}
-.duel button.line{background:#2A2D31;color:#fff}
+.deed.tyduel{width:calc(var(--u)*1040)}
+.tyduel h2{font-size:calc(var(--u)*56)}
+.tymatch{display:grid;grid-template-columns:1.25fr 1fr;gap:calc(var(--u)*20)}
+.tyduel .sides{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:calc(var(--u)*10)}.tyduel em{align-self:center;font-size:calc(var(--u)*44);font-weight:800}
+.tyduel .side{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:calc(var(--u)*18);background:var(--c);color:#fff;text-shadow:0 2px 3px #000a;opacity:.55}
+.tyduel .side.up{opacity:1;box-shadow:0 0 0 calc(var(--u)*7) #141414}
+.tyduel .side small{font-size:calc(var(--u)*30)}.tyduel .side strong{font-size:calc(var(--u)*56)}.tyduel .side b{font-size:calc(var(--u)*124);line-height:1}
+.padwrap p{margin:0 0 calc(var(--u)*8);font-size:calc(var(--u)*30);font-weight:700}
+.tyduel .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
+.tyduel button{height:calc(var(--u)*84);font-size:calc(var(--u)*46)}
+.tyduel button.line{background:#2A2D31;color:#fff}
 
 .deed.luck{text-align:center;align-items:stretch}
 .deed.luck.chance{background:#FFE1B8}.deed.luck.chest{background:#CDE8FF}
@@ -1398,41 +1397,49 @@ button:disabled .new{background:var(--yel)}
 .i-duel .clink{animation:flash 1.8s ease-in-out infinite}
 @keyframes clinkL{45%,55%{transform:translateX(6px) rotate(12deg)}}@keyframes clinkR{45%,55%{transform:translateX(-6px) rotate(-12deg)}}
 @keyframes flash{0%,35%,70%,100%{opacity:0}50%{opacity:1}}
-.lo-duel{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*20);text-align:center}
-.lo-duel h1{font-size:calc(var(--u)*88);line-height:1}.lo-duel h1 strong,.lo-duel p strong,.lo-duel h1[style]{color:var(--c)}
-.lo-duel h2{font-size:calc(var(--u)*56);color:var(--yel)}.lo-duel p{font-size:calc(var(--u)*44)}
-.lo-dbar{display:flex;justify-content:space-between;align-items:center;text-align:left}
-.lo-dtools{display:flex;justify-content:flex-end;gap:calc(var(--u)*14)}
-.lo-dtools button,.lo-dbar>button{height:calc(var(--u)*82);padding:0 calc(var(--u)*30);font-size:calc(var(--u)*36)}
-.lo-dpick{flex:1;min-height:0;display:flex;gap:calc(var(--u)*26)}
-.lo-duel button.lo-dcard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*18);border:calc(var(--u)*7) solid var(--c);border-radius:calc(var(--u)*36);background:linear-gradient(170deg,#2A1150,#0D0420);color:#fff;box-shadow:0 0 calc(var(--u)*30) var(--c)}
-.lo-dcard i{font-style:normal;font-size:calc(var(--u)*150)}.lo-dcard b{font-size:calc(var(--u)*86);color:var(--c)}.lo-dcard small{font-size:calc(var(--u)*36)}
-.lo-duel button.lo-dcard:disabled{opacity:.3;box-shadow:none}
-.lo-dfoot{display:grid;grid-template-columns:1fr;gap:calc(var(--u)*20);height:calc(var(--u)*110)}.lo-dfoot button{font-size:calc(var(--u)*46)}
-.lo-duel.lo-dplay{flex-direction:row}
-.lo-dboard{height:100%;width:auto;max-width:60%;flex:none;touch-action:manipulation}
-.lo-dboard [data-a]{cursor:pointer}.lo-dboard [data-a]:active{filter:brightness(1.8)}
-.lo-dboard text{fill:#FFE27A;font-style:italic;font-size:25px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.lo-dside{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*16)}
-.lo-dmissb{height:calc(var(--u)*110);font-size:calc(var(--u)*44)}
-.lo-dvs{display:flex;align-items:center;gap:calc(var(--u)*14)}.lo-dvs em{font-size:calc(var(--u)*40);font-weight:700;color:var(--yel)}
-.lo-dvs>div{flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*26);background:#140826;opacity:.6;font-size:calc(var(--u)*38)}
-.lo-dvs>div.on{opacity:1;box-shadow:0 0 calc(var(--u)*28) var(--c)}.lo-dplay .lo-dvs>div:not(.on){opacity:.65}
-.lo-dvs b{font-size:calc(var(--u)*120);line-height:1}.lo-duel>.lo-dvs>div{opacity:1}
-.lo-dverdict{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*6)}
-.lo-dmug{font-size:calc(var(--u)*150);animation:dwob .6s ease-in-out infinite alternate}@keyframes dwob{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
-/* Last Orders: the party scene behind, glass panels in front */
-.lo-duel{position:relative;overflow:hidden;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*24) calc(var(--u)*28)}
+/* Last Orders: a party scene behind, frosted glass panels in front */
+.lo-duel{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*24);overflow:hidden;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*34) calc(var(--u)*44);text-align:center;font-family:-apple-system,BlinkMacSystemFont,Inter,'Segoe UI',Helvetica,Arial,sans-serif}
 .lo-duel>:not(.lo-scene){position:relative;z-index:1}.lo-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.tw{animation:lotw 1.2s ease-in-out infinite alternate}@keyframes lotw{to{opacity:.25}}
-.lo-duel h1,.lo-duel p{text-shadow:0 calc(var(--u)*4) calc(var(--u)*12) #000}
-.lo-duel button.lo-dcard{background:linear-gradient(170deg,rgba(80,40,150,.72),rgba(20,8,50,.82));border-radius:calc(var(--u)*48)}
-.lo-glass{height:calc(var(--u)*230);width:auto;overflow:visible}.lo-glass .bub{animation:lobub 1.5s ease-in infinite}@keyframes lobub{to{transform:translateY(-22px);opacity:0}}
-.lo-cheers{display:flex;justify-content:center}.lo-cheers .lo-glass{height:calc(var(--u)*140);transform-origin:50% 100%;animation:dwob .6s ease-in-out infinite alternate}.lo-cheers .r{animation-direction:alternate-reverse}
-.lo-dfoot button.line,.lo-dtools button,.lo-dbar>button{background:rgba(14,8,40,.8);color:#fff}
-.lo-duel h2{color:#FFD84A;font-style:italic}
-.lo-dboard [data-a]:focus{outline:none}
-.lo-dboard{filter:drop-shadow(0 0 calc(var(--u)*30) rgba(255,190,60,.6))}
+.tw{animation:lotw 1.2s ease-in-out infinite alternate}@keyframes lotw{to{opacity:.3}}
+.lo-duel button{font-family:inherit}
+.lo-duel h1{display:flex;align-items:center;gap:calc(var(--u)*18);font-size:calc(var(--u)*68);line-height:1.1;white-space:nowrap}
+.lo-duel h1 em{font-style:normal;font-size:calc(var(--u)*36);padding:0 calc(var(--u)*12);border:calc(var(--u)*3) solid #FF8FD0;border-radius:calc(var(--u)*14);color:#B9F4FF;box-shadow:0 0 calc(var(--u)*14) #FF5FB0}
+.lo-name{color:var(--c);filter:drop-shadow(0 0 calc(var(--u)*12) var(--c))}
+.lo-duel h1 strong,.lo-duel p strong{color:var(--c)}
+.lo-duel p{margin-top:calc(var(--u)*8);font-size:calc(var(--u)*34);color:#E6DEF5;text-shadow:0 2px 8px #000}
+.lo-duel h2{font-size:calc(var(--u)*50);color:#FFD84A;text-shadow:0 0 calc(var(--u)*16) #FF9D2E}
+.lo-dbar{flex:none;display:flex;justify-content:space-between;align-items:flex-start;text-align:left}
+.lo-dtools{display:flex;justify-content:flex-end;gap:calc(var(--u)*18)}
+.lo-duel .lo-dtools button,.lo-back button{height:calc(var(--u)*76);padding:0 calc(var(--u)*30);font-size:calc(var(--u)*30);font-weight:700;color:#fff;border:calc(var(--u)*3) solid rgba(255,255,255,.28);border-radius:calc(var(--u)*20);background:rgba(120,100,170,.38);box-shadow:0 calc(var(--u)*6) calc(var(--u)*14) #0006}
+.lo-duel .lo-dtools button:disabled{opacity:.4}
+.lo-dpick{flex:1;min-height:0;display:flex;justify-content:center;gap:calc(var(--u)*34);padding:0 calc(var(--u)*24)}
+.lo-dpick.n1{padding:0 calc(var(--u)*330)}
+.lo-duel button.lo-dcard{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*16);padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*40);color:#fff;background:color-mix(in srgb,var(--c) 16%,rgba(24,14,56,.72));box-shadow:0 0 calc(var(--u)*30) var(--c),inset 0 0 0 calc(var(--u)*8) rgba(10,6,30,.55),inset 0 0 0 calc(var(--u)*10) color-mix(in srgb,var(--c) 45%,transparent)}
+.lo-dcard b{font-size:calc(var(--u)*74);line-height:1;color:color-mix(in srgb,var(--c) 85%,#fff);text-shadow:0 0 calc(var(--u)*20) var(--c)}
+.lo-dcard small{font-size:calc(var(--u)*25);font-weight:700;padding:calc(var(--u)*10) calc(var(--u)*22);border-radius:calc(var(--u)*16);border:calc(var(--u)*2) solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 20%,transparent);white-space:nowrap}
+.lo-duel button.lo-dcard:disabled{opacity:.35;box-shadow:none}
+.lo-calls{gap:calc(var(--u)*72);padding:0 calc(var(--u)*150) calc(var(--u)*16)}
+.lo-arrow{width:auto;height:calc(var(--u)*270);min-height:0;flex:0 1 auto}
+.lo-back{flex:none;display:flex;justify-content:flex-end}.lo-duel .lo-back button{width:calc(var(--u)*230);border-color:#D9B45A}
+.lo-glass{width:auto;height:calc(var(--u)*270);min-height:0;flex:0 1 auto;overflow:visible;filter:drop-shadow(0 0 calc(var(--u)*14) rgba(255,210,100,.45))}.lo-glass .bub{animation:lobub 1.5s ease-in infinite}@keyframes lobub{to{transform:translateY(-20px);opacity:0}}
+.lo-dfoot{flex:none;display:flex;height:calc(var(--u)*108);padding:0 calc(var(--u)*24)}
+.lo-duel .lo-dfoot button{flex:1;font-size:calc(var(--u)*40);font-weight:800;color:#E9C8FF;border:calc(var(--u)*3) solid #B77BE8;border-radius:calc(var(--u)*30);background:rgba(120,90,170,.4);box-shadow:0 0 calc(var(--u)*24) rgba(183,123,232,.7)}
+.lo-duel .lo-dfoot button:disabled{opacity:.7;box-shadow:none}
+.lo-duel .lo-dfoot button.lo-gold{color:#2A1600;border-color:#FFF0B0;background:linear-gradient(180deg,#FFE680,#F2A81D);box-shadow:0 0 calc(var(--u)*26) #FFB62E}
+.lo-duel.lo-dplay{flex-direction:row;padding:calc(var(--u)*24) calc(var(--u)*28)}
+.lo-dboard{height:100%;width:auto;max-width:60%;flex:none;touch-action:manipulation;filter:drop-shadow(0 0 calc(var(--u)*30) rgba(255,190,60,.6))}
+.lo-dboard [data-a]{cursor:pointer}.lo-dboard [data-a]:focus{outline:none}.lo-dboard [data-a]:active{filter:brightness(1.8)}
+.lo-dboard text{fill:#FFE27A;font-size:25px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lo-dside{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*16)}
+.lo-duel .lo-dmissb{height:calc(var(--u)*104);font-size:calc(var(--u)*36);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #FF6F9C;border-radius:calc(var(--u)*28);background:rgba(120,30,80,.6);box-shadow:0 0 calc(var(--u)*22) rgba(255,111,156,.7)}
+.lo-dvs{display:flex;align-items:center;gap:calc(var(--u)*14)}.lo-dvs em{font-style:normal;font-size:calc(var(--u)*36);font-weight:800;color:#FFD84A}
+.lo-dvs>div{flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*30);background:color-mix(in srgb,var(--c) 16%,rgba(24,14,56,.8));font-size:calc(var(--u)*32);font-weight:700;opacity:.65}
+.lo-dvs>div.on,.lo-duel>.lo-dvs>div{opacity:1;box-shadow:0 0 calc(var(--u)*28) var(--c)}
+.lo-dvs b{font-size:calc(var(--u)*86);line-height:1.1}
+.lo-dverdict{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*6)}
+.lo-dverdict h1{font-size:calc(var(--u)*66)}
+.lo-cheers{display:flex;justify-content:center;min-height:0;flex:0 1 auto}.lo-cheers .lo-glass{height:calc(var(--u)*150);transform-origin:50% 100%;animation:dwob .6s ease-in-out infinite alternate}.lo-cheers .r{animation-direction:alternate-reverse}
+@keyframes dwob{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 @media(prefers-reduced-motion:reduce){.tw,.lo-glass,.lo-glass .bub{animation:none!important}}
 /* New Year's Eve: quiet fireworks over every screen, taps pass straight through */
 #nye{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:.85}
@@ -1446,7 +1453,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '21.5', BUILT = 'Dec 31, 2026, 5:45 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '22.0', BUILT = 'Dec 31, 2026, 5:56 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1498,7 +1505,7 @@ const nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
      turns: [{ p: index in players, at, darts: ['T20', 'S5', 'Miss'], bust }] }
    Cricket is v 2: a turn has hits: ['20', '20', 'Bull'] instead of darts, one for every tap.
    In Pie each turn also has pie: the middle number of that round's pie. A dart outside the pie is a 'Miss'.
-   In Park Tycoon a turn may have duels: [{ n: square, owner: index, darts: [[owner's 3], [challenger's 3]], won }].
+   In Park Tycoon a turn may have duels: [{ n: square, owner: index, scores: [owner's total, challenger's total], won }] (v 1 records had darts: [[3], [3]] instead).
    A turn with off: true is part of a bull-off after a tie; it also has darts. A shared win has winner null and tied: [names].
    Version 5 of Pie had no target and could end in a tie: winner null and tied: [names].
    A game with no 'ended' was left unfinished. */
@@ -1513,7 +1520,7 @@ function saveGame() {
 }
 function newRecord() {
   s.tied = s.off = null; s.offlog = []; s.bulls = [];
-  s.rec = { v: s.game === 'cricket' ? 2 : 1, id: stamp() + '-' + Math.random().toString(36).slice(2, 7), game: GAMES[s.game].name, app: VERSION, started: stamp(), ended: null, players: s.players.map((p) => FAMILY[p]), winner: null, turns: [] };
+  s.rec = { v: s.game === 'cricket' || s.game === 'tycoon' ? 2 : 1, id: stamp() + '-' + Math.random().toString(36).slice(2, 7), game: GAMES[s.game].name, app: VERSION, started: stamp(), ended: null, players: s.players.map((p) => FAMILY[p]), winner: null, turns: [] };
   if (s.game === 'race' || s.game === 'killer') s.rec.numbers = [...s.nums];
 }
 // done: the turn stopped early because the player won or got home, so missing darts were never thrown
@@ -4747,16 +4754,20 @@ function tyDart(n) {                                       // n = 0 is a miss
   }
 }
 const tyScore = (darts) => darts.reduce((a, d) => a + d[1], 0);
-// duel darts: the owner throws three, then the challenger, who has to win by the park's margin
-function tyDuelDart(v) {                                  // v = 0 miss, 1 to 20, 25 or 50 (bull)
-  const offer = s.toffer; if (!offer?.darts) return;
+// The duel: both throw three darts and the totals are typed in, the owner first. The challenger has to win by the park's margin
+function tyDuelKey(key) {                                 // a digit, 'del' or 'ok'
+  const offer = s.toffer; if (!offer?.scores) return;
+  if (key === 'del') { offer.typed = offer.typed.slice(0, -1); return; }
+  if (key !== 'ok') { const next = String(Number(offer.typed + key)); if (Number(next) <= 180) offer.typed = next; return; }
+  if (offer.typed === '') return;
+  const total = Number(offer.typed);
+  offer.typed = '';                                        // so Undo gives an empty box back
   tyKeep();
-  const k = v >= 1 && v <= 20 ? s.kind : 1; s.kind = 1;
-  offer.darts[offer.darts[0].length < 3 ? 0 : 1].push([!v ? 'Miss' : v === 50 ? 'Bull' : v === 25 ? '25' : 'SDT'[k - 1] + v, v * k]);
-  if (offer.darts[1].length < 3) return;
-  const t = s.turn, { park, ride } = TY_RIDE[offer.n], o = s.own[offer.n], owner = o.p, [a, b] = offer.darts.map(tyScore), won = b >= a + park.beat;
-  s.toffer = null; s.duels.push({ n: offer.n, owner, darts: offer.darts.map((x) => x.map((d) => d[0])), won });
-  if (won) { s.cash[t] -= park.price; s.cash[owner] += park.price; tyMoney(t, owner, park.price); o.p = t; o.h = 0; s.tsay = `${nm(t)} wins ${b} to ${a} and takes ${ride}!`; }
+  offer.scores = [...offer.scores, total];
+  if (offer.scores.length < 2) return;
+  const t = s.turn, { park, ride } = TY_RIDE[offer.n], o = s.own[offer.n], owner = o.p, [a, b] = offer.scores, won = b >= a + park.beat;
+  s.toffer = null; s.duels.push({ n: offer.n, owner, scores: [a, b], won });
+  if (won) { s.cash[t] -= park.price; s.cash[owner] += park.price; tyMoney(t, owner, park.price); o.p = t; o.h = 0; s.tsay = `${nm(t)} wins ${b} to ${a}, pays ${gbp(park.price)} and takes ${ride}!`; }
   else { tyPay(t, owner, tyDue(offer.n, offer.k), ride); if (!s.gone[t]) s.tsay = `${nm(owner)} keeps ${ride}, ${a} to ${b}. Rent paid.`; }
 }
 function tyCard(deck) {
@@ -4807,7 +4818,7 @@ function tyBuy(yes) {
   tyKeep();
   const t = s.turn, { park, ride } = TY_RIDE[offer.n];
   if (offer.duel) {
-    if (yes) { offer.darts = [[], []]; s.kind = 1; return; }
+    if (yes) { offer.scores = []; offer.typed = ''; return; }
     s.toffer = null; return tyPay(t, s.own[offer.n].p, tyDue(offer.n, offer.k), ride);
   }
   s.toffer = null;
@@ -4905,7 +4916,7 @@ function tyDeed() {
       <div class="deedbtns">${btn('undo', 'Undo', 'line')}${btn('tyok', 'OK', 'yellow')}</div></div></div>`;
   }
   const offer = s.toffer, { park, ride } = TY_RIDE[offer.n], o = s.own[offer.n], t = s.turn;
-  if (offer.darts) return tyDuel();
+  if (offer.scores) return tyDuel();
   const now = !o ? -1 : o.h ? o.h + 1 : tyFull(park, o.p) ? 1 : 0;   // the rent row that applies today
   const rents = [['Rent', park.rent], ['Rent with the whole park', park.rent * 2], ...[1, 2, 3, 4].map((n) => [`With ${n} house${n > 1 ? 's' : ''}`, park.rent * TY_MULT[n]]), ['With a hotel', park.rent * TY_MULT[5]]]
     .map(([what, v], i) => `<div class="${i === now ? 'now' : ''}"><span>${what}</span><b>${gbp(v)}</b></div>`).join('');
@@ -4931,14 +4942,14 @@ function tyDeed() {
 }
 function tyDuel() {
   const offer = s.toffer, { park, ride } = TY_RIDE[offer.n], owner = s.own[offer.n].p, t = s.turn;
-  const up = offer.darts[0].length < 3 ? 0 : 1, a = tyScore(offer.darts[0]);
-  const side = (p, i) => `<div class="side${i === up ? ' up' : ''}" style="--c:${LINES[s.players[p]]}"><strong>${nm(p)}</strong><span>${[0, 1, 2].map((k) => offer.darts[i][k]?.[0].replace('Bull', '50') || '–').join('  ')}</span><b>${tyScore(offer.darts[i])}</b></div>`;
-  const pad = Array.from({ length: 20 }, (_, i) => btn('tyd:' + (i + 1), i + 1, 'line')).join('') + btn('tyd:25', '25', 'line') + btn('tyd:50', '50', 'line') + btn('tyd:0', 'Miss', 'line');
-  return `<div class="tydeed"><div class="deed duel" role="dialog" aria-label="Duel for ${ride}" style="--pc:${park.col}">
-    <header><small>Duel for ${ride}</small><h2>${up ? `${nm(t)} needs ${a + park.beat}` : `${nm(owner)} to throw`}</h2><small>${nm(owner)} owns it · need +${park.beat}</small></header>
-    <div class="sides">${side(owner, 0)}${side(t, 1)}</div>
-    <div class="dkinds">${[1, 2, 3].map((k) => btn('kind:' + k, KIND[k], s.kind === k ? 'yellow' : 'line', `aria-pressed="${s.kind === k}"`)).join('')}</div>
-    <div class="pad">${pad}</div>${btn('undo', 'Undo', 'line')}</div></div>`;
+  const up = offer.scores.length, a = offer.scores[0];
+  const side = (p, i, what) => `<div class="side${i === up ? ' up' : ''}" style="--c:${LINES[s.players[p]]}"><small>${what}</small><strong>${nm(p)}</strong><b>${offer.scores[i] ?? (i === up && offer.typed !== '' ? offer.typed : '–')}</b></div>`;
+  const pad = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => btn('tyd:' + n, n, 'line')).join('') + btn('tyd:del', '⌫', 'line', 'aria-label="Delete"') + btn('tyd:0', '0', 'line') + btn('tyd:ok', 'Enter', 'yellow', off(offer.typed === ''));
+  return `<div class="tydeed"><div class="deed tyduel" role="dialog" aria-label="Duel for ${ride}" style="--pc:${park.col}">
+    <header><small>Duel for ${ride}</small><h2>${up ? `${nm(t)} needs ${a + park.beat}` : `${nm(owner)} throws first`}</h2></header>
+    <div class="tymatch"><div class="sides">${side(owner, 0, 'Owner')}<em>VS</em>${side(t, 1, `Needs +${park.beat}`)}</div>
+    <div class="padwrap"><p>Type ${nm(up ? t : owner)}’s three-dart total</p><div class="pad">${pad}</div></div></div>
+    ${btn('undo', 'Undo', 'line')}</div></div>`;
 }
 function tycoonScreen() {
   const t = s.turn, n = s.players.length, col = (p) => LINES[s.players[p]], done = tyDone(), locked = done || !!s.toffer;
@@ -5148,7 +5159,7 @@ const act = {
   tyhit: (n) => tyDart(Number(n)),
   tybuy: (v) => tyBuy(v === '1'),
   tyok: () => tyOk(),
-  tyd: (v) => tyDuelDart(Number(v)),
+  tyd: tyDuelKey,
   tynext: tyNext,
   tyend: tyEnd,
   // Shrink Zone
@@ -5252,23 +5263,51 @@ function duelEnd() {
   s.rec.tied = s.tied ? s.tied.map(nm) : undefined; closeRecord(s.tied ? null : s.champ);
 }
 const dpal = (i) => `--c:${DCOL[s.players[i] % 4]}`;
-// The New Year's Eve backdrop: stars, the city, a clock tower showing the real time, and strings of party lights
+// The New Year's Eve backdrop: stars, fireworks, the city, a clock tower showing the real time, and strings of party bulbs
+const loBurst = (x, y, r, col, n = 22) => `<g stroke="${col}" stroke-width="2.5" stroke-linecap="round" opacity=".75">${Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, c = Math.cos(a), q = Math.sin(a), k = i % 2 ? .72 : 1; return `<path d="M${(x + c * r * .3).toFixed(1)} ${(y + q * r * .3).toFixed(1)}L${(x + c * r * k).toFixed(1)} ${(y + q * r * k).toFixed(1)}"/><path d="M${(x + c * r * (k + .14)).toFixed(1)} ${(y + q * r * (k + .14)).toFixed(1)}h.1" stroke-width="4"/>`; }).join('')}</g>`;
+const loStar = (x, y, r, col, cls = '') => `<path class="${cls}" d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="${col}"/>`;
 function loScene() {
   const d = new Date(), h = (d.getHours() % 12) * 30 + d.getMinutes() / 2, m = d.getMinutes() * 6;
   const bit = (i, n) => (i * 7919 + 104729 * (i % 7)) % n;          // scattered, but the same on every draw
-  const stars = Array.from({ length: 70 }, (_, i) => `<circle class="tw" style="animation-delay:-${i % 9 / 3}s" cx="${bit(i, 1194)}" cy="${bit(i + 31, 480)}" r="${1 + i % 3 * .7}" fill="#FFF6CF"/>`).join('');
-  const city = [[0, 90, 150], [86, 70, 210], [152, 100, 120], [250, 66, 180], [312, 120, 100], [430, 80, 160], [508, 110, 90], [616, 74, 190], [688, 130, 115], [816, 80, 170], [894, 100, 105], [1110, 90, 180]]
-    .map(([x, w, t], k) => `<rect x="${x}" y="${790 - t}" width="${w}" height="${t}" fill="${k % 2 ? '#1A1148' : '#140C3A'}"/>` + Array.from({ length: 12 }, (_, i) => `<rect x="${x + 10 + (i % 3) * (w - 28) / 2}" y="${800 - t + (i / 3 | 0) * 26}" width="8" height="12" fill="#FFD66B" opacity="${bit(i + k * 5, 3) ? .75 : .12}"/>`).join('')).join('');
-  const hand = (deg, len, w) => `<path d="M1052 458V${458 - len}" stroke="#1B1030" stroke-width="${w}" stroke-linecap="round" transform="rotate(${deg} 1052 458)"/>`;
-  const tower = `<path d="M1004 790V420H1100V790Z" fill="#3B2466"/><path d="M996 420L1052 318L1108 420Z" fill="#54328C"/><path d="M1052 318V288" stroke="#FFD66B" stroke-width="5"/><circle cx="1052" cy="284" r="8" fill="#FFD66B"/>
-    <circle cx="1052" cy="458" r="38" fill="#FFF4CE" stroke="#FFC233" stroke-width="7"/>${hand(h, 21, 6)}${hand(m, 30, 4)}
-    ${Array.from({ length: 8 }, (_, i) => `<rect x="${1022 + (i % 2) * 40}" y="${520 + (i / 2 | 0) * 56}" width="20" height="34" rx="10" fill="#FFD66B" opacity=".8"/>`).join('')}`;
-  const lights = [0, 1, 2, 3].map((k) => `<path d="M${k * 300} 4Q${k * 300 + 150} 62 ${k * 300 + 300} 4" fill="none" stroke="#6B5A9C" stroke-width="3"/>` + [1, 2, 3, 4, 5].map((i) => { const t = i / 6; return `<circle class="tw" style="animation-delay:-${(i + k) % 4 * .4}s" cx="${k * 300 + 300 * t}" cy="${4 + 116 * t * (1 - t) + 9}" r="8" fill="${['#FF4FA0', '#FFD500', '#3DE0C0', '#4DA6FF', '#FF8A3D'][(i + k) % 5]}"/>`; }).join('')).join('');
-  return `<svg class="lo-scene" aria-hidden="true" viewBox="0 0 1194 790" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="loSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070720"/><stop offset=".6" stop-color="#2A1260"/><stop offset="1" stop-color="#8A2A78"/></linearGradient></defs>
-    <rect width="1194" height="790" fill="url(#loSky)"/>${stars}${city}${tower}${lights}</svg>`;
+  const stars = Array.from({ length: 80 }, (_, i) => `<circle class="${i % 3 ? '' : 'tw'}" style="animation-delay:-${i % 9 / 3}s" cx="${bit(i, 1194)}" cy="${bit(i + 31, 480)}" r="${1 + i % 3 * .7}" fill="#FFF0D0" opacity=".8"/>`).join('');
+  const bokeh = [[50, 290, 20, '#FF7FB0'], [78, 355, 13, '#8FA8FF'], [1120, 165, 26, '#FF7FB0'], [1150, 185, 24, '#8FA8FF'], [330, 60, 16, '#B98CFF']].map(([x, y, r, c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".18"/>`).join('');
+  const towers = (list, fill, lit) => list.map(([x, w, top], k) => `<rect x="${x}" y="${top}" width="${w}" height="${834 - top}" fill="${fill}"/>` + Array.from({ length: Math.floor((790 - top) / 34) * 3 }, (_, i) => `<rect x="${x + 9 + (i % 3) * (w - 26) / 2}" y="${top + 14 + (i / 3 | 0) * 34}" width="8" height="14" rx="1" fill="#FFC766" opacity="${bit(i + k * 5, 3) ? lit : .13}"/>`).join('')).join('');
+  const far = towers([[0, 74, 390], [130, 52, 355], [196, 80, 470], [330, 70, 500], [520, 90, 520], [700, 60, 505], [870, 90, 490], [1135, 59, 390]], '#3A2054', .45) + '<path d="M156 355V300" stroke="#3A2054" stroke-width="4"/>';
+  const near = towers([[-6, 92, 510], [86, 66, 445], [150, 108, 540], [258, 58, 570], [316, 94, 595], [410, 112, 555], [522, 88, 610], [606, 104, 560], [710, 80, 600], [790, 112, 540], [902, 84, 565], [1125, 74, 480]], '#231441', .85);
+  const hand = (deg, len, w) => `<path d="M1054 322V${322 - len}" stroke="#2A1630" stroke-width="${w}" stroke-linecap="round" transform="rotate(${deg} 1054 322)"/>`;
+  const tower = `<path d="M1054 172V142" stroke="#1D1036" stroke-width="5"/><circle cx="1054" cy="138" r="8" fill="#FFD66B"/><circle cx="1054" cy="138" r="18" fill="#FFD66B" opacity=".2"/>
+    <path d="M1054 170L1100 250H1008Z" fill="#1D1036"/><path d="M1012 250H1096V276H1012Z" fill="#2A1846"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${1021 + i * 12}" y="256" width="6" height="16" rx="3" fill="#FFC766" opacity=".6"/>`).join('')}
+    <path d="M1000 276H1108V370H1000Z" fill="#2A1846"/><path d="M994 370H1114V378H994ZM994 272H1114V280H994Z" fill="#180C2E"/><path d="M1008 378H1100V834H1008Z" fill="#2E1B4C"/>
+    <circle cx="1054" cy="322" r="36" fill="#FFF0C4" stroke="#C99A5A" stroke-width="6"/><circle cx="1054" cy="322" r="47" fill="#FFD98A" opacity=".16"/>${hand(h, 19, 5)}${hand(m, 28, 3.5)}
+    ${Array.from({ length: 8 }, (_, i) => `<rect x="${1024 + (i % 2) * 40}" y="${394 + (i / 2 | 0) * 60}" width="20" height="38" rx="10" fill="#FFC766" opacity=".75"/>`).join('')}`;
+  const string = (x0, y0, x1, y1, sag, n) => `<path d="M${x0} ${y0}Q${(x0 + x1) / 2} ${(y0 + y1) / 2 + sag * 2} ${x1} ${y1}" fill="none" stroke="#8A74B8" stroke-width="2" opacity=".6"/>` + Array.from({ length: n }, (_, i) => { const t = (i + .5) / n, x = x0 + (x1 - x0) * t, y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * ((y0 + y1) / 2 + sag * 2) + t * t * y1 + 9; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="#FFC766" opacity=".18"/><circle class="tw" style="animation-delay:-${i % 4 * .4}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="#FFE2A0"/>`; }).join('');
+  return `<svg class="lo-scene" aria-hidden="true" viewBox="0 0 1194 834" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="loSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17123A"/><stop offset=".4" stop-color="#2E1A52"/><stop offset=".68" stop-color="#7A3566"/><stop offset=".8" stop-color="#B4506A"/><stop offset="1" stop-color="#3A1C50"/></linearGradient></defs>
+    <rect width="1194" height="834" fill="url(#loSky)"/>${stars}${bokeh}${loBurst(130, 232, 58, '#E58A7A')}${loBurst(1150, 320, 38, '#FF6F9C', 18)}${loBurst(38, 320, 46, '#C77DDB', 18)}
+    ${far}${string(0, 405, 420, 470, 22, 9)}${string(420, 470, 860, 455, 26, 9)}${string(1100, 425, 1194, 455, 10, 3)}${tower}${near}
+    ${string(-20, 92, 330, -10, 30, 6)}${string(830, -10, 1220, 100, 34, 7)}</svg>`;
 }
-// A champagne glass with rising bubbles; two of them clink for a dead heat
-const loGlass = (cls = '') => `<svg class="lo-glass ${cls}" aria-hidden="true" viewBox="0 0 100 130"><path d="M26 10H74L68 58Q64 74 50 74Q36 74 32 58Z" fill="#fff" fill-opacity=".18" stroke="#FFF3C4" stroke-width="3"/><path d="M29 30H71L68 57Q64 71 50 71Q36 71 32 57Z" fill="#FFC83D"/><path d="M29 30H71" stroke="#FFF3C4" stroke-width="5"/><path d="M50 74V112M32 118Q50 106 68 118" fill="none" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/>${[[42, 58, 0], [56, 62, .5], [50, 52, 1]].map(([x, y, t]) => `<circle class="bub" style="animation-delay:-${t}s" cx="${x}" cy="${y}" r="3" fill="#FFF8DC"/>`).join('')}</svg>`;
+// Each player has their own drink: a coupe for Paul, a flute for Keelie, a wine glass for Aaron, a cocktail with lemon for Karis
+function loGlass(p, cls = '') {
+  const who = s.players[p] % 4, liquid = 'url(#loFizz)';
+  const cup = [
+    ['M24 34H116Q112 76 70 78Q28 76 24 34Z', 'M29 45H111Q104 74 70 74Q36 74 29 45Z', 78],
+    ['M47 14H93Q102 62 92 78Q84 90 70 90Q56 90 48 78Q38 62 47 14Z', 'M45 40H95Q98 66 89 77Q82 86 70 86Q58 86 51 77Q42 66 45 40Z', 90],
+    ['M42 18H98Q108 58 96 74Q86 86 70 86Q54 86 44 74Q32 58 42 18Z', 'M39 46H101Q102 64 93 73Q84 82 70 82Q56 82 47 73Q38 64 39 46Z', 86],
+    ['M18 30H122L70 82Z', 'M28 41H112L70 78Z', 82]
+  ][who];
+  const extra = who === 3 ? '<g transform="translate(108 30) rotate(20)"><circle r="21" fill="#FFD43B" stroke="#FFF3B0" stroke-width="3"/><circle r="14" fill="#FFF2A8"/><path d="M0-14V14M-12-7L12 7M-12 7L12-7" stroke="#FFD43B" stroke-width="2.5"/></g>'
+    : who === 1 ? [[20, 30, '#FFB347'], [116, 24, '#FF6FA5'], [16, 76, '#4FD8E8'], [124, 70, '#FFD84A'], [30, 104, '#B98CFF'], [112, 108, '#4FD8E8']].map(([x, y, c], i) => `<rect x="${x}" y="${y}" width="12" height="6" rx="2" fill="${c}" transform="rotate(${i * 47} ${x} ${y})"/>`).join('')
+    : who === 2 ? '<g fill="#FFD27A" opacity=".55"><path d="M112 66L122 48L132 66ZM110 66H134V88H110ZM113 88H131V142H113Z"/><circle cx="122" cy="77" r="7" fill="#FFF6D0"/><path d="M122 72V77H126" stroke="#5A3A10" stroke-width="2" fill="none"/></g>' + loBurst(20, 34, 26, '#FFD27A', 16) + loBurst(122, 22, 18, '#FFD27A', 14) : loBurst(116, 30, 22, '#FF8FC0', 16);
+  return `<svg class="lo-glass ${cls}" aria-hidden="true" viewBox="0 0 140 150"><defs><linearGradient id="loFizz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#F0A62C"/></linearGradient></defs>
+    ${extra}<path d="${cup[0]}" fill="#fff" fill-opacity=".13" stroke="#E8F6FF" stroke-width="3" stroke-linejoin="round"/><path d="${cup[1]}" fill="${liquid}"/>
+    <path d="M70 ${cup[2]}V134" stroke="#E8F6FF" stroke-width="6" stroke-linecap="round"/><ellipse cx="70" cy="136" rx="30" ry="7" fill="#fff" fill-opacity=".2" stroke="#E8F6FF" stroke-width="3"/>
+    ${[[60, 64, 0], [76, 68, .5], [70, 56, 1]].map(([x, y, t]) => `<circle class="bub" style="animation-delay:-${t}s" cx="${x}" cy="${y}" r="3" fill="#FFFBE6"/>`).join('')}
+    ${loStar(30, 92, 11, '#FFE27A', 'tw')}${loStar(114, 98, 9, '#FFE27A', 'tw')}${loStar(104, 70, 6, '#8FE8FF', 'tw')}</svg>`;
+}
+// The big glossy arrow for Higher and Lower
+const loArrow = (up) => `<svg class="lo-arrow" aria-hidden="true" viewBox="0 0 160 160"><defs><linearGradient id="lo${up ? 'Up' : 'Dn'}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${up ? '#B6FFD0' : '#9FF3FF'}"/><stop offset="1" stop-color="${up ? '#22B46A' : '#2479D8'}"/></linearGradient></defs>
+  <g transform="${up ? '' : 'rotate(180 80 80)'}"><path d="M80 14L136 78Q139 85 130 85H108V140Q108 147 101 147H59Q52 147 52 140V85H30Q21 85 24 78Z" fill="url(#lo${up ? 'Up' : 'Dn'})" stroke="${up ? '#8CFFB8' : '#8AE8FF'}" stroke-width="5" stroke-linejoin="round"/><path d="M80 26L45 70M63 90V130" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5" fill="none"/></g>
+  ${up ? loBurst(137, 30, 22, '#FFC766', 16) + '<circle cx="24" cy="120" r="9" fill="none" stroke="#B6FFD0" stroke-width="2"/><circle cx="34" cy="20" r="5" fill="none" stroke="#B6FFD0" stroke-width="2"/>' + loStar(140, 118, 8, '#FFE27A', 'tw') : loStar(140, 36, 14, '#8FE8FF', 'tw') + loStar(20, 124, 11, '#8FE8FF', 'tw') + loStar(146, 112, 7, '#8FE8FF', 'tw') + loStar(22, 40, 6, '#8FE8FF', 'tw')}</svg>`;
 // The party dartboard: midnight and champagne beds, ruby and emerald rings, gold wire and a rim of chasing bulbs
 function duelBoard() {
   const at = (r, i) => { const a = (i * 18 - 9) * Math.PI / 180; return `${(r * Math.sin(a)).toFixed(1)} ${(-r * Math.cos(a)).toFixed(1)}`; };
@@ -5290,6 +5329,7 @@ function duelBoard() {
   return out + `<circle r="34" fill="url(#loJade)" stroke="#FFE27A" stroke-width="3" ${hit('S25', 'Outer bull, 25')}/><circle r="17" fill="url(#loRuby)" stroke="#FFE27A" stroke-width="3" ${hit('Bull', 'Bull, 50')}/><polygon points="${star}" fill="#FFF3B0" pointer-events="none"/></svg>`;
 }
 const duelTools = () => `<div class="lo-dtools">${btn('leave', 'Menu', 'line')}${btn('info:duel', 'Rules', 'line')}${btn('undo', 'Undo', 'line', off(!(s.log.length || (s.screen === 'dthrow' && s.dd[0].length))))}</div>`;
+const loName = (p) => `<b class="lo-name" style="${dpal(p)}">${nm(p)}</b>`;
 const duelVs = (live) => { const up = s.dd[0].length < s.dn ? 0 : 1; return `<div class="lo-dvs">${[s.turn, s.dopp].map((p, k) => `<div class="${live && k === up ? 'on' : ''}" style="${dpal(p)}"><span>${k ? '⚔️' : '👑'} ${nm(p)}</span><b>${s.dd[k].length ? dsum(k) : '–'}</b><small>${s.dd[k].map((d) => d.l).join(' · ') || '&nbsp;'}</small></div>`).join('<em>VS</em>')}</div>`; };
 
 /* ================= pieces ================= */
@@ -7348,12 +7388,13 @@ const h3dWin = () => s.replay ? '<div class="h3drepbadge"><i></i>DRONE REPLAY <s
 const screens = {
   duel: () => {
     const solo = s.players.length < 3;
-    return `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">👑 ${nm(s.turn)}</h1><p>${s.dstreak > 1 ? `🔥 ${s.dstreak} wins in a row. ` : ''}Pick your rival</p></div>${duelTools()}</div>
-      <div class="lo-dpick">${s.players.map((_, i) => { if (i === s.turn) return ''; const barred = !solo && i === s.dlast; return btn('dopp:' + i, `${loGlass()}<b>${nm(i)}</b><small>${barred ? 'Just picked' : `${s.dwins[i]} won · ${s.dsips[i]} sips`}</small>`, 'lo-dcard', `style="${dpal(i)}" ${off(barred)}`); }).join('')}</div>
-      <div class="lo-dfoot">${btn('dend', 'Last orders! Finish', 'white', off(!s.log.length))}</div></div>`;
+    return `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}</h1><p>${s.dstreak > 1 ? `🔥 ${s.dstreak} wins in a row. ` : ''}Pick your rival</p></div>${duelTools()}</div>
+      <div class="lo-dpick n${s.players.length - 1}">${s.players.map((_, i) => { if (i === s.turn) return ''; const barred = !solo && i === s.dlast; return btn('dopp:' + i, `${loGlass(i)}<b>${nm(i)}</b><small>${barred ? '⏳ Just picked' : `🏆 ${s.dwins[i]} won ▪ ${s.dsips[i]} sips`}</small>`, 'lo-dcard', `style="${dpal(i)}" ${off(barred)}`); }).join('')}</div>
+      <div class="lo-dfoot">${btn('dend', '🍸 Last orders! Finish', '', off(!s.log.length))}</div></div>`;
   },
-  dcall: () => `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">${nm(s.turn)} vs ${nm(s.dopp)}</h1><p>${nm(s.turn)}, make your call</p></div>${btn('duelback', 'Back', 'line')}</div>
-    <div class="lo-dpick">${btn('dcall:hi', '<i>⬆️</i><b>Higher</b><small>Top score wins · miss = 0</small>', 'lo-dcard', 'style="--c:#2CE08B"')}${btn('dcall:lo', '<i>⬇️</i><b>Lower</b><small>Low score wins · miss = 25</small>', 'lo-dcard', 'style="--c:#35B6FF"')}</div></div>`,
+  dcall: () => `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}<em>VS</em>${loName(s.dopp)}</h1><p>${nm(s.turn)}, make your call</p></div>${duelTools()}</div>
+    <div class="lo-dpick lo-calls">${[['hi', 'HIGHER', 'Top score wins • miss = 0', '#4BE38C'], ['lo', 'LOWER', 'Low score wins • miss = 25', '#4CC3FF']].map(([c, word, note, col]) => btn('dcall:' + c, `${loArrow(c === 'hi')}<b>${word}</b><small>${note}</small>`, 'lo-dcard', `style="--c:${col}"`)).join('')}</div>
+    <div class="lo-back">${btn('duelback', 'Back', '')}</div></div>`,
   dthrow: () => {
     const up = s.dd[0].length < s.dn ? 0 : 1, who = up ? s.dopp : s.turn;
     return `<div class="lo-duel lo-dplay">${loScene()}${duelBoard()}<div class="lo-dside">${duelTools()}<h2>${s.dcall === 'hi' ? '⬆️ Higher wins' : '⬇️ Lower wins'}</h2>${duelVs(true)}
@@ -7361,9 +7402,9 @@ const screens = {
   },
   dres: () => {
     const r = s.dres;
-    return `<div class="lo-duel">${loScene()}${duelTools()}${duelVs(false)}<div class="lo-dverdict">${r.tie ? `<div class="lo-cheers">${loGlass('l')}${loGlass('r')}</div><h1>Dead heat!</h1><p>Both take a sip, then throw again.</p>`
-      : `<div class="lo-cheers">${loGlass('tip')}</div><h1><strong style="${dpal(r.l)}">${nm(r.l)}</strong> drinks ${r.sips} sip${r.sips > 1 ? 's' : ''}!</h1><p>${nm(r.w)} stays on the board${r.why.length ? '<br><small>' + r.why.join(' · ') + '</small>' : ''}</p>`}</div>
-      <div class="foot">${btn('dnext', r.tie ? 'Rematch' : 'Next duel', 'yellow')}</div></div>`;
+    return `<div class="lo-duel">${loScene()}${duelTools()}${duelVs(false)}<div class="lo-dverdict">${r.tie ? `<div class="lo-cheers">${loGlass(s.turn, 'l')}${loGlass(s.dopp, 'r')}</div><h1>Dead heat!</h1><p>Both take a sip, then throw again.</p>`
+      : `<div class="lo-cheers">${loGlass(r.l)}</div><h1><strong style="${dpal(r.l)}">${nm(r.l)}</strong> drinks ${r.sips} sip${r.sips > 1 ? 's' : ''}!</h1><p>${nm(r.w)} stays on the board${r.why.length ? '<br><small>' + r.why.join(' · ') + '</small>' : ''}</p>`}</div>
+      <div class="lo-dfoot">${btn('dnext', r.tie ? '🥂 Rematch' : 'Next duel ▶', 'lo-gold')}</div></div>`;
   },
   dwin: () => {
     const first = s.tied || [s.champ];
