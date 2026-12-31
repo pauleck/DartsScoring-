@@ -1408,7 +1408,7 @@ button:disabled .new{background:var(--yel)}
 .lo-duel button.lo-dcard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*18);border:calc(var(--u)*7) solid var(--c);border-radius:calc(var(--u)*36);background:linear-gradient(170deg,#2A1150,#0D0420);color:#fff;box-shadow:0 0 calc(var(--u)*30) var(--c)}
 .lo-dcard i{font-style:normal;font-size:calc(var(--u)*150)}.lo-dcard b{font-size:calc(var(--u)*86);color:var(--c)}.lo-dcard small{font-size:calc(var(--u)*36)}
 .lo-duel button.lo-dcard:disabled{opacity:.3;box-shadow:none}
-.lo-dfoot{display:grid;grid-template-columns:1fr 1fr 2fr;gap:calc(var(--u)*20);height:calc(var(--u)*110)}.lo-dfoot button{font-size:calc(var(--u)*46)}
+.lo-dfoot{display:grid;grid-template-columns:1fr;gap:calc(var(--u)*20);height:calc(var(--u)*110)}.lo-dfoot button{font-size:calc(var(--u)*46)}
 .lo-duel.lo-dplay{flex-direction:row}
 .lo-dboard{height:100%;width:auto;max-width:60%;flex:none;touch-action:manipulation}
 .lo-dboard [data-a]{cursor:pointer}.lo-dboard [data-a]:active{filter:brightness(1.8)}
@@ -1446,7 +1446,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '21.4', BUILT = 'Dec 31, 2026, 5:45 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '21.5', BUILT = 'Dec 31, 2026, 5:45 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1466,7 +1466,7 @@ const GAMES = {
   duel: { name: 'Last Orders', sub: '2 to 4 players<br>Higher or lower drinking duel', min: 2, max: 4, ready: true }
 };
 const RULES = {
-  duel: ['Whoever is on the board picks a rival and calls Higher or Lower.', 'Both throw. The best score for the call wins and stays on the board. The loser drinks.', 'Miss the board: 0 on Higher, 25 on Lower.', 'The same rival can’t be picked twice in a row (3 or more players).', 'Bonus sips for missing, losing to a bull, or losing to a champion on a roll. Soft drinks count too.'],
+  duel: ['Whoever is on the board picks a rival and calls Higher or Lower.', 'Both throw three darts. The best total for the call wins and stays on the board. The loser drinks.', 'A dart that misses the board counts 0 on Higher, 25 on Lower.', 'The same rival can’t be picked twice in a row (3 or more players).', 'Bonus sips for missing, losing to a bull, or losing to a champion on a roll. Soft drinks count too.'],
   tycoon: ['The number on each square is the dart you need. 20 is Pass Go (collect £200).', '50 draws a Chance card and 25 a Community Chest card: win or lose money, or go to Jail.', 'First to 3 hits on an unowned ride can buy it: single 1, double 2, triple 3. The dots show how close everyone is.', 'Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Own all 3 in a park, then any hit on one of them lets you add a house; after 4 houses, a hotel.', 'Double or treble someone else’s ride to duel for it: three darts each, beat the owner by enough and you buy it. Say no or lose and the rent is doubled or tripled. No duel or extra rent once they own the whole park.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
   x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
   race: ['Each player picks a horse, jockey color, and dartboard number.', 'Hit your number to gallop forward; hit an opponent\'s number to push them back!', 'First horse to cross the checkered finish line wins.'],
@@ -5059,7 +5059,6 @@ const act = {
   // Last Orders
   dopp: (i) => { s.dopp = Number(i); s.screen = 'dcall'; },
   duelback: () => { s.screen = 'duel'; },
-  dn: (n) => { s.dn = Number(n); },
   dcall: (c) => { s.dcall = c; s.dd = [[], []]; s.screen = 'dthrow'; },
   ddart: (d) => duelDart(d === 'Miss' ? dmiss() : d === 'Bull' ? 50 : Number(d.slice(1)) * ({ D: 2, T: 3 }[d[0]] || 1), d),
   dnext: duelNext,
@@ -5210,7 +5209,7 @@ const DCOL = ['#FF3D8B', '#2CE08B', '#FFD500', '#35B6FF'];
 const dsum = (k) => s.dd[k].reduce((a, d) => a + d.v, 0);
 const dmiss = () => s.dcall === 'hi' ? 0 : 25;
 function startDuel() {
-  s.turn = 0; s.log = []; s.champ = s.tied = null; s.dlast = null; s.dstreak = 0; s.dn = s.dn || 1;
+  s.turn = 0; s.log = []; s.champ = s.tied = null; s.dlast = null; s.dstreak = 0; s.dn = 3;
   s.dsips = s.players.map(() => 0); s.dwins = s.players.map(() => 0); s.screen = 'duel'; newRecord();
 }
 function duelDart(v, l) {
@@ -7351,7 +7350,7 @@ const screens = {
     const solo = s.players.length < 3;
     return `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">👑 ${nm(s.turn)}</h1><p>${s.dstreak > 1 ? `🔥 ${s.dstreak} wins in a row. ` : ''}Pick your rival</p></div>${duelTools()}</div>
       <div class="lo-dpick">${s.players.map((_, i) => { if (i === s.turn) return ''; const barred = !solo && i === s.dlast; return btn('dopp:' + i, `${loGlass()}<b>${nm(i)}</b><small>${barred ? 'Just picked' : `${s.dwins[i]} won · ${s.dsips[i]} sips`}</small>`, 'lo-dcard', `style="${dpal(i)}" ${off(barred)}`); }).join('')}</div>
-      <div class="lo-dfoot">${[1, 3].map((n) => btn('dn:' + n, `${n} dart${n > 1 ? 's' : ''} each`, s.dn === n ? 'yellow' : 'line', `aria-pressed="${s.dn === n}"`)).join('')}${btn('dend', 'Last orders! Finish', 'white', off(!s.log.length))}</div></div>`;
+      <div class="lo-dfoot">${btn('dend', 'Last orders! Finish', 'white', off(!s.log.length))}</div></div>`;
   },
   dcall: () => `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">${nm(s.turn)} vs ${nm(s.dopp)}</h1><p>${nm(s.turn)}, make your call</p></div>${btn('duelback', 'Back', 'line')}</div>
     <div class="lo-dpick">${btn('dcall:hi', '<i>⬆️</i><b>Higher</b><small>Top score wins · miss = 0</small>', 'lo-dcard', 'style="--c:#2CE08B"')}${btn('dcall:lo', '<i>⬇️</i><b>Lower</b><small>Low score wins · miss = 25</small>', 'lo-dcard', 'style="--c:#35B6FF"')}</div></div>`,
