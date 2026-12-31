@@ -1308,7 +1308,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '18.1', BUILT = 'Dec 31, 2026, 11:09 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '18.2', BUILT = 'Dec 31, 2026, 11:12 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1327,7 +1327,7 @@ const GAMES = {
   tycoon: { name: 'Park Tycoon', sub: '2 to 4 players<br>Buy the rides, charge the rent', min: 2, max: 4, ready: true }
 };
 const RULES = {
-  tycoon: ['The number on each square is the dart you need. 20 is Pass Go (collect £200).', 'Double or triple an unowned ride to buy it. Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Double or triple your own ride to add a house; after 4 houses, a hotel.', 'Hit 5 and you go to Jail: your turn ends, and only a 5 gets you out.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
+  tycoon: ['The number on each square is the dart you need. 20 is Pass Go (collect £200).', 'Double or triple an unowned ride to buy it. Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Double or triple your own ride to add a house; after 4 houses, a hotel.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
   x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
   race: ['Each player picks a horse, jockey color, and dartboard number.', 'Hit your number to gallop forward; hit an opponent\'s number to push them back!', 'First horse to cross the checkered finish line wins.'],
   sweep: ['Hit every number from 1 to 20 three times each (60 hits total).', 'Singles count 1, Doubles count 2, Triples count 3.', 'First player to sweep the whole board wins.'],
@@ -4520,7 +4520,7 @@ function mountHorse3D(el) {
    An unowned ride can only be bought with a double or triple; the same on your own ride adds a house. Any hit on someone else's ride
    costs rent: doubled for a whole park with no houses, and houses multiply it. Hitting 5 sends you to jail and ends the turn;
    only a 5 lets you out. Not enough for the rent: you are out and your rides go back. Every dart and choice can be undone. */
-const TY_START = 1500, TY_GO = 200, TY_JAIL = 5, TY_MULT = [1, 4, 8, 14, 20, 28];
+const TY_START = 1500, TY_GO = 200, TY_JAIL = 5, TY_TRIES = 3, TY_FINE = 50, TY_MULT = [1, 4, 8, 14, 20, 28];
 const TY_PARKS = [
   { name: 'Chessington', col: '#2E9E4F', price: 60, rent: 15, house: 50, at: [1, 2, 3], rides: ['Dragon’s Fury', 'Vampire', 'Mandrill Mayhem'] },
   { name: 'Thorpe Park', col: '#0E95A8', price: 100, rent: 25, house: 50, at: [4, 6, 7], rides: ['Stealth', 'The Swarm', 'Hyperia'] },
@@ -4539,7 +4539,7 @@ const tyRent = (n) => {
 };
 const tyWorth = (p) => s.cash[p] + Object.entries(s.own).filter(([, o]) => o.p === p).reduce((a, [n, o]) => a + TY_RIDE[n].park.price + o.h * TY_RIDE[n].park.house, 0);
 const tyDone = () => s.tdarts.length >= 3 || s.tstop;
-const TY_KEYS = ['cash', 'own', 'jail', 'gone', 'turn', 'tdarts', 'tsay', 'toffer', 'tstop', 'kind'];
+const TY_KEYS = ['cash', 'own', 'jail', 'tries', 'gone', 'turn', 'tdarts', 'tsay', 'toffer', 'tstop', 'kind'];
 // every dart and choice is one step back for Undo
 const tyKeep = () => s.log.push({ was: JSON.stringify(Object.fromEntries(TY_KEYS.map((k) => [k, s[k]]))), recLen: s.rec.turns.length });
 function tyUndo() {
@@ -4547,7 +4547,7 @@ function tyUndo() {
   tyMoves = []; tyClear(); Object.assign(s, JSON.parse(t.was)); s.rec.turns.length = t.recLen; s.rec.ended = s.rec.winner = null; delete s.rec.tied; s.champ = s.tied = null; saveGame(); s.screen = 'tycoon';
 }
 function startTycoon() {
-  s.cash = s.players.map(() => TY_START); s.jail = s.players.map(() => false); s.gone = s.players.map(() => false); s.own = {};
+  s.cash = s.players.map(() => TY_START); s.jail = s.players.map(() => false); s.gone = s.players.map(() => false); s.tries = s.players.map(() => 0); s.own = {};
   s.turn = 0; s.tdarts = []; s.toffer = null; s.tstop = false; s.kind = 1; s.tsay = 'Tap the square your dart hit'; s.log = []; s.champ = s.tied = null; s.screen = 'tycoon'; newRecord();
 }
 function tyDart(n) {                                       // n = 0 is a miss
@@ -4556,12 +4556,14 @@ function tyDart(n) {                                       // n = 0 is a miss
   const t = s.turn, k = n ? s.kind : 1; s.kind = 1;
   s.tdarts.push(n ? 'SDT'[k - 1] + n : 'Miss');
   if (s.jail[t]) {
-    if (n === TY_JAIL) { s.jail[t] = false; s.tsay = 'You’re out of Jail!'; } else s.tsay = 'Still in Jail. You need a 5.';
+    if (n === TY_JAIL) { s.jail[t] = false; s.tsay = 'You’re out of Jail!'; }
+    else if (s.tdarts.length >= 3) tyJailTurn(t);
+    else s.tsay = 'Still in Jail. You need a 5.';
     return;
   }
   if (!n) s.tsay = 'Missed';
   else if (n === 20) { s.cash[t] += TY_GO; tyMoney(null, t, TY_GO); s.tsay = `Pass Go! Collect ${gbp(TY_GO)}`; }
-  else if (n === TY_JAIL) { s.jail[t] = true; s.tstop = true; s.tsay = 'Go to Jail! Turn over.'; }
+  else if (n === TY_JAIL) { s.jail[t] = true; s.tries[t] = 0; s.tstop = true; s.tsay = 'Go to Jail! Turn over.'; }
   else {
     const { park, ride } = TY_RIDE[n], o = s.own[n];
     if (!o) {
@@ -4580,8 +4582,19 @@ function tyDart(n) {                                       // n = 0 is a miss
 function tyPay(t, to, rent, ride) {
   const paid = Math.min(rent, s.cash[t]); s.cash[t] -= paid; s.cash[to] += paid; tyMoney(t, to, paid);
   if (paid === rent) { s.tsay = `${ride}: pay ${nm(to)} ${gbp(rent)} rent`; return; }
-  s.gone[t] = true; s.tstop = true; s.tsay = `${nm(t)} can’t pay ${gbp(rent)} and is out!`;
+  tyOut(t, rent);
+}
+function tyOut(t, owed) {
+  s.gone[t] = true; s.tstop = true; s.tsay = `${nm(t)} can’t pay ${gbp(owed)} and is out!`;
   for (const n of Object.keys(s.own)) if (s.own[n].p === t) delete s.own[n];
+}
+// a turn in Jail without a 5: after the third one they pay the fine and are free from their next turn
+function tyJailTurn(t) {
+  if (++s.tries[t] < TY_TRIES) { s.tsay = `Still in Jail. ${TY_TRIES - s.tries[t] === 1 ? 'One more try' : TY_TRIES - s.tries[t] + ' more tries'}, then pay ${gbp(TY_FINE)}.`; return; }
+  const paid = Math.min(TY_FINE, s.cash[t]); s.cash[t] -= paid; tyMoney(t, null, paid);
+  s.jail[t] = false;
+  if (paid < TY_FINE) return tyOut(t, TY_FINE);
+  s.tsay = `Third try: pay ${gbp(TY_FINE)} and you’re out of Jail`;
 }
 function tyBuy(yes) {
   const offer = s.toffer; if (!offer) return;
@@ -4600,6 +4613,8 @@ function tyRecordTurn() { if (s.tdarts.length) { s.rec.turns.push({ p: s.turn, a
 function tyNext() {
   if (s.toffer) return;
   tyKeep(); tyRecordTurn();
+  // Next tapped before all three darts: the rest were misses, so it still counts as a try
+  if (s.jail[s.turn] && !s.tstop && s.tdarts.length < 3) tyJailTurn(s.turn);
   const alive = s.players.map((_, i) => i).filter((i) => !s.gone[i]);
   if (alive.length === 1) return tyFinish(alive);
   do s.turn = (s.turn + 1) % s.players.length; while (s.gone[s.turn]);
