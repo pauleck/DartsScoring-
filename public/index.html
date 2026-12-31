@@ -877,7 +877,7 @@ button:disabled .new{background:var(--yel)}
 .nflkey-swatch.miss{background:linear-gradient(180deg,#5C6D84 0%,#2E394A 58%,#1F2836 100%);border-color:#9EB2CA}
 .nflkey-swatch.blue{background:linear-gradient(180deg,#2C86EE,#0E428E);border-color:#8AC8FF}
 .nflkey-txt{min-width:0;display:flex;flex-direction:column}
-.nflkey-txt b{font-size:calc(var(--u)*19.5);font-weight:700;color:#FFFFFF;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 calc(var(--u)*1.5) calc(var(--u)*4) rgba(0,0,0,.5)}
+.nflkey-txt b{font-size:calc(var(--u)*19.5);font-weight:700;color:#FFFFFF;line-height:1.05;overflow-wrap:break-word;text-shadow:0 calc(var(--u)*1.5) calc(var(--u)*4) rgba(0,0,0,.5)}
 .nflkey-miss{flex:none;width:100%;height:calc(var(--u)*46);border-radius:calc(var(--u)*12);
   background:linear-gradient(180deg,#3E4F68 0%,#1E2A3C 52%,#141D2B 100%);
   border:calc(var(--u)*1.5) solid rgba(186,214,246,.50);color:#F4F8FF;font-size:calc(var(--u)*18);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
@@ -1162,7 +1162,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.23', BUILT = 'Dec 30, 2026, 5:57 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.24', BUILT = 'Dec 31, 2026, 10:14 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
