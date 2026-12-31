@@ -206,6 +206,7 @@ Inspired by Killer at Flight Club.
 - Not enough money for the rent: pay what you have and you are out; your rides go back on sale and your dots are cleared
 - Last one standing wins. **Finish** ends early: richest (cash, rides, houses) wins
 - Tapping a square throws a dart into it from in front of the screen, with flights in the player's color (`tyThrow`)
+- An owned square is filled with the owner's color and shows their name, not the rent. The title deed shows the buyer in their color
 - Money moving flies as £ notes: bank (middle of the board) to player, player to bank, or player to player for rent, with the amount over each card (`tyAnimate`)
 - Look: theme park at night (`tycoon-bg.jpg`) behind see-through panels, each side pinned to its own edge; layout no wider than 1700 design pixels; the player column is narrow and the board takes the rest
 - Prices and rents are in `TY_PARKS`

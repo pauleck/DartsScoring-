@@ -1319,7 +1319,8 @@ button:disabled .new{background:var(--yel)}
 .deed .rents div{display:flex;justify-content:space-between;gap:calc(var(--u)*12);border-bottom:1px dotted #8886}
 .deed .rents b{font-size:calc(var(--u)*36)}
 .deed p{text-align:center;font-size:calc(var(--u)*26);line-height:1.2}
-.deed .who{font-size:calc(var(--u)*32)}
+.deed .buyer{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*10) calc(var(--u)*20);border-radius:calc(var(--u)*14);background:var(--c);color:#fff;font-size:calc(var(--u)*34);text-shadow:0 2px 3px #000a}
+.deed .buyer strong{font-size:calc(var(--u)*52)}
 .deedbtns{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:calc(var(--u)*12)}
 .deedbtns button{height:calc(var(--u)*96);font-size:calc(var(--u)*42)}
 .deed .deedbtns .line{background:#2A2D31;color:#fff}
@@ -1327,8 +1328,13 @@ button:disabled .new{background:var(--yel)}
 /* the dart thrown into the board: a box whose top left corner sits on the dart's point, see tyThrow */
 .tydart{position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:calc(var(--u)*190);height:calc(var(--u)*190);margin:calc(var(--u)*-9.5) 0 0 calc(var(--u)*-9.5);transform-origin:calc(var(--u)*9.5) calc(var(--u)*9.5);filter:drop-shadow(0 calc(var(--u)*10) calc(var(--u)*8) #000a)}
 .tyring{position:fixed;left:0;top:0;z-index:29;pointer-events:none;width:calc(var(--u)*120);height:calc(var(--u)*120);margin:calc(var(--u)*-60) 0 0 calc(var(--u)*-60);border-radius:50%;border:calc(var(--u)*8) solid;box-shadow:0 0 calc(var(--u)*24) currentColor,inset 0 0 calc(var(--u)*18) currentColor}
-.tydeed.late{animation:tylate .25s ease-out .75s both}
+.tydeed.late{animation:tylate .18s ease-out .4s both}
 @keyframes tylate{from{opacity:0}}
+
+.tyboard .sq.owned{background:var(--oc);color:#fff;box-shadow:0 0 calc(var(--u)*16) var(--oc),inset 0 0 0 calc(var(--u)*3) #fff;text-shadow:0 2px 3px #000a}
+.sq.owned .band{border-bottom:calc(var(--u)*3) solid #fff}
+.sq.owned .band{flex:none;height:calc(var(--u)*21)}.sq.owned .no{font-size:calc(var(--u)*36)}
+.sq.owned .cost{width:calc(100% - var(--u)*10);background:#fff;color:#111;text-shadow:none;border-radius:calc(var(--u)*8);flex:none;font-size:calc(var(--u)*26);font-weight:800;padding:calc(var(--u)*1) 0;box-shadow:inset 0 calc(var(--u)*-5) 0 var(--oc)}
 
 /* money on the move: notes fly between the bank (middle of the board) and the player cards */
 .tycash{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:calc(var(--u)*58);height:calc(var(--u)*58);margin:calc(var(--u)*-29) 0 0 calc(var(--u)*-29);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*42);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #fff;box-shadow:0 0 calc(var(--u)*18) currentColor,0 4px 10px #0008;background:#168A3E}
@@ -1358,7 +1364,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '19.1', BUILT = 'Dec 31, 2026, 2:23 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '19.2', BUILT = 'Dec 31, 2026, 2:48 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4697,11 +4703,11 @@ function tyThrow(num, turn, at) {
   const dart = make('tydart', TY_DART);
   dart.animate([{ offset: 0, transform: pose(from, 4.2, -30, 40), opacity: 0 }, { offset: .06, opacity: 1 }, { offset: .3, transform: pose(end, .8, 0), easing: 'ease-out' },
     { offset: .38, transform: pose(end, .86, 9) }, { offset: .46, transform: pose(end, .8, -6) }, { offset: .54, transform: pose(end, .82, 3) }, { offset: .62, transform: pose(end, .8, 0), opacity: 1 },
-    { offset: .84, transform: pose(end, .8, 0), opacity: 1 }, { offset: 1, transform: pose(end, .7, 0), opacity: 0 }], { duration: 1450, fill: 'both', easing: 'cubic-bezier(.35,0,.75,.6)' }).onfinish = () => dart.remove();
+    { offset: .84, transform: pose(end, .8, 0), opacity: 1 }, { offset: 1, transform: pose(end, .7, 0), opacity: 0 }], { duration: 800, fill: 'both', easing: 'cubic-bezier(.35,0,.75,.6)' }).onfinish = () => dart.remove();
   const ring = make('tyring', '');
-  ring.animate([{ transform: at(end, .1), opacity: 1 }, { transform: at(end, 1.7), opacity: 0 }], { duration: 550, delay: 420, fill: 'both', easing: 'ease-out' }).onfinish = () => ring.remove();
+  ring.animate([{ transform: at(end, .1), opacity: 1 }, { transform: at(end, 1.7), opacity: 0 }], { duration: 350, delay: 230, fill: 'both', easing: 'ease-out' }).onfinish = () => ring.remove();
   // the square takes the hit
-  sq.animate([{ transform: 'none' }, { transform: 'scale(.86)' }, { transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 320, delay: 420 });
+  sq.animate([{ transform: 'none' }, { transform: 'scale(.86)' }, { transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 220, delay: 230 });
 }
 function tyAnimate() {
   const moves = tyMoves, shot = tyShot; tyMoves = []; tyShot = null;
@@ -4722,7 +4728,7 @@ function tyAnimate() {
     return { offset: o, opacity: k === 0 || k === 3 ? 0 : 1, transform: `${at([x, y - k * 8], k === 1 ? 1.2 : 1)} translate(-50%,-50%)` };
   }), { duration: 1700, delay });
   if (shot && !still) { tyThrow(shot, turn, at); app.querySelector('.tydeed')?.classList.add('late'); }
-  const after = shot && !still ? 500 : 0;              // the money waits for the dart to land
+  const after = shot && !still ? 260 : 0;              // the money waits for the dart to land
   for (const { from, to, amt } of moves) {
     const a = mid(from === null ? bank : cards[from]), b = mid(to === null ? bank : cards[to]);
     const count = Math.min(14, 6 + Math.floor(amt / 40));
@@ -4745,7 +4751,7 @@ function tyDeed() {
     <header><small>${park.name}</small><h2>${ride}</h2></header>
     <div class="rents">${row('Rent', park.rent)}${row('Rent with the whole park', park.rent * 2)}${[1, 2, 3, 4].map((n) => row(`With ${n} house${n > 1 ? 's' : ''}`, park.rent * TY_MULT[n])).join('')}${row('With a hotel', park.rent * TY_MULT[5])}
       <p>Houses ${gbp(park.house)} each. Hotel ${gbp(park.house)} after 4 houses.</p></div>
-    <p class="who">${nm(s.turn)} has ${gbp(s.cash[s.turn])}</p>
+    <p class="buyer" style="--c:${LINES[s.players[s.turn]]}"><strong>${nm(s.turn)}</strong><span>has ${gbp(s.cash[s.turn])}</span></p>
     <div class="deedbtns">${btn('undo', 'Undo', 'line')}${btn('tybuy:0', 'Pass', 'line')}${btn('tybuy:1', 'Buy ' + gbp(park.price), 'yellow')}</div></div></div>`;
 }
 function tycoonScreen() {
@@ -4759,7 +4765,7 @@ function tycoonScreen() {
     if (num === TY_JAIL) return btn('tyhit:5', `<span class="ride">JAIL</span><span class="no">5</span><span class="cost">5 to get out</span><span class="who">${s.players.map((_, i) => s.jail[i] && !s.gone[i] ? `<i style="--c:${col(i)}"></i>` : '').join('')}</span>`, 'sq special jail', at + `" ${lock}`);
     const { park, ride } = TY_RIDE[num], o = s.own[num];
     const homes = !o || !o.h ? '' : `<span class="homes">${o.h === 5 ? '<i class="hotel"></i>' : '<i></i>'.repeat(o.h)}</span>`;
-    return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="cost">${o ? `${nm(o.p)} · ${gbp(tyRent(num))}` : `${gbp(park.price)} · ${gbp(park.rent)} rent`}</span>${homes}${o ? '' : tyDots(num)}`,
+    return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="cost">${o ? nm(o.p) : `${gbp(park.price)} · ${gbp(park.rent)} rent`}</span>${homes}${o ? '' : tyDots(num)}`,
       'sq' + (o ? ' owned' : ''), at + `--pc:${park.col};${o ? `--oc:${col(o.p)}` : ''}" ${lock}`);
   }).join('');
   const kinds = [1, 2, 3].map((k) => btn('kind:' + k, KIND[k], s.kind === k ? 'yellow' : '', `aria-pressed="${s.kind === k}" ${off(locked)}`)).join('');
@@ -4769,7 +4775,7 @@ function tycoonScreen() {
     : (done ? '' : btn('tyhit:0', 'Miss', 'line')) + btn('tynext', last ? 'See the winner' : 'Next: ' + nm(next), done ? 'yellow' : 'white');
   const cards = s.players.map((_, i) => `<div class="typ${i === t ? ' on' : ''}${s.gone[i] ? ' out' : ''}" style="--c:${col(i)}"><div><span>${nm(i)} <em>${s.gone[i] ? 'Out' : s.jail[i] ? 'Jail' : ''}</em></span><b>${gbp(s.cash[i])}</b></div>
     <div class="sets">${TY_PARKS.map((park) => `<u class="${tyFull(park, i) ? 'full' : ''}" style="--pc:${park.col}" title="${park.name}">${park.at.map((m) => `<i class="${s.own[m]?.p === i ? 'got' : ''}"></i>`).join('')}</u>`).join('')}</div></div>`).join('');
-  return `<div class="typark"><div class="ty"><div class="tyboard">${squares}<div class="tymid"><h1>${nm(t)}</h1><div class="kinds">${kinds}</div>${darts}<p class="tysay">${s.tsay}</p><div class="tybtns">${acts}</div></div></div>
+  return `<div class="typark"><div class="ty"><div class="tyboard">${squares}<div class="tymid"><h1>${nm(t)}</h1><div class="kinds">${kinds}</div>${darts}<p class="tysay">${s.toffer?.buy ? '' : s.tsay}</p><div class="tybtns">${acts}</div></div></div>
     <div class="tyside"><div class="tytools">${btn('leave', 'Menu', 'line')}${btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:tyend', 'Finish', 'line', off(!!s.toffer))}</div>${cards}</div></div>${s.toffer?.buy ? tyDeed() : ''}</div>`;
 }
 
