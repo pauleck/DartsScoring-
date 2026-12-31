@@ -201,7 +201,9 @@ Inspired by Killer at Flight Club.
 - A ring of 20 squares, one per dart number: 20 is Pass Go (£200, bottom left), 5 is Jail (top left), numbered clockwise, the other 18 are rides in six theme parks
 - Race to buy: hits on an unowned ride add up (single 1, double 2, triple 3) and stay as player-colored dots. The first to 3 sees the title deed and can buy or pass; passing clears that player's dots. Buying clears everyone's
 - Any hit on another player's ride: pay rent. A whole park doubles it; houses replace the doubling with bigger rent
-- Double or triple on your own ride: buy a house, then a hotel after four. A whole park is not needed
+- Houses need the whole park. Then any hit on one of those rides shows its deed with the houses built so far and offers one more (a hotel after four)
+- Duel: a double or treble on another player's ride, when they don't own that whole park and you have the price, offers Duel or pay rent. Owner throws three darts, then the challenger, who must score more by 5, 10, 15, 20, 25 or 30 (cheapest park to dearest). Win: pay the owner the original price and the ride is yours. Say no, lose, or not have the price: pay double or triple rent. In a whole park the dart's multiplier never counts. Duel darts are saved on the turn as `duels`
+- Bull draws Chance, 25 draws Community Chest (`TY_CARDS`), each deck shuffled once a game. Collect, pay, collect from or pay everyone, pay per house, or go to Jail. Not enough to pay: out
 - Hitting 5 sends you to Jail and ends the turn. A 5 gets you out, and the other darts that turn then count. After three turns without one, pay £50 and you are free (not enough money: out)
 - Not enough money for the rent: pay what you have and you are out; your rides go back on sale and your dots are cleared
 - Last one standing wins. **Finish** ends early: richest (cash, rides, houses) wins
