@@ -1431,7 +1431,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '21.0', BUILT = 'Dec 31, 2026, 5:07 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '21.1', BUILT = 'Dec 31, 2026, 5:19 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -7764,6 +7764,9 @@ function playKillerGhost(g) {
 }
 let spoken = '';
 function draw() {
+  // New Year fireworks belong to the menu and Last Orders only
+  const party = s.screen === 'menu' || (s.screen === 'info' ? s.infoid === 'duel' : s.game === 'duel' && s.screen !== 'stats' && s.screen !== 'online');
+  const nye = document.getElementById('nye'); if (nye) nye.style.display = party ? '' : 'none';
   const focus = document.activeElement?.dataset?.a;
   if (s.screen === 'track' && h3d && h3d.n === s.players.length && document.getElementById('h3dcanvas')) {
     const hud = app.querySelector('.h3dhud');
@@ -7809,7 +7812,7 @@ app.addEventListener('input', (e) => {
 
 app.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g[data-a],path[data-a],circle[data-a]')) { e.preventDefault(); const [a, arg] = e.target.closest('g[data-a],path[data-a],circle[data-a]').dataset.a.split(':'); act[a](arg); draw(); } });
 
-/* New Year's Eve (Dec 31 and Jan 1): small fireworks near the top and sides of every screen */
+/* New Year's Eve (Dec 31 and Jan 1): small fireworks near the top and sides of the menu and Last Orders (draw() hides them elsewhere) */
 function newYear() {
   const d = new Date(), c = document.getElementById('nye');
   if (!((d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1))) { c.remove(); return; }

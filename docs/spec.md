@@ -225,7 +225,7 @@ Inspired by Killer at Flight Club.
 
 ## New Year's Eve
 
-On Dec 31 and Jan 1 (device date), small fireworks play over every screen. Taps pass through; they are off with reduced motion.
+On Dec 31 and Jan 1 (device date), small fireworks play over the menu and Last Orders only. Taps pass through; they are off with reduced motion.
 
 ## Endings (every game)
 
