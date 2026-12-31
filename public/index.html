@@ -1427,19 +1427,20 @@ button:disabled .new{background:var(--yel)}
 .lo-duel .lo-dfoot button:disabled{opacity:.7;box-shadow:none}
 .lo-duel .lo-dfoot button.lo-gold{color:#2A1600;border-color:#FFF0B0;background:linear-gradient(180deg,#FFE680,#F2A81D);box-shadow:0 0 calc(var(--u)*26) #FFB62E}
 .lo-duel.lo-dscore{gap:calc(var(--u)*14);padding-bottom:calc(var(--u)*24)}
-.lo-pads{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch;gap:calc(var(--u)*30)}
-.lo-pad{width:calc(var(--u)*350);min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8);padding:calc(var(--u)*18) calc(var(--u)*24);border:calc(var(--u)*4) solid var(--c);border-radius:calc(var(--u)*36);background:color-mix(in srgb,var(--c) 14%,rgba(24,14,56,.82));box-shadow:0 0 calc(var(--u)*26) var(--c)}
-.lo-pad h3{font-size:calc(var(--u)*42);line-height:1.1;color:color-mix(in srgb,var(--c) 85%,#fff)}
-.lo-pad output{display:block;font-size:calc(var(--u)*80);font-weight:800;line-height:1.25;border:calc(var(--u)*4) solid var(--c);border-radius:calc(var(--u)*20);background:rgba(10,4,30,.45)}
+.lo-pads{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch;gap:calc(var(--u)*20);margin-top:calc(var(--u)*8)}
+.lo-dscore h1 em{border:0;box-shadow:none;padding:0;font-size:calc(var(--u)*56);color:#FF9BE0;text-shadow:0 0 calc(var(--u)*16) #FF5FB0}.lo-dscore .lo-dbar p{font-size:calc(var(--u)*44);font-weight:800;color:#fff}
+.lo-pad{justify-content:flex-start;width:calc(var(--u)*320);min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*8);padding:calc(var(--u)*12) calc(var(--u)*20);border:calc(var(--u)*4) solid var(--c);border-radius:calc(var(--u)*36);background:color-mix(in srgb,var(--c) 14%,rgba(24,14,56,.82));box-shadow:0 0 calc(var(--u)*26) var(--c)}
+.lo-pad h3{margin:0;padding:0;flex:none;font-size:calc(var(--u)*42);line-height:1.1;color:color-mix(in srgb,var(--c) 85%,#fff)}
+.lo-pad output{display:block;flex:none;font-size:calc(var(--u)*66);font-weight:800;line-height:1.2;border:calc(var(--u)*4) solid var(--c);border-radius:calc(var(--u)*20);background:rgba(10,4,30,.45)}
 .lo-pad>small{font-size:calc(var(--u)*24);color:#C9BFE0}
 .lo-keys{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:calc(var(--u)*10)}
 .lo-duel .lo-keys button{min-height:0;padding:0;font-size:calc(var(--u)*40);font-weight:800;color:#fff;border:calc(var(--u)*3) solid color-mix(in srgb,var(--c) 70%,transparent);border-radius:calc(var(--u)*16);background:color-mix(in srgb,var(--c) 24%,rgba(30,18,70,.8))}
-.lo-duel .lo-keys button.ok{background:var(--c);color:#1A0B30}.lo-duel .lo-keys button:active{filter:brightness(1.6)}.lo-duel .lo-keys button:disabled{opacity:.35}
-.lo-mid{width:calc(var(--u)*330);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(var(--u)*24)}
+.lo-duel .lo-keys button.ok{background:var(--c);color:#1A0B30}.lo-duel .lo-keys button:active{filter:brightness(1.6)}.lo-duel .lo-keys button:disabled{opacity:1}.lo-pad.done .lo-keys button:disabled{opacity:.6}
+.lo-mid{width:calc(var(--u)*270);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(var(--u)*24)}
 .lo-mid i{margin:auto;width:calc(var(--u)*130);height:calc(var(--u)*130);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:calc(var(--u)*60);font-weight:900;color:#FFD84A;border:calc(var(--u)*5) solid #E9B949;border-radius:50%;background:rgba(60,30,60,.75);box-shadow:0 0 calc(var(--u)*26) #E9B949}
-.lo-mid strong{align-self:stretch;font-size:calc(var(--u)*40);padding:calc(var(--u)*14);border:calc(var(--u)*3) solid #E9B949;border-radius:calc(var(--u)*24);background:rgba(70,40,40,.8)}
+.lo-mid strong{align-self:stretch;white-space:nowrap;font-size:calc(var(--u)*34);padding:calc(var(--u)*18) 0;border:calc(var(--u)*3) solid #E9B949;border-radius:calc(var(--u)*24);background:rgba(70,40,40,.8)}
 .lo-mid strong small{display:block;font-size:calc(var(--u)*24);font-weight:600;color:#E6DEF5}
-.lo-duel button.lo-submit{align-self:stretch;height:calc(var(--u)*150);font-size:calc(var(--u)*40);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #FFD27A;border-radius:calc(var(--u)*30);background:linear-gradient(180deg,rgba(150,100,190,.95),rgba(90,50,120,.95));box-shadow:0 0 calc(var(--u)*30) #FFB347}
+.lo-duel button.lo-submit{flex:none;align-self:center;width:calc(var(--u)*540);height:calc(var(--u)*92);font-size:calc(var(--u)*40);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #FFD27A;border-radius:calc(var(--u)*30);background:linear-gradient(180deg,rgba(150,100,190,.95),rgba(90,50,120,.95));box-shadow:0 0 calc(var(--u)*30) #FFB347}
 .lo-duel button.lo-submit:disabled{opacity:.45;box-shadow:none}
 .lo-dvs{display:flex;align-items:center;gap:calc(var(--u)*14)}.lo-dvs em{font-style:normal;font-size:calc(var(--u)*36);font-weight:800;color:#FFD84A}
 .lo-dvs>div{flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*30);background:color-mix(in srgb,var(--c) 16%,rgba(24,14,56,.8));font-size:calc(var(--u)*32);font-weight:700;opacity:.65}
@@ -1462,7 +1463,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.1', BUILT = 'Dec 31, 2026, 6:02 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.2', BUILT = 'Dec 31, 2026, 6:02 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5333,7 +5334,7 @@ const duelVs = () => `<div class="lo-dvs">${[s.turn, s.dopp].map((p, k) => `<div
 const duelPad = (p, k) => {
   const done = s.dsc[k] !== null, v = dval(k);
   const key = (a, label, cls = '', dis = false) => btn(`dkey:${k}.${a}`, label, cls, `aria-label="${nm(p)} ${label}" ${off(dis)}`);
-  return `<div class="lo-pad${done ? ' done' : ''}" style="${dpal(p)}"><h3>${k ? '' : '👑 '}${nm(p)}</h3><output>${v ?? '–'}</output><small>${done ? '✓ Locked in' : `${nm(p)}’s final score`}</small>
+  return `<div class="lo-pad${done ? ' done' : ''}" style="${dpal(p)}"><h3>${k ? '' : '👑 '}${nm(p)}</h3><output>${v ?? '–'}</output><small>${nm(p)}’s Final Score${done ? ' ✓' : ''}</small>
     <div class="lo-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => key(n, n, '', done)).join('')}${key('del', 'DEL')}${key(0, 0, '', done)}${key('ok', 'OK', 'ok', done || v === null)}</div></div>`;
 };
 
@@ -7401,7 +7402,8 @@ const screens = {
     <div class="lo-dpick lo-calls">${[['hi', 'HIGHER', 'Top score wins • miss = 0', '#4BE38C'], ['lo', 'LOWER', 'Low score wins • miss = 25', '#4CC3FF']].map(([c, word, note, col]) => btn('dcall:' + c, `${loArrow(c === 'hi')}<b>${word}</b><small>${note}</small>`, 'lo-dcard', `style="--c:${col}"`)).join('')}</div>
     <div class="lo-back">${btn('duelback', 'Back', '')}</div></div>`,
   dthrow: () => `<div class="lo-duel lo-dscore">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}<em>VS</em>${loName(s.dopp)}</h1><p>Enter Final Score</p></div>${duelTools()}</div>
-    <div class="lo-pads">${duelPad(s.turn, 0)}<div class="lo-mid"><i>VS</i><strong>${s.dcall === 'hi' ? '⬆️ Higher wins' : '⬇️ Lower wins'}<small>Missed dart = ${s.dcall === 'hi' ? 0 : 25}</small></strong>${btn('dgo', 'Submit Scores &amp; Finish', 'lo-submit', off(dval(0) === null || dval(1) === null))}</div>${duelPad(s.dopp, 1)}</div></div>`,
+    <div class="lo-pads">${duelPad(s.turn, 0)}<div class="lo-mid"><i>VS</i><strong>${s.dcall === 'hi' ? '⬆️ Higher wins' : '⬇️ Lower wins'}</strong></div>${duelPad(s.dopp, 1)}</div>
+    ${btn('dgo', 'Submit Scores &amp; Finish', 'lo-submit', off(dval(0) === null || dval(1) === null))}</div>`,
   dres: () => {
     const r = s.dres;
     return `<div class="lo-duel">${loScene()}${duelTools()}${duelVs()}<div class="lo-dverdict">${r.tie ? `<div class="lo-cheers">${loGlass(s.turn, 'l')}${loGlass(s.dopp, 'r')}</div><h1>Dead heat!</h1><p>Both take a sip, then throw again.</p>`
