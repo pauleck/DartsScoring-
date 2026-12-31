@@ -1335,6 +1335,7 @@ button:disabled .new{background:var(--yel)}
 .deed .built i.got{opacity:1}
 .deed .built i.hotel{width:calc(var(--u)*66);background:#C62828}
 .deed.duel{width:calc(var(--u)*820)}
+.deed .duelneed+.buyer+.deedbtns button{height:calc(var(--u)*120)}
 .deed .duelneed{font-size:calc(var(--u)*46);font-weight:700}.deed .duelneed b{display:block;font-size:calc(var(--u)*96);line-height:1;color:#C62828}
 .duel h2{font-size:calc(var(--u)*50)}
 .duel .sides{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*12)}
@@ -1445,7 +1446,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '21.3', BUILT = 'Dec 31, 2026, 5:22 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '21.4', BUILT = 'Dec 31, 2026, 5:45 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4911,8 +4912,8 @@ function tyDeed() {
   const who = (p, note) => `<p class="buyer" style="--c:${LINES[s.players[p]]}"><strong>${nm(p)}</strong><span>${note}</span></p>`;
   let title, note, extra, no, yes;
   if (offer.duel) {
-    title = `Duel ${nm(o.p)} for ${ride}?`; no = 'Pay ' + gbp(tyDue(offer.n, offer.k)); yes = `Duel: need +${park.beat}`;
-    note = `Three darts each, ${nm(o.p)} first. Win and you take the ride, paying ${nm(o.p)} ${gbp(park.price)}. Say no or lose: ${offer.k === 2 ? 'double' : 'triple'} rent.`;
+    title = `Duel ${nm(o.p)} for ${ride}?`; no = 'Pass'; yes = `Duel +${park.beat}<br>Win: ${gbp(park.price)}`;
+    note = `Three darts each, ${nm(o.p)} first. Win and you take the ride, paying ${nm(o.p)} ${gbp(park.price)}. Pass or lose: pay ${gbp(tyDue(offer.n, offer.k))} rent.`;
     extra = `<p class="duelneed">${nm(t)}, score <b>${park.beat} more</b> than ${nm(o.p)}</p>` + who(o.p, 'owns it');
   } else if (offer.buy) {
     title = `Buy ${ride}?`; no = 'Pass'; yes = 'Buy ' + gbp(park.price);
