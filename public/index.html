@@ -186,7 +186,7 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .foot.four.even{grid-template-columns:repeat(4,1fr)}.foot.four.even .white{font-size:calc(var(--u)*50)}
 .cards b{font-size:calc(var(--u)*260);line-height:.8;color:var(--yel)}
 .other .hit{font-size:calc(var(--u)*104);line-height:1;color:var(--yel)}
-.sweep:not(.tap),.crick{pointer-events:none}
+.sweep:not(.tap){pointer-events:none}
 .bar em{font-style:normal;color:var(--yel)}
 .slots{display:flex;gap:calc(var(--u)*14)}
 .slots div{width:calc(var(--u)*190);height:calc(var(--u)*100);display:flex;align-items:center;justify-content:center;border:calc(var(--u)*3) solid #6B7075;border-radius:calc(var(--u)*20);color:var(--mut);font-size:calc(var(--u)*42)}
@@ -209,7 +209,7 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .pips{display:flex;justify-content:center;gap:calc(var(--u)*5);font-style:normal}
 .pips i{width:calc(var(--u)*30);height:calc(var(--u)*22);border-radius:calc(var(--u)*5);background:#565D63}
 .pips .was{background:currentColor}.pips .new{background:var(--yel)}
-.sweep,.crick{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
+.sweep{flex:1;min-height:0;display:flex;gap:calc(var(--u)*20)}
 .grid20{flex:1;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:calc(var(--u)*10)}
 .grid20>div{border-radius:calc(var(--u)*16);background:#26292C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*10)}
 .grid20>.shut{background:#141516}
@@ -257,24 +257,49 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .tap .grid20 button{flex-direction:row;gap:calc(var(--u)*14);border-radius:calc(var(--u)*16)}
 .tap .grid20 b{font-size:calc(var(--u)*66)}.tap .pips i{width:calc(var(--u)*20);height:calc(var(--u)*34)}
 button:disabled .new{background:var(--yel)}
-.crick{flex-direction:column;gap:calc(var(--u)*8)}
-.crick>div{flex:1;min-height:0;max-height:calc(var(--u)*150);display:grid;grid-template-columns:calc(var(--u)*160) repeat(7,minmax(0,1fr)) calc(var(--u)*150);align-items:center;gap:calc(var(--u)*8);padding:0 calc(var(--u)*12);border-radius:calc(var(--u)*16);background:#1E2123}
-.crick>.on{background:#3D3500;color:var(--yel)}
-.crick>.heads{flex:none;height:calc(var(--u)*124);background:none}
-.heads button{height:100%;font-size:calc(var(--u)*27);font-weight:600;gap:calc(var(--u)*6);border-radius:calc(var(--u)*18);pointer-events:auto}
-.heads button b{font-size:calc(var(--u)*84);line-height:.8}.heads .bull b{font-size:calc(var(--u)*58);line-height:1.16}
-.heads .need b{color:var(--yel)}.heads .score{background:#14803C;font-size:calc(var(--u)*36);font-weight:700}
-.heads .dead,.heads .dead:disabled{opacity:1;background:#8C1620;color:#fff;font-weight:700;font-size:calc(var(--u)*28);line-height:1;gap:calc(var(--u)*3)}.heads .dead b{font-size:calc(var(--u)*54);line-height:.8}.heads .dead .lock{width:calc(var(--u)*30);height:calc(var(--u)*30)}
-.heads .justshut{animation:chalk .45s ease-out}.hint.shut{color:#FF8A8F;font-weight:700}
-.hint{font-size:calc(var(--u)*32);line-height:1.1;color:var(--mut)}
-.crick .who{font-size:calc(var(--u)*56);font-weight:700}.crick .p{text-align:right;font-size:calc(var(--u)*80)}.crick .heads .p{font-size:calc(var(--u)*40);color:var(--mut)}.crick .p.lead{color:var(--grn)}
 .cell{display:flex;align-items:center;justify-content:center}
 .cell{align-self:stretch}.cell.dead{background:#3A0D12}.cell.dead svg{opacity:.45}
 .chalk{width:calc(var(--c)*.74);height:calc(var(--c)*.74);fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}.chalk .none{fill:#6B7075;stroke:none}
 .mini20{width:var(--c);height:var(--c)}.mini20 .off{fill:#3A4045}.mini20 .r{fill:#E0312B}.mini20 .g{fill:#1FA04B}.mini20 .new{fill:var(--yel)}.mini20 text{font-size:66px;font-weight:700;text-anchor:middle;fill:#fff}.mini20 .two{font-size:52px}
-.crick{--c:calc(var(--u)*76)}.crick.n3{--c:calc(var(--u)*98)}.crick.n2{--c:calc(var(--u)*104)}
 .chalk.can{stroke:var(--grn)}.chalk.can .new{stroke:var(--grn)}.mini20.can text{fill:var(--grn)}
-.heads button{position:relative;overflow:visible}.plus1{position:absolute;right:calc(var(--u)*-18);top:calc(var(--u)*-22);z-index:1;min-width:calc(var(--u)*62);height:calc(var(--u)*56);padding:0 calc(var(--u)*8);display:flex;align-items:center;justify-content:center;border:calc(var(--u)*4) solid var(--bg);border-radius:calc(var(--u)*30);background:var(--yel);color:#0A0A0A;font-size:calc(var(--u)*42);line-height:1;font-weight:700}.plus1.hot{animation:chalk .3s ease-out}
+/* Cricket board: a photo of the ground with see-through panels. --k is one pixel of the 2576x1186 design. */
+.crk{--k:min(100vw / 1900,100vh / 1186);position:fixed;inset:0;display:flex;flex-direction:column;gap:calc(var(--k)*14);padding:calc(var(--k)*22) max(calc(var(--k)*80),env(safe-area-inset-right)) calc(var(--k)*26) max(calc(var(--k)*80),env(safe-area-inset-left));color:#F7F1E3;background:linear-gradient(rgba(10,12,22,.25),rgba(6,14,8,.45)),url(cricket-bg.jpg) center 30%/cover #0D140E}
+@supports(height:100dvh){.crk{--k:min(100vw / 1900,100dvh / 1186)}}
+.crk button{color:inherit}
+.crk .glass{background:rgba(9,15,16,.56);-webkit-backdrop-filter:blur(calc(var(--k)*10));backdrop-filter:blur(calc(var(--k)*10));border:calc(var(--k)*2) solid rgba(255,240,210,.16);border-radius:calc(var(--k)*26)}
+.crk-top{flex:none;height:calc(var(--k)*108);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;font-style:italic;text-shadow:0 calc(var(--k)*4) calc(var(--k)*18) #000}
+.crk-top h1{font-size:calc(var(--k)*100);font-weight:800;pointer-events:none}
+.crk-top>span{justify-self:end;font-size:calc(var(--k)*76);font-weight:700;color:#FFD27A;pointer-events:none}
+.crk-tools{display:flex;gap:calc(var(--k)*16);height:calc(var(--k)*96)}
+.crk-tools button{width:calc(var(--k)*250);flex-direction:row;gap:calc(var(--k)*14);font-size:calc(var(--k)*44)}
+.crk svg.swi{width:calc(var(--k)*40);height:calc(var(--k)*40);flex:none}
+.crk-grid{display:grid;grid-template-columns:calc(var(--k)*330) repeat(7,minmax(0,1fr)) calc(var(--k)*210);column-gap:calc(var(--k)*14);align-items:center;justify-items:center}
+.crk-heads{flex:none;height:calc(var(--k)*170);padding:0 calc(var(--k)*2);text-shadow:0 calc(var(--k)*2) calc(var(--k)*10) #000}
+.crk-heads .hint{justify-self:start;padding-left:calc(var(--k)*40);font-size:calc(var(--k)*42);line-height:1.15;color:inherit}.crk-heads .hint.shut{color:#FF9A9F}
+.crk-heads>.p{font-size:calc(var(--k)*48)}
+.crk-heads button{position:relative;width:100%;height:100%;gap:calc(var(--k)*6);font-size:calc(var(--k)*32);font-weight:600;background:rgba(122,28,26,.84);border:calc(var(--k)*2) solid rgba(255,220,190,.35);border-radius:calc(var(--k)*24)}
+.crk-heads button b{font-size:calc(var(--k)*100);font-weight:800;line-height:.82}
+.crk-heads button:disabled{opacity:1;color:#B9B4A8}
+.crk-heads .dead{background:rgba(20,20,20,.78)}.crk-heads .dead b{font-size:calc(var(--k)*76);text-decoration:line-through}
+.crk-heads .dead .lock{width:calc(var(--k)*34);height:calc(var(--k)*34)}
+.crk-heads .justshut{animation:chalk .45s ease-out}
+.plus1{position:absolute;z-index:1;padding:0 calc(var(--k)*8);display:flex;align-items:center;justify-content:center;border:solid var(--bg);color:#0A0A0A;line-height:1;font-weight:700}.plus1.hot{animation:chalk .3s ease-out}
+.crk-heads .plus1{right:calc(var(--k)*-10);top:calc(var(--k)*-16);min-width:calc(var(--k)*76);height:calc(var(--k)*70);border-width:calc(var(--k)*5);border-radius:calc(var(--k)*40);font-size:calc(var(--k)*50);background:#FFD27A;text-shadow:none}
+.crk-row{flex:1;min-height:0;--c:calc(var(--k)*150)}.crk.n3 .crk-row{--c:calc(var(--k)*140)}.crk.n4 .crk-row{--c:calc(var(--k)*112)}
+.crk .crk-row.on{background:rgba(52,40,10,.64);border:calc(var(--k)*4) solid #FFD27A}
+.crk-row .who{justify-self:start;padding-left:calc(var(--k)*40);font-size:calc(var(--k)*106);font-weight:800;font-style:italic;white-space:nowrap}
+.crk-row .p{font-size:calc(var(--k)*130);font-weight:800}
+.crk.n4 .crk-row .who{font-size:calc(var(--k)*88)}.crk.n4 .crk-row .p{font-size:calc(var(--k)*108)}
+.crk-row.on .who,.crk-row.on .p{color:#FFD27A}
+.crk-row .cell{width:100%;border-radius:calc(var(--k)*16)}.crk-row .cell.dead{background:rgba(0,0,0,.35)}
+.crk-row .chalk{width:var(--c);height:var(--c)}.crk-row .chalk .none{fill:rgba(255,245,220,.38)}
+.crk-row .chalk.full{stroke:#F6C945;filter:drop-shadow(0 0 calc(var(--k)*10) rgba(246,201,69,.55))}.crk-row .chalk.full .new{stroke:#F6C945}
+.crk-foot{flex:none;height:calc(var(--k)*124);display:grid;grid-template-columns:1fr 2fr;gap:calc(var(--k)*18)}
+.crk-foot button{font-size:calc(var(--k)*46);flex-direction:row;gap:calc(var(--k)*14)}.crk-foot button:disabled{opacity:.6}
+.crk .crk-foot .go{background:#F4EAD2;color:#14200F;font-size:calc(var(--k)*66);font-weight:800;border-radius:calc(var(--k)*26)}
+.crk .crk-foot .go.won{background:#FFD27A}
+@media (orientation:portrait){.crk{--k:min(100vh / 1900,100vw / 1186)}}
+@supports(height:100dvh){@media (orientation:portrait){.crk{--k:min(100dvh / 1900,100vw / 1186)}}}
 /* bull-off */
 .bulls{flex:1;min-height:0;display:flex;gap:calc(var(--u)*30)}.bulls>svg{flex:none;height:100%;aspect-ratio:1;pointer-events:none}.bulls svg text{font-weight:700;text-anchor:middle;fill:#fff;pointer-events:none}
 .bulls [data-a]{cursor:pointer;pointer-events:auto;outline:none}.bulls [data-a]:focus-visible circle{stroke:#6FB7FF}.bulls .full{opacity:.6}
@@ -1234,7 +1259,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '17.25', BUILT = 'Dec 31, 2026, 10:24 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '17.26', BUILT = 'Dec 31, 2026, 10:36 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4829,7 +4854,7 @@ function addGraph(svg, { names, colors, rounds: h, best: max }) {
 
 /* Cricket marks: / for one hit, X for two, a circled X when closed, green while more hits there score points. Once closed hits start scoring, the mark becomes
    a mini dartboard: one segment lights up for each scoring hit, with the count in the middle. */
-const chalk = (hits, fresh, can) => `<svg class="chalk${can ? ' can' : ''}" aria-hidden="true" viewBox="0 0 44 44">${hits ? '' : '<circle cx="22" cy="22" r="3" class="none"/>'}${['<path d="M11 33L33 11"/>', '<path d="M11 11L33 33"/>', '<circle cx="22" cy="22" r="19"/>'].slice(0, hits).map((p, i) => i >= hits - fresh ? p.replace('/>', ' class="new"/>') : p).join('')}</svg>`;
+const chalk = (hits, fresh, can) => `<svg class="chalk${can ? ' can' : ''}${hits === 3 ? ' full' : ''}" aria-hidden="true" viewBox="0 0 44 44">${hits ? '' : '<circle cx="22" cy="22" r="3" class="none"/>'}${['<path d="M11 33L33 11"/>', '<path d="M11 11L33 33"/>', '<circle cx="22" cy="22" r="19"/>'].slice(0, hits).map((p, i) => i >= hits - fresh ? p.replace('/>', ' class="new"/>') : p).join('')}</svg>`;
 function miniBoard(n, fresh, can) {
   const pt = (rad, deg) => { const a = (deg - 90) * Math.PI / 180; return (50 + rad * Math.cos(a)).toFixed(1) + ' ' + (50 + rad * Math.sin(a)).toFixed(1); };
   const ring = Array.from({ length: 10 }, (_, i) => {
@@ -4848,17 +4873,18 @@ function cricketBoard() {
   const heads = nums().map((n, k) => {
     const dead = shut(now.marks, k), mine = now.marks[t][k], bull = n === 'Bull' ? ' bull' : '';
     const hit = s.taps.filter((x) => x === k).length;      // how often it was tapped this turn
-    const says = dead ? 'Locked' : mine === 3 ? '+' + WORTH[k] : `${3 - mine} to close`;
+    const says = dead ? 'Locked' : mine === 3 ? 'scores' : `${3 - mine} to close`;
     return btn('tap:' + k, `${dead ? LOCK : ''}<b>${n}</b>${says}${hit ? `<span class="plus1${k === s.taps.at(-1) ? ' hot' : ''}">+${hit}</span>` : ''}`, (dead ? 'dead' + (fresh.includes(n) && k === s.taps.at(-1) ? ' justshut' : '') : mine === 3 ? 'score' : 'need') + bull, off(dead || full) + ` aria-label="${n}, ${says}${hit ? `, tapped ${hit}` : ''}"`);
   }).join('');
-  const rows = s.players.map((_, i) => `<div class="${i === t ? 'on' : ''}"><span class="who">${nm(i)}</span>${nums().map((n, k) => {
+  const rows = s.players.map((_, i) => `<div class="crk-row crk-grid glass${i === t ? ' on' : ''}"><span class="who">${nm(i)}</span>${nums().map((n, k) => {
     const m = now.marks[i][k], e = now.extra[i][k], can = m === 3 && !shut(now.marks, k);
     return `<span class="cell${shut(now.marks, k) ? ' dead' : ''}${i === t && k === s.taps.at(-1) ? ' pop' : ''}" role="img" aria-label="${n}: ${m} of 3${e ? `, scored ${e} times` : ''}">${e ? miniBoard(e, e - s.extra[i][k], can) : chalk(m, m - s.marks[i][k], can)}</span>`;
-  }).join('')}<b class="p${now.pts[i] === Math.max(...now.pts) && now.pts[i] ? ' lead' : ''}">${now.pts[i]}</b></div>`).join('');
+  }).join('')}<b class="p">${now.pts[i]}</b></div>`).join('');
   const go = now.champ === 'tie' ? "It's a tie!" : now.champ !== null ? nm(now.champ) + ' wins!' : (s.taps.length ? 'Next: ' : 'No hits, next: ') + nm(next);
-  return `${topBar(`<b>${now.pts[t]}</b> points`)}
-    <div class="crick n${s.players.length}"><div class="heads">${fresh.length ? `<span class="hint shut">${fresh.at(-1)} locked<br>for everyone</span>` : '<span class="hint">Tap once<br>for each hit</span>'}${heads}<span class="p">Points</span></div>${rows}</div>
-    <div class="foot trio">${btn('untap', 'Undo hit', 'line undo', off(!s.taps.length))}${btn('view:graph', 'Graph', 'line undo')}${btn('endtaps', go, now.champ !== null ? 'yellow' : 'white')}</div>`;
+  return `<div class="crk n${s.players.length}">
+    <div class="crk-top"><h1>${nm(t)}</h1><div class="crk-tools">${btn('leave', SWI.gear + 'Menu', 'glass')}${btn('view:graph', SWI.graph + 'Graph', 'glass')}${btn('undo', SWI.undo + 'Undo', 'glass', off(!s.log.length))}</div><span>${now.pts[t]} points</span></div>
+    <div class="crk-heads crk-grid">${fresh.length ? `<span class="hint shut">${fresh.at(-1)} locked<br>for everyone</span>` : '<span class="hint">Tap once<br>for each hit</span>'}${heads}<span class="p">Points</span></div>${rows}
+    <div class="crk-foot">${btn('untap', SWI.undo + 'Undo hit', 'glass', off(!s.taps.length))}${btn('endtaps', go, now.champ !== null ? 'go won' : 'go')}</div></div>`;
 }
 
 const limboY = (v) => 328 - Math.min(LIMBO_START, Math.max(0, v)) / LIMBO_START * 296;
