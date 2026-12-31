@@ -223,7 +223,7 @@ Inspired by Killer at Flight Club.
 - The winner stays on; the loser drinks 1 sip. +1 when a champion with 2 or more wins in a row wins again.
 - A miss counts 0 on Higher and 25 on Lower; players add it into the score. A level score: both sip and throw again.
 - The rival just picked can't be picked next (3 or more players).
-- "Last orders! Finish" ends the game: fewest sips wins, then most duels won.
+- There is no finish button or winner screen: play until you have had enough, then press Menu.
 
 ## New Year's Eve
 

@@ -1412,7 +1412,7 @@ button:disabled .new{background:var(--yel)}
 .lo-dtools{display:flex;justify-content:flex-end;gap:calc(var(--u)*18)}
 .lo-duel .lo-dtools button,.lo-back button{height:calc(var(--u)*76);padding:0 calc(var(--u)*30);font-size:calc(var(--u)*30);font-weight:700;color:#fff;border:calc(var(--u)*3) solid rgba(255,255,255,.28);border-radius:calc(var(--u)*20);background:rgba(120,100,170,.38);box-shadow:0 calc(var(--u)*6) calc(var(--u)*14) #0006}
 .lo-duel .lo-dtools button:disabled{opacity:.4}
-.lo-dpick{flex:1;min-height:0;display:flex;justify-content:center;gap:calc(var(--u)*34);padding:0 calc(var(--u)*24)}
+.lo-dpick{flex:1;min-height:0;display:flex;justify-content:center;gap:calc(var(--u)*34);padding:0 calc(var(--u)*24) calc(var(--u)*16)}
 .lo-dpick.n1{padding:0 calc(var(--u)*330)}
 .lo-duel button.lo-dcard{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*16);padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*40);color:#fff;background:color-mix(in srgb,var(--c) 16%,rgba(24,14,56,.72));box-shadow:0 0 calc(var(--u)*30) var(--c),inset 0 0 0 calc(var(--u)*8) rgba(10,6,30,.55),inset 0 0 0 calc(var(--u)*10) color-mix(in srgb,var(--c) 45%,transparent)}
 .lo-dcard b{font-size:calc(var(--u)*74);line-height:1;color:color-mix(in srgb,var(--c) 85%,#fff);text-shadow:0 0 calc(var(--u)*20) var(--c)}
@@ -1463,7 +1463,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.2', BUILT = 'Dec 31, 2026, 6:02 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.3', BUILT = 'Dec 31, 2026, 6:05 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5087,7 +5087,6 @@ const act = {
   dkey: (a) => { const [k, key] = a.split('.'); duelKey(Number(k), key); },
   dgo: duelScore,
   dnext: duelNext,
-  dend: duelEnd,
   // 501
   shot: (d) => { if (!standing().over) { s.shots.push(d); s.kind = 1; } },
   unshot: () => { s.shots.pop(); s.kind = 1; },
@@ -5273,13 +5272,6 @@ function duelNext() {
   const r = s.dres;
   if (r.tie) { dclear(); s.screen = 'dthrow'; return; }
   s.dstreak = r.w === s.turn ? s.dstreak + 1 : 1; s.dlast = s.dopp; s.turn = r.w; s.screen = 'duel';
-}
-// Fewest sips is the soberest and wins; a level score goes to whoever won more duels
-function duelEnd() {
-  const rank = s.players.map((_, i) => i).sort((a, b) => s.dsips[a] - s.dsips[b] || s.dwins[b] - s.dwins[a]);
-  const top = rank.filter((i) => s.dsips[i] === s.dsips[rank[0]] && s.dwins[i] === s.dwins[rank[0]]);
-  s.champ = top[0]; s.tied = top.length > 1 ? top : null; s.screen = 'dwin';
-  s.rec.tied = s.tied ? s.tied.map(nm) : undefined; closeRecord(s.tied ? null : s.champ);
 }
 const dpal = (i) => `--c:${DCOL[s.players[i] % 4]}`;
 // The New Year's Eve backdrop: stars, fireworks, the city, a clock tower showing the real time, and strings of party bulbs
@@ -7395,8 +7387,7 @@ const screens = {
   duel: () => {
     const solo = s.players.length < 3;
     return `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}</h1><p>${s.dstreak > 1 ? `🔥 ${s.dstreak} wins in a row. ` : ''}Pick your rival</p></div>${duelTools()}</div>
-      <div class="lo-dpick n${s.players.length - 1}">${s.players.map((_, i) => { if (i === s.turn) return ''; const barred = !solo && i === s.dlast; return btn('dopp:' + i, `${loGlass(i)}<b>${nm(i)}</b><small>${barred ? '⏳ Just picked' : `🏆 ${s.dwins[i]} won ▪ ${s.dsips[i]} sips`}</small>`, 'lo-dcard', `style="${dpal(i)}" ${off(barred)}`); }).join('')}</div>
-      <div class="lo-dfoot">${btn('dend', '🍸 Last orders! Finish', '', off(!s.log.length))}</div></div>`;
+      <div class="lo-dpick n${s.players.length - 1}">${s.players.map((_, i) => { if (i === s.turn) return ''; const barred = !solo && i === s.dlast; return btn('dopp:' + i, `${loGlass(i)}<b>${nm(i)}</b><small>${barred ? '⏳ Just picked' : `🏆 ${s.dwins[i]} won ▪ ${s.dsips[i]} sips`}</small>`, 'lo-dcard', `style="${dpal(i)}" ${off(barred)}`); }).join('')}</div></div>`;
   },
   dcall: () => `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1><span>👑</span>${loName(s.turn)}<em>VS</em>${loName(s.dopp)}</h1><p>${nm(s.turn)}, make your call</p></div>${duelTools()}</div>
     <div class="lo-dpick lo-calls">${[['hi', 'HIGHER', 'Top score wins • miss = 0', '#4BE38C'], ['lo', 'LOWER', 'Low score wins • miss = 25', '#4CC3FF']].map(([c, word, note, col]) => btn('dcall:' + c, `${loArrow(c === 'hi')}<b>${word}</b><small>${note}</small>`, 'lo-dcard', `style="--c:${col}"`)).join('')}</div>
@@ -7409,11 +7400,6 @@ const screens = {
     return `<div class="lo-duel">${loScene()}${duelTools()}${duelVs()}<div class="lo-dverdict">${r.tie ? `<div class="lo-cheers">${loGlass(s.turn, 'l')}${loGlass(s.dopp, 'r')}</div><h1>Dead heat!</h1><p>Both take a sip, then throw again.</p>`
       : `<div class="lo-cheers">${loGlass(r.l)}</div><h1><strong style="${dpal(r.l)}">${nm(r.l)}</strong> drinks ${r.sips} sip${r.sips > 1 ? 's' : ''}!</h1><p>${nm(r.w)} stays on the board${r.why.length ? '<br><small>' + r.why.join(' · ') + '</small>' : ''}</p>`}</div>
       <div class="lo-dfoot">${btn('dnext', r.tie ? '🥂 Rematch' : 'Next duel ▶', 'lo-gold')}</div></div>`;
-  },
-  dwin: () => {
-    const first = s.tied || [s.champ];
-    const rest = s.players.map((_, i) => i).filter((i) => !first.includes(i)).sort((a, b) => s.dsips[a] - s.dsips[b] || s.dwins[b] - s.dwins[a]).map((i, k) => [first.length + 1 + k, nm(i), s.dsips[i] + (s.dsips[i] === 1 ? ' sip' : ' sips')]);
-    return finale({ art: ICON.duel, intro: 'Last orders!', names: first.map(nm), line: `${s.tied ? 'share the crown' : 'is the last one standing'}<br>${s.dsips[s.champ]} sip${s.dsips[s.champ] === 1 ? '' : 's'} · Happy New Year!`, rest, again: 'Another round' });
   },
   /* ----- Park Tycoon ----- */
   tycoon: tycoonScreen,
@@ -7651,7 +7637,7 @@ const screens = {
 };
 const SPEAK = {
   duel: () => `${nm(s.turn)}, pick your rival`, dcall: () => 'Higher or lower?', dthrow: () => `${nm(s.turn)} against ${nm(s.dopp)}: enter the scores`,
-  dres: () => s.dres.tie ? 'Dead heat' : `${nm(s.dres.l)} drinks ${s.dres.sips}`, dwin: () => nm(s.champ) + ' wins Last Orders',
+  dres: () => s.dres.tie ? 'Dead heat' : `${nm(s.dres.l)} drinks ${s.dres.sips}`,
   tycoon: () => `${nm(s.turn)}. ${s.tsay}`, tyover: () => nm(s.champ) + ' wins',
   board: () => { const g = standing(); return g.won ? 'Finished' : g.bust ? 'Bust' : `${nm(s.turn)}, ${g.left} left, ${g.more} darts`; }, win: () => nm(s.turn) + ' wins',
   choose: () => `${nm(s.nums.length)}, pick ${s.opts[s.nums.length].join(', ')}`,
@@ -7713,7 +7699,7 @@ function fireworks(shape) {
   }
   show = requestAnimationFrame(frame);
 }
-const ENDINGS = ['dwin', 'win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'nwin', 'tyover'];
+const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'nwin', 'tyover'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let kghostShown = 0;
