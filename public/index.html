@@ -1253,8 +1253,6 @@ button:disabled .new{background:var(--yel)}
 .sq .no{font-size:calc(var(--u)*46);line-height:.85}
 .sq .ride{font-size:calc(var(--u)*19);font-weight:700;padding:0 calc(var(--u)*3);line-height:.95}
 .sq .cost{font-size:calc(var(--u)*18);font-weight:600;white-space:nowrap}
-.tyboard .sq.owned{box-shadow:inset 0 0 0 calc(var(--u)*6) var(--oc)}
-.sq.owned .cost{background:var(--oc);color:#fff;border-radius:99px;padding:calc(var(--u)*1) calc(var(--u)*8);text-shadow:0 1px 2px #0009}
 .sq .homes{position:absolute;right:calc(var(--u)*7);top:calc(var(--u)*27);display:flex;flex-direction:column;gap:calc(var(--u)*3)}
 .sq .homes i{width:calc(var(--u)*13);height:calc(var(--u)*13);background:#168A3E;border:calc(var(--u)*2) solid #fff;border-radius:2px}
 .sq .homes i.hotel{width:calc(var(--u)*18);height:calc(var(--u)*24);background:#D62828}
@@ -1331,10 +1329,7 @@ button:disabled .new{background:var(--yel)}
 .tydeed.late{animation:tylate .18s ease-out .4s both}
 @keyframes tylate{from{opacity:0}}
 
-.tyboard .sq.owned{background:var(--oc);color:#fff;box-shadow:0 0 calc(var(--u)*16) var(--oc),inset 0 0 0 calc(var(--u)*3) #fff;text-shadow:0 2px 3px #000a}
-.sq.owned .band{border-bottom:calc(var(--u)*3) solid #fff}
-.sq.owned .band{flex:none;height:calc(var(--u)*21)}.sq.owned .no{font-size:calc(var(--u)*36)}
-.sq.owned .cost{width:calc(100% - var(--u)*10);background:#fff;color:#111;text-shadow:none;border-radius:calc(var(--u)*8);flex:none;font-size:calc(var(--u)*26);font-weight:800;padding:calc(var(--u)*1) 0;box-shadow:inset 0 calc(var(--u)*-5) 0 var(--oc)}
+.sq.owned .cost{width:100%;margin-bottom:calc(var(--u)*-6);padding-bottom:calc(var(--u)*6);background:var(--oc)}
 
 /* money on the move: notes fly between the bank (middle of the board) and the player cards */
 .tycash{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:calc(var(--u)*58);height:calc(var(--u)*58);margin:calc(var(--u)*-29) 0 0 calc(var(--u)*-29);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*42);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #fff;box-shadow:0 0 calc(var(--u)*18) currentColor,0 4px 10px #0008;background:#168A3E}
@@ -1364,7 +1359,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '19.2', BUILT = 'Dec 31, 2026, 2:48 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '19.3', BUILT = 'Dec 31, 2026, 2:52 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4765,7 +4760,7 @@ function tycoonScreen() {
     if (num === TY_JAIL) return btn('tyhit:5', `<span class="ride">JAIL</span><span class="no">5</span><span class="cost">5 to get out</span><span class="who">${s.players.map((_, i) => s.jail[i] && !s.gone[i] ? `<i style="--c:${col(i)}"></i>` : '').join('')}</span>`, 'sq special jail', at + `" ${lock}`);
     const { park, ride } = TY_RIDE[num], o = s.own[num];
     const homes = !o || !o.h ? '' : `<span class="homes">${o.h === 5 ? '<i class="hotel"></i>' : '<i></i>'.repeat(o.h)}</span>`;
-    return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="cost">${o ? nm(o.p) : `${gbp(park.price)} · ${gbp(park.rent)} rent`}</span>${homes}${o ? '' : tyDots(num)}`,
+    return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="cost">${o ? `<span class="sr">Owned by ${nm(o.p)}</span>&nbsp;` : `${gbp(park.price)} · ${gbp(park.rent)} rent`}</span>${homes}${o ? '' : tyDots(num)}`,
       'sq' + (o ? ' owned' : ''), at + `--pc:${park.col};${o ? `--oc:${col(o.p)}` : ''}" ${lock}`);
   }).join('');
   const kinds = [1, 2, 3].map((k) => btn('kind:' + k, KIND[k], s.kind === k ? 'yellow' : '', `aria-pressed="${s.kind === k}" ${off(locked)}`)).join('');
