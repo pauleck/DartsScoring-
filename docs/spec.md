@@ -199,11 +199,11 @@ Inspired by Killer at Flight Club.
 
 - 2 to 4 players in a random order, three darts a turn, £750 each
 - A ring of 20 squares, one per dart number: 20 is Pass Go (£200, bottom left), 5 is Jail (top left), numbered clockwise, the other 18 are rides in six theme parks
-- Double or triple on an unowned ride: the chance to buy it. A single does nothing
+- Race to buy: hits on an unowned ride add up (single 1, double 2, triple 3) and stay as player-colored dots. The first to 3 sees the title deed and can buy or pass; passing clears that player's dots. Buying clears everyone's
 - Any hit on another player's ride: pay rent. A whole park doubles it; houses replace the doubling with bigger rent
 - Double or triple on your own ride: buy a house, then a hotel after four. A whole park is not needed
 - Hitting 5 sends you to Jail and ends the turn. A 5 gets you out, and the other darts that turn then count. After three turns without one, pay £50 and you are free (not enough money: out)
-- Not enough money for the rent: pay what you have and you are out; your rides go back on sale
+- Not enough money for the rent: pay what you have and you are out; your rides go back on sale and your dots are cleared
 - Last one standing wins. **Finish** ends early: richest (cash, rides, houses) wins
 - Money moving flies as £ notes: bank (middle of the board) to player, player to bank, or player to player for rent, with the amount over each card (`tyAnimate`)
 - Look: theme park at night (`tycoon-bg.jpg`) behind see-through panels, each side pinned to its own edge; layout no wider than 1700 design pixels; the player column is narrow and the board takes the rest

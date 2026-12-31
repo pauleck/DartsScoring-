@@ -1306,6 +1306,24 @@ button:disabled .new{background:var(--yel)}
 .tymid h1{font-size:calc(var(--u)*84)}.tymid .kinds button{font-size:calc(var(--u)*46)}.tysay{font-size:calc(var(--u)*46)}.tybtns button{font-size:calc(var(--u)*48)}
 }
 
+.sq .dots{position:absolute;top:calc(var(--u)*27);display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.sq .dots i{width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;border:calc(var(--u)*2.5) solid var(--c)}
+.sq .dots i.got{background:var(--c)}
+.sq .dots.d0{left:calc(var(--u)*7)}.sq .dots.d1{left:calc(var(--u)*23)}.sq .dots.d2{right:calc(var(--u)*23)}.sq .dots.d3{right:calc(var(--u)*7)}
+.tydeed{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(4,8,20,.72)}
+.deed{width:calc(var(--u)*560);display:flex;flex-direction:column;gap:calc(var(--u)*12);padding:calc(var(--u)*18);border-radius:calc(var(--u)*24);background:#F8F3E6;color:#141414;box-shadow:0 calc(var(--u)*20) calc(var(--u)*60) #000c}
+.deed header{background:var(--pc);color:#fff;border:calc(var(--u)*4) solid #141414;border-radius:calc(var(--u)*10);padding:calc(var(--u)*10);text-align:center;text-shadow:0 2px 3px #0008}
+.deed header small{font-size:calc(var(--u)*28);letter-spacing:.12em;text-transform:uppercase}
+.deed h2{margin:0;font-size:calc(var(--u)*60);line-height:1}
+.deed .rents{display:flex;flex-direction:column;gap:calc(var(--u)*7);padding:0 calc(var(--u)*14);font-size:calc(var(--u)*32)}
+.deed .rents div{display:flex;justify-content:space-between;gap:calc(var(--u)*12);border-bottom:1px dotted #8886}
+.deed .rents b{font-size:calc(var(--u)*36)}
+.deed p{text-align:center;font-size:calc(var(--u)*26);line-height:1.2}
+.deed .who{font-size:calc(var(--u)*32)}
+.deedbtns{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:calc(var(--u)*12)}
+.deedbtns button{height:calc(var(--u)*96);font-size:calc(var(--u)*42)}
+.deed .deedbtns .line{background:#2A2D31;color:#fff}
+
 /* money on the move: notes fly between the bank (middle of the board) and the player cards */
 .tycash{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:calc(var(--u)*58);height:calc(var(--u)*58);margin:calc(var(--u)*-29) 0 0 calc(var(--u)*-29);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*42);font-weight:800;color:#fff;border:calc(var(--u)*4) solid #fff;box-shadow:0 0 calc(var(--u)*18) currentColor,0 4px 10px #0008;background:#168A3E}
 .tycash.lose{background:#C62828}
@@ -1334,7 +1352,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '18.9', BUILT = 'Dec 31, 2026, 2:20 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '19.0', BUILT = 'Dec 31, 2026, 2:23 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1353,7 +1371,7 @@ const GAMES = {
   tycoon: { name: 'Park Tycoon', sub: '2 to 4 players<br>Buy the rides, charge the rent', min: 2, max: 4, ready: true }
 };
 const RULES = {
-  tycoon: ['The number on each square is the dart you need. 20 is Pass Go (collect £200).', 'Double or triple an unowned ride to buy it. Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Double or triple your own ride to add a house; after 4 houses, a hotel.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
+  tycoon: ['The number on each square is the dart you need. 20 is Pass Go (collect £200).', 'First to 3 hits on an unowned ride can buy it: single 1, double 2, triple 3. The dots show how close everyone is.', 'Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Double or triple your own ride to add a house; after 4 houses, a hotel.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
   x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
   race: ['Each player picks a horse, jockey color, and dartboard number.', 'Hit your number to gallop forward; hit an opponent\'s number to push them back!', 'First horse to cross the checkered finish line wins.'],
   sweep: ['Hit every number from 1 to 20 three times each (60 hits total).', 'Singles count 1, Doubles count 2, Triples count 3.', 'First player to sweep the whole board wins.'],
@@ -4546,7 +4564,7 @@ function mountHorse3D(el) {
    An unowned ride can only be bought with a double or triple; the same on your own ride adds a house. Any hit on someone else's ride
    costs rent: doubled for a whole park with no houses, and houses multiply it. Hitting 5 sends you to jail and ends the turn;
    only a 5 lets you out. Not enough for the rent: you are out and your rides go back. Every dart and choice can be undone. */
-const TY_START = 750, TY_GO = 200, TY_JAIL = 5, TY_TRIES = 3, TY_FINE = 50, TY_MULT = [1, 4, 8, 14, 20, 28];
+const TY_START = 750, TY_GO = 200, TY_JAIL = 5, TY_TRIES = 3, TY_FINE = 50, TY_NEED = 3, TY_MULT = [1, 4, 8, 14, 20, 28];
 const TY_PARKS = [
   { name: 'Chessington', col: '#2E9E4F', price: 60, rent: 15, house: 50, at: [1, 2, 3], rides: ['Dragon’s Fury', 'Vampire', 'Mandrill Mayhem'] },
   { name: 'Thorpe Park', col: '#0E95A8', price: 100, rent: 25, house: 50, at: [4, 6, 7], rides: ['Stealth', 'The Swarm', 'Hyperia'] },
@@ -4565,7 +4583,7 @@ const tyRent = (n) => {
 };
 const tyWorth = (p) => s.cash[p] + Object.entries(s.own).filter(([, o]) => o.p === p).reduce((a, [n, o]) => a + TY_RIDE[n].park.price + o.h * TY_RIDE[n].park.house, 0);
 const tyDone = () => s.tdarts.length >= 3 || s.tstop;
-const TY_KEYS = ['cash', 'own', 'jail', 'tries', 'gone', 'turn', 'tdarts', 'tsay', 'toffer', 'tstop', 'kind'];
+const TY_KEYS = ['cash', 'own', 'hits', 'jail', 'tries', 'gone', 'turn', 'tdarts', 'tsay', 'toffer', 'tstop', 'kind'];
 // every dart and choice is one step back for Undo
 const tyKeep = () => s.log.push({ was: JSON.stringify(Object.fromEntries(TY_KEYS.map((k) => [k, s[k]]))), recLen: s.rec.turns.length });
 function tyUndo() {
@@ -4573,7 +4591,7 @@ function tyUndo() {
   tyMoves = []; tyClear(); Object.assign(s, JSON.parse(t.was)); s.rec.turns.length = t.recLen; s.rec.ended = s.rec.winner = null; delete s.rec.tied; s.champ = s.tied = null; saveGame(); s.screen = 'tycoon';
 }
 function startTycoon() {
-  s.cash = s.players.map(() => TY_START); s.jail = s.players.map(() => false); s.gone = s.players.map(() => false); s.tries = s.players.map(() => 0); s.own = {};
+  s.cash = s.players.map(() => TY_START); s.jail = s.players.map(() => false); s.gone = s.players.map(() => false); s.tries = s.players.map(() => 0); s.own = {}; s.hits = {};
   s.turn = 0; s.tdarts = []; s.toffer = null; s.tstop = false; s.kind = 1; s.tsay = 'Tap the square your dart hit'; s.log = []; s.champ = s.tied = null; s.screen = 'tycoon'; newRecord();
 }
 function tyDart(n) {                                       // n = 0 is a miss
@@ -4593,7 +4611,10 @@ function tyDart(n) {                                       // n = 0 is a miss
   else {
     const { park, ride } = TY_RIDE[n], o = s.own[n];
     if (!o) {
-      if (k < 2) s.tsay = `${ride}: double or treble it to buy`;
+      // the race to buy: single 1, double 2, triple 3, and the hits stay on the board until somebody buys it
+      const got = (s.hits[n] = s.hits[n] || s.players.map(() => 0));
+      got[t] = Math.min(TY_NEED, got[t] + k);
+      if (got[t] < TY_NEED) s.tsay = `${ride}: ${got[t]} of ${TY_NEED} to buy`;
       else if (s.cash[t] < park.price) s.tsay = `Not enough money for ${ride}`;
       else { s.toffer = { n, buy: true }; s.tsay = `Buy ${ride} for ${gbp(park.price)}?`; }
     } else if (o.p === t) {
@@ -4613,6 +4634,7 @@ function tyPay(t, to, rent, ride) {
 function tyOut(t, owed) {
   s.gone[t] = true; s.tstop = true; s.tsay = `${nm(t)} can’t pay ${gbp(owed)} and is out!`;
   for (const n of Object.keys(s.own)) if (s.own[n].p === t) delete s.own[n];
+  for (const got of Object.values(s.hits)) got[t] = 0;
 }
 // a turn in Jail without a 5: after the third one they pay the fine and are free from their next turn
 function tyJailTurn(t) {
@@ -4626,8 +4648,9 @@ function tyBuy(yes) {
   const offer = s.toffer; if (!offer) return;
   tyKeep(); s.toffer = null;
   const t = s.turn, { park, ride } = TY_RIDE[offer.n];
-  if (!yes) { s.tsay = 'No thanks'; return; }
-  if (offer.buy) { s.cash[t] -= park.price; tyMoney(t, null, park.price); s.own[offer.n] = { p: t, h: 0 }; s.tsay = tyFull(park, t) ? `You own all of ${park.name}! Rent doubled.` : `${ride} is yours!`; }
+  // passing clears their dots, so they have to earn another go
+  if (!yes) { if (offer.buy) s.hits[offer.n][t] = 0; s.tsay = offer.buy ? `${nm(t)} passes on ${ride}` : 'No thanks'; return; }
+  if (offer.buy) { s.cash[t] -= park.price; tyMoney(t, null, park.price); s.own[offer.n] = { p: t, h: 0 }; delete s.hits[offer.n]; s.tsay = tyFull(park, t) ? `You own all of ${park.name}! Rent doubled.` : `${ride} is yours!`; }
   else { s.cash[t] -= park.house; tyMoney(t, null, park.house); const h = ++s.own[offer.n].h; s.tsay = h === 5 ? `Hotel on ${ride}!` : `House ${h} on ${ride}`; }
 }
 function tyFinish(winners) {
@@ -4686,6 +4709,18 @@ function tyAnimate() {
     if (to !== null) label(to, '+' + gbp(amt), false, still ? 0 : 700);
   }
 }
+// three dots for each player part way to buying a ride: two players on the left of the number, two on the right
+const tyDots = (n) => (s.hits[n] || []).map((got, i) => !got ? '' : `<span class="dots d${i}" style="--c:${LINES[s.players[i]]}" role="img" aria-label="${nm(i)} ${got} of ${TY_NEED}">${Array.from({ length: TY_NEED }, (_, k) => `<i class="${k < got ? 'got' : ''}"></i>`).join('')}</span>`).join('');
+// the title deed, shown when a player has earned the right to buy
+function tyDeed() {
+  const { park, ride } = TY_RIDE[s.toffer.n], row = (what, v) => `<div><span>${what}</span><b>${gbp(v)}</b></div>`;
+  return `<div class="tydeed"><div class="deed" role="dialog" aria-label="Buy ${ride}?" style="--pc:${park.col}">
+    <header><small>${park.name}</small><h2>${ride}</h2></header>
+    <div class="rents">${row('Rent', park.rent)}${row('Rent with the whole park', park.rent * 2)}${[1, 2, 3, 4].map((n) => row(`With ${n} house${n > 1 ? 's' : ''}`, park.rent * TY_MULT[n])).join('')}${row('With a hotel', park.rent * TY_MULT[5])}
+      <p>Houses ${gbp(park.house)} each. Hotel ${gbp(park.house)} after 4 houses.</p></div>
+    <p class="who">${nm(s.turn)} has ${gbp(s.cash[s.turn])}</p>
+    <div class="deedbtns">${btn('undo', 'Undo', 'line')}${btn('tybuy:0', 'Pass', 'line')}${btn('tybuy:1', 'Buy ' + gbp(park.price), 'yellow')}</div></div></div>`;
+}
 function tycoonScreen() {
   const t = s.turn, n = s.players.length, col = (p) => LINES[s.players[p]], done = tyDone(), locked = done || !!s.toffer;
   let next = t; do next = (next + 1) % n; while (s.gone[next] && next !== t);
@@ -4697,18 +4732,18 @@ function tycoonScreen() {
     if (num === TY_JAIL) return btn('tyhit:5', `<span class="ride">JAIL</span><span class="no">5</span><span class="cost">5 to get out</span><span class="who">${s.players.map((_, i) => s.jail[i] && !s.gone[i] ? `<i style="--c:${col(i)}"></i>` : '').join('')}</span>`, 'sq special jail', at + `" ${lock}`);
     const { park, ride } = TY_RIDE[num], o = s.own[num];
     const homes = !o || !o.h ? '' : `<span class="homes">${o.h === 5 ? '<i class="hotel"></i>' : '<i></i>'.repeat(o.h)}</span>`;
-    return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="cost">${o ? `${nm(o.p)} · ${gbp(tyRent(num))}` : `${gbp(park.price)} · ${gbp(park.rent)} rent`}</span>${homes}`,
+    return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="cost">${o ? `${nm(o.p)} · ${gbp(tyRent(num))}` : `${gbp(park.price)} · ${gbp(park.rent)} rent`}</span>${homes}${o ? '' : tyDots(num)}`,
       'sq' + (o ? ' owned' : ''), at + `--pc:${park.col};${o ? `--oc:${col(o.p)}` : ''}" ${lock}`);
   }).join('');
   const kinds = [1, 2, 3].map((k) => btn('kind:' + k, KIND[k], s.kind === k ? 'yellow' : '', `aria-pressed="${s.kind === k}" ${off(locked)}`)).join('');
   const darts = `<div class="slots">${[0, 1, 2].map((i) => { const d = s.tdarts[i]; return `<div class="${d ? 'got' : i === s.tdarts.length && !done ? 'next' : ''}">${d ? d === 'Miss' ? d : d[0] === 'S' ? d.slice(1) : d : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>`;
   const last = s.players.filter((_, i) => !s.gone[i]).length === 1;
-  const acts = s.toffer ? btn('tybuy:1', s.toffer.buy ? 'Buy it' : 'Build', 'yellow') + btn('tybuy:0', 'No thanks', 'line')
+  const acts = s.toffer?.buy ? '' : s.toffer ? btn('tybuy:1', 'Build', 'yellow') + btn('tybuy:0', 'No thanks', 'line')
     : (done ? '' : btn('tyhit:0', 'Miss', 'line')) + btn('tynext', last ? 'See the winner' : 'Next: ' + nm(next), done ? 'yellow' : 'white');
   const cards = s.players.map((_, i) => `<div class="typ${i === t ? ' on' : ''}${s.gone[i] ? ' out' : ''}" style="--c:${col(i)}"><div><span>${nm(i)} <em>${s.gone[i] ? 'Out' : s.jail[i] ? 'Jail' : ''}</em></span><b>${gbp(s.cash[i])}</b></div>
     <div class="sets">${TY_PARKS.map((park) => `<u class="${tyFull(park, i) ? 'full' : ''}" style="--pc:${park.col}" title="${park.name}">${park.at.map((m) => `<i class="${s.own[m]?.p === i ? 'got' : ''}"></i>`).join('')}</u>`).join('')}</div></div>`).join('');
   return `<div class="typark"><div class="ty"><div class="tyboard">${squares}<div class="tymid"><h1>${nm(t)}</h1><div class="kinds">${kinds}</div>${darts}<p class="tysay">${s.tsay}</p><div class="tybtns">${acts}</div></div></div>
-    <div class="tyside"><div class="tytools">${btn('leave', 'Menu', 'line')}${btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:tyend', 'Finish', 'line', off(!!s.toffer))}</div>${cards}</div></div></div>`;
+    <div class="tyside"><div class="tytools">${btn('leave', 'Menu', 'line')}${btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:tyend', 'Finish', 'line', off(!!s.toffer))}</div>${cards}</div></div>${s.toffer?.buy ? tyDeed() : ''}</div>`;
 }
 
 /* ================= button actions ================= */
