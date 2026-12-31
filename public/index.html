@@ -1411,7 +1411,7 @@ button:disabled .new{background:var(--yel)}
 .lo-duel.lo-dplay{flex-direction:row}
 .lo-dboard{height:100%;width:auto;max-width:60%;flex:none;touch-action:manipulation}
 .lo-dboard [data-a]{cursor:pointer}.lo-dboard [data-a]:active{filter:brightness(1.8)}
-.lo-dboard text{fill:#FFD84A;font-size:24px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lo-dboard text{fill:#FFE27A;font-style:italic;font-size:25px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .lo-dside{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*16)}
 .lo-dmissb{height:calc(var(--u)*110);font-size:calc(var(--u)*44)}
 .lo-dvs{display:flex;align-items:center;gap:calc(var(--u)*14)}.lo-dvs em{font-size:calc(var(--u)*40);font-weight:700;color:var(--yel)}
@@ -1420,6 +1420,19 @@ button:disabled .new{background:var(--yel)}
 .lo-dvs b{font-size:calc(var(--u)*120);line-height:1}.lo-duel>.lo-dvs>div{opacity:1}
 .lo-dverdict{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*6)}
 .lo-dmug{font-size:calc(var(--u)*150);animation:dwob .6s ease-in-out infinite alternate}@keyframes dwob{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+/* Last Orders: the party scene behind, glass panels in front */
+.lo-duel{position:relative;overflow:hidden;margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*24) calc(var(--u)*28)}
+.lo-duel>:not(.lo-scene){position:relative;z-index:1}.lo-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tw{animation:lotw 1.2s ease-in-out infinite alternate}@keyframes lotw{to{opacity:.25}}
+.lo-duel h1,.lo-duel p{text-shadow:0 calc(var(--u)*4) calc(var(--u)*12) #000}
+.lo-duel button.lo-dcard{background:linear-gradient(170deg,rgba(80,40,150,.72),rgba(20,8,50,.82));border-radius:calc(var(--u)*48)}
+.lo-glass{height:calc(var(--u)*230);width:auto;overflow:visible}.lo-glass .bub{animation:lobub 1.5s ease-in infinite}@keyframes lobub{to{transform:translateY(-22px);opacity:0}}
+.lo-cheers{display:flex;justify-content:center}.lo-cheers .lo-glass{height:calc(var(--u)*140);transform-origin:50% 100%;animation:dwob .6s ease-in-out infinite alternate}.lo-cheers .r{animation-direction:alternate-reverse}
+.lo-dfoot button.line,.lo-dtools button,.lo-dbar>button{background:rgba(14,8,40,.8);color:#fff}
+.lo-duel h2{color:#FFD84A;font-style:italic}
+.lo-dboard [data-a]:focus{outline:none}
+.lo-dboard{filter:drop-shadow(0 0 calc(var(--u)*30) rgba(255,190,60,.6))}
+@media(prefers-reduced-motion:reduce){.tw,.lo-glass,.lo-glass .bub{animation:none!important}}
 /* New Year's Eve: quiet fireworks over every screen, taps pass straight through */
 #nye{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:.85}
 @media(prefers-reduced-motion:reduce){#nye{display:none}.i-duel *,.lo-dmug{animation:none!important}}
@@ -1432,13 +1445,12 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '21.2', BUILT = 'Dec 31, 2026, 5:21 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '21.3', BUILT = 'Dec 31, 2026, 5:22 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
 const START = 501, TRACK = 20;
 const GAMES = {
-  duel: { name: 'Last Orders', sub: '2 to 4 players<br>Higher or lower drinking duel', min: 2, max: 4, ready: true },
   x01: { name: '501', sub: '2 players', min: 2, max: 2, ready: true },
   race: { name: 'Horse Race', sub: '1 to 4 players', min: 1, max: 4, ready: true },
   sweep: { name: 'Clean Sweep', sub: '1 to 4 players', min: 1, max: 4, ready: true },
@@ -1449,7 +1461,8 @@ const GAMES = {
   limbo: { name: 'Limbo', sub: '2 to 4 players<br>Stay under the bar', min: 2, max: 4, ready: true },
   shrink: { name: 'Shrink Zone', sub: '2 to 4 players<br>Yellow shrinks each round', min: 2, max: 4, ready: true },
   nfl: { name: 'Gridiron', sub: '2 players<br>Drive for the touchdown', min: 2, max: 2, ready: true },
-  tycoon: { name: 'Park Tycoon', sub: '2 to 4 players<br>Buy the rides, charge the rent', min: 2, max: 4, ready: true }
+  tycoon: { name: 'Park Tycoon', sub: '2 to 4 players<br>Buy the rides, charge the rent', min: 2, max: 4, ready: true },
+  duel: { name: 'Last Orders', sub: '2 to 4 players<br>Higher or lower drinking duel', min: 2, max: 4, ready: true }
 };
 const RULES = {
   duel: ['Whoever is on the board picks a rival and calls Higher or Lower.', 'Both throw. The best score for the call wins and stays on the board. The loser drinks.', 'Miss the board: 0 on Higher, 25 on Lower.', 'The same rival can’t be picked twice in a row (3 or more players).', 'Bonus sips for missing, losing to a bull, or losing to a champion on a roll. Soft drinks count too.'],
@@ -5239,19 +5252,42 @@ function duelEnd() {
   s.rec.tied = s.tied ? s.tied.map(nm) : undefined; closeRecord(s.tied ? null : s.champ);
 }
 const dpal = (i) => `--c:${DCOL[s.players[i] % 4]}`;
+// The New Year's Eve backdrop: stars, the city, a clock tower showing the real time, and strings of party lights
+function loScene() {
+  const d = new Date(), h = (d.getHours() % 12) * 30 + d.getMinutes() / 2, m = d.getMinutes() * 6;
+  const bit = (i, n) => (i * 7919 + 104729 * (i % 7)) % n;          // scattered, but the same on every draw
+  const stars = Array.from({ length: 70 }, (_, i) => `<circle class="tw" style="animation-delay:-${i % 9 / 3}s" cx="${bit(i, 1194)}" cy="${bit(i + 31, 480)}" r="${1 + i % 3 * .7}" fill="#FFF6CF"/>`).join('');
+  const city = [[0, 90, 150], [86, 70, 210], [152, 100, 120], [250, 66, 180], [312, 120, 100], [430, 80, 160], [508, 110, 90], [616, 74, 190], [688, 130, 115], [816, 80, 170], [894, 100, 105], [1110, 90, 180]]
+    .map(([x, w, t], k) => `<rect x="${x}" y="${790 - t}" width="${w}" height="${t}" fill="${k % 2 ? '#1A1148' : '#140C3A'}"/>` + Array.from({ length: 12 }, (_, i) => `<rect x="${x + 10 + (i % 3) * (w - 28) / 2}" y="${800 - t + (i / 3 | 0) * 26}" width="8" height="12" fill="#FFD66B" opacity="${bit(i + k * 5, 3) ? .75 : .12}"/>`).join('')).join('');
+  const hand = (deg, len, w) => `<path d="M1052 458V${458 - len}" stroke="#1B1030" stroke-width="${w}" stroke-linecap="round" transform="rotate(${deg} 1052 458)"/>`;
+  const tower = `<path d="M1004 790V420H1100V790Z" fill="#3B2466"/><path d="M996 420L1052 318L1108 420Z" fill="#54328C"/><path d="M1052 318V288" stroke="#FFD66B" stroke-width="5"/><circle cx="1052" cy="284" r="8" fill="#FFD66B"/>
+    <circle cx="1052" cy="458" r="38" fill="#FFF4CE" stroke="#FFC233" stroke-width="7"/>${hand(h, 21, 6)}${hand(m, 30, 4)}
+    ${Array.from({ length: 8 }, (_, i) => `<rect x="${1022 + (i % 2) * 40}" y="${520 + (i / 2 | 0) * 56}" width="20" height="34" rx="10" fill="#FFD66B" opacity=".8"/>`).join('')}`;
+  const lights = [0, 1, 2, 3].map((k) => `<path d="M${k * 300} 4Q${k * 300 + 150} 62 ${k * 300 + 300} 4" fill="none" stroke="#6B5A9C" stroke-width="3"/>` + [1, 2, 3, 4, 5].map((i) => { const t = i / 6; return `<circle class="tw" style="animation-delay:-${(i + k) % 4 * .4}s" cx="${k * 300 + 300 * t}" cy="${4 + 116 * t * (1 - t) + 9}" r="8" fill="${['#FF4FA0', '#FFD500', '#3DE0C0', '#4DA6FF', '#FF8A3D'][(i + k) % 5]}"/>`; }).join('')).join('');
+  return `<svg class="lo-scene" aria-hidden="true" viewBox="0 0 1194 790" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="loSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070720"/><stop offset=".6" stop-color="#2A1260"/><stop offset="1" stop-color="#8A2A78"/></linearGradient></defs>
+    <rect width="1194" height="790" fill="url(#loSky)"/>${stars}${city}${tower}${lights}</svg>`;
+}
+// A champagne glass with rising bubbles; two of them clink for a dead heat
+const loGlass = (cls = '') => `<svg class="lo-glass ${cls}" aria-hidden="true" viewBox="0 0 100 130"><path d="M26 10H74L68 58Q64 74 50 74Q36 74 32 58Z" fill="#fff" fill-opacity=".18" stroke="#FFF3C4" stroke-width="3"/><path d="M29 30H71L68 57Q64 71 50 71Q36 71 32 57Z" fill="#FFC83D"/><path d="M29 30H71" stroke="#FFF3C4" stroke-width="5"/><path d="M50 74V112M32 118Q50 106 68 118" fill="none" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/>${[[42, 58, 0], [56, 62, .5], [50, 52, 1]].map(([x, y, t]) => `<circle class="bub" style="animation-delay:-${t}s" cx="${x}" cy="${y}" r="3" fill="#FFF8DC"/>`).join('')}</svg>`;
+// The party dartboard: midnight and champagne beds, ruby and emerald rings, gold wire and a rim of chasing bulbs
 function duelBoard() {
   const at = (r, i) => { const a = (i * 18 - 9) * Math.PI / 180; return `${(r * Math.sin(a)).toFixed(1)} ${(-r * Math.cos(a)).toFixed(1)}`; };
   const hit = (a, label) => `role="button" tabindex="0" data-a="ddart:${a}" aria-label="${label}"`;
-  let out = `<svg class="lo-dboard" viewBox="-222 -222 444 444"><circle r="218" fill="#050208" stroke="#FF3D8B" stroke-width="4" ${hit('Miss', 'Missed the board')}/>`;
+  const grad = (id, a, b) => `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="180"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  let out = `<svg class="lo-dboard" viewBox="-232 -232 464 464"><defs>${grad('loDark', '#3B2A7A', '#160C3D')}${grad('loPale', '#FFF9E3', '#F2CF85')}${grad('loRuby', '#FF6AAE', '#D5145F')}${grad('loJade', '#4BF0CF', '#079C86')}
+    <linearGradient id="loGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset=".5" stop-color="#D99A1E"/><stop offset="1" stop-color="#FFE27A"/></linearGradient></defs>
+    <circle r="226" fill="url(#loGold)"/><circle r="212" fill="#120A30" ${hit('Miss', 'Missed the board')}/>`;
+  for (let i = 0; i < 32; i++) { const a = i * Math.PI / 16; out += `<circle class="tw" style="animation-delay:-${i % 2 * .6}s" cx="${(219 * Math.sin(a)).toFixed(1)}" cy="${(-219 * Math.cos(a)).toFixed(1)}" r="5" fill="#FFFDF0" pointer-events="none"/>`; }
   RING.forEach((n, i) => {
-    [[30, 92, 'S', 'Single'], [92, 119, 'T', 'Triple'], [119, 149, 'S', 'Single'], [149, 178, 'D', 'Double']].forEach(([r, R, m, word]) => {
-      const fill = m === 'S' ? (i % 2 ? '#F4E9C9' : '#1B1430') : (i % 2 ? '#12B76A' : '#FF2E63');
-      out += `<path d="M${at(r, i)}L${at(R, i)}A${R} ${R} 0 0 1 ${at(R, i + 1)}L${at(r, i + 1)}A${r} ${r} 0 0 0 ${at(r, i)}Z" fill="${fill}" stroke="#C9CDD2" stroke-width=".8" ${hit(m + n, word + ' ' + n)}/>`;
+    [[34, 92, 'S', 'Single'], [92, 120, 'T', 'Triple'], [120, 150, 'S', 'Single'], [150, 180, 'D', 'Double']].forEach(([r, R, m, word]) => {
+      const fill = m === 'S' ? (i % 2 ? 'loPale' : 'loDark') : (i % 2 ? 'loJade' : 'loRuby');
+      out += `<path d="M${at(r, i)}L${at(R, i)}A${R} ${R} 0 0 1 ${at(R, i + 1)}L${at(r, i + 1)}A${r} ${r} 0 0 0 ${at(r, i)}Z" fill="url(#${fill})" stroke="#E9B949" stroke-width="1.6" ${hit(m + n, word + ' ' + n)}/>`;
     });
     const a = i * Math.PI / 10;
-    out += `<text x="${(198 * Math.sin(a)).toFixed(1)}" y="${(-198 * Math.cos(a)).toFixed(1)}">${n}</text>`;
+    out += `<text x="${(196 * Math.sin(a)).toFixed(1)}" y="${(-196 * Math.cos(a)).toFixed(1)}">${n}</text>`;
   });
-  return out + `<circle r="30" fill="#12B76A" ${hit('S25', 'Outer bull, 25')}/><circle r="14" fill="#FF2E63" ${hit('Bull', 'Bull, 50')}/></svg>`;
+  const star = Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, r = i % 2 ? 5 : 12; return `${(r * Math.sin(a)).toFixed(1)},${(-r * Math.cos(a)).toFixed(1)}`; }).join(' ');
+  return out + `<circle r="34" fill="url(#loJade)" stroke="#FFE27A" stroke-width="3" ${hit('S25', 'Outer bull, 25')}/><circle r="17" fill="url(#loRuby)" stroke="#FFE27A" stroke-width="3" ${hit('Bull', 'Bull, 50')}/><polygon points="${star}" fill="#FFF3B0" pointer-events="none"/></svg>`;
 }
 const duelTools = () => `<div class="lo-dtools">${btn('leave', 'Menu', 'line')}${btn('info:duel', 'Rules', 'line')}${btn('undo', 'Undo', 'line', off(!(s.log.length || (s.screen === 'dthrow' && s.dd[0].length))))}</div>`;
 const duelVs = (live) => { const up = s.dd[0].length < s.dn ? 0 : 1; return `<div class="lo-dvs">${[s.turn, s.dopp].map((p, k) => `<div class="${live && k === up ? 'on' : ''}" style="${dpal(p)}"><span>${k ? '⚔️' : '👑'} ${nm(p)}</span><b>${s.dd[k].length ? dsum(k) : '–'}</b><small>${s.dd[k].map((d) => d.l).join(' · ') || '&nbsp;'}</small></div>`).join('<em>VS</em>')}</div>`; };
@@ -7312,21 +7348,21 @@ const h3dWin = () => s.replay ? '<div class="h3drepbadge"><i></i>DRONE REPLAY <s
 const screens = {
   duel: () => {
     const solo = s.players.length < 3;
-    return `<div class="lo-duel"><div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">👑 ${nm(s.turn)}</h1><p>${s.dstreak > 1 ? `🔥 ${s.dstreak} wins in a row. ` : ''}Pick your rival</p></div>${duelTools()}</div>
-      <div class="lo-dpick">${s.players.map((_, i) => { if (i === s.turn) return ''; const barred = !solo && i === s.dlast; return btn('dopp:' + i, `<i>🍺</i><b>${nm(i)}</b><small>${barred ? 'Just picked' : `${s.dwins[i]} won · ${s.dsips[i]} sips`}</small>`, 'lo-dcard', `style="${dpal(i)}" ${off(barred)}`); }).join('')}</div>
+    return `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">👑 ${nm(s.turn)}</h1><p>${s.dstreak > 1 ? `🔥 ${s.dstreak} wins in a row. ` : ''}Pick your rival</p></div>${duelTools()}</div>
+      <div class="lo-dpick">${s.players.map((_, i) => { if (i === s.turn) return ''; const barred = !solo && i === s.dlast; return btn('dopp:' + i, `${loGlass()}<b>${nm(i)}</b><small>${barred ? 'Just picked' : `${s.dwins[i]} won · ${s.dsips[i]} sips`}</small>`, 'lo-dcard', `style="${dpal(i)}" ${off(barred)}`); }).join('')}</div>
       <div class="lo-dfoot">${[1, 3].map((n) => btn('dn:' + n, `${n} dart${n > 1 ? 's' : ''} each`, s.dn === n ? 'yellow' : 'line', `aria-pressed="${s.dn === n}"`)).join('')}${btn('dend', 'Last orders! Finish', 'white', off(!s.log.length))}</div></div>`;
   },
-  dcall: () => `<div class="lo-duel"><div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">${nm(s.turn)} vs ${nm(s.dopp)}</h1><p>${nm(s.turn)}, make your call</p></div>${btn('duelback', 'Back', 'line')}</div>
+  dcall: () => `<div class="lo-duel">${loScene()}<div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">${nm(s.turn)} vs ${nm(s.dopp)}</h1><p>${nm(s.turn)}, make your call</p></div>${btn('duelback', 'Back', 'line')}</div>
     <div class="lo-dpick">${btn('dcall:hi', '<i>⬆️</i><b>Higher</b><small>Top score wins · miss = 0</small>', 'lo-dcard', 'style="--c:#2CE08B"')}${btn('dcall:lo', '<i>⬇️</i><b>Lower</b><small>Low score wins · miss = 25</small>', 'lo-dcard', 'style="--c:#35B6FF"')}</div></div>`,
   dthrow: () => {
     const up = s.dd[0].length < s.dn ? 0 : 1, who = up ? s.dopp : s.turn;
-    return `<div class="lo-duel lo-dplay">${duelBoard()}<div class="lo-dside">${duelTools()}<h2>${s.dcall === 'hi' ? '⬆️ Higher wins' : '⬇️ Lower wins'}</h2>${duelVs(true)}
+    return `<div class="lo-duel lo-dplay">${loScene()}${duelBoard()}<div class="lo-dside">${duelTools()}<h2>${s.dcall === 'hi' ? '⬆️ Higher wins' : '⬇️ Lower wins'}</h2>${duelVs(true)}
       <p><strong style="${dpal(who)}">${nm(who)}</strong>, dart ${s.dd[up].length + 1} of ${s.dn}<br>Tap where it landed</p>${btn('ddart:Miss', `Missed the board (${dmiss()})`, 'white lo-dmissb')}</div></div>`;
   },
   dres: () => {
     const r = s.dres;
-    return `<div class="lo-duel">${duelTools()}${duelVs(false)}<div class="lo-dverdict">${r.tie ? '<div class="lo-dmug">🍻</div><h1>Dead heat!</h1><p>Both take a sip, then throw again.</p>'
-      : `<div class="lo-dmug">🍺</div><h1><strong style="${dpal(r.l)}">${nm(r.l)}</strong> drinks ${r.sips} sip${r.sips > 1 ? 's' : ''}!</h1><p>${nm(r.w)} stays on the board${r.why.length ? '<br><small>' + r.why.join(' · ') + '</small>' : ''}</p>`}</div>
+    return `<div class="lo-duel">${loScene()}${duelTools()}${duelVs(false)}<div class="lo-dverdict">${r.tie ? `<div class="lo-cheers">${loGlass('l')}${loGlass('r')}</div><h1>Dead heat!</h1><p>Both take a sip, then throw again.</p>`
+      : `<div class="lo-cheers">${loGlass('tip')}</div><h1><strong style="${dpal(r.l)}">${nm(r.l)}</strong> drinks ${r.sips} sip${r.sips > 1 ? 's' : ''}!</h1><p>${nm(r.w)} stays on the board${r.why.length ? '<br><small>' + r.why.join(' · ') + '</small>' : ''}</p>`}</div>
       <div class="foot">${btn('dnext', r.tie ? 'Rematch' : 'Next duel', 'yellow')}</div></div>`;
   },
   dwin: () => {
