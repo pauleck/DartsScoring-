@@ -1358,6 +1358,10 @@ button:disabled .new{background:var(--yel)}
 /* the longest ride name has to fit its square */
 .sq .ride{letter-spacing:-.025em}
 
+/* Next wears the colour of who is up after this turn */
+.tybtns button.tynextp{background:var(--c);color:#fff;text-shadow:0 2px 3px #000a}
+.tybtns button.tynextp.ready{box-shadow:0 0 0 calc(var(--u)*6) #fff}
+
 /* every ride has a bar along the bottom: neutral with the price, or the owner's color with the rent */
 .tyboard .sq:not(.special) .cost{width:100%;margin-bottom:calc(var(--u)*-6);padding:calc(var(--u)*3) 0 calc(var(--u)*6);background:#CFC8B6;font-weight:800}
 .tyboard .sq.owned .cost{background:var(--oc);color:#fff;text-shadow:0 1px 3px #000c}
@@ -1390,7 +1394,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '20.0', BUILT = 'Dec 31, 2026, 3:29 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '20.1', BUILT = 'Dec 31, 2026, 3:31 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4895,7 +4899,7 @@ function tycoonScreen() {
   const darts = `<div class="slots">${[0, 1, 2].map((i) => { const d = s.tdarts[i]; return `<div class="${d ? 'got' : i === s.tdarts.length && !done ? 'next' : ''}">${d ? d === 'Miss' ? d : d[0] === 'S' ? d.slice(1) : d : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>`;
   const last = s.players.filter((_, i) => !s.gone[i]).length === 1;
   const acts = s.toffer ? ''
-    : (done ? '' : btn('tyhit:25', '25', 'line') + btn('tyhit:50', 'Bull', 'line') + btn('tyhit:0', 'Miss', 'line')) + btn('tynext', last ? 'See the winner' : 'Next: ' + nm(next), done ? 'yellow' : 'white');
+    : (done ? '' : btn('tyhit:25', '25', 'line') + btn('tyhit:50', 'Bull', 'line') + btn('tyhit:0', 'Miss', 'line')) + (last ? btn('tynext', 'See the winner', done ? 'yellow' : 'white') : btn('tynext', 'Next', 'tynextp' + (done ? ' ready' : ''), `style="--c:${col(next)}" aria-label="Next: ${nm(next)}"`));
   const cards = s.players.map((_, i) => `<div class="typ${i === t ? ' on' : ''}${s.gone[i] ? ' out' : ''}" style="--c:${col(i)}"><div><span>${nm(i)} <em>${s.gone[i] ? 'Out' : s.jail[i] ? 'Jail' : ''}</em></span><b>${gbp(s.cash[i])}</b></div>
     <div class="sets">${TY_PARKS.map((park) => `<u class="${tyFull(park, i) ? 'full' : ''}" style="--pc:${park.col}" title="${park.name}">${park.at.map((m) => `<i class="${s.own[m]?.p === i ? 'got' : ''}"></i>`).join('')}</u>`).join('')}</div></div>`).join('');
   return `<div class="typark"><div class="ty"><div class="tyboard">${squares}<div class="tymid"><h1>${nm(t)}</h1><div class="kinds">${kinds}</div>${darts}<p class="tysay">${s.toffer ? '' : s.tsay}</p><div class="tybtns">${acts}</div></div></div>
