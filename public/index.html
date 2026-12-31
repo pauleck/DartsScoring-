@@ -1334,7 +1334,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '18.8', BUILT = 'Dec 31, 2026, 2:09 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '18.9', BUILT = 'Dec 31, 2026, 2:20 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4546,7 +4546,7 @@ function mountHorse3D(el) {
    An unowned ride can only be bought with a double or triple; the same on your own ride adds a house. Any hit on someone else's ride
    costs rent: doubled for a whole park with no houses, and houses multiply it. Hitting 5 sends you to jail and ends the turn;
    only a 5 lets you out. Not enough for the rent: you are out and your rides go back. Every dart and choice can be undone. */
-const TY_START = 1500, TY_GO = 200, TY_JAIL = 5, TY_TRIES = 3, TY_FINE = 50, TY_MULT = [1, 4, 8, 14, 20, 28];
+const TY_START = 750, TY_GO = 200, TY_JAIL = 5, TY_TRIES = 3, TY_FINE = 50, TY_MULT = [1, 4, 8, 14, 20, 28];
 const TY_PARKS = [
   { name: 'Chessington', col: '#2E9E4F', price: 60, rent: 15, house: 50, at: [1, 2, 3], rides: ['Dragon’s Fury', 'Vampire', 'Mandrill Mayhem'] },
   { name: 'Thorpe Park', col: '#0E95A8', price: 100, rent: 25, house: 50, at: [4, 6, 7], rides: ['Stealth', 'The Swarm', 'Hyperia'] },
