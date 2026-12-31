@@ -198,7 +198,7 @@ Inspired by Killer at Flight Club.
 ## Game 7: Park Tycoon (first draft)
 
 - 2 to 4 players in a random order, three darts a turn, £1,500 each
-- A ring of 20 squares, one per dart number: 20 is Pass Go (£200), 5 is Jail, the other 18 are rides in six theme parks
+- A ring of 20 squares, one per dart number: 20 is Pass Go (£200, bottom left), 5 is Jail (top left), numbered clockwise, the other 18 are rides in six theme parks
 - Double or triple on an unowned ride: the chance to buy it. A single does nothing
 - Any hit on another player's ride: pay rent. A whole park doubles it; houses replace the doubling with bigger rent
 - Double or triple on your own ride: buy a house, then a hotel after four. A whole park is not needed

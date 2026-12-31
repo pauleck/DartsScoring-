@@ -1321,7 +1321,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '18.3', BUILT = 'Dec 31, 2026, 11:16 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '18.4', BUILT = 'Dec 31, 2026, 11:48 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4676,8 +4676,8 @@ function tyAnimate() {
 function tycoonScreen() {
   const t = s.turn, n = s.players.length, col = (p) => LINES[s.players[p]], done = tyDone(), locked = done || !!s.toffer;
   let next = t; do next = (next + 1) % n; while (s.gone[next] && next !== t);
-  // squares run clockwise from Pass Go in the bottom right corner
-  const cell = (pos) => pos <= 5 ? [6, 6 - pos] : pos <= 10 ? [11 - pos, 1] : pos <= 15 ? [1, pos - 9] : [pos - 14, 6];
+  // squares run clockwise from Pass Go in the bottom left corner, so Jail is top left; cell() gives [row, column]
+  const cell = (pos) => pos <= 5 ? [6 - pos, 1] : pos <= 10 ? [1, pos - 4] : pos <= 15 ? [pos - 9, 6] : [6, 21 - pos];
   const squares = Array.from({ length: 20 }, (_, pos) => {
     const num = pos || 20, [r, c] = cell(pos), at = `style="grid-area:${r}/${c};`, lock = off(locked);
     if (num === 20) return btn('tyhit:20', `<span class="ride">PASS GO</span><span class="no">20</span><span class="cost">Collect ${gbp(TY_GO)}</span>`, 'sq special', at + `" ${lock}`);
