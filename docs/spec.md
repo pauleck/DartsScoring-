@@ -214,6 +214,19 @@ Inspired by Killer at Flight Club.
 - Look: theme park at night (`tycoon-bg.jpg`) behind see-through panels, each side pinned to its own edge; layout no wider than 1700 design pixels; the player column is narrow and the board takes the rest
 - Prices and rents are in `TY_PARKS`
 
+## Game 8: Last Orders (higher or lower drinking duel)
+
+- 2 to 4 players; throwing order is random, and the first one is on the board.
+- The player on the board picks a rival and calls Higher or Lower. Each throws 1 dart (or 3, chosen on the pick screen).
+- The winner stays on; the loser drinks 1 sip. +1 for missing the board, +1 for losing to a bull, +1 when a champion with 2 or more wins in a row wins again.
+- A miss scores 0 on Higher and 25 on Lower. A level score: both sip and throw again.
+- The rival just picked can't be picked next (3 or more players).
+- "Last orders! Finish" ends the game: fewest sips wins, then most duels won.
+
+## New Year's Eve
+
+On Dec 31 and Jan 1 (device date), small fireworks play over every screen. Taps pass through; they are off with reduced motion.
+
 ## Endings (every game)
 
 The winner's name drops in letter by letter, then the others slide in from last place up (`finale`). Fireworks go off behind for about 30 seconds, some in the game's own shape: X for Cricket, W for Pie, a horseshoe for Horse Race, a skull and crossbones for Killer, dartboards for all (`fireworks`). No motion when the device asks for less.

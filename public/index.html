@@ -1391,20 +1391,53 @@ button:disabled .new{background:var(--yel)}
 #sky{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
 }
 @media(prefers-reduced-motion:reduce){*,.run i,.run .horse{transition:none!important}button:active{transform:none}}
+.games button[data-a="game:duel"]{background:linear-gradient(160deg,#5B1A8E,#1E0838);border-color:#FF3D8B;color:#FFD84A}
+.i-duel .mugL,.i-duel .mugR{transform-box:fill-box;transform-origin:50% 100%;animation:clinkL 1.8s ease-in-out infinite}.i-duel .mugR{animation-name:clinkR}
+.i-duel .clink{animation:flash 1.8s ease-in-out infinite}
+@keyframes clinkL{45%,55%{transform:translateX(6px) rotate(12deg)}}@keyframes clinkR{45%,55%{transform:translateX(-6px) rotate(-12deg)}}
+@keyframes flash{0%,35%,70%,100%{opacity:0}50%{opacity:1}}
+.lo-duel{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*20);text-align:center}
+.lo-duel h1{font-size:calc(var(--u)*88);line-height:1}.lo-duel h1 strong,.lo-duel p strong,.lo-duel h1[style]{color:var(--c)}
+.lo-duel h2{font-size:calc(var(--u)*56);color:var(--yel)}.lo-duel p{font-size:calc(var(--u)*44)}
+.lo-dbar{display:flex;justify-content:space-between;align-items:center;text-align:left}
+.lo-dtools{display:flex;justify-content:flex-end;gap:calc(var(--u)*14)}
+.lo-dtools button,.lo-dbar>button{height:calc(var(--u)*82);padding:0 calc(var(--u)*30);font-size:calc(var(--u)*36)}
+.lo-dpick{flex:1;min-height:0;display:flex;gap:calc(var(--u)*26)}
+.lo-duel button.lo-dcard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*18);border:calc(var(--u)*7) solid var(--c);border-radius:calc(var(--u)*36);background:linear-gradient(170deg,#2A1150,#0D0420);color:#fff;box-shadow:0 0 calc(var(--u)*30) var(--c)}
+.lo-dcard i{font-style:normal;font-size:calc(var(--u)*150)}.lo-dcard b{font-size:calc(var(--u)*86);color:var(--c)}.lo-dcard small{font-size:calc(var(--u)*36)}
+.lo-duel button.lo-dcard:disabled{opacity:.3;box-shadow:none}
+.lo-dfoot{display:grid;grid-template-columns:1fr 1fr 2fr;gap:calc(var(--u)*20);height:calc(var(--u)*110)}.lo-dfoot button{font-size:calc(var(--u)*46)}
+.lo-duel.lo-dplay{flex-direction:row}
+.lo-dboard{height:100%;width:auto;max-width:60%;flex:none;touch-action:manipulation}
+.lo-dboard [data-a]{cursor:pointer}.lo-dboard [data-a]:active{filter:brightness(1.8)}
+.lo-dboard text{fill:#FFD84A;font-size:24px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lo-dside{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*16)}
+.lo-dmissb{height:calc(var(--u)*110);font-size:calc(var(--u)*44)}
+.lo-dvs{display:flex;align-items:center;gap:calc(var(--u)*14)}.lo-dvs em{font-size:calc(var(--u)*40);font-weight:700;color:var(--yel)}
+.lo-dvs>div{flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*14);border:calc(var(--u)*5) solid var(--c);border-radius:calc(var(--u)*26);background:#140826;opacity:.6;font-size:calc(var(--u)*38)}
+.lo-dvs>div.on{opacity:1;box-shadow:0 0 calc(var(--u)*28) var(--c)}.lo-dplay .lo-dvs>div:not(.on){opacity:.65}
+.lo-dvs b{font-size:calc(var(--u)*120);line-height:1}.lo-duel>.lo-dvs>div{opacity:1}
+.lo-dverdict{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*6)}
+.lo-dmug{font-size:calc(var(--u)*150);animation:dwob .6s ease-in-out infinite alternate}@keyframes dwob{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+/* New Year's Eve: quiet fireworks over every screen, taps pass straight through */
+#nye{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:.85}
+@media(prefers-reduced-motion:reduce){#nye{display:none}.i-duel *,.lo-dmug{animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="nye" aria-hidden="true"></canvas>
 <main id="app"></main>
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '20.4', BUILT = 'Dec 31, 2026, 4:03 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '21.0', BUILT = 'Dec 31, 2026, 5:07 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
 const START = 501, TRACK = 20;
 const GAMES = {
+  duel: { name: 'Last Orders', sub: '2 to 4 players<br>Higher or lower drinking duel', min: 2, max: 4, ready: true },
   x01: { name: '501', sub: '2 players', min: 2, max: 2, ready: true },
   race: { name: 'Horse Race', sub: '1 to 4 players', min: 1, max: 4, ready: true },
   sweep: { name: 'Clean Sweep', sub: '1 to 4 players', min: 1, max: 4, ready: true },
@@ -1418,6 +1451,7 @@ const GAMES = {
   tycoon: { name: 'Park Tycoon', sub: '2 to 4 players<br>Buy the rides, charge the rent', min: 2, max: 4, ready: true }
 };
 const RULES = {
+  duel: ['Whoever is on the board picks a rival and calls Higher or Lower.', 'Both throw. The best score for the call wins and stays on the board. The loser drinks.', 'Miss the board: 0 on Higher, 25 on Lower.', 'The same rival can’t be picked twice in a row (3 or more players).', 'Bonus sips for missing, losing to a bull, or losing to a champion on a roll. Soft drinks count too.'],
   tycoon: ['The number on each square is the dart you need. 20 is Pass Go (collect £200).', '50 draws a Chance card and 25 a Community Chest card: win or lose money, or go to Jail.', 'First to 3 hits on an unowned ride can buy it: single 1, double 2, triple 3. The dots show how close everyone is.', 'Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Own all 3 in a park, then any hit on one of them lets you add a house; after 4 houses, a hotel.', 'Double or treble someone else’s ride to duel for it: three darts each, beat the owner by enough and you buy it. Say no or lose and the rent is doubled or tripled. No duel or extra rent once they own the whole park.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
   x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
   race: ['Each player picks a horse, jockey color, and dartboard number.', 'Hit your number to gallop forward; hit an opponent\'s number to push them back!', 'First horse to cross the checkered finish line wins.'],
@@ -4930,7 +4964,7 @@ const begin = () => {
   else if (s.players.length > 1) s.screen = 'order';
   else startGame();
 };
-const startGame = () => s.game === 'tycoon' ? startTycoon() : s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'nfl' ? startNfl() : startMarks();
+const startGame = () => s.game === 'duel' ? startDuel() : s.game === 'tycoon' ? startTycoon() : s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'nfl' ? startNfl() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
   // menu and picking players
@@ -4986,6 +5020,7 @@ const act = {
   stay: () => { s.screen = s.back; },
   undo: () => {
     if (s.game === 'tycoon') return tyUndo();
+    if (s.game === 'duel') return duelUndo();
     if (undoTie()) return;
     const t = s.log.pop(); if (!t) return;
     if (s.game === 'nfl') {
@@ -5005,6 +5040,14 @@ const act = {
     else { s.pos = t.pos; s.tDelta = t.tDelta || s.players.map(() => 0); s.places = t.places; s.turn = t.turn; s.win3d = null; s.replay = false; if (s.rhist && t.rlen) s.rhist = s.rhist.slice(0, t.rlen); if (s.rrounds && t.rrlen) s.rrounds = s.rrounds.slice(0, t.rrlen); s.screen = 'track'; }
   },
   again: () => { if (s.game === 'x01') rotate(); begin(); },
+  // Last Orders
+  dopp: (i) => { s.dopp = Number(i); s.screen = 'dcall'; },
+  duelback: () => { s.screen = 'duel'; },
+  dn: (n) => { s.dn = Number(n); },
+  dcall: (c) => { s.dcall = c; s.dd = [[], []]; s.screen = 'dthrow'; },
+  ddart: (d) => duelDart(d === 'Miss' ? dmiss() : d === 'Bull' ? 50 : Number(d.slice(1)) * ({ D: 2, T: 3 }[d[0]] || 1), d),
+  dnext: duelNext,
+  dend: duelEnd,
   // 501
   shot: (d) => { if (!standing().over) { s.shots.push(d); s.kind = 1; } },
   unshot: () => { s.shots.pop(); s.kind = 1; },
@@ -5144,6 +5187,73 @@ const act = {
   look: (v) => { s.ginst = false; s.look = v; }
 };
 
+/* ================= Last Orders (higher or lower drinking duel) =================
+   s.champ is the winner of the whole game, so the player on the board is s.turn. s.dlast is the rival just picked.
+   s.dd holds this duel's darts, [champion's, rival's], each { v, l }. Every finished duel is logged at once, so Undo can reopen it. */
+const DCOL = ['#FF3D8B', '#2CE08B', '#FFD500', '#35B6FF'];
+const dsum = (k) => s.dd[k].reduce((a, d) => a + d.v, 0);
+const dmiss = () => s.dcall === 'hi' ? 0 : 25;
+function startDuel() {
+  s.turn = 0; s.log = []; s.champ = s.tied = null; s.dlast = null; s.dstreak = 0; s.dn = s.dn || 1;
+  s.dsips = s.players.map(() => 0); s.dwins = s.players.map(() => 0); s.screen = 'duel'; newRecord();
+}
+function duelDart(v, l) {
+  if (s.screen !== 'dthrow') return;
+  const k = s.dd[0].length < s.dn ? 0 : 1;
+  s.dd[k].push({ v, l });
+  if (s.dd[1].length === s.dn) duelScore();
+}
+function duelScore() {
+  const a = dsum(0), b = dsum(1), tie = a === b;
+  s.log.push({ turn: s.turn, dlast: s.dlast, dstreak: s.dstreak, dsips: [...s.dsips], dwins: [...s.dwins], dopp: s.dopp, dcall: s.dcall, dd: s.dd.map((x) => [...x]) });
+  const champWon = s.dcall === 'hi' ? a > b : a < b, w = champWon ? s.turn : s.dopp, l = champWon ? s.dopp : s.turn, k = champWon ? 1 : 0;
+  let sips = 1; const why = [];
+  if (tie) { s.dsips[s.turn]++; s.dsips[s.dopp]++; s.dres = { tie: true }; }
+  else {
+    if (s.dd[k].some((d) => d.l === 'Miss')) { sips++; why.push('Missed the board: +1'); }
+    if (s.dd[1 - k].some((d) => d.l === 'Bull')) { sips++; why.push('Lost to a bullseye: +1'); }
+    if (champWon && s.dstreak >= 2) { sips++; why.push('Champion on a roll: +1'); }
+    s.dsips[l] += sips; s.dwins[w]++; s.dres = { w, l, sips, why };
+  }
+  collect(s.turn, s.dd[0].map((d) => d.l), true, false, { duel: { opp: s.dopp, call: s.dcall, darts: s.dd[1].map((d) => d.l), won: tie ? null : w, sips: tie ? 1 : sips } });
+  s.screen = 'dres';
+}
+// Takes back one dart, reopening the last duel if this one has none yet
+function duelUndo() {
+  if (s.screen === 'dthrow' && s.dd[0].length) { (s.dd[1].length ? s.dd[1] : s.dd[0]).pop(); return; }
+  const t = s.log.pop(); if (!t) return;
+  uncollect(); Object.assign(s, t); s.champ = s.tied = null; s.dd[1].pop(); s.screen = 'dthrow';
+}
+function duelNext() {
+  const r = s.dres;
+  if (r.tie) { s.dd = [[], []]; s.screen = 'dthrow'; return; }
+  s.dstreak = r.w === s.turn ? s.dstreak + 1 : 1; s.dlast = s.dopp; s.turn = r.w; s.screen = 'duel';
+}
+// Fewest sips is the soberest and wins; a level score goes to whoever won more duels
+function duelEnd() {
+  const rank = s.players.map((_, i) => i).sort((a, b) => s.dsips[a] - s.dsips[b] || s.dwins[b] - s.dwins[a]);
+  const top = rank.filter((i) => s.dsips[i] === s.dsips[rank[0]] && s.dwins[i] === s.dwins[rank[0]]);
+  s.champ = top[0]; s.tied = top.length > 1 ? top : null; s.screen = 'dwin';
+  s.rec.tied = s.tied ? s.tied.map(nm) : undefined; closeRecord(s.tied ? null : s.champ);
+}
+const dpal = (i) => `--c:${DCOL[s.players[i] % 4]}`;
+function duelBoard() {
+  const at = (r, i) => { const a = (i * 18 - 9) * Math.PI / 180; return `${(r * Math.sin(a)).toFixed(1)} ${(-r * Math.cos(a)).toFixed(1)}`; };
+  const hit = (a, label) => `role="button" tabindex="0" data-a="ddart:${a}" aria-label="${label}"`;
+  let out = `<svg class="lo-dboard" viewBox="-222 -222 444 444"><circle r="218" fill="#050208" stroke="#FF3D8B" stroke-width="4" ${hit('Miss', 'Missed the board')}/>`;
+  RING.forEach((n, i) => {
+    [[30, 92, 'S', 'Single'], [92, 119, 'T', 'Triple'], [119, 149, 'S', 'Single'], [149, 178, 'D', 'Double']].forEach(([r, R, m, word]) => {
+      const fill = m === 'S' ? (i % 2 ? '#F4E9C9' : '#1B1430') : (i % 2 ? '#12B76A' : '#FF2E63');
+      out += `<path d="M${at(r, i)}L${at(R, i)}A${R} ${R} 0 0 1 ${at(R, i + 1)}L${at(r, i + 1)}A${r} ${r} 0 0 0 ${at(r, i)}Z" fill="${fill}" stroke="#C9CDD2" stroke-width=".8" ${hit(m + n, word + ' ' + n)}/>`;
+    });
+    const a = i * Math.PI / 10;
+    out += `<text x="${(198 * Math.sin(a)).toFixed(1)}" y="${(-198 * Math.cos(a)).toFixed(1)}">${n}</text>`;
+  });
+  return out + `<circle r="30" fill="#12B76A" ${hit('S25', 'Outer bull, 25')}/><circle r="14" fill="#FF2E63" ${hit('Bull', 'Bull, 50')}/></svg>`;
+}
+const duelTools = () => `<div class="lo-dtools">${btn('leave', 'Menu', 'line')}${btn('info:duel', 'Rules', 'line')}${btn('undo', 'Undo', 'line', off(!(s.log.length || (s.screen === 'dthrow' && s.dd[0].length))))}</div>`;
+const duelVs = (live) => { const up = s.dd[0].length < s.dn ? 0 : 1; return `<div class="lo-dvs">${[s.turn, s.dopp].map((p, k) => `<div class="${live && k === up ? 'on' : ''}" style="${dpal(p)}"><span>${k ? '⚔️' : '👑'} ${nm(p)}</span><b>${s.dd[k].length ? dsum(k) : '–'}</b><small>${s.dd[k].map((d) => d.l).join(' · ') || '&nbsp;'}</small></div>`).join('<em>VS</em>')}</div>`; };
+
 /* ================= pieces ================= */
 const btn = (a, label, cls = '', extra = '') => `<button data-a="${a}" class="${cls}" ${extra}>${label}</button>`;
 const off = (no) => no ? 'disabled' : '';
@@ -5152,6 +5262,7 @@ const SKULL_PATH = 'M32 6C17 6 9 16 9 29c0 8 4 14 10 17v8a3 3 0 0 0 3 3h4v-6h3v6
 const skull = (cls = 'skull') => `<svg class="${cls}" aria-hidden="true" viewBox="0 0 64 64"><path d="${SKULL_PATH}" fill="currentColor"/><circle cx="23" cy="29" r="5.5" fill="var(--cut,#0A0A0A)"/><circle cx="41" cy="29" r="5.5" fill="var(--cut,#0A0A0A)"/><path d="M32 35l-3.5 6.5h7Z" fill="var(--cut,#0A0A0A)"/></svg>`;
 const BONES = '<svg class="bones" aria-hidden="true" viewBox="0 0 96 28"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M14 7L82 21"/><path d="M82 7L14 21"/></g><g fill="currentColor"><circle cx="12" cy="5" r="4"/><circle cx="12" cy="10" r="4"/><circle cx="84" cy="19" r="4"/><circle cx="84" cy="24" r="4"/><circle cx="84" cy="5" r="4"/><circle cx="84" cy="10" r="4"/><circle cx="12" cy="19" r="4"/><circle cx="12" cy="24" r="4"/></g></svg>';
 const ICON = {
+  duel: `<svg class="i-duel" aria-hidden="true" viewBox="0 0 100 100"><g class="mugL"><path d="M14 38H42V82Q42 86 38 86H18Q14 86 14 82Z" fill="#FFB300" stroke="#fff" stroke-width="3"/><path d="M14 48H6V70H14" fill="none" stroke="#fff" stroke-width="4"/><path d="M12 40Q10 30 20 32Q24 22 32 31Q44 27 44 40Z" fill="#fff"/></g><g class="mugR"><path d="M58 38H86V82Q86 86 82 86H62Q58 86 58 82Z" fill="#FFB300" stroke="#fff" stroke-width="3"/><path d="M86 48H94V70H86" fill="none" stroke="#fff" stroke-width="4"/><path d="M56 40Q56 27 68 31Q76 22 80 32Q90 30 88 40Z" fill="#fff"/></g><path class="clink" d="M50 8V22M36 13L43 25M64 13L57 25" stroke="#FFF59D" stroke-width="4" stroke-linecap="round"/></svg>`,
   // a dart flies in and the rings ripple
   x01: '<svg class="i-x01" aria-hidden="true" viewBox="-50 -50 100 100"><circle r="48" fill="#0A0A0A"/><g fill="none" stroke="#fff" stroke-width="5"><circle class="ring r2" r="36"/><circle class="ring r1" r="20"/></g><circle r="7" fill="#fff"/><g class="dart" stroke-linecap="round"><path d="M0 0L30 -30" stroke="#fff" stroke-width="5"/><path d="M26 -26L44 -30L52 -46L46 -52L30 -44Z" fill="#fff" stroke="#0A0A0A" stroke-width="3" stroke-linejoin="round"/></g></svg>',
   // the horse gallops past speed lines
@@ -7197,6 +7308,30 @@ const h3dHud = () => {
 };
 const h3dWin = () => s.replay ? '<div class="h3drepbadge"><i></i>DRONE REPLAY <span id="h3dreptime" class="h3dreptime">00:00.0</span><div id="h3drepord" class="h3drepord"></div></div>' : '';
 const screens = {
+  duel: () => {
+    const solo = s.players.length < 3;
+    return `<div class="lo-duel"><div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">👑 ${nm(s.turn)}</h1><p>${s.dstreak > 1 ? `🔥 ${s.dstreak} wins in a row. ` : ''}Pick your rival</p></div>${duelTools()}</div>
+      <div class="lo-dpick">${s.players.map((_, i) => { if (i === s.turn) return ''; const barred = !solo && i === s.dlast; return btn('dopp:' + i, `<i>🍺</i><b>${nm(i)}</b><small>${barred ? 'Just picked' : `${s.dwins[i]} won · ${s.dsips[i]} sips`}</small>`, 'lo-dcard', `style="${dpal(i)}" ${off(barred)}`); }).join('')}</div>
+      <div class="lo-dfoot">${[1, 3].map((n) => btn('dn:' + n, `${n} dart${n > 1 ? 's' : ''} each`, s.dn === n ? 'yellow' : 'line', `aria-pressed="${s.dn === n}"`)).join('')}${btn('dend', 'Last orders! Finish', 'white', off(!s.log.length))}</div></div>`;
+  },
+  dcall: () => `<div class="lo-duel"><div class="lo-dbar"><div><h1 style="${dpal(s.turn)}">${nm(s.turn)} vs ${nm(s.dopp)}</h1><p>${nm(s.turn)}, make your call</p></div>${btn('duelback', 'Back', 'line')}</div>
+    <div class="lo-dpick">${btn('dcall:hi', '<i>⬆️</i><b>Higher</b><small>Top score wins · miss = 0</small>', 'lo-dcard', 'style="--c:#2CE08B"')}${btn('dcall:lo', '<i>⬇️</i><b>Lower</b><small>Low score wins · miss = 25</small>', 'lo-dcard', 'style="--c:#35B6FF"')}</div></div>`,
+  dthrow: () => {
+    const up = s.dd[0].length < s.dn ? 0 : 1, who = up ? s.dopp : s.turn;
+    return `<div class="lo-duel lo-dplay">${duelBoard()}<div class="lo-dside">${duelTools()}<h2>${s.dcall === 'hi' ? '⬆️ Higher wins' : '⬇️ Lower wins'}</h2>${duelVs(true)}
+      <p><strong style="${dpal(who)}">${nm(who)}</strong>, dart ${s.dd[up].length + 1} of ${s.dn}<br>Tap where it landed</p>${btn('ddart:Miss', `Missed the board (${dmiss()})`, 'white lo-dmissb')}</div></div>`;
+  },
+  dres: () => {
+    const r = s.dres;
+    return `<div class="lo-duel">${duelTools()}${duelVs(false)}<div class="lo-dverdict">${r.tie ? '<div class="lo-dmug">🍻</div><h1>Dead heat!</h1><p>Both take a sip, then throw again.</p>'
+      : `<div class="lo-dmug">🍺</div><h1><strong style="${dpal(r.l)}">${nm(r.l)}</strong> drinks ${r.sips} sip${r.sips > 1 ? 's' : ''}!</h1><p>${nm(r.w)} stays on the board${r.why.length ? '<br><small>' + r.why.join(' · ') + '</small>' : ''}</p>`}</div>
+      <div class="foot">${btn('dnext', r.tie ? 'Rematch' : 'Next duel', 'yellow')}</div></div>`;
+  },
+  dwin: () => {
+    const first = s.tied || [s.champ];
+    const rest = s.players.map((_, i) => i).filter((i) => !first.includes(i)).sort((a, b) => s.dsips[a] - s.dsips[b] || s.dwins[b] - s.dwins[a]).map((i, k) => [first.length + 1 + k, nm(i), s.dsips[i] + (s.dsips[i] === 1 ? ' sip' : ' sips')]);
+    return finale({ art: ICON.duel, intro: 'Last orders!', names: first.map(nm), line: `${s.tied ? 'share the crown' : 'is the last one standing'}<br>${s.dsips[s.champ]} sip${s.dsips[s.champ] === 1 ? '' : 's'} · Happy New Year!`, rest, again: 'Another round' });
+  },
   /* ----- Park Tycoon ----- */
   tycoon: tycoonScreen,
   tyend: () => `<div class="ask"><h1>Finish the game?</h1><p>The richest wins: cash plus rides and houses.</p></div>
@@ -7432,6 +7567,8 @@ const screens = {
   }
 };
 const SPEAK = {
+  duel: () => `${nm(s.turn)}, pick your rival`, dcall: () => 'Higher or lower?', dthrow: () => `${nm(s.dd[0].length < s.dn ? s.turn : s.dopp)} to throw`,
+  dres: () => s.dres.tie ? 'Dead heat' : `${nm(s.dres.l)} drinks ${s.dres.sips}`, dwin: () => nm(s.champ) + ' wins Last Orders',
   tycoon: () => `${nm(s.turn)}. ${s.tsay}`, tyover: () => nm(s.champ) + ' wins',
   board: () => { const g = standing(); return g.won ? 'Finished' : g.bust ? 'Bust' : `${nm(s.turn)}, ${g.left} left, ${g.more} darts`; }, win: () => nm(s.turn) + ' wins',
   choose: () => `${nm(s.nums.length)}, pick ${s.opts[s.nums.length].join(', ')}`,
@@ -7493,7 +7630,7 @@ function fireworks(shape) {
   }
   show = requestAnimationFrame(frame);
 }
-const ENDINGS = ['win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'nwin', 'tyover'];
+const ENDINGS = ['dwin', 'win', 'results', 'over', 'kwin', 'swin', 'lwin', 'zwin', 'nwin', 'tyover'];
 let cheered = false;                                         // one show for each win, not again after looking at the graph
 
 let kghostShown = 0;
@@ -7670,7 +7807,41 @@ app.addEventListener('input', (e) => {
   if (box) box.innerHTML = horsePreviewSvg(s.hcols?.[i], s.jcols?.[i], '?');
 });
 
-app.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g[data-a]')) { e.preventDefault(); const [a, arg] = e.target.closest('g[data-a]').dataset.a.split(':'); act[a](arg); draw(); } });
+app.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g[data-a],path[data-a],circle[data-a]')) { e.preventDefault(); const [a, arg] = e.target.closest('g[data-a],path[data-a],circle[data-a]').dataset.a.split(':'); act[a](arg); draw(); } });
+
+/* New Year's Eve (Dec 31 and Jan 1): small fireworks near the top and sides of every screen */
+function newYear() {
+  const d = new Date(), c = document.getElementById('nye');
+  if (!((d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1))) { c.remove(); return; }
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const g = c.getContext('2d'), bits = [];
+  let last = 0, wait = 0;
+  const frame = (now) => {
+    requestAnimationFrame(frame);
+    const dt = (now - last) / 1000; if (dt < 1 / 32) return;          // 30 frames a second is plenty, and kinder to the battery
+    last = now;
+    const W = innerWidth, H = innerHeight, step = Math.min(dt, .05);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    wait -= step;
+    if (wait <= 0 && bits.length < 300) {
+      wait = .5 + Math.random() * .9;
+      const edge = Math.random(), x = W * (edge < .3 ? .03 + Math.random() * .15 : edge < .6 ? .82 + Math.random() * .15 : .1 + Math.random() * .8), y = H * (edge < .6 ? .1 + Math.random() * .6 : .04 + Math.random() * .2);
+      const color = SPARKS[Math.floor(Math.random() * SPARKS.length)], R = Math.min(W, H) * (.2 + Math.random() * .2);
+      for (let i = 0; i < 46; i++) { const a = i / 46 * Math.PI * 2, v = R * (.55 + Math.random() * .45); bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, color }); }
+    }
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'source-over';
+    for (let i = bits.length - 1; i >= 0; i--) {
+      const b = bits[i]; b.age += step;
+      if (b.age > 1.3) { bits.splice(i, 1); continue; }
+      b.vx *= .93; b.vy = b.vy * .93 + H * .006; b.x += b.vx * step; b.y += b.vy * step;
+      g.globalAlpha = 1 - b.age / 1.3; g.fillStyle = b.color; g.fillRect(b.x - 2, b.y - 2, 4, 4);
+    }
+    g.globalAlpha = 1;
+  };
+  requestAnimationFrame(frame);
+}
+newYear();
 
 navigator.storage?.persist?.().catch(() => {});   // ask the browser not to clear the saved throws
 
