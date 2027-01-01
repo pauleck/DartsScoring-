@@ -1474,7 +1474,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.10', BUILT = 'Jan 1, 2027, 10:04 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.11', BUILT = 'Jan 1, 2027, 10:06 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1495,7 +1495,7 @@ const GAMES = {
 };
 const RULES = {
   duel: ['Whoever is on the board picks a rival and calls Higher or Lower.', 'Both throw three darts, then type each final score and press Submit. The best score for the call wins and stays on the board. The loser drinks.', 'A dart that misses the board counts 0 on Higher, 25 on Lower: add it into the score.', 'The same rival can’t be picked twice in a row (3 or more players).', 'A bonus sip for losing to a champion on a roll. Soft drinks count too.'],
-  tycoon: ['Press and hold a ride to see its card.', 'The number on each square is the dart you need. 20 is Pass Go (collect £200).', '50 draws a Chance card and 25 a Community Chest card: win or lose money, or go to Jail.', 'First to 3 hits on an unowned ride can buy it: single 1, double 2, triple 3. The dots show how close everyone is.', 'Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Own all 3 in a park, then any hit on one of them lets you add a house; after 4 houses, a hotel.', 'Double or treble someone else’s ride to duel for it: three darts each, beat the owner by enough and you buy it. Say no or lose and the rent is doubled or tripled. No duel or extra rent once they own the whole park.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
+  tycoon: ['Press and hold a ride to see its card.', 'The number on each square is the dart you need. 20 is Pass Go (collect £200).', '50 draws a Chance card and 25 a Community Chest card: win or lose money, or go to Jail.', 'First to 3 hits on an unowned ride can buy it: single 1, double 2, triple 3. The dots show how close everyone is.', 'Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Own all 3 in a park, then any hit on one of them lets you add a house; after 4 houses, a hotel. Build evenly: every ride in the park gets a house before any gets the next one.', 'Double or treble someone else’s ride to duel for it: three darts each, beat the owner by enough and you buy it. Say no or lose and the rent is doubled or tripled. No duel or extra rent once they own the whole park.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
   x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
   race: ['Each player picks a horse, jockey color, and dartboard number.', 'Hit your number to gallop forward; hit an opponent\'s number to push them back!', 'First horse to cross the checkered finish line wins.'],
   sweep: ['Hit every number from 1 to 20 three times each (60 hits total).', 'Singles count 1, Doubles count 2, Triples count 3.', 'First player to sweep the whole board wins.'],
@@ -4773,6 +4773,8 @@ function tyDart(n) {                                       // n = 0 is a miss
       const what = o.h === 4 ? 'a hotel' : 'a house';
       if (!tyFull(park, t)) s.tsay = `${ride} is yours. Own all of ${park.name} to build.`;
       else if (o.h >= 5) s.tsay = `${ride} already has a hotel`;
+      // houses go on evenly: nobody gets another until the rest of the park has caught up
+      else if (o.h > Math.min(...park.at.map((m) => s.own[m].h))) s.tsay = `Build on ${park.rides.filter((_, i) => s.own[park.at[i]].h < o.h).join(' and ')} first`;
       else if (s.cash[t] < park.house) s.tsay = `Not enough money for ${what}`;
       else { s.toffer = { n, buy: false }; s.tsay = `Add ${what} to ${ride} for ${gbp(park.house)}?`; }
     } else if (k > 1 && !tyFull(park, o.p) && s.cash[t] >= park.price) {
@@ -4852,7 +4854,7 @@ function tyBuy(yes) {
   }
   s.toffer = null;
   // passing clears their dots, so they have to earn another go
-  if (!yes) { if (offer.buy) s.hits[offer.n][t] = 0; s.tsay = offer.buy ? `${nm(t)} passes on ${ride}` : 'No thanks'; return; }
+  if (!yes) { if (offer.buy) s.hits[offer.n][t] = 0; s.tsay = offer.buy ? `${nm(t)} passes on ${ride}` : `No house on ${ride}`; return; }
   if (offer.buy) { s.cash[t] -= park.price; tyMoney(t, null, park.price); s.own[offer.n] = { p: t, h: 0 }; delete s.hits[offer.n]; s.tsay = tyFull(park, t) ? `You own all of ${park.name}! Rent doubled.` : `${ride} is yours!`; }
   else { s.cash[t] -= park.house; tyMoney(t, null, park.house); const h = ++s.own[offer.n].h; s.tsay = h === 5 ? `Hotel on ${ride}!` : `House ${h} on ${ride}`; }
 }
@@ -4956,7 +4958,7 @@ function tyDeed() {
     title = `Buy ${ride}?`; no = 'Pass'; yes = 'Buy ' + gbp(park.price);
     note = `Houses ${gbp(park.house)} each. Hotel ${gbp(park.house)} after 4 houses.`; extra = who(t, `has ${gbp(s.cash[t])}`);
   } else {
-    title = `Build on ${ride}?`; no = 'No thanks'; yes = `Buy ${o.h === 4 ? 'hotel' : 'house'} ${gbp(park.house)}`;
+    title = `Build on ${ride}?`; no = 'Back'; yes = `Buy ${o.h === 4 ? 'hotel' : 'house'} ${gbp(park.house)}`;
     note = o.h ? `You have ${o.h} house${o.h > 1 ? 's' : ''}. Buy another?` : 'No houses yet. Buy one?';
     extra = `<div class="built" role="img" aria-label="${o.h} houses">${[0, 1, 2, 3].map((i) => `<i class="${i < o.h ? 'got' : ''}"></i>`).join('')}<i class="hotel"></i></div>` + who(t, `has ${gbp(s.cash[t])}`);
   }
