@@ -80,8 +80,6 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .x501 .prog{position:relative;z-index:1;flex:1.5;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*6) 0 0;}
 .x501 .spark{flex:0 1 calc(var(--u)*100);min-width:0;height:calc(var(--u)*56)}.x501 .obanner{gap:calc(var(--u)*10)}.x501 .pbanner .name,.x501 .obanner .oppwho,.x501 .obanner .odiv,.x501 .obanner>b{flex:none}.x501 .obanner .d501{white-space:nowrap}.x501 .pbanner .spark{margin-left:auto}
 .x501 .spark path{stroke:rgba(255,255,255,.28);stroke-width:1.5}.x501 .spark polyline{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
-.x501 .prog p{margin:calc(var(--u)*4) 0;display:flex;justify-content:center;gap:calc(var(--u)*22);font-size:calc(var(--u)*24);font-weight:600}
-.x501 .prog i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.3em}
 .x501 .prog .chart{flex:1;min-height:0;position:relative}
 .x501 .prog .area{position:absolute;left:calc(var(--u)*56);right:calc(var(--u)*14);top:calc(var(--u)*12);bottom:calc(var(--u)*16)}
 .x501 .prog .area svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1724,7 +1722,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.4', BUILT = 'Jan 1, 2027, 2:42 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.5', BUILT = 'Jan 1, 2027, 2:42 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -2027,7 +2025,7 @@ function progress501(g, colors) {
     const fx = (d) => 100 * (d - from) / (to - from), fy = (v) => 100 - v;
     finish = `<div class="chart fin100" role="img" aria-label="Run-in from 100"><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="g" d="M0 0H100M0 50H100M0 100H100"/>${low.map((l, i) => l.length ? `<path class="l" stroke="${colors[i]}" d="M${l.map(([d, v]) => fx(d) + ' ' + fy(v)).join('L')}"/>` : '').join('')}</svg>${low.map((l, i) => l.map(([d, v], k) => `<i class="dot${fresh[i] && k === l.length - 1 ? ' pop' : ''}" style="left:${fx(d)}%;top:${fy(v)}%;background:${colors[i]}"></i>`).join('')).join('')}${[100, 50, 0].map((v) => `<b class="yl" style="top:${fy(v)}%">${v}</b>`).join('')}</div></div>`;
   }
-  return `<div class="prog"><p>${who.map((p, i) => `<span><i style="background:${colors[i]}"></i>${nm(p)}</span>`).join('')}</p><div class="chart" role="img" aria-label="${who.map((p, i) => `${nm(p)} ${ends[i][1]} left`).join(', ')}"><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="g" d="${grid}"/>${draw}</svg>${news}${dots}${labels}</div></div>${finish}</div>`;
+  return `<div class="prog"><div class="chart" role="img" aria-label="${who.map((p, i) => `${nm(p)} ${ends[i][1]} left`).join(', ')}"><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="g" d="${grid}"/>${draw}</svg>${news}${dots}${labels}</div></div>${finish}</div>`;
 }
 
 /* ================= Horse Race rules ================= */
