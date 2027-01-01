@@ -1437,6 +1437,17 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 #sky{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
 }
 @media(prefers-reduced-motion:reduce){*,.run i,.run .horse{transition:none!important}button:active{transform:none}}
+.bar:has(.ver){gap:calc(var(--u)*12)}
+.mtitle{flex:none;margin-right:auto}.mtitle .ver{text-align:left;margin-top:calc(var(--u)*4)}
+.bar:has(.ver) h1{font-size:calc(var(--u)*44);white-space:nowrap}
+.bar:has(.ver) .ver{margin-right:calc(var(--u)*8);font-size:calc(var(--u)*22);white-space:nowrap}
+.bar:has(.ver) button{flex:none;white-space:nowrap;margin:0;min-width:0;font-size:calc(var(--u)*28);padding-left:calc(var(--u)*16);padding-right:calc(var(--u)*16)}
+.games.all{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(var(--cols),minmax(0,1fr));gap:calc(var(--u)*14);overflow:hidden;padding:0}
+.games.all .gtile{min-height:0}
+.games.all button:first-child{gap:calc(var(--u)*4);min-height:0;min-width:0;padding:calc(var(--u)*10) calc(var(--u)*8);border-radius:calc(var(--u)*22);border-width:calc(var(--u)*4) !important}
+.games.all span{font-size:0}
+.games.all b{margin:0;font-size:calc(var(--u)*30);line-height:1.05}
+.games.all .ginfo{left:calc(var(--u)*8);top:calc(var(--u)*8);bottom:auto;width:calc(var(--u)*42);height:calc(var(--u)*42);font-size:calc(var(--u)*26)}
 .games button[data-a="game:duel"]{background:linear-gradient(160deg,#5B1A8E,#1E0838);border-color:#FF3D8B;color:#FFD84A}
 .i-duel .mugL,.i-duel .mugR{transform-box:fill-box;transform-origin:50% 100%;animation:clinkL 1.8s ease-in-out infinite}.i-duel .mugR{animation-name:clinkR}
 .i-duel .clink{animation:flash 1.8s ease-in-out infinite}
@@ -1509,7 +1520,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.14', BUILT = 'Jan 1, 2027, 10:15 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.15', BUILT = 'Jan 1, 2027, 10:18 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5096,6 +5107,7 @@ const begin = () => {
 const startGame = () => s.game === 'duel' ? startDuel() : s.game === 'tycoon' ? startTycoon() : s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'nfl' ? startNfl() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
+  allgames: () => keep('darts:allgames', keep('darts:allgames') ? null : '1'),
   // menu and picking players
   full: () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -7506,8 +7518,8 @@ const screens = {
       .map((i, k) => [first.length + 1 + k, nm(i), s.gone[i] ? broke : gbp(tyWorth(i))]);
     return finale({ art: tyTrophy(), names: first.map(nm), line: `${first.length > 1 ? 'tie' : 'is the park tycoon'} with ${gbp(tyWorth(s.champ))}!`, rest, again: 'Play again' });
   },
-  menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
-    <div class="games">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
+  menu: () => `<div class="bar"><div class="mtitle"><h1>Choose a game</h1><p class="ver">Version ${VERSION} · ${BUILT} · ${collected().toLocaleString()} darts saved</p></div>${btn('allgames', keep('darts:allgames') ? 'Scroll' : 'Show all', 'line')}${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
+    <div class="games${keep('darts:allgames') ? ' all' : ''}" style="--cols:${Math.ceil(Object.keys(GAMES).length / 3)}">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
 
   info: () => { const g = GAMES[s.infoid], list = RULES[s.infoid] || [], inGame = s.infoback && s.infoback !== 'menu', compact = list.join(' ').length > 260 ? ' compact' : ''; return `<div class="bar"><h1>How to play: ${g.name}</h1>${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back' : 'Menu', 'line')}</div><div class="infocard${compact}"><div class="infoicon">${ICON[s.infoid]}</div><ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul></div><div class="foot ${inGame ? '' : 'half'}">${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back to game' : 'Back', inGame ? 'yellow' : 'line undo')}${inGame ? '' : btn('game:' + s.infoid, 'Play ' + g.name, 'yellow')}</div>`; },
   stats: statsScreen,
