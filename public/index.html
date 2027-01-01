@@ -940,21 +940,55 @@ button:disabled .new{background:var(--yel)}
 .stpick{display:flex;gap:calc(var(--u)*10);height:calc(var(--u)*76)}
 .stpick button{height:100%;padding:0 calc(var(--u)*24);font-size:calc(var(--u)*34);border-radius:calc(var(--u)*16)}
 .stempty{flex:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*44);color:var(--mut);text-align:center;padding:0 calc(var(--u)*40)}
-.stone{flex:1;min-height:0;display:grid;grid-template-columns:calc(var(--u)*310) 1fr calc(var(--u)*330);gap:calc(var(--u)*20);align-items:stretch}
-.stcard{background:#181B1E;border:calc(var(--u)*3) solid #2C3136;border-radius:calc(var(--u)*22);padding:calc(var(--u)*22);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*10)}
-.stRingWrap .stRing{width:calc(var(--u)*196);height:calc(var(--u)*196)}.stRingWrap strong{font-size:calc(var(--u)*42)}.stRingWrap small{font-size:calc(var(--u)*28);color:var(--mut);text-align:center}
-.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*16)}
-.stgrid .stcard b{font-size:calc(var(--u)*82);line-height:.9;color:var(--yel)}.stgrid .stcard span{font-size:calc(var(--u)*30);color:var(--mut)}
-.stBars{align-items:stretch;gap:calc(var(--u)*18)}.stBars h3,.stH2H h3{margin:0;font-size:calc(var(--u)*34);color:var(--mut);text-align:center}
-.stb{display:grid;grid-template-columns:calc(var(--u)*70) 1fr calc(var(--u)*56);align-items:center;gap:calc(var(--u)*12);font-size:calc(var(--u)*34)}
-.stb i{height:calc(var(--u)*28);border-radius:99px;background:#26292C;overflow:hidden;display:block}.stb em{display:block;height:100%;background:#4DA6FF;border-radius:99px}.stb em.o{background:#FF9F2E}.stb em.g{background:#FFD500}
-.sttwo{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*16)}
-.stH2H{flex:none;align-items:stretch;gap:calc(var(--u)*12);padding:calc(var(--u)*18) calc(var(--u)*24)}
-.sthrow{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--u)*50)}.sthrow span{color:var(--mut);font-size:calc(var(--u)*32)}
-.stbar2{height:calc(var(--u)*28);border-radius:99px;background:#FF5C93;overflow:hidden}.stbar2 i{display:block;height:100%;background:#389BFF;border-radius:99px}
-.stbar2.even{background:#343A40}.stbar2.even i{background:#4A525A}
-.stList{flex:1;align-items:stretch;gap:calc(var(--u)*10);padding:calc(var(--u)*18) calc(var(--u)*24)}
-.stcmp{display:grid;grid-template-columns:1fr calc(var(--u)*260) 1fr;align-items:center;font-size:calc(var(--u)*44);text-align:center}.stcmp span{font-size:calc(var(--u)*30);color:var(--mut)}.stcmp b.lead{color:var(--grn)}
+.sx{--p0:#17B885;--p1:#F5AB14;flex:1;min-height:0;display:flex;margin:calc(var(--u)*-24) calc(var(--u)*-28);background:#101114;color:#F1F3F6;font-variant-numeric:tabular-nums}
+.sx button{box-shadow:none}
+.sxrail{flex:none;width:calc(var(--u)*74);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*18);align-items:center;background:#17181C;border-right:1px solid #272A30}
+.sx .sxrail button{width:calc(var(--u)*56);height:calc(var(--u)*56);padding:calc(var(--u)*10);background:none;border:0;border-radius:calc(var(--u)*14)}
+.sxrail svg{width:100%;height:100%;fill:none;stroke:#9AA1AC;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sx .sxrail button.on{background:#20242C}.sxrail .on svg{stroke:#4DA6FF}
+.sxmain .stwarn{padding:calc(var(--u)*6) calc(var(--u)*18);font-size:calc(var(--u)*24)}.sx .sxmain .stwarn button{height:calc(var(--u)*46);font-size:calc(var(--u)*24)}
+.sxmain{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*12);padding:calc(var(--u)*18) calc(var(--u)*24)}
+.sxtop{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12)}
+.sxtop h1{margin:0;font-size:calc(var(--u)*46);white-space:nowrap}.sxtop h1 i{display:inline-block;width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;background:#3DDC6B;vertical-align:top}
+.sx .stpick{height:calc(var(--u)*68);padding:calc(var(--u)*6);border:1px solid #30343C;border-radius:calc(var(--u)*16);background:#17181C;gap:calc(var(--u)*8)}
+.sx .stpick button{font-size:calc(var(--u)*27);padding:0 calc(var(--u)*18);border-radius:calc(var(--u)*11)}
+.sxtop>button{height:calc(var(--u)*62);padding:0 calc(var(--u)*24);font-size:calc(var(--u)*28);border-radius:calc(var(--u)*13)}
+.sxtabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:calc(var(--u)*5);border:1px solid #30343C;border-radius:calc(var(--u)*14);background:#1A1C21}
+.sx .sxtabs button{height:calc(var(--u)*52);font-size:calc(var(--u)*26);background:none;border:1px solid transparent;color:#9AA1AC;border-radius:calc(var(--u)*10)}
+.sx .sxtabs button.on{background:#24262C;border-color:#3A3E46;color:var(--p1);box-shadow:inset 0 calc(var(--u)*-3) 0 var(--p1)}
+.sxdots{flex:none;display:flex;justify-content:center;gap:calc(var(--u)*10);height:calc(var(--u)*8)}.sxdots i{width:calc(var(--u)*8);border-radius:99px;background:#3A3E46}.sxdots i.on{width:calc(var(--u)*26);background:#7C8390}
+.sxpanel{flex:1;min-height:0;display:flex;flex-direction:column;background:#1A1C21;border:1px solid #30343C;border-radius:calc(var(--u)*18);overflow:hidden;touch-action:none}
+.sx .c0{--c:var(--p0)}.sx .c1{--c:var(--p1)}
+.sxhead{flex:none;display:flex;justify-content:space-between;padding:calc(var(--u)*12) calc(var(--u)*24);border-bottom:1px solid #30343C;background:#1F2127;color:#9AA1AC;font-size:calc(var(--u)*23);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.sxvs{flex:none;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*8) calc(var(--u)*24);border-bottom:1px solid #30343C}
+.sxvs>div{display:flex;align-items:center;gap:calc(var(--u)*14);font-size:calc(var(--u)*36)}.sxvs>div b{font-size:calc(var(--u)*52)}.sxvs>span{color:#A8862A;font-weight:800;font-size:calc(var(--u)*26)}
+.sxdisc{width:calc(var(--u)*50);height:calc(var(--u)*50);border-radius:50%;display:grid;place-items:center;border:calc(var(--u)*3) solid var(--c);color:var(--c);font-weight:800;font-size:calc(var(--u)*28);background:#111316}
+.sxbody{flex:1;min-height:0;display:flex;align-items:stretch;gap:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*18)}
+.sxgauge{align-self:center;flex:none;width:calc(var(--u)*170)}.sxgauge path{fill:none;stroke-width:11;stroke-linecap:round}.sxgauge .bg{stroke:#2C2F36}.sxgauge .fg{stroke:var(--c)}
+.sxgauge text{text-anchor:middle}.sxgauge .v{fill:var(--c);font-size:33px;font-weight:800}.sxgauge .l{fill:#9AA1AC;font-size:14px}
+.sxrows{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;line-height:1}
+.sxrow{white-space:nowrap;display:grid;grid-template-columns:calc(var(--u)*82) 1fr calc(var(--u)*200) 1fr calc(var(--u)*82);align-items:center;gap:calc(var(--u)*12);font-size:calc(var(--u)*28)}
+.sxrow.one{grid-template-columns:calc(var(--u)*240) 1fr calc(var(--u)*110)}
+.sxrow b{color:var(--c);text-align:center}.sxrow b.sxbest{text-shadow:0 0 calc(var(--u)*12) var(--c);font-size:1.15em}.sxrow span{text-align:center;color:#A7ADB7;font-size:.86em}.sxrow.one span{text-align:left}
+.sxbar{display:flex;height:calc(var(--u)*13);border-radius:99px;background:#2C2F36;overflow:hidden}.sxbar em{background:var(--c);border-radius:99px}
+.sxrow:not(.one) .sxbar.c0{justify-content:flex-end}
+.sxheat,.sxsplit{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+.sxleft,.sxright{min-width:0;min-height:0;display:flex;flex-direction:column;padding:calc(var(--u)*18) calc(var(--u)*22);gap:calc(var(--u)*10)}.sxleft{border-right:1px solid #30343C}
+.sxpanel h2{margin:0;font-size:calc(var(--u)*32)}.sxpanel small{color:#9AA1AC;font-size:calc(var(--u)*22)}
+.sxchips{display:flex;gap:calc(var(--u)*8);align-items:center;justify-content:center}.sxchips u{width:1px;align-self:stretch;background:#3A3E46;margin:0 calc(var(--u)*4)}
+.sx button.sxchip{height:calc(var(--u)*50);padding:0 calc(var(--u)*18);font-size:calc(var(--u)*22);border-radius:99px;background:none;border:1px solid #3A3E46;color:#B8BEC8;white-space:nowrap}
+.sx button.sxchip.on{background:#3A3F49;color:#fff}.sx button.sxchip.c0.on{background:#146B52;border-color:var(--p0)}.sx button.sxchip.c1.on{background:#7A5A14;border-color:var(--p1)}
+.sxboard{flex:1;min-height:0;width:100%}.sxboard text{fill:#C5CAD3;font-size:18px;font-weight:700}
+.sxline{flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #30343C;font-size:calc(var(--u)*29);max-height:calc(var(--u)*70)}
+.sxline b{color:var(--c)}.sxline b.c1{text-align:right;grid-column:3}.sxline span{grid-column:2;color:#A7ADB7;font-size:.85em;text-align:center}.sxline.sxnames b{color:var(--c)}
+.sxkey{display:flex;gap:calc(var(--u)*22);font-size:calc(var(--u)*24)}.sxkey b{color:var(--c)}
+.sxdist{flex:1;min-height:0;display:flex;gap:calc(var(--u)*8)}.sxgroup{flex:1;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*8)}
+.sxgroup>div{flex:1;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--u)*4);border-bottom:1px solid #3A3E46;padding-top:calc(var(--u)*30)}
+.sxgroup i{position:relative;width:42%;background:var(--c);border-radius:calc(var(--u)*6) calc(var(--u)*6) 0 0;min-height:2px}.sxgroup i b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:calc(var(--u)*22);color:var(--c)}
+.sxgroup span{font-size:calc(var(--u)*19);color:#A7ADB7;white-space:nowrap}
+.sxtrend{flex:1;min-height:0;width:100%}.sxtrend line{stroke:#30343C}.sxtrend text{fill:#9AA1AC;font-size:15px}.sxtrend polyline{fill:none;stroke:var(--c);stroke-width:3.5;stroke-linejoin:round}.sxtrend circle{fill:var(--c)}
+.sxrecent{flex:none;display:flex;flex-direction:column;gap:calc(var(--u)*6);padding:calc(var(--u)*8) calc(var(--u)*24);border-top:1px solid #30343C}
+.sxouts{display:flex;align-items:center;gap:calc(var(--u)*10);font-size:calc(var(--u)*23);overflow:hidden;white-space:nowrap}.sxouts>b{color:var(--c);width:calc(var(--u)*100)}.sxouts span{padding:calc(var(--u)*4) calc(var(--u)*14);border:1px solid #3A3E46;border-radius:99px;color:#A7ADB7}.sxouts strong{color:#fff}.sxouts em{color:#777E89}
 .stwarn{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*16);padding:calc(var(--u)*10) calc(var(--u)*20);border-radius:calc(var(--u)*16);background:rgba(255,213,0,.12);border:calc(var(--u)*2) solid rgba(255,213,0,.42);color:#FFE87A;font-size:calc(var(--u)*28)}
 .stwarn button{height:calc(var(--u)*52);padding:0 calc(var(--u)*20);font-size:calc(var(--u)*28);border-radius:calc(var(--u)*12);flex:none}
 .stmwrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*12);overflow-y:auto;padding-right:calc(var(--u)*4)}
@@ -1520,7 +1554,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.16', BUILT = 'Jan 1, 2027, 10:21 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.17', BUILT = 'Jan 1, 2027, 10:29 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5126,7 +5160,9 @@ const act = {
   infoback: () => { s.screen = s.infoback || 'menu'; },
   stats: () => { s.spick = s.spick || [0]; s.stab = 'overview'; s.screen = 'stats'; syncGamesDB(); },
   stab: (v) => { s.stab = v; },
-  spick: (i) => { i = Number(i); const cur = s.spick || []; if (cur.includes(i)) s.spick = cur.filter((x) => x !== i); else if (cur.length < 2) s.spick = [...cur, i]; else s.spick = [cur[1], i]; s.stab = 'overview'; },
+  spick: (i) => { i = Number(i); const cur = s.spick || []; if (cur.includes(i)) s.spick = cur.filter((x) => x !== i); else if (cur.length < 2) s.spick = [...cur, i]; else s.spick = [cur[1], i]; if (s.stab === 'matches') s.stab = 'overview'; },
+  hwho: (n) => { const h = s.hhide || []; s.hhide = h.includes(n) ? h.filter((x) => x !== n) : [...h, n]; },
+  hdbl: (v) => { s.hdbl = !!v; },
   setwin: (arg) => {
     const [mi, seat] = arg.split('_').map(Number);
     const id = s.matchIds?.[mi]; if (!id) return;
@@ -6796,13 +6832,146 @@ function fmtMatchDate(iso) {
   if (Number.isNaN(d.getTime())) return '';
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 }
+/* Everything the stats screens show for one player, replayed dart by dart */
+const SEG = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+const oneDart = (n) => n === 50 || (n >= 2 && n <= 40 && n % 2 === 0);
+function deep501(games, name) {
+  const d = { ...player501(games, name), codes: [], f9: 0, f9d: 0, tries: 0, hits: 0, high: 0, bestLeg: 0, legDarts: 0, legs: 0,
+    t140: 0, ton: 0, turns: [0, 0, 0, 0, 0, 0, 0], trend: [], outs: [] };
+  let f9pts = 0;
+  for (const r of [...games].reverse()) {                              // oldest first, for the trend
+    const p = r.g.players.findIndex((n) => n.toLowerCase() === name.toLowerCase());
+    if (p < 0) continue;
+    let left = START, n = 0, thrown = 0, scored = 0;
+    for (const tn of r.g.turns) {
+      if (tn.p !== p) continue;
+      const ds = tn.darts || [];
+      let rem = left, out = false;
+      for (const c of ds) {
+        d.codes.push(c);
+        if (oneDart(rem)) { d.tries++; if (val(c) === rem && isDouble(c)) { d.hits++; out = c; } }
+        rem -= val(c);
+      }
+      thrown += ds.length;
+      const pts = tn.bust ? 0 : ds.reduce((a, c) => a + val(c), 0);
+      if (n++ < 3) { f9pts += pts; d.f9d += ds.length; }
+      scored += pts;
+      if (out && !tn.bust) { d.legs++; d.legDarts += thrown; d.high = Math.max(d.high, left); if (!d.bestLeg || thrown < d.bestLeg) d.bestLeg = thrown; d.outs.push({ score: left, dbl: out }); }
+      left -= pts;
+      if (pts >= 140) d.t140++;
+      if (pts >= 100) d.ton++;
+      d.turns[tn.bust ? 6 : pts === 180 ? 0 : pts >= 140 ? 1 : pts >= 100 ? 2 : pts >= 60 ? 3 : pts >= 40 ? 4 : 5]++;
+    }
+    if (thrown) d.trend.push(scored / thrown * 3);
+  }
+  d.f9 = d.f9d ? f9pts / d.f9d * 3 : 0;
+  d.co = d.tries ? d.hits / d.tries * 100 : 0;
+  d.single = d.avg / 3;
+  return d;
+}
+/* Where the darts went. We know the bed each dart hit, not the exact spot. */
+function beds501(codes) {
+  const n = codes.length, share = (k) => n ? k / n * 100 : 0;
+  const count = {};
+  for (const c of codes) count[c] = (count[c] || 0) + 1;
+  const fav = Object.entries(count).filter(([c]) => c !== 'Miss').sort((a, b) => b[1] - a[1])[0]?.[0];
+  const near = fav && fav !== 'Bull' && fav !== 'S25' ? (() => { const i = SEG.indexOf(Number(fav.slice(1))); return [SEG[(i + 19) % 20], SEG[i], SEG[(i + 1) % 20]]; })() : [];
+  return { n, fav: fav || '—',
+    t: share(codes.filter((c) => c[0] === 'T').length), d: share(codes.filter(isDouble).length),
+    s: share(codes.filter((c) => c[0] === 'S').length), miss: share(count.Miss || 0),
+    near: share(codes.filter((c) => c !== 'Miss' && c !== 'Bull' && near.includes(Number(c.slice(1)))).length) };
+}
+function heat501(codes) {
+  const pt = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [(r * Math.cos(a)).toFixed(1), (r * Math.sin(a)).toFixed(1)]; };
+  const arc = (r1, r2, i, fill) => { const a = i * 18 - 9, b = a + 18; return `<path d="M${pt(r1, a)}L${pt(r2, a)}A${r2} ${r2} 0 0 1 ${pt(r2, b)}L${pt(r1, b)}A${r1} ${r1} 0 0 0 ${pt(r1, a)}Z" fill="${fill}" stroke="#59616C" stroke-width=".7"/>`; };
+  const board = SEG.map((num, i) => {
+    const s1 = i % 2 ? '#4A505A' : '#1B1E23', ring = i % 2 ? '#23624A' : '#7A3431', [x, y] = pt(187, i * 18);
+    return arc(20, 92, i, s1) + arc(92, 110, i, ring) + arc(110, 152, i, s1) + arc(152, 170, i, ring) + `<text x="${x}" y="${+y + 6}" text-anchor="middle">${num}</text>`;
+  }).join('');
+  const count = {};
+  for (const c of codes) if (c !== 'Miss') count[c] = (count[c] || 0) + 1;
+  const max = Math.max(1, ...Object.values(count));
+  const glow = Object.entries(count).sort((a, b) => a[1] - b[1]).map(([c, k]) => {
+    const f = Math.sqrt(k / max);
+    const [x, y] = c === 'Bull' || c === 'S25' ? [0, c === 'Bull' ? 0 : 13] : pt({ S: 131, D: 161, T: 101 }[c[0]], SEG.indexOf(Number(c.slice(1))) * 18);
+    return `<circle cx="${x}" cy="${y}" r="${(10 + 19 * f).toFixed(1)}" fill="url(#heat)" opacity="${(.25 + .75 * f).toFixed(2)}"/>`;
+  }).join('');
+  return `<svg class="sxboard" viewBox="-202 -202 404 404" role="img" aria-label="Heat map of where darts landed">
+    <defs><radialGradient id="heat"><stop offset="0" stop-color="#FF1F1F"/><stop offset=".35" stop-color="#FF5A00" stop-opacity=".95"/><stop offset=".65" stop-color="#FFC400" stop-opacity=".6"/><stop offset="1" stop-color="#FFC400" stop-opacity="0"/></radialGradient></defs>
+    <circle r="201" fill="#0E1013" stroke="#4A515C" stroke-width="2"/>${board}<circle r="20" fill="#23624A"/><circle r="8" fill="#A03A35"/><g>${glow}</g></svg>`;
+}
+const STABS = [['overview', 'Overview'], ['heat', 'Heatmap'], ['scoring', 'Scoring'], ['checkouts', 'Checkouts']];
+const sxNum = (v, digits = 0) => v ? v.toFixed(digits) : '—';
+// one line of a comparison: value, bar, label, bar, value (or label and value for one player)
+// With one player a bar only shows where there is a fixed scale to measure against
+function sxRow(label, ps, get, fmt = (x) => x, lowWins = false, full = 0) {
+  const v = ps.map(get), max = ps.length === 2 ? Math.max(1e-9, ...v) : full;
+  const bar = (i) => !max ? '<u></u>' : `<i class="sxbar c${i}"><em style="width:${Math.min(1, Math.max(0, v[i]) / max) * 100}%"></em></i>`;
+  const best = (i) => ps.length > 1 && v[0] !== v[1] && v[i] && (lowWins ? v[i] < v[1 - i] || !v[1 - i] : v[i] > v[1 - i]) ? ' sxbest' : '';
+  const num = (i) => `<b class="c${i}${best(i)}">${fmt(v[i])}</b>`;
+  return ps.length === 2 ? `<div class="sxrow">${num(0)}${bar(0)}<span>${label}</span>${bar(1)}${num(1)}</div>`
+    : `<div class="sxrow one"><span>${label}</span>${bar(0)}${num(0)}</div>`;
+}
+const sxDisc = (p, i) => `<span class="sxdisc c${i}">${p.name[0]}</span>`;
+function sxOverview(ps, games) {
+  const two = ps.length === 2, h = two ? h2h501(games, ps[0].name, ps[1].name) : null;
+  const top = Math.max(60, ...ps.map((p) => p.avg)) * 1.25;
+  const gauge = (p, i) => `<svg class="sxgauge c${i}" viewBox="0 0 140 130"><path class="bg" pathLength="100" d="M31 115A60 60 0 1 1 109 115"/>${p.avg ? `<path class="fg" pathLength="100" stroke-dasharray="${(p.avg / top * 100).toFixed(1)} 100" d="M31 115A60 60 0 1 1 109 115"/>` : ''}<text x="70" y="76" class="v">${sxNum(p.avg, 1)}</text><text x="70" y="100" class="l">3-Dart Avg</text></svg>`;
+  const head = two ? `<div class="sxhead"><span>Head-to-head</span><span>${h.finished} finished${h.unfinished ? ` · ${h.unfinished} unfinished` : ''}</span></div>
+      <div class="sxvs"><div>${sxDisc(ps[0], 0)}<strong>${ps[0].name}</strong><b>${h.wa}</b></div><span>VS</span><div><b>${h.wb}</b><strong>${ps[1].name}</strong>${sxDisc(ps[1], 1)}</div></div>`
+    : `<div class="sxhead"><span>${ps[0].name}</span><span>${ps[0].finished} finished${ps[0].unfinished ? ` · ${ps[0].unfinished} unfinished` : ''}</span></div>
+      <div class="sxvs"><div>${sxDisc(ps[0], 0)}<strong>${ps[0].name}</strong></div><div><strong>${ps[0].wins} win${ps[0].wins === 1 ? '' : 's'}</strong></div></div>`;
+  const rows = [
+    sxRow('3-Dart Avg', ps, (p) => p.avg, (x) => sxNum(x, 1), false, 100), sxRow('First 9 Avg', ps, (p) => p.f9, (x) => sxNum(x, 1), false, 100),
+    sxRow('Checkout %', ps, (p) => p.co, (x) => Math.round(x) + '%', false, 100), sxRow('Win Rate', ps, (p) => p.rate, (x) => x + '%', false, 100),
+    sxRow('Best Turn', ps, (p) => p.best, (x) => x, false, 180), sxRow('100+ Turns', ps, (p) => p.ton), sxRow('140+ Turns', ps, (p) => p.t140),
+    sxRow('Darts Thrown', ps, (p) => p.darts), sxRow('Games Played', ps, (p) => p.played)].join('');
+  return `${head}<div class="sxbody">${gauge(ps[0], 0)}<div class="sxrows">${rows}</div>${two ? gauge(ps[1], 1) : ''}</div>`;
+}
+function sxHeat(ps) {
+  const shown = ps.map((p, i) => !(s.hhide || []).includes(p.name) || ps.length === 1);
+  let codes = ps.flatMap((p, i) => shown[i] ? p.codes : []);
+  if (s.hdbl) codes = codes.filter(isDouble);
+  const b = ps.map((p) => beds501(p.codes));
+  const chips = ps.map((p, i) => btn('hwho:' + p.name, p.name, `sxchip c${i}${shown[i] ? ' on' : ''}`, `aria-pressed="${shown[i]}"`)).join('');
+  const rows = [['Favorite Segment', (x) => x.fav], ['Treble Hit %', (x) => x.t.toFixed(1) + '%'], ['Double Hit %', (x) => x.d.toFixed(1) + '%'],
+    ['Single Hit %', (x) => x.s.toFixed(1) + '%'], ['Miss Rate', (x) => x.miss.toFixed(1) + '%'], ['Favorite ± 1 number', (x) => x.near.toFixed(1) + '%']]
+    .map(([label, f]) => `<div class="sxline"><b class="c0">${f(b[0])}</b><span>${label}</span>${b[1] ? `<b class="c1">${f(b[1])}</b>` : ''}</div>`).join('');
+  return `<div class="sxheat">
+    <div class="sxleft"><div class="sxchips">${chips}<u></u>${btn('hdbl:', 'All Darts', 'sxchip' + (s.hdbl ? '' : ' on'))}${btn('hdbl:1', 'Doubles', 'sxchip' + (s.hdbl ? ' on' : ''))}</div>${heat501(codes)}</div>
+    <div class="sxright"><h2>Segment Accuracy</h2><div class="sxline sxnames"><b class="c0">● ${ps[0].name}</b><span>${b[1] ? 'vs' : ''}</span>${b[1] ? `<b class="c1">● ${ps[1].name}</b>` : ''}</div>${rows}</div></div>`;
+}
+const sxKey = (ps) => `<div class="sxkey">${ps.map((p, i) => `<b class="c${i}">● ${p.name}</b>`).join('')}</div>`;
+function sxScoring(ps) {
+  const names = ['180', '140+', '100+', '60+', '40+', 'Under 40', 'Bust'];
+  const max = Math.max(1, ...ps.flatMap((p) => p.turns));
+  const groups = names.map((label, k) => `<div class="sxgroup"><div>${ps.map((p, i) => `<i class="c${i}" style="height:${p.turns[k] / max * 100}%"><b>${p.turns[k]}</b></i>`).join('')}</div><span>${label}</span></div>`).join('');
+  const trends = ps.map((p) => p.trend.slice(-12)), len = Math.max(2, ...trends.map((t) => t.length));
+  const hi = Math.ceil(Math.max(60, ...trends.flat()) / 20) * 20, x = (k) => 44 + k * 470 / (len - 1), y = (v) => 226 - v / hi * 208;
+  const grid = [0, 1, 2, 3, 4].map((k) => `<line x1="40" x2="520" y1="${y(hi * k / 4)}" y2="${y(hi * k / 4)}"/><text x="32" y="${y(hi * k / 4) + 5}" text-anchor="end">${hi * k / 4}</text>`).join('');
+  const lines = trends.map((t, i) => `<polyline class="c${i}" points="${t.map((v, k) => x(k) + ',' + y(v).toFixed(1)).join(' ')}"/>${t.map((v, k) => `<circle class="c${i}" cx="${x(k)}" cy="${y(v).toFixed(1)}" r="5"/>`).join('')}`).join('');
+  return `<div class="sxsplit"><div class="sxleft"><h2>Turn Scores</h2>${sxKey(ps)}<div class="sxdist">${groups}</div></div>
+    <div class="sxright"><h2>3-Dart Avg by Leg</h2><small>Last ${Math.max(...trends.map((t) => t.length))} legs, oldest first</small><svg class="sxtrend" viewBox="0 0 530 250">${grid}${lines}</svg></div></div>`;
+}
+function sxCheckouts(ps) {
+  const rows = [
+    sxRow('Checkout %', ps, (p) => p.co, (x) => Math.round(x) + '%', false, 100), sxRow('Darts at a finish', ps, (p) => p.tries), sxRow('Finishes hit', ps, (p) => p.hits),
+    sxRow('Highest Checkout', ps, (p) => p.high, (x) => sxNum(x), false, 170), sxRow('Best Leg (darts)', ps, (p) => p.bestLeg, (x) => sxNum(x), true),
+    sxRow('Avg Darts / Leg', ps, (p) => p.legs ? p.legDarts / p.legs : 0, (x) => sxNum(x, 1), true), sxRow('Single-Dart Avg', ps, (p) => p.single, (x) => sxNum(x, 1), false, 60)].join('');
+  const recent = ps.map((p, i) => `<div class="sxouts"><b class="c${i}">${p.name}</b>${p.outs.slice(-6).reverse().map((o) => `<span><strong>${o.score}</strong> on ${o.dbl}</span>`).join('') || '<em>No checkouts yet</em>'}</div>`).join('');
+  return `<div class="sxhead"><span>Finishing</span><span>Legs won by checking out: ${ps.map((p) => p.name + ' ' + p.legs).join(' · ')}</span></div>
+    <div class="sxbody"><div class="sxrows">${rows}</div></div><div class="sxrecent">${recent}</div>`;
+}
+const ICON_TARGET = '<svg viewBox="0 0 32 32"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="5.5"/><path d="M15 17L26 6M22 5v5h5"/></svg>';
+const ICON_BARS = '<svg viewBox="0 0 32 32"><path d="M5 27V17h5v10M13.5 27V10h5v17M22 27V5h5v22M3 28h26"/></svg>';
 function statsScreen() {
   const games = load501(), pick = s.spick || [0], tab = s.stab || 'overview';
   s.matchIds = games.map((r) => r.g.id);
   const total501Darts = games.reduce((a, r) => a + r.totalDarts, 0);
-  const unfinCount = games.filter((r) => !r.finished).length;
-  const pills = FAMILY.map((name, i) => btn('spick:' + i, name, tab === 'overview' && pick.includes(i) ? 'yellow' : 'line', `aria-pressed="${tab === 'overview' && pick.includes(i)}"`)).join('');
-  const mBtn = btn('stab:' + (tab === 'matches' ? 'overview' : 'matches'), tab === 'matches' ? 'Overview' : `Matches (${games.length})`, tab === 'matches' ? 'yellow' : 'line');
+  const unfin = games.filter((r) => !r.finished).length;
+  const pills = FAMILY.map((name, i) => btn('spick:' + i, name, pick.includes(i) ? 'yellow' : 'line', `aria-pressed="${pick.includes(i)}"`)).join('');
+  const mBtn = btn('stab:' + (tab === 'matches' ? 'overview' : 'matches'), `Matches (${games.length})`, tab === 'matches' ? 'yellow' : 'line');
+  const warn = unfin ? `<div class="stwarn"><span>${unfin} match${unfin === 1 ? '' : 'es'} ended without a saved winner — tap Matches to set who won.</span>${btn('stab:matches', 'Set winners', 'line')}</div>` : '';
   let body = '';
   if (tab === 'matches') {
     const perP = FAMILY.map((n) => { const d = player501(games, n).darts; return d ? `${n}: <b>${d}</b>` : ''; }).filter(Boolean).join(' · ');
@@ -6823,56 +6992,18 @@ function statsScreen() {
     body = !games.length ? '<div class="stempty">No 501 matches saved yet.</div>'
       : `<div class="stmsum"><span><b>${games.length}</b> 501 match${games.length === 1 ? '' : 'es'} · <b>${total501Darts.toLocaleString()}</b> 501 darts stored</span><span>${perP || 'No darts yet'}</span></div>
          <div class="stmwrap">${rows}</div>`;
-  } else if (!pick.length) {
-    body = '<div class="stempty">Pick 1 player for stats, or 2 players to compare head-to-head.</div>';
-  } else if (pick.length === 1) {
-    const p = player501(games, FAMILY[pick[0]]);
-    const r = 56, c = 2 * Math.PI * r, off2 = c * (1 - p.rate / 100);
-    const maxB = Math.max(1, p.t60, p.t100, p.t180);
-    const subWin = p.finished
-      ? `${p.wins} of ${p.finished} finished${p.unfinished ? `<br>${p.unfinished} unfinished` : ''}`
-      : `${p.unfinished} unfinished`;
-    const warn = p.unfinished ? `<div class="stwarn"><span>${p.unfinished} unfinished 501 match${p.unfinished === 1 ? '' : 'es'} had no winner saved.</span>${btn('stab:matches', 'Set winners', 'yellow')}</div>` : '';
-    body = !p.played ? `<div class="stempty">No 501 games saved for ${p.name} yet.</div>` : `${warn}<div class="stone">
-      <div class="stcard stRingWrap">
-        <svg viewBox="0 0 140 140" class="stRing"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#26292C" stroke-width="14"/>
-        <circle cx="70" cy="70" r="${r}" fill="none" stroke="#3DDC6B" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off2.toFixed(1)}" transform="rotate(-90 70 70)"/>
-        <text x="70" y="76" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">${p.finished ? p.rate + '%' : '—'}</text></svg>
-        <strong>Win Rate</strong><small>${subWin}</small></div>
-      <div class="stgrid">
-        <div class="stcard"><b>${p.avg.toFixed(1)}</b><span>3-Dart Avg</span></div>
-        <div class="stcard"><b>${p.best}</b><span>Best Turn</span></div>
-        <div class="stcard"><b>${p.darts}</b><span>Darts Thrown</span></div>
-        <div class="stcard"><b>${p.wins}</b><span>Wins</span></div>
-      </div>
-      <div class="stcard stBars"><h3>Power Turns</h3>
-        <div class="stb"><span>60+</span><i><em style="width:${p.t60 / maxB * 100}%"></em></i><b>${p.t60}</b></div>
-        <div class="stb"><span>100+</span><i><em class="o" style="width:${p.t100 / maxB * 100}%"></em></i><b>${p.t100}</b></div>
-        <div class="stb"><span>180</span><i><em class="g" style="width:${p.t180 / maxB * 100}%"></em></i><b>${p.t180}</b></div>
-      </div></div>`;
   } else {
-    const a = player501(games, FAMILY[pick[0]]), b = player501(games, FAMILY[pick[1]]), h = h2h501(games, a.name, b.name);
-    const decided = h.wa + h.wb, pctA = decided ? Math.round(h.wa / decided * 100) : 50;
-    const hTitle = h.unfinished
-      ? `Head-to-Head (${h.finished} finished · ${h.unfinished} unfinished)`
-      : `Head-to-Head (${h.played} match${h.played === 1 ? '' : 'es'})`;
-    const cmp = (label, va, vb, fmt = (x) => x) => `<div class="stcmp"><b class="${va > vb ? 'lead' : ''}">${fmt(va)}</b><span>${label}</span><b class="${vb > va ? 'lead' : ''}">${fmt(vb)}</b></div>`;
-    const warn = (h.unfinished || unfinCount) ? `<div class="stwarn"><span>${h.unfinished || unfinCount} match${(h.unfinished || unfinCount) === 1 ? '' : 'es'} ended without a saved winner — tap Matches to set who won.</span>${btn('stab:matches', 'Set winners', 'yellow')}</div>` : '';
-    body = `<div class="sttwo">
-      ${warn}
-      <div class="stcard stH2H"><h3>${hTitle}</h3>
-        <div class="sthrow"><strong>${a.name} ${h.wa}</strong><span>vs</span><strong>${h.wb} ${b.name}</strong></div>
-        <div class="stbar2${decided ? '' : ' even'}"><i style="width:${pctA}%"></i></div></div>
-      <div class="stcard stList">
-        ${cmp('3-Dart Avg', a.avg, b.avg, (x) => x.toFixed(1))}
-        ${cmp('Win Rate', a.finished ? a.rate : -1, b.finished ? b.rate : -1, (x) => x < 0 ? '—' : x + '%')}
-        ${cmp('Best Turn', a.best, b.best)}
-        ${cmp('100+ Turns', a.t100 + a.t180, b.t100 + b.t180)}
-        ${cmp('Darts Thrown', a.darts, b.darts)}
-        ${cmp('Games Played', a.played, b.played)}
-      </div></div>`;
+    const at = Math.max(0, STABS.findIndex((t) => t[0] === tab));
+    const tabs = `<div class="sxtabs">${STABS.map(([k, label], i) => btn('stab:' + k, label, i === at ? 'on' : '')).join('')}</div><div class="sxdots">${STABS.map((t, i) => `<i class="${i === at ? 'on' : ''}"></i>`).join('')}</div>`;
+    const ps = pick.map((i) => deep501(games, FAMILY[i]));
+    const none = ps.find((p) => !p.played);
+    const page = !ps.length ? '<div class="stempty">Pick 1 player for stats, or 2 players to compare head-to-head.</div>'
+      : none ? `<div class="stempty">No 501 games saved for ${none.name} yet.</div>`
+      : at === 1 ? sxHeat(ps) : at === 2 ? sxScoring(ps) : at === 3 ? sxCheckouts(ps) : sxOverview(ps, games);
+    body = `${tabs}<div class="sxpanel">${page}</div>`;
   }
-  return `<div class="bar"><h1>501 Stats</h1><div class="stpick">${pills}${mBtn}</div>${btn('menu', 'Menu', 'white')}</div>${body}`;
+  return `<div class="sx"><nav class="sxrail">${btn('menu', ICON_TARGET, '', 'aria-label="Games"')}${btn('stab:overview', ICON_BARS, 'on', 'aria-label="Stats"')}</nav>
+    <div class="sxmain"><div class="sxtop"><h1>501 Stats<i></i></h1><div class="stpick">${pills}${mBtn}</div>${btn('menu', 'Menu', 'white')}</div>${warn}${body}</div></div>`;
 }
 
 /* ================= screens ================= *//* ================= screens ================= */
@@ -7986,6 +8117,18 @@ app.addEventListener('pointerdown', (e) => {
 });
 app.addEventListener('pointermove', (e) => { if (tyHold && Math.hypot(e.clientX - tyHold.x, e.clientY - tyHold.y) > 15) tyLetGo(); });
 for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, tyLetGo);
+// Swipe across the stats panel to move between its views (up and down when the device is held upright)
+let sxTouch = null;
+app.addEventListener('touchstart', (e) => { sxTouch = s.screen === 'stats' && e.touches.length === 1 && e.target.closest('.sxpanel') ? e.touches[0] : null; }, { passive: true });
+app.addEventListener('touchend', (e) => {
+  if (!sxTouch) return;
+  let dx = e.changedTouches[0].clientX - sxTouch.clientX, dy = e.changedTouches[0].clientY - sxTouch.clientY;
+  if (innerHeight > innerWidth) [dx, dy] = [dy, -dx];
+  sxTouch = null;
+  if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const at = STABS.findIndex((t) => t[0] === s.stab), next = STABS[at + (dx < 0 ? 1 : -1)];
+  if (at >= 0 && next) { s.stab = next[0]; draw(); }
+});
 app.addEventListener('contextmenu', (e) => {
   if (s.screen !== 'tycoon') return;
   e.preventDefault();
