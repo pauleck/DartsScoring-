@@ -48,7 +48,7 @@ Items marked *(assumed)* were not specified and need a yes or no.
 
 ### One screen, every dart entered
 
-- Left: the current player's score, very large, with the three darts of this turn under it
+- Left: the current player's score, very large, with a Score Progression graph (score left against darts thrown, both players) beside it and the three darts of this turn under them
 - Right: tap the number hit. For a double or triple, tap **Double** or **Triple** first; it goes back to Single after each dart. **25**, **Bull 50** and **Miss** are one tap
 - The score drops with every dart. Busts and wins are worked out automatically
 - After three darts, a bust or a win, one button saves the turn. **Undo dart** fixes the last dart, **Undo** the last turn
