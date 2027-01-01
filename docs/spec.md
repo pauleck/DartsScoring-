@@ -210,6 +210,7 @@ Inspired by Killer at Flight Club.
 - Tapping a square throws a dart into it from in front of the screen, with flights in the player's color (`tyThrow`)
 - Every ride has a bar along the bottom: neutral with the price while unowned, the owner's color with the current rent once bought. The title deed shows the buyer in their color
 - Every title deed card has the ride's photo beside it (`public/rides/`, credits in `photo-credits.md`)
+- Press and hold (or right click) a ride to see its card and photo with only Close. Every card comes from `propertyCard(n, { buttons, … })`, which takes the buttons to show and whether each is active
 - Money moving flies as £ notes: bank (middle of the board) to player, player to bank, or player to player for rent, with the amount over each card (`tyAnimate`)
 - Look: theme park at night (`tycoon-bg.jpg`) behind see-through panels, each side pinned to its own edge; layout no wider than 1700 design pixels; the player column is narrow and the board takes the rest
 - Prices and rents are in `TY_PARKS`
