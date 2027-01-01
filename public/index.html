@@ -1567,7 +1567,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .hub .games button[data-a="game:duel"]{--a:#561887;--b:#3a115d;--c:#9b52d6}
 .bar.mid1:has(button){gap:calc(var(--u)*24)}.bar.mid1:has(button) h1{font-size:calc(var(--u)*54)}
 .gscene{position:relative;flex:1;min-height:0;display:flex;gap:calc(var(--u)*14);font-family:'Barlow Condensed','Avenir Next Condensed','Roboto Condensed',sans-serif-condensed,sans-serif;font-stretch:condensed;isolation:isolate}
-.gscene::before{content:'';position:absolute;inset:calc(var(--u)*-24);z-index:-1;background:linear-gradient(rgba(10,14,24,.3),rgba(10,14,24,.55)),url('menu/bg.jpg') center/cover}
+.gscene::before{content:'';position:absolute;inset:calc(var(--u)*-24);z-index:-1;background:url('graph-bg.jpg') center/cover;filter:brightness(1.45)}
 .gscene button{font-family:inherit}
 .grail{flex:none;width:calc(var(--u)*76);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*14);padding-top:calc(var(--u)*104)}
 .grail img{width:calc(var(--u)*66)}.grail button{width:calc(var(--u)*66);height:calc(var(--u)*66);padding:calc(var(--u)*10);border-radius:calc(var(--u)*18);background:rgba(30,58,100,.6);border:2px solid #3b82f6;box-shadow:0 0 calc(var(--u)*18) rgba(59,130,246,.6);color:#60a5fa}.grail button svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
@@ -1578,8 +1578,8 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .gseg button,.gtop .gbtn{height:calc(var(--u)*64);white-space:nowrap;min-width:calc(var(--u)*104);padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*12);border:0;background:none;color:#fff;font-size:calc(var(--u)*30);font-weight:700}
 .gseg button.on{background:linear-gradient(#ffd46b,#e9a21f);color:#231800;box-shadow:0 0 calc(var(--u)*20) rgba(255,190,50,.55)}
 .gtop .gbtn{background:rgba(40,48,64,.75);border:1px solid rgba(255,255,255,.18)}.gtop .gbtn.close{background:#fff;color:#111;box-shadow:0 0 calc(var(--u)*18) rgba(255,255,255,.4)}
-.plot{flex:1;min-height:0;border-radius:calc(var(--u)*20);background:rgba(16,22,36,.55);border:1px solid rgba(255,255,255,.16);padding:calc(var(--u)*6) calc(var(--u)*10)}.plot svg{width:100%;height:100%}
-.plot text{font-size:32px;font-weight:600;fill:#a9b4c6}.plot .tag{font-size:42px;font-weight:700;fill:#fff}.plot .chip{fill:rgba(14,26,46,.94);stroke-width:4}
+.plot{flex:1;min-height:0;border-radius:calc(var(--u)*20);background:transparent;border:1px solid rgba(255,255,255,.16);padding:calc(var(--u)*6) calc(var(--u)*10)}.plot svg{width:100%;height:100%}
+.plot text{paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:4px;font-size:32px;font-weight:600;fill:#a9b4c6}.plot .tag{font-size:42px;font-weight:700;fill:#fff}.plot .chip{fill:rgba(14,26,46,.94);stroke-width:4}
 .plot .grid{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2}.plot .ln{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 7px currentColor)}
 .plot.added{display:flex;flex-direction:column;background:none;border:0;padding:0}
 .grows{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*18)}
@@ -1604,7 +1604,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '24.2', BUILT = 'Jan 1, 2027, 11:01 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '24.3', BUILT = 'Jan 1, 2027, 11:04 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
