@@ -1544,7 +1544,6 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .hub .games{flex:1;min-height:0;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:calc(var(--u)*20);overflow:visible;padding:0}
 .hub .games button{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;overflow:hidden;padding:0 0 calc(var(--u)*12);gap:0;border-radius:calc(var(--u)*22);background:linear-gradient(170deg,var(--a),var(--b));border:calc(var(--u)*3) solid var(--c) !important;box-shadow:0 calc(var(--u)*8) calc(var(--u)*20) rgba(0,0,0,.45);color:#fff}
 .hub .art{flex:1;min-height:0;width:100%;box-sizing:border-box;padding:calc(var(--u)*8) 0 calc(var(--u)*4);object-fit:contain;pointer-events:none}
-.hub video.art{padding:0;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 82%,transparent);mask-composite:intersect}
 .hub b{flex:none;white-space:nowrap;font-size:calc(var(--u)*34);line-height:1.15;text-shadow:0 2px 6px rgba(0,0,0,.45)}
 .hub .games button[data-a="game:snakes"] b{font-size:calc(var(--u)*29);color:#2E1E0A;text-shadow:none}
 .hub .games button[data-a="game:x01"]{--a:#235586;--b:#193a67;--c:#4d8fd0}
@@ -1569,7 +1568,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.22', BUILT = 'Jan 1, 2027, 10:45 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.23', BUILT = 'Jan 1, 2027, 10:47 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -6977,7 +6976,6 @@ function sxCheckouts(ps) {
     <div class="sxbody"><div class="sxrows">${rows}</div></div><div class="sxrecent">${recent}</div>`;
 }
 const ICON_TARGET = '<svg viewBox="0 0 32 32"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="5.5"/><path d="M15 17L26 6M22 5v5h5"/></svg>';
-const MOVING = ['x01', 'race', 'sweep', 'cricket'];   // menu tiles with an animation in public/menu
 const ICON_CLOUD = '<svg viewBox="0 0 32 32"><path d="M9 24a6 6 0 1 1 1-12a8 8 0 0 1 15 2a5 5 0 0 1-1 10zM16 22v-8M12.500 17.500L16 14l3.500 3.500"/></svg>';
 const ICON_FULL = '<svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7"/></svg>';
 const ICON_BARS = '<svg viewBox="0 0 32 32"><path d="M5 27V17h5v10M13.5 27V10h5v17M22 27V5h5v22M3 28h26"/></svg>';
@@ -7667,7 +7665,7 @@ const screens = {
     return finale({ art: tyTrophy(), names: first.map(nm), line: `${first.length > 1 ? 'tie' : 'is the park tycoon'} with ${gbp(tyWorth(s.champ))}!`, rest, again: 'Play again' });
   },
   menu: () => `<div class="hub"><header><img src="menu/crest.webp" alt=""><div><h1>Choose a game</h1><p class="ver">Version ${VERSION} • ${BUILT} • ${collected().toLocaleString()} darts saved</p></div>${btn('stats', `${ICON_BARS}Stats`, 'hubstats')}</header>
-    <div class="games">${Object.entries(GAMES).map(([id, g]) => btn('game:' + id, `${MOVING.includes(id) ? `<video class="art" autoplay loop muted playsinline poster="menu/${id}.jpg"><source src="menu/${id}.mp4" type="video/mp4"><source src="menu/${id}.webm" type="video/webm"></video>` : `<img class="art" src="menu/${id}.webp" alt="">`}<b>${g.name}</b>`, '', off(!g.ready))).join('')}</div></div>`,
+    <div class="games">${Object.entries(GAMES).map(([id, g]) => btn('game:' + id, `<img class="art" src="menu/${id}.webp" alt=""><b>${g.name}</b>`, '', off(!g.ready))).join('')}</div></div>`,
 
   info: () => { const g = GAMES[s.infoid], list = RULES[s.infoid] || [], inGame = s.infoback && s.infoback !== 'menu', compact = list.join(' ').length > 260 ? ' compact' : ''; return `<div class="bar"><h1>How to play: ${g.name}</h1>${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back' : 'Menu', 'line')}</div><div class="infocard${compact}"><div class="infoicon">${ICON[s.infoid]}</div><ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul></div><div class="foot ${inGame ? '' : 'half'}">${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back to game' : 'Back', inGame ? 'yellow' : 'line undo')}${inGame ? '' : btn('game:' + s.infoid, 'Play ' + g.name, 'yellow')}</div>`; },
   stats: statsScreen,
