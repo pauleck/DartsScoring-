@@ -1469,7 +1469,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.8', BUILT = 'Dec 31, 2026, 8:08 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.9', BUILT = 'Jan 1, 2027, 9:59 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4947,7 +4947,7 @@ function tyDeed() {
   const who = (p, note) => `<p class="buyer" style="--c:${LINES[s.players[p]]}"><strong>${nm(p)}</strong><span>${note}</span></p>`;
   let title, note, extra, no, yes;
   if (offer.duel) {
-    title = `Duel ${nm(o.p)} for ${ride}?`; no = 'Pass'; yes = `Duel +${park.beat}<br>Win: ${gbp(park.price)}`;
+    title = `Duel ${nm(o.p)} for ${ride}?`; no = 'Pass'; yes = `Duel +${park.beat}<br>Cost: ${gbp(park.price)}`;
     note = `Three darts each, ${nm(o.p)} first. Win and you take the ride, paying ${nm(o.p)} ${gbp(park.price)}. Pass or lose: pay ${gbp(tyDue(offer.n, offer.k))} rent.`;
     extra = `<p class="duelneed">${nm(t)}, score <b>${park.beat} more</b> than ${nm(o.p)}</p>` + who(o.p, 'owns it');
   } else if (offer.buy) {
