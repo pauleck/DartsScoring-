@@ -1401,6 +1401,18 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 #app:has(.tyfin) .foot button[data-a="again"]{background:linear-gradient(#FFF8E0,#F6D98C);color:#5A3A06;border-color:#FFE7A0;box-shadow:0 0 calc(var(--u)*34) #FFD76AAA}
 @media(prefers-reduced-motion:reduce){.tyconfetti{display:none}.tyfin *{animation:none!important}}
 
+/* the sale sticker on the house card: a spinning starburst that slams on and then throbs */
+.deed{position:relative}
+.tysale{position:absolute;z-index:2;left:calc(var(--u)*-235);top:calc(var(--u)*-6);width:calc(var(--u)*230);height:calc(var(--u)*230);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1.05;transform:rotate(12deg);isolation:isolate;pointer-events:none;text-shadow:0 2px 3px #0008;animation:tyslam .5s .25s cubic-bezier(.3,1.6,.5,1) both,tythrob 1.1s .8s ease-in-out infinite}
+.tysale::before,.tysale::after{content:'';position:absolute;inset:0;z-index:-1;background:#E3172D;clip-path:polygon(50% 0,59% 13%,75% 7%,77% 23%,93% 25%,87% 41%,100% 50%,87% 59%,93% 75%,77% 77%,75% 93%,59% 87%,50% 100%,41% 87%,25% 93%,23% 77%,7% 75%,13% 59%,0 50%,13% 41%,7% 25%,23% 23%,25% 7%,41% 13%);animation:bigwheel 9s linear infinite}
+.tysale::before{inset:calc(var(--u)*-12);background:#FFD84A}
+.tysale span{font-size:calc(var(--u)*32);font-weight:800;color:#FFE46B}
+.tysale b{font-size:calc(var(--u)*46);white-space:nowrap}
+.tysale s{font-size:calc(var(--u)*28)}
+@keyframes tyslam{from{transform:rotate(-60deg) scale(3.5);opacity:0}}
+@keyframes tythrob{50%{transform:rotate(12deg) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.tysale,.tysale::before,.tysale::after{animation:none}}
+
 /* every ride has a bar along the bottom: neutral with the price, or the owner's color with the rent */
 .tyboard .sq:not(.special) .cost{width:100%;margin-bottom:calc(var(--u)*-6);padding:calc(var(--u)*3) 0 calc(var(--u)*6);background:#CFC8B6;font-weight:800}
 .tyboard .sq.owned .cost{background:var(--oc);color:#fff;text-shadow:0 1px 3px #000c}
@@ -1497,7 +1509,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.13', BUILT = 'Jan 1, 2027, 10:11 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.14', BUILT = 'Jan 1, 2027, 10:15 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1518,7 +1530,7 @@ const GAMES = {
 };
 const RULES = {
   duel: ['Whoever is on the board picks a rival and calls Higher or Lower.', 'Both throw three darts, then type each final score and press Submit. The best score for the call wins and stays on the board. The loser drinks.', 'A dart that misses the board counts 0 on Higher, 25 on Lower: add it into the score.', 'The same rival can’t be picked twice in a row (3 or more players).', 'A bonus sip for losing to a champion on a roll. Soft drinks count too.'],
-  tycoon: ['Press and hold a ride to see its card.', 'The number on each square is the dart you need. 20 is Pass Go (collect £200).', '50 draws a Chance card and 25 a Community Chest card: win or lose money, or go to Jail.', 'First to 3 hits on an unowned ride can buy it: single 1, double 2, triple 3. The dots show how close everyone is.', 'Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Own all 3 in a park, then any hit on one of them lets you add a house; after 4 houses, a hotel. Build evenly: every ride in the park gets a house before any gets the next one.', 'Double or treble someone else’s ride to duel for it: three darts each, beat the owner by enough and you buy it. Say no or lose and the rent is doubled or tripled. No duel or extra rent once they own the whole park.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
+  tycoon: ['Press and hold a ride to see its card.', 'The number on each square is the dart you need. 20 is Pass Go (collect £200).', '50 draws a Chance card and 25 a Community Chest card: win or lose money, or go to Jail.', 'First to 3 hits on an unowned ride can buy it: single 1, double 2, triple 3. The dots show how close everyone is.', 'Hit someone else’s ride (any dart) and you pay rent. All 3 rides in a park doubles the rent.', 'Own all 3 in a park, then any hit on one of them lets you add a house; after 4 houses, a hotel. Build evenly: every ride in the park gets a house before any gets the next one. Build off a double and the house is half price; off a treble, two thirds off.', 'Double or treble someone else’s ride to duel for it: three darts each, beat the owner by enough and you buy it. Say no or lose and the rent is doubled or tripled. No duel or extra rent once they own the whole park.', 'Hit 5 and you go to Jail: your turn ends. Hit a 5 to get out, or pay £50 after three turns without one.', 'Can’t pay the rent and you’re out. Last one standing wins, or tap Finish for the richest.'],
   x01: ['Start at 501 and count down to zero.', 'Tap each dart you throw on the keypad (or hit Score early).', 'Finish exactly on zero with a Double or Bull 50.'],
   race: ['Each player picks a horse, jockey color, and dartboard number.', 'Hit your number to gallop forward; hit an opponent\'s number to push them back!', 'First horse to cross the checkered finish line wins.'],
   sweep: ['Hit every number from 1 to 20 three times each (60 hits total).', 'Singles count 1, Doubles count 2, Triples count 3.', 'First player to sweep the whole board wins.'],
@@ -4751,6 +4763,8 @@ const tyRent = (n) => {
 };
 // what a hit costs: a double pays twice and a treble three times, except in a whole park, where the dart makes no difference
 const tyDue = (n, k) => tyRent(n) * (tyFull(TY_RIDE[n].park, s.own[n].p) ? 1 : k);
+// a house on sale: half price off a double, two thirds off a treble
+const tySale = (house, k) => Math.round(house / (k || 1));
 const tyWorth = (p) => s.cash[p] + Object.entries(s.own).filter(([, o]) => o.p === p).reduce((a, [n, o]) => a + TY_RIDE[n].park.price + o.h * TY_RIDE[n].park.house, 0);
 const tyDone = () => s.tdarts.length >= 3 || s.tstop;
 const TY_KEYS = ['cash', 'own', 'hits', 'jail', 'tries', 'gone', 'turn', 'tdarts', 'tsay', 'toffer', 'tstop', 'kind', 'duels', 'drawn'];
@@ -4798,8 +4812,8 @@ function tyDart(n) {                                       // n = 0 is a miss
       else if (o.h >= 5) s.tsay = `${ride} already has a hotel`;
       // houses go on evenly: nobody gets another until the rest of the park has caught up
       else if (o.h > Math.min(...park.at.map((m) => s.own[m].h))) s.tsay = `Build on ${park.rides.filter((_, i) => s.own[park.at[i]].h < o.h).join(' and ')} first`;
-      else if (s.cash[t] < park.house) s.tsay = `Not enough money for ${what}`;
-      else { s.toffer = { n, buy: false }; s.tsay = `Add ${what} to ${ride} for ${gbp(park.house)}?`; }
+      else if (s.cash[t] < tySale(park.house, k)) s.tsay = `Not enough money for ${what}`;
+      else { s.toffer = { n, buy: false, k }; s.tsay = `Add ${what} to ${ride} for ${gbp(tySale(park.house, k))}?`; }
     } else if (k > 1 && !tyFull(park, o.p) && s.cash[t] >= park.price) {
       // a double or treble on somebody else's ride: the chance to duel for it, unless they own the whole park
       s.toffer = { n, duel: true, k, darts: null }; s.tsay = `Duel ${nm(o.p)} for ${ride}?`;
@@ -4879,7 +4893,7 @@ function tyBuy(yes) {
   // passing clears their dots, so they have to earn another go
   if (!yes) { if (offer.buy) s.hits[offer.n][t] = 0; s.tsay = offer.buy ? `${nm(t)} passes on ${ride}` : `No house on ${ride}`; return; }
   if (offer.buy) { s.cash[t] -= park.price; tyMoney(t, null, park.price); s.own[offer.n] = { p: t, h: 0 }; delete s.hits[offer.n]; s.tsay = tyFull(park, t) ? `You own all of ${park.name}! Rent doubled.` : `${ride} is yours!`; }
-  else { s.cash[t] -= park.house; tyMoney(t, null, park.house); const h = ++s.own[offer.n].h; s.tsay = h === 5 ? `Hotel on ${ride}!` : `House ${h} on ${ride}`; }
+  else { const cost = tySale(park.house, offer.k); s.cash[t] -= cost; tyMoney(t, null, cost); const h = ++s.own[offer.n].h; s.tsay = h === 5 ? `Hotel on ${ride}!` : `House ${h} on ${ride}`; }
 }
 function tyFinish(winners) {
   s.champ = winners[0]; s.tied = winners.length > 1 ? winners : null;
@@ -4999,9 +5013,10 @@ function tyDeed() {
     title = `Buy ${ride}?`; no = 'Pass'; yes = 'Buy ' + gbp(park.price);
     note = `Houses ${gbp(park.house)} each. Hotel ${gbp(park.house)} after 4 houses.`; extra = who(t, `has ${gbp(s.cash[t])}`);
   } else {
-    title = `Build on ${ride}?`; no = 'Back'; yes = `Buy ${o.h === 4 ? 'hotel' : 'house'} ${gbp(park.house)}`;
+    title = `Build on ${ride}?`; no = 'Back'; yes = `Buy ${o.h === 4 ? 'hotel' : 'house'} ${gbp(tySale(park.house, offer.k))}`;
     note = o.h ? `You have ${o.h} house${o.h > 1 ? 's' : ''}. Buy another?` : 'No houses yet. Buy one?';
-    extra = `<div class="built" role="img" aria-label="${o.h} houses">${[0, 1, 2, 3].map((i) => `<i class="${i < o.h ? 'got' : ''}"></i>`).join('')}<i class="hotel"></i></div>` + who(t, `has ${gbp(s.cash[t])}`);
+    const sale = offer.k > 1 ? `<div class="tysale" role="img" aria-label="On sale, ${offer.k === 2 ? 50 : 67}% off, was ${gbp(park.house)}"><span>ON SALE</span><b>${offer.k === 2 ? 50 : 67}% OFF</b><s>${gbp(park.house)}</s></div>` : '';
+    extra = sale + `<div class="built" role="img" aria-label="${o.h} houses">${[0, 1, 2, 3].map((i) => `<i class="${i < o.h ? 'got' : ''}"></i>`).join('')}<i class="hotel"></i></div>` + who(t, `has ${gbp(s.cash[t])}`);
   }
   return propertyCard(offer.n, { title, note, extra, rents: !offer.duel, buttons: [
     { act: 'undo', label: 'Undo' }, { act: 'tybuy:0', label: no }, { act: 'tybuy:1', label: yes, cls: 'yellow' }] });
