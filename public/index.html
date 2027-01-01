@@ -1378,6 +1378,28 @@ button:disabled .new{background:var(--yel)}
 .tyboard .sq:disabled{pointer-events:none}
 .deedbtns button:only-child{grid-column:1/-1}
 
+/* the ending: the park at night behind the fireworks, a trophy, a gold name and frosted cards */
+body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover no-repeat}
+.podium .win>svg.tyfin{width:calc(var(--u)*540);height:auto;max-height:46%;flex:none;overflow:visible;filter:drop-shadow(0 0 calc(var(--u)*16) #FFD87A99);animation:arrive .6s ease-out both}
+.podium .win:has(.tyfin) h1{font-size:calc(var(--u)*220);line-height:.95;filter:drop-shadow(0 calc(var(--u)*7) 0 #7A4E08) drop-shadow(0 0 calc(var(--u)*26) #FFC83C88)}
+.podium .win.many:has(.tyfin) h1{font-size:calc(var(--u)*92)}
+.podium .win:has(.tyfin) h1 i{background:linear-gradient(#FFF6C2 10%,#FFD437 50%,#F09A12 90%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
+.podium .win:has(.tyfin) p{font-weight:700;font-size:calc(var(--u)*46);white-space:nowrap}
+.podium:has(.tyfin) .rest{width:calc(var(--u)*450)}.podium:has(.tyfin) .rest b{font-size:calc(var(--u)*70)}
+.podium:has(.tyfin) .win p::before,.podium:has(.tyfin) .win p::after{margin:0 calc(var(--u)*10)}
+.podium .win:has(.tyfin) p::before,.podium .win:has(.tyfin) p::after{content:'✦';color:#FFD87A;margin:0 calc(var(--u)*18)}
+.tyfin .tystar{transform-box:fill-box;transform-origin:center;animation:tytwinkle 1.6s ease-in-out infinite}
+@keyframes tytwinkle{50%{transform:scale(.35);opacity:.4}}
+.podium .win>.tyconfetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;animation:none}
+.tyconfetti i{position:absolute;top:-4%;width:calc(var(--u)*12);height:calc(var(--u)*24);border-radius:2px;animation:tyfall linear infinite}
+@keyframes tyfall{to{transform:translate(calc(var(--u)*90),110vh) rotate(900deg)}}
+.podium:has(.tyfin) .rest div{background:rgba(22,28,52,.72);border:calc(var(--u)*3) solid #ffffff30;border-radius:calc(var(--u)*22);box-shadow:0 calc(var(--u)*8) calc(var(--u)*24) #0008}
+.tybroke{display:inline-flex;align-items:center;gap:calc(var(--u)*8);padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:calc(var(--u)*10);background:#7A1F26cc;color:#FF9B93;font-style:normal;font-weight:700}
+.tybroke svg{width:1em;height:1em}
+#app:has(.tyfin) .foot button{background:rgba(22,28,52,.75);color:#fff;border:calc(var(--u)*3) solid #ffffff35}
+#app:has(.tyfin) .foot button[data-a="again"]{background:linear-gradient(#FFF8E0,#F6D98C);color:#5A3A06;border-color:#FFE7A0;box-shadow:0 0 calc(var(--u)*34) #FFD76AAA}
+@media(prefers-reduced-motion:reduce){.tyconfetti{display:none}.tyfin *{animation:none!important}}
+
 /* every ride has a bar along the bottom: neutral with the price, or the owner's color with the rent */
 .tyboard .sq:not(.special) .cost{width:100%;margin-bottom:calc(var(--u)*-6);padding:calc(var(--u)*3) 0 calc(var(--u)*6);background:#CFC8B6;font-weight:800}
 .tyboard .sq.owned .cost{background:var(--oc);color:#fff;text-shadow:0 1px 3px #000c}
@@ -1474,7 +1496,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.11', BUILT = 'Jan 1, 2027, 10:06 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.12', BUILT = 'Jan 1, 2027, 10:10 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -4879,6 +4901,24 @@ function tyEnd() {
   const alive = s.players.map((_, i) => i).filter((i) => !s.gone[i]), best = Math.max(...alive.map(tyWorth));
   tyFinish(alive.filter((i) => tyWorth(i) === best));
 }
+/* the ending's emblem: a big wheel in front of a coaster, held by a gold laurel and ribbon, with confetti falling over the screen */
+function tyTrophy() {
+  const round = (v) => v.toFixed(1), at = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)];
+  const spokes = Array.from({ length: 10 }, (_, i) => { const [x, y] = at(200, 105, 82, i * 36 - 90); return `<path d="M200 105L${round(x)} ${round(y)}"/>`; }).join('');
+  const cars = Array.from({ length: 10 }, (_, i) => { const [x, y] = at(200, 105, 82, i * 36 - 90); return `<g transform="translate(${round(x)} ${round(y)})"><rect x="-13" y="-10" width="26" height="22" rx="8" fill="#FFF3D2" stroke="#C99A3A" stroke-width="2"/><path d="M-8 -2H8" stroke="#8A6424" stroke-width="5"/></g>`; }).join('');
+  // leaves climb each side from the ribbon, mirrored
+  const leaves = Array.from({ length: 7 }, (_, i) => { const deg = 105 + i * 17, [x, y] = at(200, 120, 128, deg); return [-38, 38].map((t) => `<ellipse cx="${round(x)}" cy="${round(y)}" rx="16" ry="6.5" transform="rotate(${deg + 90 + t} ${round(x)} ${round(y)}) translate(10 0)"/>`).join(''); }).join('');
+  const side = `<g fill="url(#tygold)">${leaves}</g><path d="M167 244A128 128 0 0 1 82 70" fill="none" stroke="url(#tygold)" stroke-width="4"/>`;
+  const star = (x, y, r) => `<path class="tystar" style="animation-delay:-${(x % 13) / 10}s" d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#FFE9A8"/>`;
+  const confetti = Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#FF5D73', '#5CE1E6', '#FFD84A', '#7BE07B', '#B58CFF', '#5AA9FF'][i % 6]};animation-delay:-${(i * .73) % 6}s;animation-duration:${5 + (i % 5)}s"></i>`).join('');
+  return `<svg class="tyfin" viewBox="0 0 400 268" aria-hidden="true"><defs><linearGradient id="tygold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset="1" stop-color="#C8912B"/></linearGradient></defs>
+    <g fill="none" stroke="#3FC6D8" stroke-linecap="round"><path d="M104 200C122 200 128 28 158 28S180 160 222 150S248 24 284 24S298 170 330 170" stroke-width="7"/><path d="M124 150V224M158 30V224M250 90V224M284 26V224M310 130V224" stroke-width="2.5" opacity=".55"/></g>
+    ${side}<g transform="matrix(-1 0 0 1 400 0)">${side}</g>
+    <g stroke="#FFF3D2" stroke-linecap="round" fill="none"><g stroke-width="3">${spokes}</g><circle cx="200" cy="105" r="82" stroke-width="5"/><circle cx="200" cy="105" r="50" stroke-width="3"/><path d="M200 105L164 226M200 105L236 226" stroke-width="10"/></g>
+    ${cars}<circle cx="200" cy="105" r="17" fill="#FFF3D2" stroke="#C99A3A" stroke-width="3"/>
+    <path d="M86 236L132 230V258L86 262L100 249ZM314 236L268 230V258L314 262L300 249Z" fill="#B07C20"/><path d="M122 226Q200 238 278 226V254Q200 266 122 254Z" fill="url(#tygold)"/><rect x="148" y="222" width="104" height="12" rx="6" fill="#FFF3D2"/>
+    ${star(66, 40, 13)}${star(336, 34, 15)}${star(92, 132, 9)}${star(310, 150, 10)}${star(122, 16, 8)}</svg><span class="tyconfetti" aria-hidden="true">${confetti}</span>`;
+}
 /* Money animation. tyMoney queues a move (null is the bank); draw() plays it once the screen is up. Not saved, so Undo replays nothing. */
 let tyMoves = [], tyShot = null;   // tyShot: the square the last dart hit, until its throw has been drawn
 const tyMoney = (from, to, amt) => { if (amt > 0) tyMoves.push({ from, to, amt }); };
@@ -7444,10 +7484,11 @@ const screens = {
   tyend: () => `<div class="ask"><h1>Finish the game?</h1><p>The richest wins: cash plus rides and houses.</p></div>
     <div class="foot two2">${btn('view:tycoon', 'Keep playing', 'white')}${btn('tyend', 'Finish now', 'yellow')}</div>`,
   tyover: () => {
+    const broke = '<em class="tybroke"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-2 4h-2zM11 8h2c4 3 7 6 7 9 0 3-3 4-8 4s-8-1-8-4c0-3 3-6 7-9z" fill="currentColor"/><path d="M4 4l16 17" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>bankrupt</em>';
     const first = s.tied || [s.champ];
     const rest = s.players.map((_, i) => i).filter((i) => !first.includes(i)).sort((a, b) => s.gone[a] - s.gone[b] || tyWorth(b) - tyWorth(a))
-      .map((i, k) => [first.length + 1 + k, nm(i), s.gone[i] ? 'bankrupt' : gbp(tyWorth(i))]);
-    return finale({ art: ICON.tycoon, names: first.map(nm), line: `${first.length > 1 ? 'tie' : 'is the park tycoon'} with ${gbp(tyWorth(s.champ))}!`, rest, again: 'Play again' });
+      .map((i, k) => [first.length + 1 + k, nm(i), s.gone[i] ? broke : gbp(tyWorth(i))]);
+    return finale({ art: tyTrophy(), names: first.map(nm), line: `${first.length > 1 ? 'tie' : 'is the park tycoon'} with ${gbp(tyWorth(s.champ))}!`, rest, again: 'Play again' });
   },
   menu: () => `<div class="bar"><h1>Choose a game</h1><p class="ver">Version ${VERSION}<br>${BUILT}<br>${collected().toLocaleString()} darts saved</p>${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
     <div class="games">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
