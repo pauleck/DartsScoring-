@@ -72,11 +72,11 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .x501 .hero::after{content:'';position:absolute;left:6%;right:6%;bottom:calc(var(--u)*12);height:calc(var(--u)*3);border-radius:99px;background:linear-gradient(90deg,transparent 0%,var(--abdr) 38%,var(--abar) 54%,transparent 100%);opacity:.48;box-shadow:0 0 calc(var(--u)*12) var(--aglow);pointer-events:none}
 .x501 .num,.fin .x501 .num{position:relative;z-index:1;width:100%;display:flex;align-items:center;justify-content:center;top:0;line-height:.84;font-size:calc(var(--u)*360);font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 58%,#DCE6F2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.85)) drop-shadow(0 calc(var(--u)*2) calc(var(--u)*4) rgba(0,0,0,.9))}
 .x501 .out.idle{visibility:hidden}
-.x501 .hero{gap:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*10) calc(var(--u)*114);align-items:stretch;background:linear-gradient(90deg,rgba(8,12,20,.02),rgba(8,12,20,.2) 55%,rgba(8,12,20,.55)),radial-gradient(ellipse 70% 80% at 45% 40%,var(--aglow),transparent 75%),repeating-conic-gradient(from 0deg at 12% 45%,var(--aglow2) 0deg 3deg,transparent 7deg 14deg),url('x501-bg.jpg') left center / cover no-repeat,#0A1226;background-blend-mode:normal,screen,screen,screen,normal}
+.x501 .hero{gap:calc(var(--u)*10);padding:calc(var(--u)*10) calc(var(--u)*10) calc(var(--u)*114);align-items:stretch;background:linear-gradient(90deg,rgba(8,12,20,.02),rgba(8,12,20,.2) 55%,rgba(8,12,20,.55)),radial-gradient(ellipse 70% 80% at 45% 40%,var(--aglow),transparent 75%),repeating-conic-gradient(from 0deg at 12% 45%,var(--aglow2) 0deg 3deg,transparent 7deg 14deg),url('x501-bg.jpg') left center / 225% auto no-repeat,#0A1226;background-blend-mode:normal,screen,screen,screen,normal}
 .x501 .numbox{position:relative;z-index:1;flex:1.25;min-width:0;container-type:inline-size;display:flex;align-items:center;justify-content:center}
 .x501 .numbox .num,.fin .x501 .numbox .num{font-size:min(calc(var(--u)*360),60cqw)}
 .x501 .hero .out{position:absolute;z-index:2;left:calc(var(--u)*10);right:calc(var(--u)*10);bottom:calc(var(--u)*10);width:auto}
-.x501 .prog{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*10) calc(var(--u)*8) calc(var(--u)*6);border-radius:calc(var(--u)*14);background:linear-gradient(rgba(8,16,34,.5),rgba(8,16,34,.6)),url('x501-bg.jpg') left center / cover no-repeat,#0A1226;border:calc(var(--u)*2) solid var(--abdr)}
+.x501 .prog{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*10) calc(var(--u)*8) calc(var(--u)*6);border-radius:calc(var(--u)*14);background:rgba(8,16,34,.42);border:calc(var(--u)*2) solid var(--abdr)}
 .x501 .prog p{margin:calc(var(--u)*4) 0;display:flex;justify-content:center;gap:calc(var(--u)*22);font-size:calc(var(--u)*24);font-weight:600}
 .x501 .prog i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.3em}
 .x501 .prog svg{flex:1;min-height:0;width:100%}
@@ -1715,7 +1715,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '25.4', BUILT = 'Jan 1, 2027, 2:21 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '25.5', BUILT = 'Jan 1, 2027, 2:22 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -7884,7 +7884,7 @@ const screens = {
     app.className = fin || g.bust ? 'fin' : '';
     const note = g.won ? 'Finished!' : g.bust ? 'Bust' : g.more === 0 ? 'Turn over' : 'No finish this turn';
     // the strip keeps its space when hidden, so the big score never moves or resizes
-    const out = !(fin || g.bust) ? '<div class="out idle"></div>' : `<div class="out">${r ? btn('shot:' + r[0], `<b>${short(r[0])}</b>Tap if hit`, 'next') + r.slice(1).map((d) => `<b>${short(d)}</b>`).join('') : `<p>${note}</p>`}</div>`;
+    const out = !(fin || g.bust) ? '<div class="out idle"></div>' : `<div class="out">${r ? btn('shot:' + r[0], `<b>${short(r[0])}</b>`, 'next') + r.slice(1).map((d) => `<b>${short(d)}</b>`).join('') : `<p>${note}</p>`}</div>`;
     const m = ' SDT'[s.kind], lock = off(g.over);
     const bedCol = (n, kind) => { const pale = RING.indexOf(n) % 2 === 1; return kind > 1 ? (pale ? 'db-grn' : 'db-red') : (pale ? 'db-crm' : 'db-blk'); };
     const dartCol = (d) => !d || d === 'Miss' ? '' : d === 'Bull' ? ' db-red' : d === 'S25' ? ' db-grn' : ' ' + bedCol(Number(d.slice(1)), d[0] === 'S' ? 1 : 2);
