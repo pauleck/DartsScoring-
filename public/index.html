@@ -1307,7 +1307,7 @@ button:disabled .new{background:var(--yel)}
 .fan .full{opacity:.65}
 .where text{font-size:62px;font-weight:700;fill:#8FB2DE}.where .in{fill:#fff}.where .mid2{fill:#FFD84A;font-size:102px}
 .piebox>.slots{flex:none;flex-direction:column;justify-content:center;gap:calc(var(--u)*14);width:calc(var(--u)*96)}
-.piebox>.slots div{flex:none;width:100%;height:calc(var(--u)*146);border-radius:calc(var(--u)*20);font-size:calc(var(--u)*48);background:rgba(3,24,64,.44);border:calc(var(--u)*2.5) solid rgba(255,255,255,.28);color:rgba(210,230,255,.68);box-shadow:0 calc(var(--u)*6) calc(var(--u)*16) rgba(0,12,38,.25);backdrop-filter:blur(6px)}
+.piebox>.slots div{flex:none;width:100%;height:calc(var(--u)*96);border-radius:50%;font-size:calc(var(--u)*48);background:rgba(3,24,64,.44);border:calc(var(--u)*2.5) solid rgba(255,255,255,.28);color:rgba(210,230,255,.68);box-shadow:0 calc(var(--u)*6) calc(var(--u)*16) rgba(0,12,38,.25);backdrop-filter:blur(6px)}
 .piebox>.slots .next{background:rgba(255,216,74,.18);border-color:#FFD84A;color:#FFE78A;box-shadow:0 0 calc(var(--u)*18) rgba(255,216,74,.32)}
 .piebox>.slots .got{background:linear-gradient(180deg,#FFFFFF 0%,#EAF2FF 100%);border-color:#FFFFFF;color:#00337C;font-size:calc(var(--u)*72);box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(0,18,52,.32),inset 0 calc(var(--u)*6) 0 #E5A038}
 .piebox>.slots .no{background:rgba(4,28,72,.74);border-color:rgba(255,255,255,.42);color:#C9DCF5;font-size:calc(var(--u)*38);box-shadow:0 calc(var(--u)*4) calc(var(--u)*12) rgba(0,12,38,.26)}
@@ -1327,9 +1327,9 @@ button:disabled .new{background:var(--yel)}
 .eaters div{position:relative;flex:1;max-height:calc(var(--u)*120);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*18);border-radius:calc(var(--u)*14);overflow:hidden;background:#1E2123;font-size:calc(var(--u)*46);font-weight:700}
 .eaters i{position:absolute;inset:0 auto 0 0;background:#4A5055}.eaters .on{color:var(--yel)}.eaters .on i{background:#6B5D00}.eaters span,.eaters b{position:relative}.eaters .lead b{color:var(--grn)}
 .pscene .eaters div{background:rgba(2,22,60,.62);border:calc(var(--u)*2) solid rgba(255,255,255,.22);border-radius:calc(var(--u)*16);box-shadow:inset 0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,10,30,.36);font-size:calc(var(--u)*44);color:#F2F7FF}
-.pscene .eaters i{background:linear-gradient(90deg,#0E62CA 0%,#3492FF 100%);transition:width .35s cubic-bezier(.2,.9,.3,1)}
+.pscene .eaters i{background:hsl(var(--h) 78% 36%);transition:width .35s cubic-bezier(.2,.9,.3,1),background-color .35s}
 .pscene .eaters .on{border-color:#FFD84A;box-shadow:0 0 0 calc(var(--u)*2) rgba(255,216,74,.45),0 calc(var(--u)*6) calc(var(--u)*16) rgba(0,10,32,.32);color:#FFF9DF}
-.pscene .eaters .on i{background:linear-gradient(90deg,#C97A18 0%,#F2B828 100%)}
+.pscene .eaters .on{animation:pflash .9s ease-in-out infinite}@keyframes pflash{50%{border-color:#FFFFFF;box-shadow:0 0 calc(var(--u)*26) calc(var(--u)*8) #FFD84A;filter:brightness(1.6)}}
 .pscene .eaters span,.pscene .eaters b{text-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,10,32,.78)}
 .pscene .eaters b{display:flex;align-items:baseline;gap:calc(var(--u)*6)}
 .pscene .eaters b small{font-size:calc(var(--u)*24);font-weight:600;color:rgba(255,255,255,.78)}
@@ -1749,7 +1749,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.19', BUILT = 'Jan 1, 2027, 5:26 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.20', BUILT = 'Jan 1, 2027, 6:38 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -7406,7 +7406,7 @@ function pieBoard() {
   const next = solo ? 'next pie' : 'next: ' + nm((t + 1) % s.players.length);
   const then = won ? nm(champ) + (solo ? ' is full!' : ' wins!') : champ === 'tie' ? 'Tie! Extra pie' : next[0].toUpperCase() + next.slice(1);
   const extra = r > 0 && Math.max(...(s.log[r * s.players.length] || s).pts) >= PIE_GOAL;   // this round is a tie-break
-  const go = got === 45 ? `Whole pie!<br>${then}` : got ? `+${got}<br>${then}` : then;
+  const go = got === 45 ? `Whole pie!<br>${then}` : then;
   const midGoal = extra ? '<b>Tie-break!</b>' : best >= PIE_GOAL && !won ? '<b>Finish round</b>' : `<b>Aim #${RING[c]}</b>`;
   return `<div class="pscene"><div class="piebox"><div class="pfancard">${pieFan(c, fresh, full)}</div>
     <div class="slots">${[0, 1, 2].map((i) => { const d = s.bites[i]; return `<div class="${d ? d === 'Miss' ? 'got no' : 'got' : i === s.bites.length && !full ? 'next' : ''}" role="img" aria-label="Dart ${i + 1}${d ? ': ' + (d === 'Miss' ? d : worth(d) + ' points') : ''}">${d ? d === 'Miss' ? d : worth(d) : i + 1}</div>`; }).join('')}</div>
@@ -7414,7 +7414,7 @@ function pieBoard() {
       <div class="phead"><div class="pwho"><span class="ppieico">${ICON.pie}</span><h1>${nm(t)}</h1></div><b class="ptot">${now[t]}</b></div>
       <div class="tools">${btn('leave', 'Menu', 'line')}${s.bites.length ? btn('unbite', 'Undo', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:graph', 'Graph', 'line')}</div>
       <div class="togo"><span>Round ${r + 1}</span>${midGoal}<span>Race to ${PIE_GOAL}</span></div>
-      <div class="eaters">${now.map((v, i) => { const isLead = v === best && v && !solo; return `<div class="${i === t ? 'on' : ''} ${isLead ? 'lead' : ''}" role="img" aria-label="${nm(i)}, ${v} of ${PIE_GOAL}"><i style="width:${Math.min(100, v / PIE_GOAL * 100)}%"></i><span>${isLead ? '<em class="pcrn">&#x2605;</em>' : ''}${nm(i)}</span><b>${v}<small>/ ${PIE_GOAL}</small></b></div>`; }).join('')}</div>
+      <div class="eaters">${now.map((v, i) => { const isLead = v === best && v && !solo; return `<div class="${i === t ? 'on' : ''} ${isLead ? 'lead' : ''}" role="img" aria-label="${nm(i)}, ${v} of ${PIE_GOAL}"><i style="width:${Math.min(100, v / PIE_GOAL * 100)}%;--h:${Math.round(Math.min(1, v / PIE_GOAL) * 125)}"></i><span>${isLead ? '<em class="pcrn">&#x2605;</em>' : ''}${nm(i)}</span><b>${v}<small>/ ${PIE_GOAL}</small></b></div>`; }).join('')}</div>
       ${btn('eat', go, 'eat ' + ((won && (full || champ === t)) || got === 45 ? 'yellow' : 'white'))}</div></div></div>`;
 }
 
