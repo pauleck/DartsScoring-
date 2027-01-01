@@ -89,14 +89,7 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .x501 .prog .area .dot{position:absolute;width:calc(var(--u)*13);height:calc(var(--u)*13);margin:calc(var(--u)*-6.5);border-radius:50%}
 .x501 .prog .area b{position:absolute;font-size:calc(var(--u)*22);font-weight:600;line-height:1;color:#DCE6F4;text-shadow:0 0 4px #050A16,0 0 4px #050A16}
 .x501 .prog .yl{right:calc(100% + var(--u)*10);transform:translateY(-50%)}
-.x501 .prog .window{position:absolute;inset:0;clip-path:inset(calc(var(--u)*-8))}
-.x501 .prog .zplot{position:absolute;inset:0}
-.x501 .prog .zplot.zoom{transform-origin:0 100%;animation:zoom501 .55s cubic-bezier(.2,.9,.25,1.12) both}
-.x501 .prog .area .level{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:calc(var(--u)*150);color:var(--yel);pointer-events:none;animation:level501 .8s ease-out both}
-.x501 .prog .window:has(.zoom)~.yl{animation:fade501 .55s ease-out both}
-@keyframes zoom501{from{transform:translateX(var(--zt)) scale(var(--zx),var(--zy));filter:brightness(2.2)}to{transform:none;filter:none}}
-@keyframes level501{0%{opacity:0;transform:scale(.4)}35%{opacity:.9;transform:scale(1.05)}100%{opacity:0;transform:scale(1.5)}}
-@keyframes fade501{from{opacity:0}to{opacity:1}}
+.x501 .prog .chart.fin100{flex:.75;margin-top:calc(var(--u)*18)}
 .x501 .prog .area svg.new{animation:grow501 .3s ease-out both}
 .x501 .prog .area .dot.pop{animation:pop501 .25s .25s ease-out both}
 @keyframes grow501{from{clip-path:inset(-10px calc(100% - var(--from)) -10px -10px)}to{clip-path:inset(-10px -10px -10px -10px)}}
@@ -1730,7 +1723,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.2', BUILT = 'Jan 1, 2027, 2:37 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.3', BUILT = 'Jan 1, 2027, 2:40 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -2005,22 +1998,11 @@ function spark501(g, p, color) {
 function progress501(g, colors) {
   const who = [s.turn, 1 - s.turn];
   const lines = who.map((p) => series501(g, p));
+  const max = Math.max(15, Math.ceil(Math.max(...lines.map((l) => l[l.length - 1][0])) / 5) * 5);
   const ends = lines.map((l) => l[l.length - 1]);
   // lines stretch to whatever shape the panel is; labels and dots are placed by percent so they never distort
-  // once both players are under 400, 300, 200 or 100 the chart zooms in on that part of the game
-  const top = [100, 200, 300, 400].find((n) => ends[0][1] <= n && ends[1][1] <= n) ?? START;
-  const last = Math.max(...ends.map(([d]) => d));
-  const min = top === START ? 0 : Math.max(0, Math.min(...lines.map((l) => (l.find(([, v]) => v <= top) || l[l.length - 1])[0])) - 3);
-  const max = top === START ? Math.max(15, Math.ceil(last / 5) * 5) : Math.max(min + 9, last);
-  const x = (d) => 100 * (d - min) / (max - min), y = (v) => 100 - 100 * v / top;
-  const inView = ([d, v]) => d >= min && v <= top;
-  // remember the last view, so a change of zoom can grow out of it
-  if (seen501.rec !== s.rec) seen501 = { rec: s.rec };
-  const old = seen501.view;
-  if (!old || old.top !== top || old.min !== min || old.max !== max) seen501.view = { top, min, max, at: Date.now(), from: old && old.top !== top ? old : null };
-  const view = seen501.view, from = view.from && Date.now() - view.at < 300 ? view.from : null;
-  const zoom = from ? ` zoom" style="--zx:${(max - min) / (from.max - from.min)};--zy:${top / from.top};--zt:${100 * (min - from.min) / (from.max - from.min)}%` : '';
-  const across = top === START ? [0, 101, 201, 301, 401, 501] : [0, 1, 2, 3, 4].map((i) => i * top / 4), along = Array.from({ length: Math.floor(max / 5) + 1 }, (_, i) => i * 5).filter((d) => d >= min && (max - min <= 30 || d % 10 === 0));
+  const x = (d) => 100 * d / max, y = (v) => 100 - 100 * v / START;
+  const across = [0, 101, 201, 301, 401, 501], along = Array.from({ length: max / 5 + 1 }, (_, i) => i * 5).filter((d) => max <= 30 || d % 10 === 0);
   const grid = across.map((v) => `M0 ${y(v)}H100`).join('') + along.map((d) => `M${x(d)} 0V100`).join('');
   // only a score that has just gone on is animated, so other taps don't replay it
   const path = (pts, i) => `<path class="l" stroke="${colors[i]}" d="M${pts.map(([d, v]) => x(d) + ' ' + y(v)).join('L')}"/>`;
@@ -2034,9 +2016,17 @@ function progress501(g, colors) {
   });
   const draw = lines.map((l, i) => path(fresh[i] ? l.slice(0, -1) : l, i)).join('');
   const news = lines.map((l, i) => fresh[i] ? `<svg class="new" style="--from:${x(l[l.length - 2][0])}%" viewBox="0 0 100 100" preserveAspectRatio="none">${path(l.slice(-2), i)}</svg>` : '').join('');
-  const dots = lines.map((l, i) => l.map(([d, v], k) => !inView([d, v]) ? '' : `<i class="dot${fresh[i] && k === l.length - 1 ? ' pop' : ''}" style="left:${x(d)}%;top:${y(v)}%;background:${colors[i]}"></i>`).join('')).join('');
+  const dots = lines.map((l, i) => l.map(([d, v], k) => `<i class="dot${fresh[i] && k === l.length - 1 ? ' pop' : ''}" style="left:${x(d)}%;top:${y(v)}%;background:${colors[i]}"></i>`).join('')).join('');
   const labels = across.map((v) => `<b class="yl" style="top:${y(v)}%">${v}</b>`).join('');
-  return `<div class="prog"><p>${who.map((p, i) => `<span><i style="background:${colors[i]}"></i>${nm(p)}</span>`).join('')}</p><div class="chart" role="img" aria-label="${who.map((p, i) => `${nm(p)} ${ends[i][1]} left`).join(', ')}"><div class="area"><div class="window"><div class="zplot${zoom}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="g" d="${grid}"/>${draw}</svg>${news}${dots}</div></div>${labels}${from ? `<em class="level">${top}</em>` : ''}</div></div></div>`;
+  // once either player is below 100, a second small chart follows the run-in from 100
+  let finish = '';
+  if (ends.some(([, v]) => v < 100)) {
+    const low = lines.map((l) => l.filter(([, v]) => v <= 100));
+    const from = Math.min(...low.filter((l) => l.length).map((l) => l[0][0])), to = Math.max(from + 9, ...ends.map(([d]) => d));
+    const fx = (d) => 100 * (d - from) / (to - from), fy = (v) => 100 - v;
+    finish = `<div class="chart fin100" role="img" aria-label="Run-in from 100"><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="g" d="M0 0H100M0 50H100M0 100H100"/>${low.map((l, i) => l.length ? `<path class="l" stroke="${colors[i]}" d="M${l.map(([d, v]) => fx(d) + ' ' + fy(v)).join('L')}"/>` : '').join('')}</svg>${low.map((l, i) => l.map(([d, v], k) => `<i class="dot${fresh[i] && k === l.length - 1 ? ' pop' : ''}" style="left:${fx(d)}%;top:${fy(v)}%;background:${colors[i]}"></i>`).join('')).join('')}${[100, 50, 0].map((v) => `<b class="yl" style="top:${fy(v)}%">${v}</b>`).join('')}</div></div>`;
+  }
+  return `<div class="prog"><p>${who.map((p, i) => `<span><i style="background:${colors[i]}"></i>${nm(p)}</span>`).join('')}</p><div class="chart" role="img" aria-label="${who.map((p, i) => `${nm(p)} ${ends[i][1]} left`).join(', ')}"><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="g" d="${grid}"/>${draw}</svg>${news}${dots}${labels}</div></div>${finish}</div>`;
 }
 
 /* ================= Horse Race rules ================= */
