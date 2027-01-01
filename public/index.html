@@ -1580,7 +1580,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '24.0', BUILT = 'Jan 1, 2027, 10:52 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '24.1', BUILT = 'Jan 1, 2027, 10:55 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5296,14 +5296,6 @@ const act = {
   chart: () => { s.screen = s.game === 'x01' ? (s.champ === null ? 'board' : 'win') : s.champ === null ? 'chart' : 'over'; s.darts = []; },
   view: (v) => { s.screen = v; },
   record: saveDarts,
-  swtap: (k) => {
-    k = Number(k); if (s.game !== 'sweep' || s.marks[s.turn][k] >= 3) return;
-    s.log.push({ marks: s.marks.map((m) => [...m]), pts: [...s.pts], turn: s.turn });
-    s.marks = s.marks.map((m, i) => i === s.turn ? m.map((v, j) => j === k ? v + 1 : v) : m);
-    const won = sum(s.marks[s.turn]) === goal();
-    collect(s.turn, ['S' + (k + 1)], won);
-    if (won) { s.champ = s.turn; closeRecord(s.turn); s.screen = 'over'; }
-  },
   tap: (k) => { if (s.taps.length < MAX_TAPS && cricketNow().champ === null && !shut(cricketNow().marks, k)) s.taps.push(Number(k)); },
   untap: () => { s.taps.pop(); },
   endtaps: saveTaps,
@@ -5547,15 +5539,14 @@ const SWI = {
 
 // A real dartboard. Finished slices go black and lose their number, but the one wire around the edge always stays; the three bars by each number fill in with every hit.
 const RING = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
-function dartboard(mine, still) {
+function dartboard(mine) {
   const pt = (rad, deg) => { const a = (deg - 90) * Math.PI / 180; return (rad * Math.cos(a)).toFixed(1) + ' ' + (rad * Math.sin(a)).toFixed(1); };
   const seg = (r0, r1, d) => `M${pt(r0, d - 9)}L${pt(r1, d - 9)}A${r1} ${r1} 0 0 1 ${pt(r1, d + 9)}L${pt(r0, d + 9)}A${r0} ${r0} 0 0 0 ${pt(r0, d - 9)}Z`;
   // finished slices are drawn first so their neighbours keep crisp white edges
   const wedges = RING.map((n, i) => [n, i]).sort((a, b) => (mine[b[0] - 1] === 3) - (mine[a[0] - 1] === 3)).map(([n, i]) => {
     const hits = mine[n - 1], d = i * 18, [x, y] = pt(351, d).split(' ');
     const bars = [0, 1, 2].map((k) => { const c = d + (k - 1) * 5; return `<path class="bar3 ${k < hits ? 'hit' : ''}" d="M${pt(311, c - 1.9)}A311 311 0 0 1 ${pt(311, c + 1.9)}"/>`; }).join('');
-    const tap = !still && hits < 3 && s.game === 'sweep' ? ` role="button" tabindex="0" data-a="swtap:${n - 1}" style="cursor:pointer" aria-label="Add 1 hit to ${n}"` : '';
-    return `<g class="${hits === 3 ? 'fin3' : i % 2 ? 'pale' : 'dark'}"${tap}><path class="bed" d="${seg(36, 160, d)}"/><path class="ring3" d="${seg(160, 186, d)}"/><path class="bed" d="${seg(186, 268, d)}"/><path class="ring3" d="${seg(268, 294, d)}"/>${hits === 3 ? `<text x="${x}" y="${+y + 20}" class="done3">${n}</text>` : `${bars}<text x="${x}" y="${+y + 20}">${n}</text>`}</g>`;
+    return `<g class="${hits === 3 ? 'fin3' : i % 2 ? 'pale' : 'dark'}"><path class="bed" d="${seg(36, 160, d)}"/><path class="ring3" d="${seg(160, 186, d)}"/><path class="bed" d="${seg(186, 268, d)}"/><path class="ring3" d="${seg(268, 294, d)}"/>${hits === 3 ? `<text x="${x}" y="${+y + 20}" class="done3">${n}</text>` : `${bars}<text x="${x}" y="${+y + 20}">${n}</text>`}</g>`;
   }).join('');
   const left = mine.map((v, k) => v < 3 ? `${k + 1} needs ${3 - v}` : '').filter(Boolean).join(', ');
   return `<svg class="dboard" viewBox="-392 -392 784 784" role="img" aria-label="Still to hit: ${left}"><circle r="390" class="rim"/>${wedges}<circle r="326" class="outerwire"/><circle r="294" class="wire"/><circle r="36" class="bull3"/><circle r="15" class="bull3"/></svg>`;
@@ -7799,7 +7790,7 @@ const screens = {
     const now = marksNow(), was = s.marks[s.turn];
     return `<div class="swscene swnew swentry">
       <div class="swtop">${btn('chart', SWI.back + 'Back', 'swback')}<div class="swname"><h1>${nm(s.turn)}</h1><b>${sum(now.marks)}</b><small>/ 60</small></div>
-        <div class="swrule">${dartboard(Array(20).fill(0), true)}<p>Hit each number<em>3 times</em></p></div></div>
+        <div class="swrule">${dartboard(Array(20).fill(0))}<p>Hit each number<em>3 times</em></p></div></div>
       <div class="swmid"><div class="swkinds">${[1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'sel' : '', `aria-pressed="${s.kind === n}"`)).join('')}</div>
         <div class="swgrid">${now.marks.map((v, k) => btn(`mark:${k}x${s.kind}`, `<b>${k + 1}</b>${pips(was[k], v)}`, v === 3 ? 'shut' : '', off(v === 3 || now.full) + ` aria-label="${KIND[s.kind]} ${k + 1}, ${v} of 3 hits"`)).join('')}</div>
         <div class="swdarts">${slots(markLabel, now.full)}${btn('undart', SWI.undo + 'Undo dart', 'swundart', off(!s.darts.length))}</div></div>
