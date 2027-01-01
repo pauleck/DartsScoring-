@@ -1471,17 +1471,6 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 #sky{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
 }
 @media(prefers-reduced-motion:reduce){*,.run i,.run .horse{transition:none!important}button:active{transform:none}}
-.bar:has(.ver){gap:calc(var(--u)*12)}
-.mtitle{flex:none;margin-right:auto}.mtitle .ver{text-align:left;margin-top:calc(var(--u)*4)}
-.bar:has(.ver) h1{font-size:calc(var(--u)*44);white-space:nowrap}
-.bar:has(.ver) .ver{margin-right:calc(var(--u)*8);font-size:calc(var(--u)*22);white-space:nowrap}
-.bar:has(.ver) button{flex:none;white-space:nowrap;margin:0;min-width:0;font-size:calc(var(--u)*28);padding-left:calc(var(--u)*16);padding-right:calc(var(--u)*16)}
-.games.all{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(var(--cols),minmax(0,1fr));gap:calc(var(--u)*14);overflow:hidden;padding:0}
-.games.all .gtile{min-height:0}
-.games.all button:first-child{gap:calc(var(--u)*4);min-height:0;min-width:0;padding:calc(var(--u)*10) calc(var(--u)*8);border-radius:calc(var(--u)*22);border-width:calc(var(--u)*4) !important}
-.games.all span{font-size:0}
-.games.all b{margin:0;font-size:calc(var(--u)*30);line-height:1.05}
-.games.all .ginfo{display:none}
 .games button[data-a="game:duel"]{background:linear-gradient(160deg,#5B1A8E,#1E0838);border-color:#FF3D8B;color:#FFD84A}
 .i-duel .mugL,.i-duel .mugR{transform-box:fill-box;transform-origin:50% 100%;animation:clinkL 1.8s ease-in-out infinite}.i-duel .mugR{animation-name:clinkR}
 .i-duel .clink{animation:flash 1.8s ease-in-out infinite}
@@ -1545,6 +1534,32 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 #drones{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #nye{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:.85}
 @media(prefers-reduced-motion:reduce){#nye{display:none}.i-duel *,.lo-dmug{animation:none!important}}
+/* ---------- the menu: a pub wall with a tile for each game ---------- */
+.hub{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*22);margin:calc(var(--u)*-24) calc(var(--u)*-28);padding:calc(var(--u)*22) calc(var(--u)*30) calc(var(--u)*28);background:linear-gradient(rgba(8,12,20,.15),rgba(8,12,20,.35)),url(menu/bg.jpg) center/cover}
+.hub header{display:flex;align-items:center;gap:calc(var(--u)*20);height:calc(var(--u)*118);flex:none}
+.hub header img{height:100%}.hub h1{margin:0;font-size:calc(var(--u)*58);line-height:1.05;color:#fff}
+.hub .ver{margin:calc(var(--u)*8) 0 0;font-size:calc(var(--u)*23);color:#c3c8ce}
+.hub .hubstats{margin-left:auto;display:flex;flex-direction:row;align-items:center;gap:calc(var(--u)*14);height:calc(var(--u)*90);padding:0 calc(var(--u)*32);font-size:calc(var(--u)*36);font-weight:700;background:linear-gradient(#3a3f47,#23272e);border:calc(var(--u)*2) solid #6a7079;border-radius:calc(var(--u)*18)}
+.hubstats svg{width:calc(var(--u)*46);height:calc(var(--u)*46);fill:none;stroke:#7cc4ff;stroke-width:2.5}
+.hub .games{flex:1;min-height:0;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:calc(var(--u)*20);overflow:visible;padding:0}
+.hub .games button{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;overflow:hidden;padding:0 0 calc(var(--u)*12);gap:0;border-radius:calc(var(--u)*22);background:linear-gradient(170deg,var(--a),var(--b));border:calc(var(--u)*3) solid var(--c) !important;box-shadow:0 calc(var(--u)*8) calc(var(--u)*20) rgba(0,0,0,.45);color:#fff}
+.hub .art{flex:1;min-height:0;width:100%;box-sizing:border-box;padding:calc(var(--u)*8) 0 calc(var(--u)*4);object-fit:contain;pointer-events:none}
+.hub video.art{padding:0;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 82%,transparent);mask-composite:intersect}
+.hub b{flex:none;white-space:nowrap;font-size:calc(var(--u)*34);line-height:1.15;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.hub .games button[data-a="game:snakes"] b{font-size:calc(var(--u)*29);color:#2E1E0A;text-shadow:none}
+.hub .games button[data-a="game:x01"]{--a:#235586;--b:#193a67;--c:#4d8fd0}
+.hub .games button[data-a="game:race"]{--a:#1e6b57;--b:#154f43;--c:#3aa585}
+.hub .games button[data-a="game:sweep"]{--a:#67358a;--b:#4f286b;--c:#b06ae0}
+.hub .games button[data-a="game:cricket"]{--a:#265f2c;--b:#194522;--c:#4fae55}
+.hub .games button[data-a="game:pie"]{--a:#143d6b;--b:#132f56;--c:#3f74ac}
+.hub .games button[data-a="game:killer"]{--a:#841929;--b:#611320;--c:#d0475a}
+.hub .games button[data-a="game:snakes"]{--a:#efcd4f;--b:#e3ad41;--c:#ffe58a}
+.hub .games button[data-a="game:limbo"]{--a:#213858;--b:#192741;--c:#4a6d9e}
+.hub .games button[data-a="game:shrink"]{--a:#ce760c;--b:#a65708;--c:#ffae3d}
+.hub .games button[data-a="game:nfl"]{--a:#136938;--b:#104d2b;--c:#37a866}
+.hub .games button[data-a="game:tycoon"]{--a:#0d7882;--b:#0c5463;--c:#35b6c2}
+.hub .games button[data-a="game:duel"]{--a:#561887;--b:#3a115d;--c:#9b52d6}
+.bar.mid1:has(button){gap:calc(var(--u)*24)}.bar.mid1:has(button) h1{font-size:calc(var(--u)*54)}
 </style>
 </head>
 <body>
@@ -1554,7 +1569,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.17', BUILT = 'Jan 1, 2027, 10:29 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.19', BUILT = 'Jan 1, 2027, 10:38 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5141,7 +5156,6 @@ const begin = () => {
 const startGame = () => s.game === 'duel' ? startDuel() : s.game === 'tycoon' ? startTycoon() : s.game === 'pie' ? startPie() : s.game === 'killer' ? startKiller() : s.game === 'snakes' ? startSnakes() : s.game === 'limbo' ? startLimbo() : s.game === 'shrink' ? startShrink() : s.game === 'nfl' ? startNfl() : startMarks();
 const rotate = () => { s.players = [...s.players.slice(1), s.players[0]]; };
 const act = {
-  allgames: () => keep('darts:allgames', keep('darts:allgames') ? null : '1'),
   // menu and picking players
   full: () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -6963,6 +6977,8 @@ function sxCheckouts(ps) {
     <div class="sxbody"><div class="sxrows">${rows}</div></div><div class="sxrecent">${recent}</div>`;
 }
 const ICON_TARGET = '<svg viewBox="0 0 32 32"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="5.5"/><path d="M15 17L26 6M22 5v5h5"/></svg>';
+const ICON_CLOUD = '<svg viewBox="0 0 32 32"><path d="M9 24a6 6 0 1 1 1-12a8 8 0 0 1 15 2a5 5 0 0 1-1 10zM16 22v-8M12.500 17.500L16 14l3.500 3.500"/></svg>';
+const ICON_FULL = '<svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7"/></svg>';
 const ICON_BARS = '<svg viewBox="0 0 32 32"><path d="M5 27V17h5v10M13.5 27V10h5v17M22 27V5h5v22M3 28h26"/></svg>';
 function statsScreen() {
   const games = load501(), pick = s.spick || [0], tab = s.stab || 'overview';
@@ -7002,7 +7018,7 @@ function statsScreen() {
       : at === 1 ? sxHeat(ps) : at === 2 ? sxScoring(ps) : at === 3 ? sxCheckouts(ps) : sxOverview(ps, games);
     body = `${tabs}<div class="sxpanel">${page}</div>`;
   }
-  return `<div class="sx"><nav class="sxrail">${btn('menu', ICON_TARGET, '', 'aria-label="Games"')}${btn('stab:overview', ICON_BARS, 'on', 'aria-label="Stats"')}</nav>
+  return `<div class="sx"><nav class="sxrail">${btn('menu', ICON_TARGET, '', 'aria-label="Games"')}${btn('stab:overview', ICON_BARS, 'on', 'aria-label="Stats"')}${btn('online', ICON_CLOUD, '', `aria-label="${backupLabel()}"`)}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', ICON_FULL, '', 'aria-label="Full screen"') : ''}</nav>
     <div class="sxmain"><div class="sxtop"><h1>501 Stats<i></i></h1><div class="stpick">${pills}${mBtn}</div>${btn('menu', 'Menu', 'white')}</div>${warn}${body}</div></div>`;
 }
 
@@ -7649,8 +7665,8 @@ const screens = {
       .map((i, k) => [first.length + 1 + k, nm(i), s.gone[i] ? broke : gbp(tyWorth(i))]);
     return finale({ art: tyTrophy(), names: first.map(nm), line: `${first.length > 1 ? 'tie' : 'is the park tycoon'} with ${gbp(tyWorth(s.champ))}!`, rest, again: 'Play again' });
   },
-  menu: () => `<div class="bar"><div class="mtitle"><h1>Choose a game</h1><p class="ver">Version ${VERSION} · ${BUILT} · ${collected().toLocaleString()} darts saved</p></div>${btn('allgames', keep('darts:allgames') ? 'Scroll' : 'Show all', 'line')}${btn('stats', 'Stats', 'line')}${btn('online', backupLabel(), 'line')}${document.fullscreenEnabled && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches ? btn('full', 'Full screen', 'line') : ''}</div>
-    <div class="games${keep('darts:allgames') ? ' all' : ''}" style="--cols:${Math.ceil(Object.keys(GAMES).length / 3)}">${Object.entries(GAMES).map(([id, g]) => `<div class="gtile">${btn('game:' + id, `${ICON[id]}<span><b>${g.name}</b>${g.sub}</span>`, 'white', off(!g.ready))}<button class="ginfo" data-a="info:${id}" aria-label="How to play ${g.name}">i</button></div>`).join('')}</div>`,
+  menu: () => `<div class="hub"><header><img src="menu/crest.webp" alt=""><div><h1>Choose a game</h1><p class="ver">Version ${VERSION} • ${BUILT} • ${collected().toLocaleString()} darts saved</p></div>${btn('stats', `${ICON_BARS}Stats`, 'hubstats')}</header>
+    <div class="games">${Object.entries(GAMES).map(([id, g]) => btn('game:' + id, `${id === 'x01' ? '<video class="art" autoplay loop muted playsinline poster="menu/x01.jpg"><source src="menu/x01.mp4" type="video/mp4"><source src="menu/x01.webm" type="video/webm"></video>' : `<img class="art" src="menu/${id}.webp" alt="">`}<b>${g.name}</b>`, '', off(!g.ready))).join('')}</div></div>`,
 
   info: () => { const g = GAMES[s.infoid], list = RULES[s.infoid] || [], inGame = s.infoback && s.infoback !== 'menu', compact = list.join(' ').length > 260 ? ' compact' : ''; return `<div class="bar"><h1>How to play: ${g.name}</h1>${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back' : 'Menu', 'line')}</div><div class="infocard${compact}"><div class="infoicon">${ICON[s.infoid]}</div><ul>${list.map((l) => `<li>${l}</li>`).join('')}</ul></div><div class="foot ${inGame ? '' : 'half'}">${btn(inGame ? 'infoback' : 'menu', inGame ? 'Back to game' : 'Back', inGame ? 'yellow' : 'line undo')}${inGame ? '' : btn('game:' + s.infoid, 'Play ' + g.name, 'yellow')}</div>`; },
   stats: statsScreen,
@@ -7663,7 +7679,7 @@ const screens = {
   pick: () => {
     const g = GAMES[s.game], n = s.players.length, ok = n >= g.min;
     const ask = g.max === 2 ? 'pick 2 players' : s.game === 'killer' ? (n ? `${n} playing` : 'how many are playing?') : "who's playing?";
-    return `<div class="bar mid1"><h1>${g.name}: ${ask}</h1></div>
+    return `<div class="bar mid1"><h1>${g.name}: ${ask}</h1>${btn('info:' + s.game, 'How to play', 'line')}</div>
       <div class="people">${FAMILY.map((name, i) => { const k = s.players.indexOf(i); return btn('pick:' + i, `${name}<small>${k < 0 ? 'Tap to pick' : s.game === 'x01' ? 'Throws ' + nth(k + 1) : 'Playing'}</small>`, k >= 0 ? 'yellow' : '', `aria-pressed="${k >= 0}" ${off(k < 0 && n >= g.max)}`); }).join('')}</div>
       <div class="foot three">${btn('menu', 'Menu', 'line undo')}${btn('go', s.game === 'x01' ? 'Start game' : 'Next', 'white', off(!ok))}${btn('nobody', 'Clear', 'line undo', off(!n))}</div>`;
   },
