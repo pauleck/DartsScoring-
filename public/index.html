@@ -77,6 +77,8 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .x501 .numbox .num,.fin .x501 .numbox .num{font-size:min(calc(var(--u)*360),68cqw)}
 .x501 .hero .out{position:absolute;z-index:2;left:calc(var(--u)*10);right:calc(var(--u)*10);bottom:calc(var(--u)*10);width:auto}
 .x501 .prog{position:relative;z-index:1;flex:1.35;min-width:0;display:flex;flex-direction:column;padding:calc(var(--u)*10) calc(var(--u)*8) calc(var(--u)*6);}
+.x501 .spark{flex:0 1 calc(var(--u)*100);min-width:0;height:calc(var(--u)*56)}.x501 .obanner{gap:calc(var(--u)*10)}.x501 .pbanner .name,.x501 .obanner .oppwho,.x501 .obanner .odiv,.x501 .obanner>b{flex:none}.x501 .obanner .d501{white-space:nowrap}.x501 .pbanner .spark{margin-left:auto}
+.x501 .spark path{stroke:rgba(255,255,255,.28);stroke-width:1.5}.x501 .spark polyline{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
 .x501 .prog p{margin:calc(var(--u)*4) 0;display:flex;justify-content:center;gap:calc(var(--u)*22);font-size:calc(var(--u)*24);font-weight:600}
 .x501 .prog i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.3em}
 .x501 .prog svg{flex:1;min-height:0;width:100%}
@@ -1715,7 +1717,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '25.6', BUILT = 'Jan 1, 2027, 2:26 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '25.7', BUILT = 'Jan 1, 2027, 2:27 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -1957,9 +1959,7 @@ function endTurn() {
 }
 
 /* The small graph beside the 501 score: what each player had left, against the darts they have thrown */
-function progress501(g, colors) {
-  const who = [s.turn, 1 - s.turn];
-  const lines = who.map((p) => {
+function series501(g, p) {
     const pts = [[0, START]]; let darts = 0;
     (s.rec?.turns || []).filter((t) => t.p === p).forEach((t, k) => {
       const i = s.log.map((l, j) => [l, j]).filter(([l]) => l.player === p)[k]?.[1];
@@ -1969,7 +1969,17 @@ function progress501(g, colors) {
     });
     if (p === s.turn && s.shots.length && s.champ === null) pts.push([darts + s.shots.length, g.bust ? g.start : g.left]);
     return pts;
-  });
+}
+// one player's line on its own, for beside their name in the top bar
+function spark501(g, p, color) {
+  const pts = series501(g, p), last = Math.max(15, pts[pts.length - 1][0]);
+  const xy = pts.map(([d, v]) => [4 + 152 * d / last, 56 - 52 * v / START]);
+  const [ex, ey] = xy[xy.length - 1];
+  return `<svg class="spark" viewBox="0 0 160 60" aria-hidden="true"><path d="M4 56H156"/><polyline points="${xy.join(' ')}" stroke="${color}"/><circle cx="${ex}" cy="${ey}" r="4.5" fill="${color}"/></svg>`;
+}
+function progress501(g, colors) {
+  const who = [s.turn, 1 - s.turn];
+  const lines = who.map((p) => series501(g, p));
   const max = Math.max(15, Math.ceil(Math.max(...lines.map((l) => l[l.length - 1][0])) / 5) * 5);
   // a taller drawing on the squarer iPad screen, so the graph fills its panel
   const H = innerWidth / innerHeight < 1.8 ? 380 : 270, B = H - 40;
@@ -7906,9 +7916,9 @@ const screens = {
     const kCls = s.kind === 2 ? ' k-dbl' : s.kind === 3 ? ' k-tri' : '';
     return `<div class="x501${kCls}" style="${themeStyle}">
       <div class="top">
-        <div class="pbanner">${snlDartboardSvg({ classic: true, cls: 'x501emblem' })}<i class="pbar"></i><h1 class="name">${nm(s.turn)}</h1></div>
+        <div class="pbanner">${snlDartboardSvg({ classic: true, cls: 'x501emblem' })}<i class="pbar"></i><h1 class="name">${nm(s.turn)}</h1>${spark501(g, s.turn, act.bar)}</div>
         <div class="mini">${btn('leave', 'Menu', '')}<i class="x501sep"></i>${btn('unshot', 'Undo dart', 'x501udart', off(!s.shots.length))}${btn('undo', 'Undo', '', off(!s.log.length))}<i class="x501sep"></i>${btn('view:graph', `${graphIcon}Graph`, 'x501graph')}</div>
-        <div class="obanner"><div class="oppwho"><strong>${nm(them)}</strong><small class="d501">${dLabel(dCount(them))}</small></div><i class="odiv"></i><b>${s.scores[them]}</b></div>
+        <div class="obanner">${spark501(g, them, opp.bar)}<div class="oppwho"><strong>${nm(them)}</strong><small class="d501">${dLabel(dCount(them))}</small></div><i class="odiv"></i><b>${s.scores[them]}</b></div>
       </div>
       <div class="mid">
         <div class="left"><div class="hero"><div class="numbox"><div class="num">${g.bust ? g.start : g.left}</div></div>${progress501(g, [act.bar, opp.bar])}${out}</div>${dartSlots}${saveBtn}</div>
