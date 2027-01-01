@@ -4,5 +4,6 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public" },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "darts", "database_id": "4f0e6f6e-cc8b-42e5-bd31-87918fb98083", "migrations_dir": "migrations" }]
 }

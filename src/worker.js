@@ -87,7 +87,7 @@ async function getGames(db) {
   const [gRes, gpRes, dRes] = await db.batch([
     db.prepare(`SELECT g.id, g.started_at, g.ended_at, g.app_version, w.name AS winner
       FROM games g LEFT JOIN players w ON w.id = g.winner_id
-      WHERE g.type = '501' ORDER BY g.started_at DESC LIMIT 200`),
+      WHERE g.type = '501' ORDER BY g.started_at DESC LIMIT 1000`),
     db.prepare(`SELECT gp.game_id, gp.seat, p.name
       FROM game_players gp JOIN players p ON p.id = gp.player_id
       JOIN games g ON g.id = gp.game_id WHERE g.type = '501'

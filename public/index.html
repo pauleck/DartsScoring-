@@ -947,6 +947,18 @@ button:disabled .new{background:var(--yel)}
 .sxrail svg{width:100%;height:100%;fill:none;stroke:#9AA1AC;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sx .sxrail button.on{background:#20242C}.sxrail .on svg{stroke:#4DA6FF}
 .sxmain .stwarn{padding:calc(var(--u)*6) calc(var(--u)*18);font-size:calc(var(--u)*24)}.sx .sxmain .stwarn button{height:calc(var(--u)*46);font-size:calc(var(--u)*24)}
+.sxload{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*30);padding:0 calc(var(--u)*70)}
+.sxload p{margin:0;font-size:calc(var(--u)*40);font-weight:800;color:#F5AB14}
+.sxlane{position:relative;width:100%;height:calc(var(--u)*130)}
+.sxlane::before,.sxfill{content:'';position:absolute;left:0;top:calc(50% - var(--u)*9);height:calc(var(--u)*18);border-radius:99px;background:#2C2F36;right:calc(var(--u)*65)}
+.sxfill{right:auto;background:linear-gradient(90deg,#17B885,#F5AB14,#E0312B);animation:sxfill 6s cubic-bezier(.15,.7,.3,1) forwards}
+.sxdart{position:absolute;top:calc(50% - var(--u)*30);width:calc(var(--u)*180);height:calc(var(--u)*60);z-index:2;animation:sxfly 6s cubic-bezier(.15,.7,.3,1) forwards}.sxdart svg,.sxtarget svg{display:block;width:100%;height:100%}
+.sxtarget{position:absolute;right:0;top:0;width:calc(var(--u)*130);height:calc(var(--u)*130)}
+.sxload.hit .sxfill{animation:none;width:calc(100% - var(--u)*65)}.sxload.hit .sxdart{animation:none;left:calc(100% - var(--u)*245)}.sxload.hit .sxtarget{animation:sxthud .4s ease-out}
+@keyframes sxfill{from{width:0}to{width:calc(82% - var(--u)*65)}}
+@keyframes sxfly{from{left:calc(var(--u)*-60)}to{left:calc(82% - var(--u)*245)}}
+@keyframes sxthud{30%{transform:scale(1.18) rotate(6deg)}}
+.sxask{flex-direction:column;gap:calc(var(--u)*30)}.sx .sxask button{height:calc(var(--u)*90);padding:0 calc(var(--u)*44);font-size:calc(var(--u)*36)}
 .sxmain{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*12);padding:calc(var(--u)*18) calc(var(--u)*24)}
 .sxtop{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12)}
 .sxtop h1{margin:0;font-size:calc(var(--u)*46);white-space:nowrap}.sxtop h1 i{display:inline-block;width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;background:#3DDC6B;vertical-align:top}
@@ -1568,7 +1580,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.23', BUILT = 'Jan 1, 2027, 10:47 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '24.0', BUILT = 'Jan 1, 2027, 10:52 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1628,11 +1640,25 @@ const nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] || 'th');
 const STORE = 'darts:game:';
 const stamp = () => new Date().toISOString();
 function saveGame() {
+  if (s.rec.game === '501') return save501();
   s.rec.rev = (s.rec.rev || 0) + 1;                       // so the backup knows this copy is newer
   try {
-    if (s.rec.turns.length || s.rec.id in sent()) localStorage.setItem(STORE + s.rec.id, JSON.stringify(s.rec)); else localStorage.removeItem(STORE + s.rec.id);
+    if (s.rec.turns.length) localStorage.setItem(STORE + s.rec.id, JSON.stringify(s.rec)); else localStorage.removeItem(STORE + s.rec.id);
     s.unsaved = false;
   } catch { s.unsaved = true; }   // storage full or blocked: the game carries on
+}
+/* 501 goes to the database and nowhere else. A finished match waits in the outbox only until the database has it,
+   so a dropped connection or a closed app loses nothing. The stats never read the outbox. */
+const OUT = 'darts:outbox';
+let outbox = (() => { try { return JSON.parse(localStorage.getItem(OUT) || '{}'); } catch { return {}; } })();
+const keepOutbox = () => { try { if (Object.keys(outbox).length) localStorage.setItem(OUT, JSON.stringify(outbox)); else localStorage.removeItem(OUT); s.unsaved = false; } catch { s.unsaved = true; } };
+function save501() {
+  const r = s.rec;
+  if (r.ended) { r.queued = true; outbox[r.id] = JSON.parse(JSON.stringify(r)); }
+  else if (r.queued) outbox[r.id] = { id: r.id, turns: [] };          // the win was undone: take it out again
+  else return;                                                        // still being played
+  keepOutbox();
+  if (!r.ended) backup();
 }
 function newRecord() {
   s.tied = s.off = null; s.offlog = []; s.bulls = [];
@@ -1648,14 +1674,14 @@ function closeRecord(winner) { s.rec.ended = stamp(); s.rec.winner = FAMILY[s.pl
 function uncollect() { s.rec.turns.pop(); s.rec.ended = s.rec.winner = null; saveGame(); }
 function collected() {
   let n = 0;
-  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(STORE)) n += JSON.parse(localStorage.getItem(k)).turns.reduce((a, t) => a + (t.darts?.length ?? 3), 0); } } catch { /* storage blocked */ }
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(STORE)) n += (JSON.parse(localStorage.getItem(k)).game === '501' ? [] : JSON.parse(localStorage.getItem(k)).turns).reduce((a, t) => a + (t.darts?.length ?? 3), 0); } } catch { /* storage blocked */ }
   return n;
 }
 
 /* ================= online backup =================
    Copies 501 matches from this device to the database, when a match ends, on the menu, and when the internet returns.
    The iPad keeps its own copy, so a match played offline is simply sent later. */
-const PASS = 'darts:passcode', SENT = 'darts:sent', HCOLS_KEY = 'darts:hcolors';
+const PASS = 'darts:passcode', HCOLS_KEY = 'darts:hcolors';
 const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { return null; } };
 function loadSavedColors() {
   try { return JSON.parse(keep(HCOLS_KEY) || '{}') || {}; } catch { return {}; }
@@ -1692,62 +1718,52 @@ async function syncColorsDB() {
     }
   } catch { /* offline */ }
 }
-const sent = () => JSON.parse(keep(SENT) || '{}');           // { game id: last rev the database has }
-function waiting() {
-  const done = sent(), list = [];
-  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(STORE)) { const g = JSON.parse(localStorage.getItem(k)); if (g.game === '501' && done[g.id] !== (g.rev || 0)) list.push(g); } } } catch { /* storage blocked */ }
-  return list.sort((a, b) => a.id < b.id ? -1 : 1);
-}
+const waiting = () => Object.values(outbox);
 const online = { busy: false, problem: '', total: null };
 const api = (path, options = {}) => fetch('/api/' + path, { ...options, headers: { authorization: 'Bearer ' + encodeURIComponent(keep(PASS) || '') }, signal: AbortSignal.timeout(15000) });
-async function syncGamesDB() {
-  if (!keep(PASS)) return;
+// The stats are read fresh from the database every time they are opened
+async function loadStats() {
+  if (!keep(PASS)) { s.sdb = { state: 'nopass' }; return; }
+  const mine = s.sdb = { state: 'loading', games: [] }, t0 = Date.now();
+  const show = () => { if (s.sdb === mine && s.screen === 'stats') draw(); };
   try {
+    await backup();                                                   // send anything waiting first
     const res = await api('games');
-    if (!res.ok) return;
-    const data = await res.json();
-    const remote = data?.games || [];
-    const done = sent();
-    let changed = false;
-    for (const rg of remote) {
-      if (!rg || !rg.id || rg.game !== '501' || !rg.turns?.length) continue;
-      let loc = null;
-      try { loc = JSON.parse(localStorage.getItem(STORE + rg.id) || 'null'); } catch { loc = null; }
-      const takeRemote = !loc
-        || (!loc.winner && !!rg.winner)
-        || ((rg.turns?.length || 0) > (loc.turns?.length || 0) && !loc.winner);
-      if (takeRemote) {
-        const rev = Math.max(loc?.rev || 1, 1);
-        const copy = { ...rg, rev };
-        try { localStorage.setItem(STORE + rg.id, JSON.stringify(copy)); } catch { /* ignore */ }
-        done[rg.id] = rev;
-        changed = true;
-      }
-    }
-    if (changed) {
-      keep(SENT, JSON.stringify(done));
-      if (s.screen === 'stats' || s.screen === 'menu') draw();
-    }
-  } catch { /* offline */ }
+    if (!res.ok) throw new Error(problemFor(res.status));
+    mine.games = ((await res.json()).games || []).filter((g) => g.winner);
+    await new Promise((done) => setTimeout(done, Math.max(0, 900 - (Date.now() - t0))));   // long enough to see the dart fly
+    mine.state = 'hit'; show();
+    await new Promise((done) => setTimeout(done, 450));
+    mine.state = 'ok';
+  } catch (e) {
+    mine.state = 'error';
+    mine.error = e instanceof TypeError || e.name === 'TimeoutError' ? 'No connection' : e.message;
+  }
+  show();
 }
-async function backup() {
-  if (!keep(PASS) || online.busy) return showBackup();
+let sending = null;
+function backup() {
+  // one send at a time; anyone who asks meanwhile waits for the same one
+  return sending ||= send().finally(() => { sending = null; });
+}
+async function send() {
+  if (!keep(PASS)) return showBackup();
   online.busy = true; showBackup();
   try {
     let ok = true;
-    for (const g of waiting()) {
-      const res = await api('games/' + encodeURIComponent(g.id).replaceAll('%3A', ':'), { method: 'PUT', body: JSON.stringify(g) });
-      if (!res.ok && res.status !== 400) { online.problem = problemFor(res.status); ok = false; break; }
-      if (res.status === 400) console.warn('Match not accepted', g.id, await res.text());
-      const done = sent(); done[g.id] = g.rev || 0; keep(SENT, JSON.stringify(done));
-      if (!g.turns.length) keep(STORE + g.id, null);
+    const refused = new Set();
+    for (let g; (g = waiting().find((w) => !refused.has(w.id)));) {
+      const body = JSON.stringify(g);
+      const res = await api('games/' + encodeURIComponent(g.id).replaceAll('%3A', ':'), { method: 'PUT', body });
+      if (res.status === 400) { refused.add(g.id); console.warn('Match not accepted', g.id, await res.text()); continue; }
+      if (!res.ok) { online.problem = problemFor(res.status); ok = false; break; }
+      if (JSON.stringify(outbox[g.id]) === body) { delete outbox[g.id]; keepOutbox(); }   // unless it changed on the way
     }
     if (ok) { const res = await api('status'); online.problem = res.ok ? '' : problemFor(res.status); if (res.ok) online.total = await res.json(); }
-    if (ok) { await syncColorsDB(); await syncGamesDB(); }
+    if (ok) await syncColorsDB();
   } catch { online.problem = 'No connection. It will try again'; }
   online.busy = false; showBackup();
 }
-const problemFor = (status) => status === 401 ? 'Wrong passcode' : status === 503 ? 'The database is not set up yet' : 'The site had a problem. It will try again';
 const backupLabel = () => { const n = waiting().length; return !keep(PASS) ? 'Set up backup' : online.busy ? 'Backing up' : online.problem === 'Wrong passcode' ? 'Wrong passcode' : n || online.problem ? 'Not backed up' : 'Backed up'; };
 const backupLine = () => {
   const n = waiting().length, some = `${n} match${n === 1 ? '' : 'es'} waiting`;
@@ -1756,7 +1772,7 @@ const backupLine = () => {
 };
 function showBackup() {   // update the words only, so typing and the menu icons are not disturbed
   const b = app.querySelector('[data-a="online"]'), p = document.getElementById('backup');
-  if (b) b.textContent = backupLabel();
+  if (b?.closest('.sxrail')) b.setAttribute('aria-label', backupLabel()); else if (b) b.textContent = backupLabel();   // the stats rail shows an icon
   if (p) p.textContent = backupLine();
 }
 
@@ -5171,37 +5187,18 @@ const act = {
   menu: () => { s.screen = 'menu'; s.log = []; backup(); },
   info: (id) => { s.infoback = s.screen === 'menu' ? 'menu' : s.screen; s.infoid = id; s.screen = 'info'; },
   infoback: () => { s.screen = s.infoback || 'menu'; },
-  stats: () => { s.spick = s.spick || [0]; s.stab = 'overview'; s.screen = 'stats'; syncGamesDB(); },
+  stats: () => { s.spick = s.spick || [0]; s.stab = 'overview'; s.screen = 'stats'; s.sure = null; loadStats(); },
+  sretry: () => { loadStats(); },
   stab: (v) => { s.stab = v; },
   spick: (i) => { i = Number(i); const cur = s.spick || []; if (cur.includes(i)) s.spick = cur.filter((x) => x !== i); else if (cur.length < 2) s.spick = [...cur, i]; else s.spick = [cur[1], i]; if (s.stab === 'matches') s.stab = 'overview'; },
   hwho: (n) => { const h = s.hhide || []; s.hhide = h.includes(n) ? h.filter((x) => x !== n) : [...h, n]; },
   hdbl: (v) => { s.hdbl = !!v; },
-  setwin: (arg) => {
-    const [mi, seat] = arg.split('_').map(Number);
-    const id = s.matchIds?.[mi]; if (!id) return;
-    try {
-      const g = JSON.parse(localStorage.getItem(STORE + id) || 'null');
-      if (!g || !g.players?.[seat]) return;
-      g.winner = g.players[seat];
-      g.ended = g.ended || stamp();
-      g.rev = (g.rev || 0) + 1;
-      localStorage.setItem(STORE + id, JSON.stringify(g));
-      backup();
-    } catch { /* ignore */ }
-  },
   delmatch: (mi) => {
-    const id = s.matchIds?.[Number(mi)]; if (!id) return;
-    try {
-      const g = JSON.parse(localStorage.getItem(STORE + id) || 'null');
-      if (!g) return;
-      if (id in sent()) {
-        g.turns = []; g.ended = null; g.winner = null; g.rev = (g.rev || 0) + 1;
-        localStorage.setItem(STORE + id, JSON.stringify(g));
-        backup();
-      } else {
-        localStorage.removeItem(STORE + id);
-      }
-    } catch { /* ignore */ }
+    const id = load501()[Number(mi)]?.g.id; if (!id) return;
+    if (s.sure !== id) { s.sure = id; return; }                       // first tap asks, second deletes
+    s.sure = null;
+    outbox[id] = { id, turns: [] }; keepOutbox();
+    loadStats();
   },
   saveleave: () => { endTurn(); s.screen = 'menu'; s.log = []; backup(); },
   online: () => { s.screen = 'online'; },
@@ -6788,29 +6785,7 @@ function resolve501(g) {
   const winner = rawW ? (g.players.find((n) => n.toLowerCase() === String(rawW).toLowerCase()) || rawW) : null;
   return { g, winner, finished: !!winner, left, darts, scored, best, t60, t100, t180, totalDarts: darts[0] + darts[1] };
 }
-function load501() {
-  const out = [];
-  let repaired = false;
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith(STORE)) {
-        const g = JSON.parse(localStorage.getItem(k));
-        if (g && g.game === '501' && g.turns && g.turns.length) {
-          const r = resolve501(g);
-          if (!g.winner && r.winner) {
-            g.winner = r.winner; g.ended = g.ended || stamp(); g.rev = (g.rev || 0) + 1;
-            localStorage.setItem(k, JSON.stringify(g));
-            repaired = true;
-          }
-          out.push(r);
-        }
-      }
-    }
-  } catch { /* storage blocked */ }
-  if (repaired) backup();
-  return out.sort((a, b) => String(b.g.started || '').localeCompare(String(a.g.started || '')));
-}
+const load501 = () => (s.sdb?.games || []).map(resolve501).sort((a, b) => String(b.g.started || '').localeCompare(String(a.g.started || '')));
 function player501(games, name) {
   let played = 0, finished = 0, wins = 0, darts = 0, scored = 0, best = 0, t60 = 0, t100 = 0, t180 = 0;
   for (const r of games) {
@@ -6930,9 +6905,9 @@ function sxOverview(ps, games) {
   const two = ps.length === 2, h = two ? h2h501(games, ps[0].name, ps[1].name) : null;
   const top = Math.max(60, ...ps.map((p) => p.avg)) * 1.25;
   const gauge = (p, i) => `<svg class="sxgauge c${i}" viewBox="0 0 140 130"><path class="bg" pathLength="100" d="M31 115A60 60 0 1 1 109 115"/>${p.avg ? `<path class="fg" pathLength="100" stroke-dasharray="${(p.avg / top * 100).toFixed(1)} 100" d="M31 115A60 60 0 1 1 109 115"/>` : ''}<text x="70" y="76" class="v">${sxNum(p.avg, 1)}</text><text x="70" y="100" class="l">3-Dart Avg</text></svg>`;
-  const head = two ? `<div class="sxhead"><span>Head-to-head</span><span>${h.finished} finished${h.unfinished ? ` · ${h.unfinished} unfinished` : ''}</span></div>
+  const head = two ? `<div class="sxhead"><span>Head-to-head</span><span>${h.finished} finished</span></div>
       <div class="sxvs"><div>${sxDisc(ps[0], 0)}<strong>${ps[0].name}</strong><b>${h.wa}</b></div><span>VS</span><div><b>${h.wb}</b><strong>${ps[1].name}</strong>${sxDisc(ps[1], 1)}</div></div>`
-    : `<div class="sxhead"><span>${ps[0].name}</span><span>${ps[0].finished} finished${ps[0].unfinished ? ` · ${ps[0].unfinished} unfinished` : ''}</span></div>
+    : `<div class="sxhead"><span>${ps[0].name}</span><span>${ps[0].finished} finished</span></div>
       <div class="sxvs"><div>${sxDisc(ps[0], 0)}<strong>${ps[0].name}</strong></div><div><strong>${ps[0].wins} win${ps[0].wins === 1 ? '' : 's'}</strong></div></div>`;
   const rows = [
     sxRow('3-Dart Avg', ps, (p) => p.avg, (x) => sxNum(x, 1), false, 100), sxRow('First 9 Avg', ps, (p) => p.f9, (x) => sxNum(x, 1), false, 100),
@@ -6975,31 +6950,37 @@ function sxCheckouts(ps) {
   return `<div class="sxhead"><span>Finishing</span><span>Legs won by checking out: ${ps.map((p) => p.name + ' ' + p.legs).join(' · ')}</span></div>
     <div class="sxbody"><div class="sxrows">${rows}</div></div><div class="sxrecent">${recent}</div>`;
 }
+const sxBoard = '<svg viewBox="-50 -50 100 100"><circle r="48" fill="#111316" stroke="#3A3E46" stroke-width="2"/>' +
+  [42, 31, 20].map((r, i) => `<circle r="${r}" fill="none" stroke="${i % 2 ? '#1FA04B' : '#E0312B'}" stroke-width="5"/>`).join('') + '<circle r="10" fill="#1FA04B"/><circle r="4.5" fill="#E0312B"/></svg>';
+const sxDart = '<svg viewBox="0 0 120 40"><path d="M2 6L26 17H40V23H26L2 34L12 20Z" fill="#F5AB14"/><rect x="34" y="17.5" width="30" height="5" rx="2" fill="#C9CFD8"/><rect x="60" y="15" width="34" height="10" rx="4" fill="#8F98A6"/><path d="M68 15v10M74 15v10M80 15v10M86 15v10" stroke="#5B6370" stroke-width="2"/><path d="M94 18L119 20L94 22Z" fill="#E8ECF2"/></svg>';
+const sxLoading = (hit) => `<div class="sxload${hit ? ' hit' : ''}" role="progressbar" aria-label="Loading stats"><div class="sxlane"><div class="sxfill"></div><div class="sxdart">${sxDart}</div><div class="sxtarget">${sxBoard}</div></div><p>${hit ? 'Bullseye!' : 'Loading stats…'}</p></div>`;
 const ICON_TARGET = '<svg viewBox="0 0 32 32"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="5.5"/><path d="M15 17L26 6M22 5v5h5"/></svg>';
 const ICON_CLOUD = '<svg viewBox="0 0 32 32"><path d="M9 24a6 6 0 1 1 1-12a8 8 0 0 1 15 2a5 5 0 0 1-1 10zM16 22v-8M12.500 17.500L16 14l3.500 3.500"/></svg>';
 const ICON_FULL = '<svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7"/></svg>';
 const ICON_BARS = '<svg viewBox="0 0 32 32"><path d="M5 27V17h5v10M13.5 27V10h5v17M22 27V5h5v22M3 28h26"/></svg>';
 function statsScreen() {
   const games = load501(), pick = s.spick || [0], tab = s.stab || 'overview';
-  s.matchIds = games.map((r) => r.g.id);
   const total501Darts = games.reduce((a, r) => a + r.totalDarts, 0);
-  const unfin = games.filter((r) => !r.finished).length;
+  const db = s.sdb || { state: 'loading' };
   const pills = FAMILY.map((name, i) => btn('spick:' + i, name, pick.includes(i) ? 'yellow' : 'line', `aria-pressed="${pick.includes(i)}"`)).join('');
-  const mBtn = btn('stab:' + (tab === 'matches' ? 'overview' : 'matches'), `Matches (${games.length})`, tab === 'matches' ? 'yellow' : 'line');
-  const warn = unfin ? `<div class="stwarn"><span>${unfin} match${unfin === 1 ? '' : 'es'} ended without a saved winner — tap Matches to set who won.</span>${btn('stab:matches', 'Set winners', 'line')}</div>` : '';
+  const mBtn = btn('stab:' + (tab === 'matches' ? 'overview' : 'matches'), db.state === 'ok' ? `Matches (${games.length})` : 'Matches', tab === 'matches' ? 'yellow' : 'line');
+  const n = waiting().filter((g) => g.turns.length).length;
+  const warn = n && db.state === 'ok' ? `<div class="stwarn"><span>${n} finished match${n === 1 ? ' is' : 'es are'} still waiting to reach the database.</span>${btn('sretry', 'Try again', 'line')}</div>` : '';
+  const ask = (text, a, label) => `<div class="stempty sxask"><span>${text}</span>${btn(a, label, 'yellow')}</div>`;
   let body = '';
-  if (tab === 'matches') {
+  if (db.state === 'nopass') body = `<div class="sxpanel">${ask('Enter the family passcode to see stats', 'online', 'Enter passcode')}</div>`;
+  else if (db.state === 'error') body = `<div class="sxpanel">${ask(`Couldn’t load stats. ${db.error}`, 'sretry', 'Try again')}</div>`;
+  else if (db.state !== 'ok') body = `<div class="sxpanel">${sxLoading(db.state === 'hit')}</div>`;
+  else if (tab === 'matches') {
     const perP = FAMILY.map((n) => { const d = player501(games, n).darts; return d ? `${n}: <b>${d}</b>` : ''; }).filter(Boolean).join(' · ');
     const rows = games.map((r, mi) => {
       const [p0, p1] = r.g.players;
       const dt = fmtMatchDate(r.g.started);
-      const right = r.finished
-        ? `<span class="stmbadge">&#x1F3C6; ${r.winner} won</span>${btn('delmatch:' + mi, '×', 'stmdel', 'aria-label="Delete match"')}`
-        : `${btn(`setwin:${mi}_0`, `${p0} won`, 'yellow')}${btn(`setwin:${mi}_1`, `${p1} won`, 'white')}${btn('delmatch:' + mi, 'Delete', 'stmdel')}`;
-      return `<div class="stmrow${r.finished ? '' : ' unfin'}">
+      const right = `<span class="stmbadge">&#x1F3C6; ${r.winner} won</span>${btn('delmatch:' + mi, s.sure === r.g.id ? 'Tap again to delete' : '×', 'stmdel', 'aria-label="Delete match"')}`;
+      return `<div class="stmrow">
         <div class="stminfo">
           <strong>${p0} <small>(${r.left[0]} left · ${r.darts[0]} darts)</small> vs ${p1} <small>(${r.left[1]} left · ${r.darts[1]} darts)</small></strong>
-          <small>${dt ? dt + ' · ' : ''}${r.totalDarts} darts total${r.finished ? '' : ' · Unfinished (tap who won)'}</small>
+          <small>${dt ? dt + ' · ' : ''}${r.totalDarts} darts total</small>
         </div>
         <div class="stmact">${right}</div>
       </div>`;
