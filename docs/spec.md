@@ -20,7 +20,7 @@ Items marked *(assumed)* were not specified and need a yes or no.
 
 ## Players
 
-- The picking screen shows a tall card for each family member with an animated cartoon. Games all four can play also have an **All Players** button above the cards; 2-player games (501, Gridiron) do not
+- The picking screen shows a tall card for each family member with an animated cartoon. Tapping the game's picture and name at the top right opens its rules. Games all four can play also have an **All Players** button above the cards; 2-player games (501, Gridiron) do not
 
 - Choose saved players or type a new name when starting a game
 - Names are stored in an online database
