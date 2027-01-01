@@ -1447,7 +1447,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .games.all button:first-child{gap:calc(var(--u)*4);min-height:0;min-width:0;padding:calc(var(--u)*10) calc(var(--u)*8);border-radius:calc(var(--u)*22);border-width:calc(var(--u)*4) !important}
 .games.all span{font-size:0}
 .games.all b{margin:0;font-size:calc(var(--u)*30);line-height:1.05}
-.games.all .ginfo{left:calc(var(--u)*8);top:calc(var(--u)*8);bottom:auto;width:calc(var(--u)*42);height:calc(var(--u)*42);font-size:calc(var(--u)*26)}
+.games.all .ginfo{display:none}
 .games button[data-a="game:duel"]{background:linear-gradient(160deg,#5B1A8E,#1E0838);border-color:#FF3D8B;color:#FFD84A}
 .i-duel .mugL,.i-duel .mugR{transform-box:fill-box;transform-origin:50% 100%;animation:clinkL 1.8s ease-in-out infinite}.i-duel .mugR{animation-name:clinkR}
 .i-duel .clink{animation:flash 1.8s ease-in-out infinite}
@@ -1520,7 +1520,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.15', BUILT = 'Jan 1, 2027, 10:18 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.16', BUILT = 'Jan 1, 2027, 10:21 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
