@@ -246,11 +246,6 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*26);font-size:calc(var(--u)*46)}
 .side h1{font-size:calc(var(--u)*110)}.side .need{font-size:calc(var(--u)*84);margin-bottom:calc(var(--u)*30)}
 .side .big{margin-top:calc(var(--u)*50)}.side p{white-space:nowrap}
-.plot{flex:1;min-height:0}.plot svg{width:100%;height:100%}
-.plot text{font-size:32px;font-weight:600;fill:var(--mut)}.plot .tag{font-size:56px;font-weight:700;fill:#fff}.plot .top{fill:var(--grn)}
-.gbar .seg{gap:0}.gbar .seg button:first-child{border-radius:calc(var(--u)*18) 0 0 calc(var(--u)*18)}.gbar .seg button:last-child{border-radius:0 calc(var(--u)*18) calc(var(--u)*18) 0}.gbar .seg{margin-right:calc(var(--u)*20)}
-.plot .bit{font-size:34px;font-weight:700;fill:#0A0A0A}.plot .plus{font-size:64px;font-weight:700;fill:#fff}.plot .grid{stroke:#383E42;stroke-width:2}.plot{margin:0 calc(var(--u)*-8) calc(var(--u)*-12)}.gbar{height:calc(var(--u)*76)}.gbar h1{font-size:calc(var(--u)*54)}.gbar div{display:flex;gap:calc(var(--u)*16);height:100%}.gbar button{height:100%;width:calc(var(--u)*170);font-size:calc(var(--u)*40);border-radius:calc(var(--u)*18)}
-.plot .ln{fill:none;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
 .race4 .sub>i{flex:1;height:calc(var(--u)*14);border-radius:9px;background:#454B50;overflow:hidden}.race4 .on .sub>i{background:#6B5E12}
 .race4 i i{display:block;height:100%;background:currentColor;border-radius:9px}
 .bar h1 small{margin-left:calc(var(--u)*12);font-size:calc(var(--u)*46);color:var(--mut)}
@@ -1571,6 +1566,35 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .hub .games button[data-a="game:tycoon"]{--a:#0d7882;--b:#0c5463;--c:#35b6c2}
 .hub .games button[data-a="game:duel"]{--a:#561887;--b:#3a115d;--c:#9b52d6}
 .bar.mid1:has(button){gap:calc(var(--u)*24)}.bar.mid1:has(button) h1{font-size:calc(var(--u)*54)}
+.gscene{position:relative;flex:1;min-height:0;display:flex;gap:calc(var(--u)*14);font-family:'Barlow Condensed','Avenir Next Condensed','Roboto Condensed',sans-serif-condensed,sans-serif;font-stretch:condensed;isolation:isolate}
+.gscene::before{content:'';position:absolute;inset:calc(var(--u)*-24);z-index:-1;background:linear-gradient(rgba(10,14,24,.3),rgba(10,14,24,.55)),url('menu/bg.jpg') center/cover}
+.gscene button{font-family:inherit}
+.grail{flex:none;width:calc(var(--u)*76);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*14);padding-top:calc(var(--u)*104)}
+.grail img{width:calc(var(--u)*66)}.grail button{width:calc(var(--u)*66);height:calc(var(--u)*66);padding:calc(var(--u)*10);border-radius:calc(var(--u)*18);background:rgba(30,58,100,.6);border:2px solid #3b82f6;box-shadow:0 0 calc(var(--u)*18) rgba(59,130,246,.6);color:#60a5fa}.grail button svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.gmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*14)}
+.gtop{flex:none;display:flex;align-items:center;gap:calc(var(--u)*12);height:calc(var(--u)*84)}
+.ghead{margin-right:auto;min-width:0;white-space:nowrap}.ghead h1{font-size:calc(var(--u)*54);line-height:1;margin:0}.ghead h1::after{content:'';display:inline-block;width:calc(var(--u)*150);height:calc(var(--u)*4);margin-left:calc(var(--u)*16);vertical-align:middle;background:linear-gradient(90deg,#38d6f5,transparent)}.ghead p{margin:0;font-size:calc(var(--u)*20);color:#a9b4c6}
+.gseg{display:flex;padding:calc(var(--u)*5);border-radius:calc(var(--u)*16);background:rgba(40,48,64,.75);border:1px solid rgba(255,255,255,.18)}
+.gseg button,.gtop .gbtn{height:calc(var(--u)*64);white-space:nowrap;min-width:calc(var(--u)*104);padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*12);border:0;background:none;color:#fff;font-size:calc(var(--u)*30);font-weight:700}
+.gseg button.on{background:linear-gradient(#ffd46b,#e9a21f);color:#231800;box-shadow:0 0 calc(var(--u)*20) rgba(255,190,50,.55)}
+.gtop .gbtn{background:rgba(40,48,64,.75);border:1px solid rgba(255,255,255,.18)}.gtop .gbtn.close{background:#fff;color:#111;box-shadow:0 0 calc(var(--u)*18) rgba(255,255,255,.4)}
+.plot{flex:1;min-height:0;border-radius:calc(var(--u)*20);background:rgba(16,22,36,.55);border:1px solid rgba(255,255,255,.16);padding:calc(var(--u)*6) calc(var(--u)*10)}.plot svg{width:100%;height:100%}
+.plot text{font-size:32px;font-weight:600;fill:#a9b4c6}.plot .tag{font-size:42px;font-weight:700;fill:#fff}.plot .chip{fill:rgba(14,26,46,.94);stroke-width:4}
+.plot .grid{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2}.plot .ln{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 7px currentColor)}
+.plot.added{display:flex;flex-direction:column;background:none;border:0;padding:0}
+.grows{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*18)}
+.grow{flex:1;min-height:0;max-height:calc(var(--u)*180);display:flex;align-items:stretch;gap:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*18);border-radius:calc(var(--u)*20);background:color-mix(in srgb,var(--c) 14%,rgba(20,28,44,.8));border:2px solid var(--c);box-shadow:0 0 calc(var(--u)*18) color-mix(in srgb,var(--c) 45%,transparent)}
+.gwho{flex:none;width:calc(var(--u)*230);display:flex;align-items:center;gap:calc(var(--u)*14)}.gwho img,.gwho i{height:80%;max-height:calc(var(--u)*88);aspect-ratio:1;border-radius:50%;border:3px solid var(--c);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:calc(var(--u)*34)}.gwho b{font-size:calc(var(--u)*48)}
+.gtrack{flex:1;min-width:0;display:flex;gap:calc(var(--u)*14);overflow-x:auto;scrollbar-width:none;padding:0 calc(var(--u)*14);border-radius:calc(var(--u)*14);background:rgba(0,0,0,.28)}.gtrack::-webkit-scrollbar{display:none}
+.gbox{flex:none;position:relative;width:calc(var(--u)*170);margin:calc(var(--u)*6) 0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:calc(var(--u)*14);border:2px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 32%,#141a2a);animation:gin .25s ease-out}
+.gbox small{font-size:calc(var(--u)*21);line-height:1;color:#dbe3f0}.gbox b{font-size:calc(var(--u)*58);line-height:1}.gbox span{position:absolute;top:calc(var(--u)*-8);right:calc(var(--u)*-8);font-size:calc(var(--u)*34)}
+.gbox.hot{background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 65%,#000));border:3px solid #ffd46b;box-shadow:0 0 calc(var(--u)*14) rgba(255,200,70,.5)}.gbox.hot b{color:#ffe08a;text-shadow:0 2px 4px #000}
+.gbox em{font-style:normal;font-weight:700;font-size:calc(var(--u)*19);line-height:1.1;color:#ffd46b;background:#3a2a08;border:1px solid #ffd46b;border-radius:calc(var(--u)*8);padding:0 calc(var(--u)*10);white-space:nowrap}
+.gsum{flex:none;width:calc(var(--u)*145);display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--u)*6);color:#fff}.gsum b{font-size:calc(var(--u)*62)}.gsum.top{color:#4ade80}.gdart{width:calc(var(--u)*40);height:calc(var(--u)*40)}
+.grows.n5 .gbox small,.grows.n6 .gbox small,.grows.n7 .gbox small,.grows.n8 .gbox small,.grows.n5 .gbox em,.grows.n6 .gbox em,.grows.n7 .gbox em,.grows.n8 .gbox em{display:none}
+.grows.n5,.grows.n6,.grows.n7,.grows.n8{gap:calc(var(--u)*8)}.grows.n5 .grow,.grows.n6 .grow,.grows.n7 .grow,.grows.n8 .grow{padding-block:calc(var(--u)*2)}.grows.n5 .gbox b,.grows.n6 .gbox b,.grows.n7 .gbox b,.grows.n8 .gbox b{font-size:calc(var(--u)*38)}.grows.n5 .gbox span,.grows.n6 .gbox span,.grows.n7 .gbox span,.grows.n8 .gbox span{font-size:calc(var(--u)*22)}
+.gfoot{flex:none;margin:calc(var(--u)*8) 0 0;text-align:center;font-size:calc(var(--u)*32);font-weight:700;color:#c3ccdb}
+@keyframes gin{from{opacity:0;transform:scale(.7)}}
 </style>
 </head>
 <body>
@@ -1580,7 +1604,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '24.1', BUILT = 'Jan 1, 2027, 10:55 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '24.2', BUILT = 'Jan 1, 2027, 11:01 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -5553,32 +5577,35 @@ function dartboard(mine) {
 }
 
 /* Shared graph, with two looks: Total (raceGraph, everyone's running total) and Added (addGraph, what each round added).
-   raceGraph(svg, { names, colors, rounds, max, step }) plays a game back in REPLAY milliseconds:
+   raceGraph(svg, { names, colors, rounds, max, step }) plays a game back at PER_ROUND milliseconds a round:
    lines grow, names ride on the ends, the leader is green. rounds[r][player] is each score after round r, starting at 0.
    To add it to a game, give the game an entry in GRAPHS and a btn('view:graph', 'Graph'). */
-const REPLAY = 5000;
+const PER_ROUND = 250;   // a replay takes this long for each round played
+const GCOLORS = ['#35b6ee', '#a855f7', '#2dd4a0', '#f59e0b'];   // one for each of FAMILY
+const FACES = ['face-paul.webp', 'face-keelie.webp'];            // the others show their initial
+const gdart = '<svg class="gdart" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7 14.5l6-6 2.5 2.5-6 6z" fill="currentColor"/><path d="M13.5 9.5L15 4l3-2 .5 3.5L22 6l-2 3-5.500 1.500z" fill="currentColor"/></svg>';
 const GRAPHS = {
-  x01: { title: 'Scored', score: (t) => t.scores.map((v) => START - v), max: () => START, top: START },   // climbs to 501; a bust adds nothing
-  sweep: { title: 'Hits', score: (t) => t.marks.map(sum), max: () => 60 },
-  cricket: { title: 'Points', score: (t) => [...t.pts], max: (best) => best },
-  pie: { title: 'Pie eaten', score: (t) => [...t.pts], max: (best) => Math.max(best, PIE_GOAL) }
+  x01: { title: 'Scored', noun: 'Score', good: 60, score: (t) => t.scores.map((v) => START - v), max: () => START, top: START },   // climbs to 501; a bust adds nothing
+  sweep: { title: 'Hits', noun: 'Hit', good: 3, score: (t) => t.marks.map(sum), max: () => 60 },
+  cricket: { title: 'Points', noun: 'Points', good: 40, score: (t) => [...t.pts], max: (best) => best },
+  pie: { title: 'Pie eaten', noun: 'Pie', good: 10, score: (t) => [...t.pts], max: (best) => Math.max(best, PIE_GOAL) }
 };
 function graphData() {
   const g = GRAPHS[s.game], all = rounds(g.score);
   if (s.champ !== null && s.log.length % s.players.length) all.push(g.score(s));     // a win can end a round early
   const best = g.max(Math.max(...all.flat())), step = [10, 20, 25, 50, 100, 200, 500].find((n) => best / n <= 6) ?? 1000;
-  return { names: s.players.map((_, i) => nm(i)), colors: s.players.map((p) => (s.game === 'sweep' ? SWEEP_COLORS : LINES)[p]), rounds: all, max: g.top ?? Math.max(step * 2, Math.ceil(best / step) * step), step, best };
+  return { names: s.players.map((_, i) => nm(i)), colors: s.players.map((p) => GCOLORS[p]), faces: s.players.map((p) => FACES[p]), good: g.good, rounds: all, max: g.top ?? Math.max(step * 2, Math.ceil(best / step) * step), step, best };
 }
 function raceGraph(svg, { names, colors, rounds: h, max, step }) {
   // The drawing takes the shape of its box, and the names get only the room they need, so the lines use the full width.
   const box = svg.parentNode, W = 1130, H = Math.round(W * box.clientHeight / box.clientWidth), last = h.length - 1;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const wide = (texts, cls) => { svg.innerHTML = texts.map((t) => `<text class="${cls}">${t}</text>`).join(''); return Math.max(...[...svg.children].map((t) => t.getComputedTextLength())); };
-  const L = Math.max(40, wide([max], '') + 20), R = last ? wide(names.map((t, i) => `${t} ${Math.max(...h.map((v) => v[i]))}`), 'tag') + 58 : 12;
-  const T = 34, B = 54, span = Math.max(last, 1), every = Math.ceil(span / 12), GAP = 62;
+  const L = Math.max(40, wide([max], '') + 20), tagW = last ? wide(names.map((t, i) => `${t} ${Math.max(...h.map((v) => v[i]))}`), 'tag') + 44 : 0, R = last ? tagW + 50 : 12;
+  const T = 34, B = 54, span = Math.max(last, 1), every = Math.ceil(span / 12), GAP = Math.min(72, (H - B - T) / Math.max(names.length - 1, 1)), tall = Math.min(62, GAP - 4);
   const x = (k) => L + (W - L - R) * k / span, y = (v) => H - B - (H - T - B) * v / max;
   const grid = Array.from({ length: max / step + 1 }, (_, i) => i * step).map((v) => `<path d="M${L} ${y(v)}H${W - R}" class="grid"/><text x="${L - 14}" y="${y(v) + 11}" text-anchor="end">${v}</text>`).join('')
-    + Array.from({ length: span + 1 }, (_, k) => k).filter((k) => k % every === 0).map((k) => `<text x="${x(k)}" y="${H - 10}" text-anchor="middle">${k || 'Start'}</text>`).join('');
+    + Array.from({ length: span + 1 }, (_, k) => k).filter((k) => k % every === 0).map((k) => `<path d="M${x(k)} ${T}V${H - B}" class="grid"/><text x="${x(k)}" y="${H - 10}" text-anchor="middle">${k || 'Start'}</text>`).join('');
   if (!last) { svg.innerHTML = grid.replace(/<text[^>]*>1<\/text>$/, '') + `<text class="tag" x="${(L + W - R) / 2}" y="${y(max * .75) + 20}" text-anchor="middle">Starts after round 1</text>`; return; }
   const n = names.length, tagY = Array(n).fill(null), glow = Array(n).fill(0);
   function frame(k, glide) {
@@ -5594,9 +5621,9 @@ function raceGraph(svg, { names, colors, rounds: h, max, step }) {
     // the leader's line has a soft glow under it, which fades across when the lead changes
     top.forEach((on, i) => { glow[i] += ((on ? 1 : 0) - glow[i]) * (glide || 1); });
     const lines = colors.map((c, i) => glow[i] < .02 ? '' : `<linearGradient id="glow${i}" x1="0" y1="${T}" x2="0" y2="${H - B}" gradientUnits="userSpaceOnUse"><stop stop-color="${c}" stop-opacity="${(.38 * glow[i]).toFixed(3)}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient><path fill="url(#glow${i})" d="${d[i]}V${H - B}H${L}Z"/>`).join('')
-      + colors.map((c, i) => `<path class="ln" stroke="${c}" d="${d[i]}"/>` + (last > 24 ? '' : h.slice(1, whole + 1).map((t, r) => `<circle cx="${x(r + 1)}" cy="${y(t[i])}" r="8" fill="${c}"/>`).join(''))).join('');
-    const ends = colors.map((c, i) => `<path d="M${x(k)} ${y(now[i])}L${x(k) + 34} ${tagY[i]}" stroke="${c}" stroke-width="4" opacity=".6"/><circle cx="${x(k)}" cy="${y(now[i])}" r="12" fill="${c}"/>
-      <text class="tag${top[i] ? ' top' : ''}" x="${x(k) + 42}" y="${tagY[i] + 20}">${names[i]} ${Math.round(now[i])}</text>`).join('');
+      + colors.map((c, i) => `<path class="ln" stroke="${c}" style="color:${c}" d="${d[i]}"/>` + (last > 24 ? '' : h.slice(1, whole + 1).map((t, r) => `<circle cx="${x(r + 1)}" cy="${y(t[i])}" r="8" fill="${c}"/>`).join(''))).join('');
+    const ends = colors.map((c, i) => `<path d="M${x(k)} ${y(now[i])}L${x(k) + 44} ${tagY[i]}" stroke="${c}" stroke-width="4" fill="none"/><circle cx="${x(k)}" cy="${y(now[i])}" r="13" fill="#fff" stroke="${c}" stroke-width="6"/>
+      <rect class="chip" x="${x(k) + 44}" y="${tagY[i] - tall / 2}" width="${tagW}" height="${tall}" rx="14" stroke="${c}"/><text class="tag" x="${x(k) + 44 + tagW / 2}" y="${tagY[i] + 14}" text-anchor="middle">${names[i]} <tspan fill="${top[i] ? '#4ade80' : c}">${Math.round(now[i])}</tspan></text>`).join('');
     svg.innerHTML = grid + lines + ends;
   }
   replay(svg, last, frame);
@@ -5608,36 +5635,36 @@ function replay(svg, last, frame) {
   const tick = (t) => {
     if (!svg.isConnected) return;                           // the player closed the graph
     t0 ??= t;
-    const done = Math.min(1, (t - t0) / REPLAY);
+    const done = Math.min(1, (t - t0) / (last * PER_ROUND));
     frame(done * last, 1 - Math.exp(-(t - prev) / 110)); prev = t;
-    if (done < 1 || t - t0 < REPLAY + 600) requestAnimationFrame(tick);   // a little longer so things settle
+    if (done < 1 || t - t0 < last * PER_ROUND + 600) requestAnimationFrame(tick);   // a little longer so things settle
     else frame(last, 0);
   };
   frame(0, 0); requestAnimationFrame(tick);
 }
-// One bar per player. Each round's score is added on the end: it flies up as +19, then stays in its own block.
-function addGraph(svg, { names, colors, rounds: h, best: max }) {
-  const box = svg.parentNode, W = 1130, H = Math.round(W * box.clientHeight / box.clientWidth), last = h.length - 1, n = names.length;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const L = 176, R = 130, foot = 60, row = Math.min(170, (H - foot) / n), top = (H - foot - row * n) / 2, tall = row * .62, x = (v) => L + (W - L - R) * v / max;
-  const base = names.map((name, i) => `<text class="tag" x="4" y="${top + row * (i + .5) + 20}">${name}</text><rect x="${L}" y="${top + row * (i + .5) - tall / 2}" width="${W - L - R}" height="${tall}" rx="8" fill="#1E2123"/>`).join('');
-  if (!last) { svg.innerHTML = base + `<text class="tag" x="${W / 2}" y="${H - 8}" text-anchor="middle">Starts after round 1</text>`; return; }
-  svg.innerHTML = '<text class="bit"></text>'; const probe = svg.firstChild, wide = (t) => { probe.textContent = t; return probe.getComputedTextLength(); };
-  const room = names.map((_, i) => h.slice(1).map((r, k) => wide(r[i] - h[k][i])));
-  replay(svg, last, (k) => {
-    const live = Math.min(Math.floor(k), last - 1), part = k - live, grow = Math.min(1, part * 1.6), now = names.map((_, i) => h[live][i] + (h[live + 1][i] - h[live][i]) * grow), best = Math.max(...now);
-    svg.innerHTML = base + names.map((_, i) => {
-      const mid = top + row * (i + .5); let out = '';
-      for (let r = 0; r <= live; r++) {
-        const from = h[r][i], add = h[r + 1][i] - from; if (!add) continue;
-        const to = r < live ? from + add : now[i], a = x(from), w = Math.max(0, x(to) - a - 3);
-        out += `<rect x="${a}" y="${mid - tall / 2}" width="${w}" height="${tall}" rx="5" fill="${colors[i]}" opacity="${r % 2 ? .76 : 1}"/>`;
-        if (w > room[i][r] + 8 && (r < live || part === 1 || grow === 1)) out += `<text class="bit" x="${a + w / 2}" y="${mid + 12}" text-anchor="middle">${add}</text>`;
-        if (r === live && part < 1) out += `<text class="plus" x="${Math.min(x(to) + 12, W - R - 90)}" y="${mid + 22 - part * 14}" fill="#fff" stroke="#0A0A0A" stroke-width="8" paint-order="stroke" opacity="${Math.min(1, (1 - part) * 4)}">+${add}</text>`;
-      }
-      return out + `<text class="tag${n > 1 && best > 0 && Math.round(now[i]) === Math.round(best) ? ' top' : ''}" x="${W - 4}" y="${mid + 20}" text-anchor="end">${Math.round(now[i])}</text>`;
-    }).join('') + `<text x="${(L + W - R) / 2}" y="${H - 14}" text-anchor="middle">Round ${live + 1} of ${last}</text>`;
+// One row per player with a box for what each round added. A big round glows and gets a badge.
+function addGraph(plot, { names, colors, faces, good, rounds: h }) {
+  const last = h.length - 1, n = names.length;
+  plot.innerHTML = `<div class="grows n${n}">${names.map((name, i) => `<div class="grow" style="--c:${colors[i]}">
+    <div class="gwho">${faces[i] ? `<img src="${faces[i]}" alt="">` : `<i>${name[0]}</i>`}<b>${name}</b></div><div class="gtrack"></div><div class="gsum"><b>0</b>${gdart}</div></div>`).join('')}</div><p class="gfoot"></p>`;
+  const tracks = [...plot.querySelectorAll('.gtrack')], sums = [...plot.querySelectorAll('.gsum b')], foot = plot.querySelector('.gfoot');
+  if (!last) { foot.textContent = 'Starts after round 1'; return; }
+  let shown = 0;
+  replay(plot, last, (k) => {
+    const upto = Math.min(last, Math.floor(k) + 1);
+    if (upto === shown) return;
+    for (let r = shown + 1; r <= upto; r++) tracks.forEach((t, i) => {
+      const add = h[r][i] - h[r - 1][i], hot = add >= good;
+      t.insertAdjacentHTML('beforeend', `<div class="gbox${hot ? ' hot' : ''}"><small>Round ${r}</small><b>${add}</b>${hot ? '<span>🔥</span><em>★ GOOD PLAY!</em>' : ''}</div>`);
+    });
+    shown = upto;
+    const best = Math.max(...h[upto]);
+    sums.forEach((b, i) => { b.textContent = h[upto][i]; b.parentNode.classList.toggle('top', best > 0 && h[upto][i] === best); });
+    tracks.forEach((t) => { t.scrollLeft = t.scrollWidth; });
+    foot.textContent = `Round ${upto} of ${last}`;
   });
+  // swiping one row moves them all, so the rounds stay lined up
+  tracks.forEach((t) => t.addEventListener('scroll', () => tracks.forEach((o) => { if (o !== t && o.scrollLeft !== t.scrollLeft) o.scrollLeft = t.scrollLeft; }), { passive: true }));
 }
 
 /* Cricket marks: / for one hit, X for two, a circled X when closed, green while more hits there score points. Once closed hits start scoring, the mark becomes
@@ -7781,9 +7808,12 @@ const screens = {
 
   // Everyone's total after each round. raceGraph() draws the lines.
   graph: () => {
-    const { names, rounds: h } = graphData(), end = h.length - 1;
-    return `<div class="bar gbar"><h1>${GRAPHS[s.game].title}</h1><div><div class="seg">${[['total', 'Total'], ['added', 'Added']].map(([v, name]) => btn('look:' + v, name, (s.look || 'total') === v ? 'yellow' : 'line', `aria-pressed="${(s.look || 'total') === v}"`)).join('')}</div>${btn('instant', 'Show', 'line', off(!end))}${btn('view:graph', 'Replay', 'line', off(!end))}${btn('chart', 'Close', 'white')}</div></div>
-      <div class="plot"><svg role="img" aria-label="${names.map((n, i) => n + ' ' + h[end][i]).join(', ')} after ${end} rounds"></svg></div>`;
+    const { names, rounds: h } = graphData(), end = h.length - 1, g = GRAPHS[s.game], added = s.look === 'added';
+    return `<div class="gscene"><nav class="grail"><img src="menu/crest.webp" alt="">${btn('chart', ICON_TARGET, '', 'aria-label="Back to the game"')}</nav><div class="gmain">
+      <div class="gtop"><div class="ghead"><h1>${g.title}</h1><p>${added ? `Round-by-Round Breakdown • Added ${g.title}` : `${g.noun} Progression • Round by Round`}</p></div>
+        <div class="gseg">${[['total', 'Total'], ['added', 'Added']].map(([v, name]) => btn('look:' + v, name, (s.look || 'total') === v ? 'on' : '', `aria-pressed="${(s.look || 'total') === v}"`)).join('')}</div>
+        ${btn('instant', 'Show', 'gbtn', off(!end))}${btn('view:graph', 'Replay', 'gbtn', off(!end))}${btn('chart', '✕ Close', 'gbtn close')}</div>
+      <div class="plot${added ? ' added' : ''}">${added ? '' : `<svg role="img" aria-label="${names.map((n, i) => n + ' ' + h[end][i]).join(', ')} after ${end} rounds"></svg>`}</div></div></div>`;
   },
 
   tally: () => {
@@ -8081,7 +8111,7 @@ function draw() {
   if (droneLayer) app.querySelector('.lo-scene')?.after(droneLayer);
   if (s.screen === 'tycoon') tyAnimate(); else { tyMoves = []; tyShot = null; tyClear(); }
   if (focus) app.querySelector(`[data-a="${focus}"]`)?.focus({ preventScroll: true });
-  if (s.screen === 'graph') (s.look === 'added' ? addGraph : raceGraph)(app.querySelector('.plot svg'), graphData());
+  if (s.screen === 'graph') (s.look === 'added' ? addGraph(app.querySelector('.plot'), graphData()) : raceGraph(app.querySelector('.plot svg'), graphData()));
   if (s.screen === 'assign') runDeal(app.querySelector('.kboard')); else cancelAnimationFrame(dealAnim);
   if (s.screen === 'track') { const el = document.getElementById('h3dcanvas'); if (el) mountHorse3D(el); } else stopHorse3D();
   if ((s.screen === 'killer' || s.screen === 'limbo' || s.screen === 'lwin') && s.kghost) playKillerGhost(s.kghost);

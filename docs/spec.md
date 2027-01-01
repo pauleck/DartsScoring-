@@ -124,7 +124,7 @@ Working name.
 - Includes Miss and Undo
 - Places and the green leader update only when a round ends; each row also shows the hits from that player's latest turn
 - **Miss all** records three misses in one tap (also in Horse Race and Cricket)
-- **Graph** replays each player's total round by round in 5 seconds, with the leader in green; it is also on the winner screen
+- **Graph** replays each player's total round by round at a quarter of a second per round, with the leader in green; it is also on the winner screen
 
 ## Game 4: Cricket
 
@@ -240,10 +240,10 @@ The winner's name drops in letter by letter, then the others slide in from last 
 
 ## Graph (shared by 501, Clean Sweep, Cricket and Pie)
 
-One screen with two looks, both replayed in 5 seconds:
+One screen with two looks, over a pub background. A replay takes a quarter of a second for each round played; **Show** skips to the end.
 
-- **Total**: a line for each player's running total after each round. In 501 it is the points scored, climbing to 501; a bust adds nothing
-- **Added**: a bar for each player. Each round's score flies up (+19) and stays in the bar as its own block
+- **Total**: a glowing line for each player's running total, ending in a name tag
+- **Added**: a row for each player with a box for each round's score. A big round (60 in 501, 3 hits in Clean Sweep, 40 points in Cricket, 10 in Pie) glows and gets a Good Play badge
 
 ## Open questions
 
