@@ -1329,7 +1329,6 @@ button:disabled .new{background:var(--yel)}
 .pscene .eaters div{background:rgba(2,22,60,.62);border:calc(var(--u)*2) solid rgba(255,255,255,.22);border-radius:calc(var(--u)*16);box-shadow:inset 0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,10,30,.36);font-size:calc(var(--u)*44);color:#F2F7FF}
 .pscene .eaters i{background:linear-gradient(90deg,#0E62CA 0%,#3492FF 100%);transition:width .35s cubic-bezier(.2,.9,.3,1)}
 .pscene .eaters .on i{background:linear-gradient(90deg,#C97A18 0%,#F2B828 100%)}
-.eaters u{position:absolute;top:0;bottom:0;width:calc(var(--u)*5);margin-left:calc(var(--u)*-5);background:#FFFFFF}
 .eaters .ppos{position:relative;flex:none;width:calc(var(--u)*80);margin-right:calc(var(--u)*14);padding:calc(var(--u)*6) 0;border-radius:calc(var(--u)*10);background:#021434;color:#fff;font-style:normal;font-size:calc(var(--u)*34);text-align:center}
 .pscene .eaters span{margin-right:auto}
 .pscene .eaters .on{border-color:#FFD84A;box-shadow:0 0 0 calc(var(--u)*2) rgba(255,216,74,.45),0 calc(var(--u)*6) calc(var(--u)*16) rgba(0,10,32,.32);color:#FFF9DF}
@@ -1753,7 +1752,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.21', BUILT = 'Jan 1, 2027, 6:40 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.22', BUILT = 'Jan 1, 2027, 6:43 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -7418,7 +7417,7 @@ function pieBoard() {
       <div class="phead"><div class="pwho"><span class="ppieico">${ICON.pie}</span><h1>${nm(t)}</h1></div><b class="ptot">${now[t]}</b></div>
       <div class="tools">${btn('leave', 'Menu', 'line')}${s.bites.length ? btn('unbite', 'Undo', 'line') : btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:graph', 'Graph', 'line')}</div>
       <div class="togo"><span>Round ${r + 1}</span>${midGoal}<span>Race to ${PIE_GOAL}</span></div>
-      <div class="eaters">${now.map((v, i) => { const isLead = v === best && v && !solo; return `<div class="${i === t ? 'on' : ''} ${isLead ? 'lead' : ''}" role="img" aria-label="${nm(i)}, ${v} of ${PIE_GOAL}"><i style="width:${Math.min(100, v / PIE_GOAL * 100)}%"></i>${[...new Set([...s.log.filter((e) => e.turn === i).map((e) => e.pts[i]), v])].filter((x) => x > 0).map((x) => `<u style="left:${Math.min(100, x / PIE_GOAL * 100)}%"></u>`).join('')}<em class="ppos">${nth(1 + now.filter((x) => x > v).length)}</em><span>${nm(i)}</span><b>${v}<small>/ ${PIE_GOAL}</small></b></div>`; }).join('')}</div>
+      <div class="eaters">${now.map((v, i) => { const isLead = v === best && v && !solo; return `<div class="${i === t ? 'on' : ''} ${isLead ? 'lead' : ''}" role="img" aria-label="${nm(i)}, ${v} of ${PIE_GOAL}"><i style="width:${Math.min(100, v / PIE_GOAL * 100)}%"></i><em class="ppos">${nth(1 + now.filter((x) => x > v).length)}</em><span>${nm(i)}</span><b>${v}<small>/ ${PIE_GOAL}</small></b></div>`; }).join('')}</div>
       ${btn('eat', go, 'eat ' + ((won && (full || champ === t)) || got === 45 ? 'yellow' : 'white'))}</div></div></div>`;
 }
 
