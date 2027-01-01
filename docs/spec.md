@@ -51,6 +51,7 @@ Items marked *(assumed)* were not specified and need a yes or no.
 - Left: the current player's score, very large, with a score graph (score left against darts thrown, both players) beside it and the three darts of this turn under them
 - Right: tap the number hit. For a double or triple, tap **Double** or **Triple** first; it goes back to Single after each dart. **25**, **Bull 50** and **Miss** are one tap
 - The score drops with every dart. Busts and wins are worked out automatically
+- Tapping an empty dart box records a miss for it (and for any empty box before it)
 - The round score sits under the current score. Three darts or a bust lock in by themselves after 1.5 seconds; tap the round score to lock in sooner. A win waits for a tap. **Undo dart** fixes the last dart, **Undo** the last turn
 
 ### Finishing

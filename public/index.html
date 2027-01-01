@@ -98,6 +98,7 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 /* Dart 1, 2, 3 tracking slots */
 .x501 .left .slots{flex:none;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*10)}
 .x501 .left .slots div{height:calc(var(--u)*72);background:linear-gradient(180deg,#1F2633 0%,#131822 100%);border:calc(var(--u)*2) solid rgba(164,182,208,.22);color:#C5D2E4;font-size:calc(var(--u)*32);font-weight:700;border-radius:calc(var(--u)*13);box-shadow:inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.12),0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.42)}
+.x501 .left .slots [role=button]{cursor:pointer;pointer-events:auto}
 .x501 .left .slots .next{background:linear-gradient(180deg,var(--achip1) 0%,var(--achip2) 100%);border-color:var(--abdr);color:#FFFFFF;box-shadow:0 0 calc(var(--u)*16) var(--aglow),inset 0 calc(var(--u)*1.5) 0 rgba(255,255,255,.32)}
 .x501 .left .slots .got{font-size:calc(var(--u)*44);font-weight:800;background:linear-gradient(180deg,#2C3546 0%,#1C2330 100%);border-color:rgba(215,226,242,.42);color:#FFFFFF}
 .x501 .left .slots .got.db-blk{background:linear-gradient(180deg,#262A32 0%,#14161B 100%);border-color:rgba(210,218,230,.46);color:#FFFFFF}
@@ -1722,7 +1723,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.5', BUILT = 'Jan 1, 2027, 2:42 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.6', BUILT = 'Jan 1, 2027, 2:47 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -5488,6 +5489,7 @@ const act = {
   dnext: duelNext,
   // 501
   shot: (d) => { if (!standing().over) { s.shots.push(d); s.kind = 1; autoLock501(); } },
+  miss: (i) => { while (s.shots.length <= Number(i) && !standing().over) act.shot('Miss'); },
   unshot: () => { clearTimeout(lock501); s.shots.pop(); s.kind = 1; },
   endturn: endTurn,
   // Horse Race
@@ -7944,7 +7946,7 @@ const screens = {
     const kinds = [1, 2, 3].map((n) => btn('kind:' + n, KIND[n], s.kind === n ? 'kact' : '', `aria-pressed="${s.kind === n}"`)).join('');
     const keys = Array.from({ length: 20 }, (_, i) => btn(`shot:${m}${i + 1}`, i + 1, 'knum', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
       + btn('shot:Miss', 'Miss', 'w', lock) + btn('shot:S25', '25', 'bull25', lock + ' aria-label="Outer bull, 25"') + btn('shot:Bull', 'Bull 50', 'bull50', lock);
-    const dartSlots = `<div class="slots">${[0, 1, 2].map((i) => { const d = s.shots[i]; return `<div class="${d ? 'got' + dartCol(d) : i === s.shots.length && !g.over ? 'next' : ''}">${d ? (d === 'Miss' ? d : short(d)) : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>`;
+    const dartSlots = `<div class="slots">${[0, 1, 2].map((i) => { const d = s.shots[i]; return `<div class="${d ? 'got' + dartCol(d) : i === s.shots.length && !g.over ? 'next' : ''}"${!d && !g.over ? ` role="button" tabindex="0" data-a="miss:${i}" aria-label="Miss dart ${i + 1}"` : ''}>${d ? (d === 'Miss' ? d : short(d)) : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>`;
     const dCount = (p) => (s.rec?.turns || []).filter((t) => t.p === p).reduce((a, t) => a + (t.darts?.length || 0), 0) + (p === s.turn ? s.shots.length : 0);
     const dLabel = (n) => `${n} dart${n === 1 ? '' : 's'}`;
     const saveLabel = g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Bust' : g.scored;
