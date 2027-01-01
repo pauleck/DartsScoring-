@@ -911,6 +911,11 @@ button:disabled .new{background:var(--yel)}
 
 .nflroute{stroke-dasharray:8 6;animation:nflMarch 1.1s linear infinite}
 @keyframes nflMarch{to{stroke-dashoffset:-28}}
+.nflbreak{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*20);text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 20%,#17386E,#050B18 75%)}
+.nflbreak h2{font-size:calc(var(--u)*110);color:#FFD500;text-shadow:0 0 calc(var(--u)*30) rgba(255,213,0,.6)}
+.nflbrscore{display:flex;align-items:center;gap:calc(var(--u)*50)}.nflbrscore span{display:block;font-size:calc(var(--u)*48);font-weight:700}.nflbrscore b{display:block;font-size:calc(var(--u)*160);line-height:1}.nflbrscore em{font-style:normal;font-size:calc(var(--u)*90);opacity:.5}
+.nflbreak p{font-size:calc(var(--u)*38);color:#C9D8F5;line-height:1.5}
+.nflbrbtns{display:flex;gap:calc(var(--u)*24)}.nflbrbtns button{height:calc(var(--u)*110);min-width:calc(var(--u)*230);padding:0 calc(var(--u)*40);font-size:calc(var(--u)*46)}
 .nflfx{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:8;animation:nflFxFade 2.4s cubic-bezier(.18,.88,.28,1) forwards}
 @keyframes nflFxFade{0%{opacity:0;transform:scale(.62)}14%{opacity:1;transform:scale(1.06)}24%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04) translateY(-8px)}}
 .nflfxcard{display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*10) calc(var(--u)*26);border-radius:calc(var(--u)*20);box-shadow:0 calc(var(--u)*10) calc(var(--u)*30) rgba(0,0,0,.72);border:calc(var(--u)*3) solid #fff;backdrop-filter:blur(4px)}
@@ -1464,7 +1469,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.6', BUILT = 'Dec 31, 2026, 6:18 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.7', BUILT = 'Dec 31, 2026, 7:22 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -1497,9 +1502,9 @@ const RULES = {
   shrink: ['6 rounds: the glowing yellow zone shrinks from 10 slices down to 1!', 'Score +1 point for every dart that lands in the yellow zone.', 'Highest total after 6 rounds wins.'],
   nfl: [
     '4 quarters (15:00 clock + Q2/Q4 2-Minute Warning)! Kickoff dart sets your field position, then call RUN, PASS (+3 to +30), PUNT (3 darts), or FG (< 60 yds: hit target numbers — closer kicks give more!).',
-    'Plays drain STAMINA (low-yard calls drain faster), shrinking target options on every play. Restore stamina to 100% with a TIMEOUT (3 per player) or at the 2-Minute Warning.',
-    'FUMBLE gives 1 recovery dart (over 10 keeps the ball). INTERCEPTION gives the defender 1 dart for return yards (even a Pick-Six!). PASS INTERFERENCE awards half the play call + 1st Down.',
-    'After a TD (+6), throw 3 darts: Extra Point (+1) over 50; 2-Pt (+2) over 70. Overtime: 1 chance each per round — from Round 2 on, no Field Goals and must go for 2!'
+    'Plays drain STAMINA (low-yard calls drain faster), shrinking target options on every play. Stamina refills at the end of every quarter, on every change of possession, at the 2-Minute Warning, or with a TIMEOUT (3 per player).',
+    'FUMBLE gives 1 recovery dart (over 15 keeps the ball). INTERCEPTION gives the defender 1 dart for return yards (even a Pick-Six!). PASS INTERFERENCE awards half the play call + 1st Down.',
+    'After a TD (+6), throw 3 darts: Extra Point (+1) over 45; 2-Pt (+2) over 70. Overtime: 1 chance each per round — from Round 2 on, no Field Goals and must go for 2!'
   ]
 };
 const app = document.getElementById('app'), say = document.getElementById('say');
@@ -2153,20 +2158,20 @@ const NFL_QTR_SECS = 900; // 15:00 per quarter; each dart ticks game clock (Run 
 const NFL_YARDS = [3, 5, 10, 15, 20, 30];
 const NFL_TIERS = {
   run: {
-    3:  { slices: 5, danger: 2, pi: 0, sack: 0, sackLoss: 0, gap: 1, ringOnly: false, label: 'Dive' },
-    5:  { slices: 4, danger: 3, pi: 0, sack: 0, sackLoss: 0, gap: 1, ringOnly: false, label: 'Sweep' },
-    10: { slices: 3, danger: 4, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: false, label: 'Counter' },
-    15: { slices: 2, danger: 5, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: false, label: 'Draw' },
-    20: { slices: 1, danger: 6, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: false, label: 'Stretch' },
-    30: { slices: 1, danger: 7, pi: 0, sack: 0, sackLoss: 0, gap: 0, ringOnly: true,  label: 'Breakaway' }
+    3:  { slices: 5, danger: 2, pi: 0, sack: 0, sackLoss: 0, gap: 2, ringOnly: false, label: 'Dive' },
+    5:  { slices: 4, danger: 3, pi: 0, sack: 0, sackLoss: 0, gap: 2, ringOnly: false, label: 'Sweep' },
+    10: { slices: 3, danger: 4, pi: 0, sack: 0, sackLoss: 0, gap: 1, ringOnly: false, label: 'Counter' },
+    15: { slices: 2, danger: 5, pi: 0, sack: 0, sackLoss: 0, gap: 1, ringOnly: false, label: 'Draw' },
+    20: { slices: 1, danger: 6, pi: 0, sack: 0, sackLoss: 0, gap: 1, ringOnly: false, label: 'Stretch' },
+    30: { slices: 1, danger: 7, pi: 0, sack: 0, sackLoss: 0, gap: 1, ringOnly: true,  label: 'Breakaway' }
   },
   pass: {
-    3:  { slices: 5, danger: 3, pi: 1, sack: 1, sackLoss: 4,  gap: 1, ringOnly: false, label: 'Screen' },
-    5:  { slices: 4, danger: 4, pi: 1, sack: 2, sackLoss: 5,  gap: 0, ringOnly: false, label: 'Slant' },
-    10: { slices: 3, danger: 5, pi: 1, sack: 3, sackLoss: 6,  gap: 0, ringOnly: false, label: 'Out Route' },
-    15: { slices: 2, danger: 6, pi: 1, sack: 4, sackLoss: 7,  gap: 0, ringOnly: false, label: 'Corner' },
-    20: { slices: 1, danger: 7, pi: 1, sack: 5, sackLoss: 8,  gap: 0, ringOnly: false, label: 'Deep Post' },
-    30: { slices: 1, danger: 8, pi: 1, sack: 6, sackLoss: 10, gap: 0, ringOnly: true,  label: 'Hail Mary' }
+    3:  { slices: 5, danger: 3, pi: 1, sack: 1, sackLoss: 4,  gap: 2, ringOnly: false, label: 'Screen' },
+    5:  { slices: 4, danger: 4, pi: 1, sack: 2, sackLoss: 5,  gap: 1, ringOnly: false, label: 'Slant' },
+    10: { slices: 3, danger: 5, pi: 1, sack: 3, sackLoss: 6,  gap: 1, ringOnly: false, label: 'Out Route' },
+    15: { slices: 2, danger: 6, pi: 1, sack: 4, sackLoss: 7,  gap: 1, ringOnly: false, label: 'Corner' },
+    20: { slices: 1, danger: 7, pi: 1, sack: 5, sackLoss: 8,  gap: 1, ringOnly: false, label: 'Deep Post' },
+    30: { slices: 1, danger: 8, pi: 1, sack: 6, sackLoss: 10, gap: 1, ringOnly: true,  label: 'Hail Mary' }
   }
 };
 const nflStamInfo = (stam = 100) => stam >= 80 ? { pen: 0, lbl: 'FRESH', cls: 's0' }
@@ -2185,7 +2190,7 @@ const nflPlaySpec = (cat = s.ncat, yds = s.nyds, stam = s.nstam?.[s.turn] ?? 100
   const slices = eff >= 2 ? (eff - 1) : 1;
   const ringOnly = eff === 1;
   const tripleOnly = eff === 0;
-  const gap = Math.max(0, t.gap - pen);
+  const gap = Math.max(1, t.gap - pen);
   const extraD = Math.min(pen, Math.max(0, 18 - slices - 2 * gap - t.danger - t.pi - t.sack));
   const danger = t.danger + extraD;
   const optTxt = tripleOnly ? 'TRIPLE' : ringOnly ? 'DBL/TRP' : slices === 1 ? '1 NUM' : `${slices} NUMS`;
@@ -2214,7 +2219,7 @@ function nflZones(start, play) {
   return { gold, leftD, rightD, dList: [...leftD, ...rightD], piIdx, sackIdx };
 }
 const NFL_PATS = {
-  xp:  { name: 'Extra Point',     pts: 1, over: 50, need: 51, desc: '3 darts · Over 50 pts' },
+  xp:  { name: 'Extra Point',     pts: 1, over: 45, need: 46, desc: '3 darts · Over 45 pts' },
   two: { name: '2-Pt Conversion', pts: 2, over: 70, need: 71, desc: '3 darts · Over 70 pts' }
 };
 const nflFgInfo = (ball, zstart = s.nzstart) => {
@@ -2241,7 +2246,7 @@ function nflSnap() {
     nstam: [...(s.nstam || [100, 100])], nto: [...(s.nto || [3, 3])], n2mw: !!s.n2mw,
     notRound: s.notRound || 0, notPoss: s.notPoss || 0, notFirst: s.notFirst || 0,
     nzstart: s.nzstart, narc: s.narc ? { ...s.narc } : null, nbanner: s.nbanner ? { ...s.nbanner } : null,
-    nfx: s.nfx ? { ...s.nfx } : null, ndarts: s.ndarts, recLen: s.rec?.turns?.length ?? 0
+    nfx: s.nfx ? { ...s.nfx } : null, nbreak: s.nbreak ? { ...s.nbreak } : null, ndarts: s.ndarts, recLen: s.rec?.turns?.length ?? 0
   };
 }
 function startNfl() {
@@ -2249,7 +2254,7 @@ function startNfl() {
   s.nball = 25; s.ndown = 1; s.nfirst = 35; s.ncat = 'run'; s.nyds = 5; s.npat = 'xp';
   s.npunt = []; s.npatd = []; s.nstam = [100, 100]; s.nto = [3, 3]; s.n2mw = false;
   s.notRound = 0; s.notPoss = 0; s.notFirst = 0;
-  s.nzstart = Math.floor(Math.random() * 20); s.narc = null; s.ndarts = 0; s.nfx = null;
+  s.nzstart = Math.floor(Math.random() * 20); s.narc = null; s.ndarts = 0; s.nfx = null; s.nbreak = null;
   s.nbanner = { text: `KICKOFF TO ${nm(0).toUpperCase()}!`, tone: 'blue' };
   s.log = []; s.champ = null; s.screen = 'nfl'; newRecord();
 }
@@ -2292,6 +2297,7 @@ function nflAdvanceClock(secs, allowEndGame) {
   if (secs > 0) s.n2mw = false;
   if (s.nclk > 0) return false;
   // Quarter expired!
+  s.nstam = [100, 100];
   if (s.nqtr >= 4 && allowEndGame) {
     if (s.pts[0] !== s.pts[1]) {
       const winIdx = s.pts[0] > s.pts[1] ? 0 : 1;
@@ -2304,6 +2310,8 @@ function nflAdvanceClock(secs, allowEndGame) {
     s.nqtr++;
     s.nclk = NFL_QTR_SECS;
     s.n2mw = false;
+    s.nbreak = s.nqtr === 3 ? { title: 'HALFTIME', sub: `Second half: ${nm(1)} receives the kickoff`, go: 'Start second half' }
+      : { title: `END OF QUARTER ${s.nqtr - 1}`, sub: `Quarter ${s.nqtr} is next`, go: `Start quarter ${s.nqtr}` };
     if (s.nqtr === 3) {
       // Halftime! Player 1 receives the 2nd-half kickoff
       s.turn = 1; s.nphase = 'kickoff'; s.nball = 25; s.ndown = 1; s.nfirst = 35; s.ncat = 'run'; s.nyds = 5; s.npunt = []; s.npatd = [];
@@ -2329,6 +2337,7 @@ function nflFlipPoss(isKickoffNext, newBall, bannerText, bannerTone, arc, fx, cl
         s.champ = second; closeRecord(second); s.screen = 'nwin'; return;
       }
       s.notPoss = 1; s.turn = second;
+      s.nstam = [100, 100];
       s.nzstart = Math.floor(Math.random() * 20);
       s.nphase = 'kickoff'; s.nball = 25; s.ndown = 1; s.nfirst = 35; s.ncat = 'run'; s.nyds = 5;
       s.nbanner = { text: `${bannerText} → ${nm(second).toUpperCase()} OT CHANCE!`, tone: bannerTone };
@@ -2359,6 +2368,7 @@ function nflFlipPoss(isKickoffNext, newBall, bannerText, bannerTone, arc, fx, cl
   }
   if (clockSecs && nflAdvanceClock(clockSecs, true)) return;
   s.turn = 1 - s.turn;
+  s.nstam = [100, 100];
   s.nzstart = Math.floor(Math.random() * 20);
   if (isKickoffNext) {
     s.nphase = 'kickoff'; s.nball = 25; s.ndown = 1; s.nfirst = 35; s.ncat = 'run'; s.nyds = 5;
@@ -2446,7 +2456,7 @@ function nflThrow(mode, arg) {
     const pts = val(code);
     collect(t, [code], true);
     const fromX = nflFieldX(t, s.nball);
-    if (pts > 10) {
+    if (pts > 15) {
       s.ndown++;
       if (s.ndown > 4) {
         nflFlipPoss(false, 100 - s.nball, `RECOVERED (${pts} PTS), SHORT ON 4TH DOWN — TURNOVER!`, 'red',
@@ -2458,7 +2468,7 @@ function nflThrow(mode, arg) {
         s.narc = { fromX, toX: fromX, good: true, kind: 'run' };
         const toGo = s.nfirst >= 100 ? 'GOAL' : (s.nfirst - s.nball);
         s.nbanner = { text: `FUMBLE RECOVERED (${pts} PTS)! ${nth(s.ndown).toUpperCase()} & ${toGo}`, tone: 'grn' };
-        s.nfx = { kind: 'first', title: 'FUMBLE RECOVERED!', sub: `${nm(t)} keeps it (${pts} pts, over 10) · ${nth(s.ndown)} & ${toGo}`, id: nextId };
+        s.nfx = { kind: 'first', title: 'FUMBLE RECOVERED!', sub: `${nm(t)} keeps it (${pts} pts, over 15) · ${nth(s.ndown)} & ${toGo}`, id: nextId };
         nflAdvanceClock(60, true);
       }
     } else {
@@ -2466,7 +2476,7 @@ function nflThrow(mode, arg) {
       const toX = nflFieldX(1 - t, oppStart);
       nflFlipPoss(false, oppStart, `FUMBLE LOST (${pts} PTS)! ${nm(1 - t).toUpperCase()} RECOVERS!`, 'org',
         { fromX, toX, good: false, kind: 'fumble' },
-        { kind: 'fumble', title: 'FUMBLE LOST!!', sub: `Scored ${pts} (needed over 10) · ${nm(1 - t)} at ${nflSpotText(oppStart)}!` }, 60);
+        { kind: 'fumble', title: 'FUMBLE LOST!!', sub: `Scored ${pts} (needed over 15) · ${nm(1 - t)} at ${nflSpotText(oppStart)}!` }, 60);
     }
     return;
   }
@@ -2557,6 +2567,7 @@ function nflThrow(mode, arg) {
     const catchBall = Math.max(1, Math.min(99, 100 - pickSpot));
     const toX = nflFieldX(def, catchBall);
     s.turn = def;
+    s.nstam = [100, 100];
     s.nphase = 'intret';
     s.nball = catchBall;
     s.ndown = 1;
@@ -2571,8 +2582,8 @@ function nflThrow(mode, arg) {
     collect(t, ['Fumble'], true);
     s.nphase = 'fumble';
     s.narc = { fromX, toX: fromX, good: false, kind: 'fumble' };
-    s.nbanner = { text: `FUMBLE — LOOSE BALL! THROW 1 DART OVER 10 (11+ PTS) TO RECOVER!`, tone: 'org' };
-    s.nfx = { kind: 'fumble', title: `FUMBLE!! LOOSE BALL!`, sub: `Throw 1 dart · Score over 10 (11+ pts) to keep possession!`, id: nextId };
+    s.nbanner = { text: `LOOSE BALL! GET OVER 15`, tone: 'org' };
+    s.nfx = { kind: 'fumble', title: `FUMBLE!! LOOSE BALL!`, sub: `Throw 1 dart · Score over 15 (16+ pts) to keep possession!`, id: nextId };
     return;
   }
   if (res === 4) {
@@ -5194,6 +5205,7 @@ const act = {
   nflfg: (v) => nflThrow('fg', v),
   nflscore: (code) => nflThrow('score', code),
   nflto: () => nflTimeout(),
+  nflgo: () => { s.nbreak = null; },
   // Limbo
   lshot: (d) => { if (!limboNow().over) { s.lshots.push(d); s.kind = 1; } },
   unlshot: () => { s.lshots.pop(); s.kind = 1; },
@@ -6138,7 +6150,7 @@ function nflBoardSvg() {
   const mode = (s.nphase === 'kickoff' || s.nphase === 'pat' || (s.nphase === 'drive' && play.cat === 'punt') || (s.nphase === 'intret' && tdNeed > 60)) ? 'score'
     : (s.nphase === 'fumble' || s.nphase === 'intret') ? 'need'
     : (s.nphase === 'drive' && play.cat === 'fg') ? 'fg' : 'zone';
-  const need = s.nphase === 'fumble' ? 11 : s.nphase === 'intret' ? tdNeed : 0;
+  const need = s.nphase === 'fumble' ? 16 : s.nphase === 'intret' ? tdNeed : 0;
 
   // Shared metallic gleaming 3D gold bezel + curved specular rim sheen
   const rimDefs = (id) => `<defs>
@@ -6446,18 +6458,18 @@ function nflScreen() {
     missAction = 'nflscore:0';
     missLabel = 'Miss (0) · No Return';
   } else if (s.nphase === 'fumble') {
-    bookHead = `<h2>${nm(t)} · Fumble Recovery!</h2>${bannerPill || `<span class="nflcall org">THROW 1 DART · OVER 10</span>`}`;
+    bookHead = `<h2>${nm(t)} · Fumble Recovery!</h2>${bannerPill || `<span class="nflcall org">THROW 1 DART · OVER 15</span>`}`;
     bookBody = `<div class="nflspecbox fumbox">
       <div class="nflspecmeta">
         <strong>LOOSE BALL — CHANCE TO RECOVER!</strong>
-        <small>Throw 1 dart · Score strictly over 10 (11+ pts) on any gold bed to keep the ball</small>
+        <small>Throw 1 dart · Score strictly over 15 (16+ pts) on any gold bed to keep the ball</small>
       </div>
-      <div class="nflfgnums"><span>OVER</span><em class="nflfgchip">10</em></div>
+      <div class="nflfgnums"><span>OVER</span><em class="nflfgchip">15</em></div>
     </div>`;
     keyTitle = 'Fumble Key';
     keyList = [
-      keyItem('gold', 'Over 10 · Recover'),
-      keyItem('miss', '10 or less · Lost')
+      keyItem('gold', 'Over 15 · Recover'),
+      keyItem('miss', '15 or less · Lost')
     ].join('');
     missAction = 'nflscore:0';
     missLabel = 'Miss (0) · Lost Ball';
@@ -6474,7 +6486,7 @@ function nflScreen() {
     bookHead = `<h2>${nm(t)} · After Touchdown</h2>${bannerPill || `<span class="nflcall gold">3 DARTS · OVER ${pat.over}</span>`}`;
     bookBody = `<div class="nflpatwrap">
       <div class="nflpatgrid${forceTwo ? ' one' : ''}">
-        ${forceTwo ? '' : patBtn('xp', 'Extra Point (+1)', '3 darts · Over 50 pts', 'cpunt')}
+        ${forceTwo ? '' : patBtn('xp', 'Extra Point (+1)', '3 darts · Over 45 pts', 'cpunt')}
         ${patBtn('two', forceTwo ? `OT Rd ${s.notRound}: 2-Pt Required (+2)` : '2-Pt Conversion (+2)', '3 darts · Over 70 pts', 'cpass')}
       </div>
       <div class="nflpuntbox">
@@ -6527,7 +6539,7 @@ function nflScreen() {
         keyTitle = 'Run Key';
         keyList = [
           keyItem('gold', `Gain +${play.yds}${ringNote}`),
-          keyItem('org', 'Fumble (Over 10)'),
+          keyItem('org', 'Fumble (Over 15)'),
           keyItem('miss', 'No Gain')
         ].join('');
         missAction = 'nflhit:0';
@@ -6609,7 +6621,10 @@ function nflScreen() {
         </div>
       </div>
     </div>
-    ${nflFxHtml()}
+    ${s.nbreak ? '' : nflFxHtml()}
+    ${s.nbreak ? `<div class="nflbreak" role="dialog" aria-label="${s.nbreak.title}"><h2>${s.nbreak.title}</h2>
+      <div class="nflbrscore">${[0, 1].map((p) => `<div><span>${nm(p)}</span><b>${s.pts[p]}</b></div>`).join('<em>–</em>')}</div>
+      <p>${s.nbreak.sub}<br>Stamina refilled to 100%</p><div class="nflbrbtns">${btn('undo', 'Undo', 'line')}${btn('nflgo', s.nbreak.go, 'yellow')}</div></div>` : ''}
   </div>`;
 }
 
