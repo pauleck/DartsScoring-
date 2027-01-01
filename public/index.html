@@ -70,8 +70,8 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 /* Hero score panel with darkened bristle dartboard backdrop */
 .x501 .hero{position:relative;flex:1;min-height:0;width:100%;border-radius:calc(var(--u)*14);overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(8,12,20,.04) 0%,rgba(8,12,20,.28) 52%,rgba(8,12,20,.78) 100%),url('x501-bg.jpg') left center / cover no-repeat,#0A0E15;border:calc(var(--u)*1.5) solid rgba(175,194,220,.18);box-shadow:inset 0 calc(var(--u)*4) calc(var(--u)*18) rgba(0,0,0,.68)}
 .x501 .hero::after{content:'';position:absolute;left:6%;right:6%;bottom:calc(var(--u)*12);height:calc(var(--u)*3);border-radius:99px;background:linear-gradient(90deg,transparent 0%,var(--abdr) 38%,var(--abar) 54%,transparent 100%);opacity:.48;box-shadow:0 0 calc(var(--u)*12) var(--aglow);pointer-events:none}
-.x501 .num{position:relative;z-index:1;width:100%;display:flex;align-items:center;justify-content:center;top:0;line-height:.84;font-size:calc(var(--u)*368);font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 58%,#DCE6F2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.85)) drop-shadow(0 calc(var(--u)*2) calc(var(--u)*4) rgba(0,0,0,.9))}
-.fin .x501 .num{font-size:calc(var(--u)*264)}
+.x501 .num,.fin .x501 .num{position:relative;z-index:1;width:100%;display:flex;align-items:center;justify-content:center;top:0;line-height:.84;font-size:calc(var(--u)*360);font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 58%,#DCE6F2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.85)) drop-shadow(0 calc(var(--u)*2) calc(var(--u)*4) rgba(0,0,0,.9))}
+.x501 .out.idle{visibility:hidden}
 .x501 .out{height:calc(var(--u)*94);flex:none;border-radius:calc(var(--u)*14);box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(0,0,0,.45)}.x501 .out>b{font-size:calc(var(--u)*58)}.x501 .out .next{gap:calc(var(--u)*2);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*10)}.x501 .out .next b{font-size:calc(var(--u)*56)}
 /* Dart 1, 2, 3 tracking slots */
 .x501 .left .slots{flex:none;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*10)}
@@ -1469,7 +1469,7 @@ button:disabled .new{background:var(--yel)}
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.7', BUILT = 'Dec 31, 2026, 7:22 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.8', BUILT = 'Dec 31, 2026, 8:08 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -7460,7 +7460,8 @@ const screens = {
     const fin = canFinish(s.scores[s.turn]), g = standing(), them = 1 - s.turn, r = fin && !g.over ? route(g.left, g.more) : null;
     app.className = fin || g.bust ? 'fin' : '';
     const note = g.won ? 'Finished!' : g.bust ? 'Bust' : g.more === 0 ? 'Turn over' : 'No finish this turn';
-    const out = !(fin || g.bust) ? '' : `<div class="out">${r ? btn('shot:' + r[0], `<b>${short(r[0])}</b>Tap if hit`, 'next') + r.slice(1).map((d) => `<b>${short(d)}</b>`).join('') : `<p>${note}</p>`}</div>`;
+    // the strip keeps its space when hidden, so the big score never moves or resizes
+    const out = !(fin || g.bust) ? '<div class="out idle"></div>' : `<div class="out">${r ? btn('shot:' + r[0], `<b>${short(r[0])}</b>Tap if hit`, 'next') + r.slice(1).map((d) => `<b>${short(d)}</b>`).join('') : `<p>${note}</p>`}</div>`;
     const m = ' SDT'[s.kind], lock = off(g.over);
     const bedCol = (n, kind) => { const pale = RING.indexOf(n) % 2 === 1; return kind > 1 ? (pale ? 'db-grn' : 'db-red') : (pale ? 'db-crm' : 'db-blk'); };
     const dartCol = (d) => !d || d === 'Miss' ? '' : d === 'Bull' ? ' db-red' : d === 'S25' ? ' db-grn' : ' ' + bedCol(Number(d.slice(1)), d[0] === 'S' ? 1 : 2);
