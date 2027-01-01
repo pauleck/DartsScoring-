@@ -163,8 +163,37 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .games button[data-a="game:shrink"]{background:linear-gradient(160deg,#C87D0A,#7A4904);border-color:#FFD500;color:#FF4D4D}
 .games button[data-a="game:tycoon"]{background:linear-gradient(160deg,#0E7C86,#053A40);border-color:#5CE1E6;color:#FFD84A}
 .games button[data-a="game:nfl"]{background:linear-gradient(160deg,#167038,#093318);border-color:#FFFFFF;color:#FFD84A}
-.people button{font-size:calc(var(--u)*110)}
-.people small{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*40);font-weight:600}
+/* picking players: family cartoons on glassy cards over a faint dartboard */
+.who{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*20);position:relative;isolation:isolate}
+.who::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;height:104%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:.13;pointer-events:none;
+  background:radial-gradient(circle,#C4231E 0 4%,#14803C 4% 8%,transparent 8% 36%,#14803C 36% 40%,transparent 40% 62%,#C4231E 62% 66%,transparent 66%),repeating-conic-gradient(from -9deg,#5B6670 0 18deg,#14181C 18deg 36deg)}
+.who .bar{position:relative}
+.who h1{color:#fff;text-shadow:0 0 calc(var(--u)*24) rgba(64,200,255,.75)}
+.who .help{position:absolute;right:0;display:flex;align-items:center;gap:calc(var(--u)*12);height:calc(var(--u)*72);font-size:calc(var(--u)*30)}
+.who h1{font-size:calc(var(--u)*60);transform:translateX(calc(var(--u)*-90))}
+.who i{font-style:normal}
+.who .help,.who .foot .go{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:calc(var(--u)*14)}
+.who .help i{display:grid;place-items:center;width:1.2em;height:1.2em;border-radius:50%;background:#C9D1D9;color:#14181C;font-weight:700}
+.who button{border:calc(var(--u)*3) solid #3B444D;border-radius:calc(var(--u)*22);background:rgba(34,41,49,.82);color:#fff}
+.who .people{grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr));gap:calc(var(--u)*18)}
+.who .people.whole{grid-template-rows:minmax(0,.46fr) minmax(0,1fr)}
+.who .people button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:calc(var(--u)*16) calc(var(--u)*18) 0;text-align:left}
+.who .people span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
+.who .people b{font-size:calc(var(--u)*62);line-height:1.05}
+.who .people small{display:flex;align-items:center;gap:calc(var(--u)*10);margin-top:calc(var(--u)*4);font-size:calc(var(--u)*30);font-weight:600;color:#C3CBD3;white-space:nowrap}
+.who .people small i{display:grid;place-items:center;width:1.1em;height:1.1em;border-radius:50%;background:#C3CBD3;color:#1B2128;font-weight:700;line-height:1}
+.who .people button>img{position:absolute;left:0;bottom:0;width:100%;height:64%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.who .people .everyone{grid-column:1/-1;flex-direction:row;align-items:center;gap:calc(var(--u)*24);padding:0 calc(var(--u)*28);border-color:transparent;background:linear-gradient(#222A32,#222A32) padding-box,linear-gradient(90deg,#F2C14E,#35D0E6) border-box;box-shadow:0 0 calc(var(--u)*24) rgba(80,200,220,.35)}
+.who .everyone u{position:absolute;right:calc(var(--u)*30);top:0;bottom:0;display:flex;align-items:flex-end;text-decoration:none;pointer-events:none}
+.who .everyone u img{height:94%;width:auto;margin-left:calc(var(--u)*-24)}
+.who .everyone em{display:grid;place-items:center;flex:none;width:calc(var(--u)*100);height:calc(var(--u)*100);border-radius:calc(var(--u)*18);background:#4A4328;color:#FFD76A}
+.who .everyone em svg{width:70%;height:70%}
+.who .people button.on{border-color:#FFD500;background:linear-gradient(110deg,#5A4B0C,#2A2A1C);box-shadow:0 0 calc(var(--u)*22) rgba(255,213,0,.4)}
+.who .people button.on small,.who .people button.on small i{color:#FFD500}.who .people button.on small i{background:#FFD500;color:#1B1B10}
+.who .people button:disabled{opacity:.4}
+.who .foot{gap:calc(var(--u)*18)}
+.who .foot button:disabled{opacity:.45}
+.who .foot .go{border-color:#6FD8F5;background:linear-gradient(90deg,#2F6BE0,#35C8E0);box-shadow:0 0 calc(var(--u)*24) rgba(53,200,224,.45)}
 .ask{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*28)}
 .ask h1{font-size:calc(var(--u)*150)}.ask p{font-size:calc(var(--u)*56);color:var(--mut)}
 .foot.two2{grid-template-columns:1fr 1fr}
@@ -1604,8 +1633,9 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '24.3', BUILT = 'Jan 1, 2027, 11:04 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '24.4', BUILT = 'Jan 1, 2027, 11:43 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
+const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
 const START = 501, TRACK = 20;
@@ -5207,6 +5237,7 @@ const act = {
     else if (s.players.length < GAMES[s.game].max) s.players = [...s.players, i];
   },
   nobody: () => { s.players = []; },
+  everyone: () => { s.players = s.players.length === FAMILY.length ? [] : [...s.players, ...FAMILY.map((_, i) => i).filter((i) => !s.players.includes(i))]; },
   go: () => { stayAwake(); begin(); },
   menu: () => { s.screen = 'menu'; s.log = []; backup(); },
   info: (id) => { s.infoback = s.screen === 'menu' ? 'menu' : s.screen; s.infoid = id; s.screen = 'info'; },
@@ -7675,11 +7706,15 @@ const screens = {
     <div class="foot">${btn('menu', 'Menu', 'white')}</div>`,
 
   pick: () => {
-    const g = GAMES[s.game], n = s.players.length, ok = n >= g.min;
+    const g = GAMES[s.game], n = s.players.length, ok = n >= g.min, whole = g.max >= FAMILY.length, every = n === FAMILY.length;
     const ask = g.max === 2 ? 'pick 2 players' : s.game === 'killer' ? (n ? `${n} playing` : 'how many are playing?') : "who's playing?";
-    return `<div class="bar mid1"><h1>${g.name}: ${ask}</h1>${btn('info:' + s.game, 'How to play', 'line')}</div>
-      <div class="people">${FAMILY.map((name, i) => { const k = s.players.indexOf(i); return btn('pick:' + i, `${name}<small>${k < 0 ? 'Tap to pick' : s.game === 'x01' ? 'Throws ' + nth(k + 1) : 'Playing'}</small>`, k >= 0 ? 'yellow' : '', `aria-pressed="${k >= 0}" ${off(k < 0 && n >= g.max)}`); }).join('')}</div>
-      <div class="foot three">${btn('menu', 'Menu', 'line undo')}${btn('go', s.game === 'x01' ? 'Start game' : 'Next', 'white', off(!ok))}${btn('nobody', 'Clear', 'line undo', off(!n))}</div>`;
+    const line = (k, none) => k < 0 ? `<small><i>+</i>${none}</small>` : `<small><i>✓</i>${s.game === 'x01' ? 'Throws ' + nth(k + 1) : 'Playing'}</small>`;
+    const card = (name, i) => { const k = s.players.indexOf(i); return btn('pick:' + i, `<span><b>${name}</b>${line(k, 'Tap to pick')}</span><img src="pick-${name.toLowerCase()}.webp" alt="">`, k >= 0 ? 'on' : '', `aria-pressed="${k >= 0}" ${off(k < 0 && n >= g.max)}`); };
+    // the whole-family button only appears in games all four can play
+    const all = whole ? btn('everyone', `<em>${ICON_PEOPLE}</em><span><b>All Players</b><small>${every ? 'Tap to clear' : 'Tap to pick all players'}</small></span><u>${FAMILY.map((name) => `<img src="pick-${name.toLowerCase()}.webp" alt="">`).join('')}</u>`, 'everyone' + (every ? ' on' : ''), `aria-pressed="${every}"`) : '';
+    return `<div class="who"><div class="bar mid1"><h1>${g.name}: ${ask}</h1>${btn('info:' + s.game, '<i>?</i>How to play', 'help')}</div>
+      <div class="people${whole ? ' whole' : ''}">${all}${FAMILY.map(card).join('')}</div>
+      <div class="foot three">${btn('menu', 'Menu', '')}${btn('go', (s.game === 'x01' ? 'Start game' : 'Next') + ' <i>›</i>', 'go', off(!ok))}${btn('nobody', 'Clear', '', off(!n))}</div></div>`;
   },
 
   leave: () => {
