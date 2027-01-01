@@ -72,6 +72,7 @@ button:focus-visible{outline:calc(var(--u)*5) solid #6FB7FF;outline-offset:2px}
 .x501 .hero::after{content:'';position:absolute;left:6%;right:6%;bottom:calc(var(--u)*12);height:calc(var(--u)*3);border-radius:99px;background:linear-gradient(90deg,transparent 0%,var(--abdr) 38%,var(--abar) 54%,transparent 100%);opacity:.48;box-shadow:0 0 calc(var(--u)*12) var(--aglow);pointer-events:none}
 .x501 .num,.fin .x501 .num{position:relative;z-index:1;width:100%;display:flex;align-items:center;justify-content:center;top:0;line-height:.84;font-size:calc(var(--u)*360);font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 58%,#DCE6F2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*18) rgba(0,0,0,.85)) drop-shadow(0 calc(var(--u)*2) calc(var(--u)*4) rgba(0,0,0,.9))}
 .x501 .out.idle{visibility:hidden}
+.x501 .hero{padding-bottom:calc(var(--u)*108)}.x501 .hero .out{position:absolute;z-index:2;left:calc(var(--u)*10);right:calc(var(--u)*10);bottom:calc(var(--u)*10);width:auto}.x501 .hero::after{display:none}
 .x501 .out{height:calc(var(--u)*94);flex:none;border-radius:calc(var(--u)*14);box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(0,0,0,.45)}.x501 .out>b{font-size:calc(var(--u)*58)}.x501 .out .next{gap:calc(var(--u)*2);font-size:calc(var(--u)*22);border-radius:calc(var(--u)*10)}.x501 .out .next b{font-size:calc(var(--u)*56)}
 /* Dart 1, 2, 3 tracking slots */
 .x501 .left .slots{flex:none;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*10)}
@@ -1496,7 +1497,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '23.12', BUILT = 'Jan 1, 2027, 10:10 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '23.13', BUILT = 'Jan 1, 2027, 10:11 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -7553,7 +7554,7 @@ const screens = {
         <div class="obanner"><div class="oppwho"><strong>${nm(them)}</strong><small class="d501">${dLabel(dCount(them))}</small></div><i class="odiv"></i><b>${s.scores[them]}</b></div>
       </div>
       <div class="mid">
-        <div class="left"><div class="hero"><div class="num">${g.bust ? g.start : g.left}</div></div>${out}${dartSlots}${saveBtn}</div>
+        <div class="left"><div class="hero"><div class="num">${g.bust ? g.start : g.left}</div>${out}</div>${dartSlots}${saveBtn}</div>
         <div class="right"><div class="kinds3">${kinds}</div><div class="keys">${keys}</div></div>
       </div>
     </div>`;
