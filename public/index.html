@@ -181,40 +181,36 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .games button[data-a="game:shrink"]{background:linear-gradient(160deg,#C87D0A,#7A4904);border-color:#FFD500;color:#FF4D4D}
 .games button[data-a="game:tycoon"]{background:linear-gradient(160deg,#0E7C86,#053A40);border-color:#5CE1E6;color:#FFD84A}
 .games button[data-a="game:nfl"]{background:linear-gradient(160deg,#167038,#093318);border-color:#FFFFFF;color:#FFD84A}
-/* picking players: family cartoons on glassy cards over a faint dartboard */
-.who{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*20);position:relative;isolation:isolate}
-.who::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;height:104%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:.13;pointer-events:none;
-  background:radial-gradient(circle,#C4231E 0 4%,#14803C 4% 8%,transparent 8% 36%,#14803C 36% 40%,transparent 40% 62%,#C4231E 62% 66%,transparent 66%),repeating-conic-gradient(from -9deg,#5B6670 0 18deg,#14181C 18deg 36deg)}
-.who .head{display:grid;align-items:stretch;grid-template-rows:100%;grid-template-columns:minmax(0,1fr) calc(var(--u)*760);gap:calc(var(--u)*18);flex:none;height:calc(var(--u)*200);white-space:nowrap}
-.who .pickask{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(var(--u)*18);padding:0 calc(var(--u)*24);border:calc(var(--u)*3) solid #3B444D;border-radius:calc(var(--u)*22);background:rgba(34,41,49,.88)}
-.who .head .mode{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:calc(var(--u)*12);padding:0 calc(var(--u)*12);min-width:0;overflow:hidden}
-.who .mode img{flex:none;height:calc(var(--u)*190);width:calc(var(--u)*235);object-fit:contain;pointer-events:none}
-.who h1{margin:0;font-size:calc(var(--u)*70);line-height:1;color:#fff;text-shadow:0 0 calc(var(--u)*24) rgba(64,200,255,.6)}
-.who h2{margin:0;font-size:calc(var(--u)*46);line-height:1;text-transform:uppercase;color:#fff}
-.who .head em{font-style:normal;font-weight:700;text-transform:uppercase;font-size:calc(var(--u)*28);padding:calc(var(--u)*8) calc(var(--u)*14);border-radius:calc(var(--u)*8);border:calc(var(--u)*2) solid #55606B;background:#333C46;color:#C3CBD3}
-.who .head em.ok{border-color:#3F8F57;background:#1E4A2E;color:#8CEBA5}
-.who i{font-style:normal}
-.who .foot .go{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:calc(var(--u)*14)}
-.who button{border:calc(var(--u)*3) solid #3B444D;border-radius:calc(var(--u)*22);background:rgba(34,41,49,.82);color:#fff}
-.who .people{grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr));gap:calc(var(--u)*18)}
-.who .people.whole{grid-template-rows:minmax(0,.4fr) minmax(0,1fr)}
-.who .people button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:calc(var(--u)*16) calc(var(--u)*18) 0;text-align:left}
-.who .people span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
-.who .people b{font-size:calc(var(--u)*62);line-height:1.05}
-.who .people small{display:flex;align-items:center;gap:calc(var(--u)*10);margin-top:calc(var(--u)*4);font-size:calc(var(--u)*30);font-weight:600;color:#C3CBD3;white-space:nowrap}
-.who .people small i{display:grid;place-items:center;width:1.1em;height:1.1em;border-radius:50%;background:#C3CBD3;color:#1B2128;font-weight:700;line-height:1}
-.who .people button>img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
-.who .people .everyone{grid-column:1/-1;flex-direction:row;align-items:center;gap:calc(var(--u)*24);padding:0 calc(var(--u)*28);border-color:transparent;background:linear-gradient(#222A32,#222A32) padding-box,linear-gradient(90deg,#F2C14E,#35D0E6) border-box;box-shadow:0 0 calc(var(--u)*24) rgba(80,200,220,.35)}
-.who .everyone u{position:absolute;right:calc(var(--u)*30);top:0;bottom:0;display:flex;align-items:flex-end;text-decoration:none;pointer-events:none}
-.who .everyone u img{height:94%;width:auto;margin-left:calc(var(--u)*-24)}
-.who .everyone em{display:grid;place-items:center;flex:none;width:calc(var(--u)*100);height:calc(var(--u)*100);border-radius:calc(var(--u)*18);background:#4A4328;color:#FFD76A}
-.who .everyone em svg{width:70%;height:70%}
-.who .people button.on{border-color:#FFD500;background:linear-gradient(110deg,#5A4B0C,#2A2A1C);box-shadow:0 0 calc(var(--u)*22) rgba(255,213,0,.4)}
-.who .people button.on small,.who .people button.on small i{color:#FFD500}.who .people button.on small i{background:#FFD500;color:#1B1B10}
-.who .people button:disabled{opacity:.4}
-.who .foot{gap:calc(var(--u)*18)}
-.who .foot button:disabled{opacity:.45}
-.who .foot .go{border-color:#6FD8F5;background:linear-gradient(90deg,#2F6BE0,#35C8E0);box-shadow:0 0 calc(var(--u)*24) rgba(53,200,224,.45)}
+/* picking players: portrait cards with nameplates, gold for picked */
+.who{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*22);position:relative;isolation:isolate}
+.who::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#1b2431 0%,#0b0f15 55%,#07090d 100%)}
+.who button{min-height:0;color:#F4EFE3;text-transform:uppercase}
+.who .lux{display:flex;flex:none;align-items:center;justify-content:space-between;gap:calc(var(--u)*24);height:calc(var(--u)*100);border-bottom:1px solid rgba(214,180,106,.35);white-space:nowrap}
+.who .lux .ttl{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:calc(var(--u)*20);height:100%;padding:0;border:0;background:none}
+.who .ttl img{width:calc(var(--u)*110);height:calc(var(--u)*96);object-fit:contain;pointer-events:none}
+.who h1{margin:0;font-size:calc(var(--u)*46);font-weight:600;letter-spacing:.14em;line-height:1;text-transform:uppercase;color:#F4EFE3}
+.who .lux p{margin:0;font-size:calc(var(--u)*27);letter-spacing:.34em;text-transform:uppercase;color:#D6B46A;font-weight:600}
+.who .ev{flex:none;height:calc(var(--u)*112);position:relative;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*44);overflow:hidden;border:1px solid rgba(214,180,106,.65);border-radius:calc(var(--u)*16);background:radial-gradient(ellipse at 72% 60%,#3a3524 0%,#191a1a 45%,#10151d 100%)}
+.who .ev .lab{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*8);text-align:left}
+.who .ev b{color:#F4EFE3;font-size:calc(var(--u)*40);font-weight:600;letter-spacing:.2em;line-height:1}
+.who .ev small{font-size:calc(var(--u)*22);letter-spacing:.3em;color:#D6B46A;font-weight:600}
+.who .ev u{display:flex;align-items:flex-end;align-self:stretch;text-decoration:none;pointer-events:none}
+.who .ev u img{height:92%;margin-left:calc(var(--u)*6)}
+.who .cards{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr));gap:calc(var(--u)*22)}
+.who .cards button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:calc(var(--u)*16);background:radial-gradient(ellipse at 50% 38%,#2a3647 0%,#161d27 58%,#10151d 100%)}
+.who .cards img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:center bottom;padding-top:calc(var(--u)*24);box-sizing:border-box;pointer-events:none}
+.who .cards div{flex:none;display:block;min-height:0;border-radius:0;gap:0;padding:calc(var(--u)*16) 0 calc(var(--u)*18);border-top:1px solid rgba(214,180,106,.35);background:#0d1118;text-align:center}
+.who .cards b{display:block;color:#F4EFE3;font-size:calc(var(--u)*50);font-weight:600;letter-spacing:.2em;line-height:1}
+.who .cards small{display:block;margin-top:calc(var(--u)*10);font-size:calc(var(--u)*22);letter-spacing:.3em;color:#7F8A99;font-weight:600}
+.who .cards button.on,.who .ev.on{border:2px solid #D6B46A;box-shadow:0 0 calc(var(--u)*30) rgba(214,180,106,.28)}
+.who .cards button.on{background:radial-gradient(ellipse at 50% 38%,#4a4128 0%,#221f17 60%,#14130f 100%)}
+.who .cards button.on div{background:linear-gradient(#E4C680,#C29D52);border-color:#E4C680}
+.who .cards button.on b,.who .cards button.on small{color:#17130a}
+.who .cards button:disabled{opacity:.4}
+.who .foot{display:flex;flex:none;justify-content:center;gap:calc(var(--u)*22);height:calc(var(--u)*72)}
+.who .foot button{flex:0 0 calc(var(--u)*230);height:100%;border:1px solid rgba(255,255,255,.16);background:transparent;border-radius:calc(var(--u)*14);color:#C9D0DA;font-size:calc(var(--u)*26);font-weight:600;letter-spacing:.24em}
+.who .foot .go{flex-basis:calc(var(--u)*330);border:0;background:linear-gradient(#E4C680,#BF9849);color:#17130a}
+.who .foot button:disabled{opacity:.4}
 .ask{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*28)}
 .ask h1{font-size:calc(var(--u)*150)}.ask p{font-size:calc(var(--u)*56);color:var(--mut)}
 .foot.two2{grid-template-columns:1fr 1fr}
@@ -1825,9 +1821,8 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.55', BUILT = 'Jan 2, 2027, 9:20 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.56', BUILT = 'Jan 2, 2027, 9:57 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
-const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
 const START = 501, TRACK = 20;
@@ -8080,17 +8075,15 @@ const screens = {
     <div class="foot">${btn('menu', 'Menu', 'white')}</div>`,
 
   pick: () => {
-    const g = GAMES[s.game], n = s.players.length, ok = n >= g.min, whole = g.max >= FAMILY.length, every = n === FAMILY.length;
-    const ask = g.min === g.max ? `Pick ${g.max} players` : `Pick ${g.min}–${g.max} players`;
-    const picked = g.max === 2 ? `${n}/2 players selected` : `${n} ${n === 1 ? 'player' : 'players'} selected`;
-    const line = (k, none) => k < 0 ? `<small><i>+</i>${none}</small>` : `<small><i>✓</i>${s.game === 'x01' ? 'Throws ' + nth(k + 1) : 'Playing'}</small>`;
-    const card = (name, i) => { const k = s.players.indexOf(i); return btn('pick:' + i, `<span><b>${name}</b>${line(k, 'Tap to pick')}</span><img src="pick-${name.toLowerCase()}.webp" alt="">`, k >= 0 ? 'on' : '', `aria-pressed="${k >= 0}" ${off(k < 0 && n >= g.max)}`); };
-    // the whole-family button only appears in games all four can play
-    const all = whole ? btn('everyone', `<em>${ICON_PEOPLE}</em><span><b>All Players</b><small>${every ? 'Tap to clear' : 'Tap to pick all players'}</small></span><u>${FAMILY.map((name) => `<img src="pick-${name.toLowerCase()}.webp" alt="">`).join('')}</u>`, 'everyone' + (every ? ' on' : ''), `aria-pressed="${every}"`) : '';
-    return `<div class="who"><div class="head"><div class="pickask"><h2>${ask}</h2><em class="count${ok ? ' ok' : ''}">${picked}</em></div>
-      ${btn('info:' + s.game, `<img src="menu/${s.game}.webp" alt=""><h1>${g.name}</h1>`, 'mode', `aria-label="${g.name}: how to play"`)}</div>
-      <div class="people${whole ? ' whole' : ''}">${all}${FAMILY.map(card).join('')}</div>
-      <div class="foot three">${btn('menu', 'Menu', '')}${btn('go', (s.game === 'x01' ? 'Start game' : 'Next') + ' <i>›</i>', 'go', off(!ok))}${btn('nobody', 'Clear', '', off(!n))}</div></div>`;
+    const g = GAMES[s.game], n = s.players.length, ok = n >= g.min, every = n === FAMILY.length;
+    const ask = g.min === g.max ? `Select ${g.max} players` : `Select ${g.min} to ${g.max} players`;
+    const face = (name) => `<img src="pick-${name.toLowerCase()}.webp" alt="">`;
+    const card = (name, i) => { const k = s.players.indexOf(i); return btn('pick:' + i, `${face(name)}<div><b>${name}</b><small>${k < 0 ? 'Tap to join' : s.game === 'x01' ? 'Throws ' + nth(k + 1) : 'Playing'}</small></div>`, k >= 0 ? 'on' : '', `aria-pressed="${k >= 0}" ${off(k < 0 && n >= g.max)}`); };
+    // the whole-family banner only appears in games all four can play
+    const all = g.max >= FAMILY.length ? btn('everyone', `<span class="lab"><b>Everyone</b><small>${every ? 'Tap to clear' : 'Tap to add all four'}</small></span><u>${FAMILY.map(face).join('')}</u>`, 'ev' + (every ? ' on' : ''), `aria-pressed="${every}"`) : '';
+    return `<div class="who"><div class="lux">${btn('info:' + s.game, `<img src="menu/${s.game}.webp" alt=""><h1>${g.name}</h1>`, 'ttl', `aria-label="${g.name}: how to play"`)}<p>${ask}</p></div>
+      ${all}<div class="cards">${FAMILY.map(card).join('')}</div>
+      <div class="foot">${btn('menu', 'Menu', '')}${btn('go', s.game === 'x01' ? 'Start game' : 'Next', 'go', off(!ok))}${btn('nobody', 'Clear', '', off(!n))}</div></div>`;
   },
 
   leave: () => {
