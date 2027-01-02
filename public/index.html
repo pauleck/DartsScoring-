@@ -1821,7 +1821,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.60', BUILT = 'Jan 2, 2027, 10:51 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.61', BUILT = 'Jan 2, 2027, 10:57 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -2079,8 +2079,10 @@ function series501(g, p) {
     (s.rec?.turns || []).filter((t) => t.p === p).forEach((t, k) => {
       const i = s.log.map((l, j) => [l, j]).filter(([l]) => l.player === p)[k]?.[1];
       if (i === undefined) return;
-      darts += t.darts?.length || 0;
-      pts.push([darts, (s.log[i + 1]?.scores || s.scores)[p]]);
+      // every turn is three darts, busts and early lock-ins included; only a winning turn can be fewer
+      const left = (s.log[i + 1]?.scores || s.scores)[p];
+      darts += left === 0 ? t.darts?.length || 0 : 3;
+      pts.push([darts, left]);
     });
     if (p === s.turn && s.shots.length && s.champ === null) pts.push([darts + s.shots.length, g.bust ? g.start : g.left]);
     return pts;
@@ -8124,7 +8126,7 @@ const screens = {
     const keys = Array.from({ length: 20 }, (_, i) => btn(`shot:${m}${i + 1}`, i + 1, 'knum', lock + ` aria-label="${KIND[s.kind]} ${i + 1}"`)).join('')
       + btn('shot:Miss', 'Miss', 'w', lock) + btn('shot:S25', '25', 'bull25', lock + ' aria-label="Outer bull, 25"') + btn('shot:Bull', 'Bull 50', 'bull50', lock);
     const dartSlots = `<div class="slots">${[0, 1, 2].map((i) => { const d = s.shots[i]; return `<div class="${d ? 'got' + dartCol(d) : i === s.shots.length && !g.over ? 'next' : ''}"${!d && !g.over ? ` role="button" tabindex="0" data-a="miss:${i}" aria-label="Miss dart ${i + 1}"` : ''}>${d ? (d === 'Miss' ? d : short(d)) : 'Dart ' + (i + 1)}</div>`; }).join('')}</div>`;
-    const dCount = (p) => (s.rec?.turns || []).filter((t) => t.p === p).reduce((a, t) => a + (t.darts?.length || 0), 0) + (p === s.turn ? s.shots.length : 0);
+    const dCount = (p) => series501(g, p).at(-1)[0];
     const dLabel = (n) => `${n} dart${n === 1 ? '' : 's'}`;
     const saveLabel = g.won ? nm(s.turn) + ' wins!' : g.bust ? 'Bust' : g.scored;
     const saveBtn = btn('endturn', saveLabel, 'round501' + (g.won ? ' won' : g.bust ? ' bust' : ''), `aria-label="Lock in ${g.bust ? 'bust' : g.scored}"`);
