@@ -190,12 +190,12 @@ button:disabled{background:#141516;color:#8E9499;border-color:#2B2F32;cursor:def
 .who .ttl img{width:calc(var(--u)*110);height:calc(var(--u)*96);object-fit:contain;pointer-events:none}
 .who h1{margin:0;font-size:calc(var(--u)*46);font-weight:600;letter-spacing:.14em;line-height:1;text-transform:uppercase;color:#F4EFE3}
 .who .lux p{margin:0;font-size:calc(var(--u)*27);letter-spacing:.34em;text-transform:uppercase;color:#D6B46A;font-weight:600}
-.who .ev{flex:none;height:calc(var(--u)*112);position:relative;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*44);overflow:hidden;border:1px solid rgba(214,180,106,.65);border-radius:calc(var(--u)*16);background:radial-gradient(ellipse at 72% 60%,#3a3524 0%,#191a1a 45%,#10151d 100%)}
+.who .ev{flex:none;height:calc(var(--u)*230);position:relative;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*44);overflow:hidden;border:1px solid rgba(214,180,106,.65);border-radius:calc(var(--u)*16);background:radial-gradient(ellipse at 72% 60%,#3a3524 0%,#191a1a 45%,#10151d 100%)}
 .who .ev .lab{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*8);text-align:left}
 .who .ev b{color:#F4EFE3;font-size:calc(var(--u)*40);font-weight:600;letter-spacing:.2em;line-height:1}
 .who .ev small{font-size:calc(var(--u)*22);letter-spacing:.3em;color:#D6B46A;font-weight:600}
 .who .ev u{display:flex;align-items:flex-end;align-self:stretch;text-decoration:none;pointer-events:none}
-.who .ev u img{height:92%;margin-left:calc(var(--u)*6)}
+.who .ev u img{height:96%}
 .who .cards{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr));gap:calc(var(--u)*22)}
 .who .cards button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:calc(var(--u)*16);background:radial-gradient(ellipse at 50% 38%,#2a3647 0%,#161d27 58%,#10151d 100%)}
 .who .cards img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:center bottom;padding-top:calc(var(--u)*24);box-sizing:border-box;pointer-events:none}
@@ -1821,7 +1821,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.58', BUILT = 'Jan 2, 2027, 10:05 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.59', BUILT = 'Jan 2, 2027, 10:22 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -8087,7 +8087,7 @@ const screens = {
     const face = (name) => `<img src="pick-${name.toLowerCase()}.webp" alt="">`;
     const card = (name, i) => { const k = s.players.indexOf(i); return btn('pick:' + i, `${face(name)}<div><b>${name}</b><small>${k < 0 ? 'Tap to join' : s.game === 'x01' ? 'Throws ' + nth(k + 1) : 'Playing'}</small></div>`, k >= 0 ? 'on' : '', `aria-pressed="${k >= 0}" ${off(k < 0 && n >= g.max)}`); };
     // the whole-family banner only appears in games all four can play
-    const all = g.max >= FAMILY.length ? btn('everyone', `<span class="lab"><b>Everyone</b><small>${every ? 'Tap to clear' : 'Tap to add all four'}</small></span><u>${FAMILY.map(face).join('')}</u>`, 'ev' + (every ? ' on' : ''), `aria-pressed="${every}"`) : '';
+    const all = g.max >= FAMILY.length ? btn('everyone', `<span class="lab"><b>Everyone</b><small>${every ? 'Tap to clear' : 'Tap to add all four'}</small></span><u><img src="pick-all.webp" alt=""></u>`, 'ev' + (every ? ' on' : ''), `aria-pressed="${every}"`) : '';
     return `<div class="who"><div class="lux">${btn('info:' + s.game, `<img src="menu/${s.game}.webp" alt=""><h1>${g.name}</h1>`, 'ttl', `aria-label="${g.name}: how to play"`)}<p>${ask}</p></div>
       ${all}<div class="cards">${FAMILY.map(card).join('')}</div>
       <div class="foot">${btn('menu', 'Menu', '')}${btn('go', s.game === 'x01' ? 'Start game' : 'Next', 'go', off(!ok))}${btn('nobody', 'Clear', '', off(!n))}</div></div>`;
