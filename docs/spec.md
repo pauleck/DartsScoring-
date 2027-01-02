@@ -212,7 +212,7 @@ Inspired by Killer at Flight Club.
 - Not enough money for the rent: pay what you have and you are out; your rides go back on sale and your dots are cleared
 - Last one standing wins. **Finish** ends early: richest (cash, rides, houses) wins
 - Tapping a square throws a dart into it from in front of the screen, with flights in the player's color (`tyThrow`)
-- The squares show what to aim at for the player throwing (`tyMark`): pale green to go for (a ride they have hits on, or a full set that can be built on), greyed with the owner's color strip to avoid, solid in their own color with a tick when theirs. Part hits show as a badge (1 or 2) on the square and on the card. Player boxes show just name and money, so the board gets the width. Pass Go is the family's picture (`tycoon/passgo.webp`), Jail is drawn as cell bars
+- The squares show what to aim at for the player throwing (`tyMark`): pale green to go for (a ride they have hits on, or a full set that can be built on), greyed with the owner's color strip to avoid, solid in their own color with a tick when theirs. Part hits show as a badge (1 or 2) on the square and on the card. Player boxes show just name and money, so the board gets the width. Pass Go and Jail are the family's pictures (`tycoon/passgo.webp`, `tycoon/jail.webp`)
 - The Dartboard button shows a real dartboard colored the same way. Unowned numbers have three pips (filled for your hits), yours show their houses or hotel
 - When the turn is over the middle shows what it did and the money won or lost. Players who are out drop to the bottom of the list
 - Every title deed card has the ride's photo beside it (`public/rides/`, credits in `photo-credits.md`)

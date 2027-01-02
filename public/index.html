@@ -1359,7 +1359,6 @@ button:disabled .new{background:var(--yel)}
 .sq .homes i{width:calc(var(--u)*13);height:calc(var(--u)*13);background:#168A3E;border:calc(var(--u)*2) solid #fff;border-radius:2px}
 .sq .homes i.hotel{width:calc(var(--u)*18);height:calc(var(--u)*24);background:#D62828}
 .sq.special{background:#FFD500;justify-content:center;gap:calc(var(--u)*3);padding:0}
-.sq.special.jail{background:#F08A1D}
 .sq .who{position:absolute;left:calc(var(--u)*6);bottom:calc(var(--u)*5);display:flex;gap:2px}
 .sq .who i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:var(--c);border:2px solid #111}
 .tymid{grid-area:2/2/6/6;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);margin:calc(var(--u)*6);padding:calc(var(--u)*16);border-radius:calc(var(--u)*22);background:#10331F;border:calc(var(--u)*3) solid #3DDC6B}
@@ -1750,10 +1749,6 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboard .sq .part.d1,.tyboard .sq .part.d3{top:calc(var(--u)*48)}
 .tyboard .sq .part b{font-size:calc(var(--u)*20)}
 .tyboard .sq.special.passgo{background:#0F3B3A url('tycoon/passgo.webp') center/cover}
-.tyboard .sq.special.jail{position:relative;overflow:hidden;isolation:isolate;color:#fff;border:calc(var(--u)*6) solid #6B7280;background:linear-gradient(#0000 16%,#8A919C 16% 19%,#E5E7EB 19% 21%,#8A919C 21% 24%,#0000 24% 76%,#8A919C 76% 79%,#E5E7EB 79% 81%,#8A919C 81% 84%,#0000 84%),repeating-linear-gradient(90deg,#0000 0 calc(var(--u)*10),#4B5563 calc(var(--u)*10),#F3F4F6 calc(var(--u)*15),#4B5563 calc(var(--u)*20),#0000 calc(var(--u)*20) calc(var(--u)*24)),#14171D}
-.tyboard .sq.special.jail>*:not(.who){position:relative;z-index:1;text-shadow:0 2px 5px #000,0 0 8px #000,0 0 8px #000}
-.tyboard .sq.special.jail .who{z-index:1}
-.tyboard .sq.special.jail .no{background:#F08A1D;border-radius:calc(var(--u)*10);padding:0 calc(var(--u)*16);line-height:1.15}
 .key{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);margin:0}
 .key button{font-size:calc(var(--u)*36);padding:calc(var(--u)*10) calc(var(--u)*40);min-height:0}
 /* the dartboard view */
@@ -1792,6 +1787,14 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboard .sq .homes{top:calc(var(--u)*30);right:calc(var(--u)*6);gap:calc(var(--u)*2)}
 .tyboard .sq .homes i{width:calc(var(--u)*22);height:calc(var(--u)*21);border:0;border-radius:0;background:#0E7A34;clip-path:polygon(50% 0,100% 42%,88% 42%,88% 100%,12% 100%,12% 42%,0 42%);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff)}
 .tyboard .sq .homes i.hotel{width:calc(var(--u)*32);height:calc(var(--u)*34);background:#D62828}
+.tyboard .sq.special.jail{background:#101A38 url('tycoon/jail.webp') center/cover}
+.tyboard .sq.special.jail .who i{width:calc(var(--u)*30);height:calc(var(--u)*30);border:calc(var(--u)*3) solid #fff}
+/* in Jail: only the 5 matters */
+.typark.injail .tyboard .sq:not(.jail){opacity:.3;filter:grayscale(1)}
+.typark.injail .tyboard .sq.jail{box-shadow:0 0 0 calc(var(--u)*6) #19C94F,0 0 calc(var(--u)*30) #19C94F}
+.tyboard .sq.special.jail .who{flex-direction:row}
+.tyboardview g.shut{opacity:.25}
+.typark .tymid .tysay{font-size:calc(var(--u)*34);line-height:1.1}
 </style>
 </head>
 <body>
@@ -1801,7 +1804,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.29', BUILT = 'Jan 1, 2027, 7:17 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.30', BUILT = 'Jan 1, 2027, 7:18 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -5312,7 +5315,7 @@ function tyNext() {
   const alive = s.players.map((_, i) => i).filter((i) => !s.gone[i]);
   if (alive.length === 1) return tyFinish(alive);
   do s.turn = (s.turn + 1) % s.players.length; while (s.gone[s.turn]);
-  s.tdarts = []; s.duels = []; s.tlog = []; s.tstart = s.cash[s.turn]; s.tstop = false; s.kind = 1; s.tsay = s.jail[s.turn] ? `In Jail: hit a 5. Miss the board and it’s ${gbp(TY_MISS)}` : 'Tap the square your dart hit';
+  s.tdarts = []; s.duels = []; s.tlog = []; s.tstart = s.cash[s.turn]; s.tstop = false; s.kind = 1; s.tsay = s.jail[s.turn] ? `In Jail: hit a 5. Miss board: ${gbp(TY_MISS)}` : 'Tap the square your dart hit';
   if (s.jail[s.turn]) tyFx = 'jail';
 }
 function tyEnd() {
@@ -5491,8 +5494,9 @@ function tySummary() {
 /* What a number means to the player throwing: 'go' is worth aiming at, 'avoid' costs money. Used by the board squares and the dartboard. */
 function tyMark(num) {
   const t = s.turn;
+  if (s.jail[t]) return num === TY_JAIL ? 'go' : '';       // in Jail only a 5 counts
   if (num === 20) return 'go';
-  if (num === TY_JAIL) return s.jail[t] ? 'go' : '';
+  if (num === TY_JAIL) return '';
   const o = s.own[num];
   if (!o) return s.hits[num]?.[t] ? 'go' : '';
   if (o.p !== t) return 'avoid';
@@ -5509,8 +5513,10 @@ function tyBoardView() {
   const said = [];
   const wedges = RING.map((n, i) => {
     const o = s.own[n], mine = o?.p === t, mark = tyMark(n), d = i * 18, ride = n !== 20 && n !== TY_JAIL;
+    const shut = s.jail[t] && n !== TY_JAIL;
     let extra = '';
-    if (n === 20) extra = word(228, d, '$', 'cash');
+    if (shut) said.push(`${n} shut`);
+    else if (n === 20) extra = word(228, d, '$', 'cash');
     else if (n === TY_JAIL) extra = word(228, d, 'JAIL', 'jl');
     else if (!o) {
       const got = s.hits[n]?.[t] || 0;
@@ -5520,11 +5526,11 @@ function tyBoardView() {
       extra = word(122, d, '✓', 'tick') + (o.h === 5 ? house(226, d, true) : Array.from({ length: o.h }, (_, k) => house(k < 2 ? 248 : 206, d + (k % 2 ? 4.3 : -4.3))).join(''));
       said.push(`${n} yours, ${o.h === 5 ? 'hotel' : o.h + ' houses'}`);
     } else said.push(`avoid ${n}`);
-    return `<g class="${[mark || (mine ? 'mine' : ''), mine ? 'own' : '', i % 2 ? 'pale' : 'dark', ride ? '' : 'sp'].join(' ')}"><path class="bed" d="${seg(46, 160, d)}"/><path class="ring" d="${seg(160, 186, d)}"/><path class="bed" d="${seg(186, 268, d)}"/><path class="ring" d="${seg(268, 296, d)}"/>${extra}${word(343, d, n, 'num')}</g>`;
+    return `<g class="${[mark || (mine ? 'mine' : ''), mine ? 'own' : '', i % 2 ? 'pale' : 'dark', ride ? '' : 'sp', shut ? 'shut' : ''].join(' ')}"><path class="bed" d="${seg(46, 160, d)}"/><path class="ring" d="${seg(160, 186, d)}"/><path class="bed" d="${seg(186, 268, d)}"/><path class="ring" d="${seg(268, 296, d)}"/>${extra}${word(343, d, n, 'num')}</g>`;
   }).join('');
   return `<div class="tyboardview" style="--me:${LINES[s.players[t]]}">
-    <svg viewBox="-392 -392 784 784" role="img" aria-label="${said.join(', ')}"><circle r="390" class="rim"/>${wedges}<circle r="312" class="outer"/><circle r="46" class="bull"/><circle r="22" class="bull in"/><text class="q" y="2">?</text></svg>
-    <div class="side"><h2>${nm(t)}</h2><p class="g">Go for it</p><p class="r">Avoid</p><p class="m">✓ Yours</p><p class="n">●○○ Hits to buy</p><p class="b">? Chance card</p>${btn('tyboard', 'Close', 'white')}</div></div>`;
+    <svg viewBox="-392 -392 784 784" role="img" aria-label="${said.join(', ')}"><circle r="390" class="rim"/>${wedges}<circle r="312" class="outer"/><circle r="46" class="bull"/><circle r="22" class="bull in"/><text class="q" y="2">${s.jail[t] ? '' : '?'}</text></svg>
+    <div class="side"><h2>${nm(t)}</h2>${s.jail[t] ? '<p class="g">Hit 5 to get out</p>' : '<p class="g">Go for it</p><p class="r">Avoid</p><p class="m">✓ Yours</p><p class="n">●○○ Hits to buy</p><p class="b">? Chance card</p>'}${btn('tyboard', 'Close', 'white')}</div></div>`;
 }
 function tycoonScreen() {
   const t = s.turn, n = s.players.length, col = (p) => LINES[s.players[p]], done = tyDone(), locked = done || !!s.toffer;
@@ -5534,7 +5540,7 @@ function tycoonScreen() {
   const squares = Array.from({ length: 20 }, (_, pos) => {
     const num = pos || 20, [r, c] = cell(pos), at = `style="grid-area:${r}/${c};`, lock = off(locked);
     if (num === 20) return btn('tyhit:20', '', 'sq special passgo', at + `" aria-label="Pass Go, 20. Collect ${gbp(TY_GO[0])}" ${lock}`);
-    if (num === TY_JAIL) return btn('tyhit:5', `<span class="ride">JAIL</span><span class="no">5</span><span class="cost">5 to get out</span><span class="who">${s.players.map((_, i) => s.jail[i] && !s.gone[i] ? `<i style="--c:${col(i)}"></i>` : '').join('')}</span>`, 'sq special jail', at + `" ${lock}`);
+    if (num === TY_JAIL) return btn('tyhit:5', `<span class="who">${s.players.map((_, i) => s.jail[i] && !s.gone[i] ? `<i style="--c:${col(i)}"></i>` : '').join('')}</span>`, 'sq special jail', at + `" aria-label="Jail, 5. Hit a 5 to get out" ${lock}`);
     const { park, ride } = TY_RIDE[num], o = s.own[num];
     const homes = !o || !o.h ? '' : `<span class="homes">${o.h === 5 ? '<i class="hotel"></i>' : '<i></i>'.repeat(o.h)}</span>`;
     return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="sr">${o ? `Owned by ${nm(o.p)}. Rent ${gbp(tyRent(num))}` : `Price ${gbp(park.price)}`}</span>${homes}${o ? '' : tyDots(num)}`,
@@ -5546,7 +5552,7 @@ function tycoonScreen() {
   const acts = s.toffer ? ''
     : (done ? '' : btn('tyhit:25', '25', 'line') + btn('tyhit:50', '50', 'line') + btn('tyhit:0', 'Miss', 'line')) + (last ? btn('tynext', 'See the winner', done ? 'yellow' : 'white') : btn('tynext', 'Next', 'tynextp' + (done ? ' ready' : ''), `style="--c:${col(next)}" aria-label="Next: ${nm(next)}"`));
   const cards = s.players.map((_, i) => i).sort((a, b) => s.gone[a] - s.gone[b]).map((i) => `<div data-p="${i}" class="typ${i === t ? ' on' : ''}${s.gone[i] ? ' out' : ''}" style="--c:${col(i)}"><div><span>${nm(i)} <em>${s.gone[i] ? 'Out' : s.jail[i] ? 'Jail' : ''}</em></span><b>${gbp(s.cash[i])}</b></div></div>`).join('');
-  return `<div class="typark"><div class="ty"><div class="tyboard">${squares}<div class="tymid"><h1>${nm(t)}</h1>${done && !s.toffer ? '' : `<div class="kinds">${kinds}</div>`}${darts}${done && !s.toffer ? tySummary() : `<p class="tysay">${s.toffer ? '' : s.tsay}</p>${s.toffer ? '' : `<div class="key">${btn('tyboard', 'Dartboard', 'line')}</div>`}`}<div class="tybtns">${acts}</div></div></div>
+  return `<div class="typark${s.jail[t] ? ' injail' : ''}"><div class="ty"><div class="tyboard">${squares}<div class="tymid"><h1>${nm(t)}</h1>${done && !s.toffer ? '' : `<div class="kinds">${kinds}</div>`}${darts}${done && !s.toffer ? tySummary() : `<p class="tysay">${s.toffer ? '' : s.tsay}</p>${s.toffer ? '' : `<div class="key">${btn('tyboard', 'Dartboard', 'line')}</div>`}`}<div class="tybtns">${acts}</div></div></div>
     <div class="tyside"><div class="tytools">${btn('leave', 'Menu', 'line')}${btn('undo', 'Undo', 'line', off(!s.log.length))}${btn('view:tyend', 'Finish', 'line', off(!!s.toffer))}</div>${cards}</div></div>${s.toffer ? tyDeed() : s.peek ? tyPeekCard(s.peek) : s.tboard ? tyBoardView() : ''}</div>`;
 }
 
