@@ -1821,7 +1821,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.56', BUILT = 'Jan 2, 2027, 9:57 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.57', BUILT = 'Jan 2, 2027, 9:58 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
 const SWEEP_LOOK = 'board';   // Clean Sweep main screen: 'board' (dartboard) or 'grid' (the original number grid, kept but not used)
@@ -2118,10 +2118,17 @@ function progress501(g, colors) {
   // once either player is below 100, a second small chart follows the run-in from 100
   let finish = '';
   if (ends.some(([, v]) => v < 100)) {
-    const low = lines.map((l) => l.filter(([, v]) => v <= 100));
+    // each line starts where it crosses 100, so the first dart under 100 already draws one
+    const low = lines.map((l) => {
+      const k = l.findIndex(([, v]) => v <= 100);
+      if (k < 0) return [];
+      const [[d0, v0], [d1, v1]] = [l[k - 1], l[k]];
+      return [[d0 + (d1 - d0) * (v0 - 100) / (v0 - v1), 100, true], ...l.slice(k)];
+    });
     const from = Math.min(...low.filter((l) => l.length).map((l) => l[0][0])), to = Math.max(from + 9, ...ends.map(([d]) => d));
     const fx = (d) => 100 * (d - from) / (to - from), fy = (v) => 100 - v;
-    finish = `<div class="chart fin100" role="img" aria-label="Run-in from 100"><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="g" d="M0 0H100M0 50H100M0 100H100"/>${low.map((l, i) => l.length ? `<path class="l" stroke="${colors[i]}" d="M${l.map(([d, v]) => fx(d) + ' ' + fy(v)).join('L')}"/>` : '').join('')}</svg>${low.map((l, i) => l.map(([d, v], k) => `<i class="dot${fresh[i] && k === l.length - 1 ? ' pop' : ''}" style="left:${fx(d)}%;top:${fy(v)}%;background:${colors[i]}"></i>`).join('')).join('')}${[100, 50, 0].map((v) => `<b class="yl" style="top:${fy(v)}%">${v}</b>`).join('')}</div></div>`;
+    const run = (pts, i) => `<path class="l" stroke="${colors[i]}" d="M${pts.map(([d, v]) => fx(d) + ' ' + fy(v)).join('L')}"/>`;
+    finish = `<div class="chart fin100" role="img" aria-label="Run-in from 100"><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="g" d="M0 0H100M0 50H100M0 100H100"/>${low.map((l, i) => l.length ? run(fresh[i] ? l.slice(0, -1) : l, i) : '').join('')}</svg>${low.map((l, i) => fresh[i] && l.length ? `<svg class="new" style="--from:${fx(l[l.length - 2][0])}%" viewBox="0 0 100 100" preserveAspectRatio="none">${run(l.slice(-2), i)}</svg>` : '').join('')}${low.map((l, i) => l.map(([d, v, cross], k) => cross ? '' : `<i class="dot${fresh[i] && k === l.length - 1 ? ' pop' : ''}" style="left:${fx(d)}%;top:${fy(v)}%;background:${colors[i]}"></i>`).join('')).join('')}${[100, 50, 0].map((v) => `<b class="yl" style="top:${fy(v)}%">${v}</b>`).join('')}</div></div>`;
   }
   return `<div class="prog"><div class="chart" role="img" aria-label="${who.map((p, i) => `${nm(p)} ${ends[i][1]} left`).join(', ')}"><div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="g" d="${grid}"/>${draw}</svg>${news}${dots}${labels}</div></div>${finish}</div>`;
 }
