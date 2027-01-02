@@ -1754,7 +1754,6 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboard .sq .part.d1,.tyboard .sq .part.d3{top:calc(var(--u)*60)}
 .tyboard .sq .part b{font-size:calc(var(--u)*20)}
 .tyboard .sq .part{border-radius:calc(var(--u)*6);background:var(--c)}.tyboard .sq .part b{border-radius:calc(var(--u)*4)}
-.tyboard .sq.special.passgo{background:#0F3B3A url('tycoon/passgo.webp') center/cover}
 .key{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);margin:0}
 .key button{font-size:calc(var(--u)*36);padding:calc(var(--u)*10) calc(var(--u)*40);min-height:0}
 /* narrow player boxes, so the board gets the width */
@@ -1765,9 +1764,16 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboard .sq:not(.special) .no{font-size:calc(var(--u)*50);margin-top:calc(var(--u)*2)}
 .tyboard .sq:not(.special) .ride{font-size:calc(var(--u)*23);line-height:.95}
 /* houses on owned squares */
-.tyboard .sq.special.jail{background:#101A38 url('tycoon/jail.webp') center/cover}
 .tyboard .sq.special.jail .who i{width:calc(var(--u)*30);height:calc(var(--u)*30);border:calc(var(--u)*3) solid #fff}
 .tyboard .sq.special.jail .who{flex-direction:row}
+/* Pass Go and Jail: cream cards with a top bar, the same as the rides */
+.tyboard .sq.special{justify-content:space-between;gap:0;padding:0 0 calc(var(--u)*6);--pc:#1B7F3B;background:#BFF0C9}
+.tyboard .sq.special.jail{--pc:#2A2D31;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--u)*19),#b9b2a2 calc(var(--u)*19) calc(var(--u)*25)) center/100% 100%,#F4EFE2}
+.tyboard .sq.special .no,.tyboard .sq.special .ride{position:relative;text-shadow:0 0 6px #fff,0 0 6px #fff,0 0 3px #fff}
+.tyboard .sq.special .ride{font-size:calc(var(--u)*22)}
+.tyboard .sq.special.jail .who{left:calc(var(--u)*4);bottom:auto;top:calc(var(--u)*30);flex:none;flex-direction:column;isolation:auto}
+.tyboard .sq.special.jail .who::before{content:none}
+.tyboard .sq.special.passgo .no::before,.tyboard .sq.special.passgo .no::after{content:'$';font-size:.62em;color:#1B7F3B;margin:0 calc(var(--u)*8)}
 .typark .tymid .tysay{font-size:calc(var(--u)*34);line-height:1.1}
 /* one house, with how many inside */
 .tyboard .sq .homes{position:absolute;right:calc(var(--u)*4);top:calc(var(--u)*29);width:calc(var(--u)*29);height:calc(var(--u)*31);display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(var(--u)*3);box-sizing:border-box;font-size:calc(var(--u)*19);font-weight:800;line-height:1;color:#fff;text-shadow:0 1px 2px #000c;filter:drop-shadow(0 0 2px #fff);isolation:isolate}
@@ -1819,7 +1825,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.54', BUILT = 'Jan 2, 2027, 9:20 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.55', BUILT = 'Jan 2, 2027, 9:20 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -5554,8 +5560,8 @@ function tycoonScreen() {
   const cell = (pos) => pos <= 5 ? [6 - pos, 1] : pos <= 10 ? [1, pos - 4] : pos <= 15 ? [pos - 9, 6] : [6, 21 - pos];
   const squares = Array.from({ length: 20 }, (_, pos) => {
     const num = pos || 20, [r, c] = cell(pos), at = `style="grid-area:${r}/${c};`, lock = off(locked);
-    if (num === 20) return btn('tyhit:20', '', 'sq special passgo', at + `" aria-label="Pass Go, 20. Collect ${gbp(TY_GO[0])}" ${lock}`);
-    if (num === TY_JAIL) return btn('tyhit:5', `<span class="who">${s.players.map((_, i) => s.jail[i] && !s.gone[i] ? `<i style="--c:${col(i)}"></i>` : '').join('')}</span>`, 'sq special jail', at + `" aria-label="Jail, 5. Hit a 5 to get out" ${lock}`);
+    if (num === 20) return btn('tyhit:20', `<span class="band">Pass Go</span><span class="no">20</span><span class="ride">Collect ${gbp(TY_GO[0])}</span>`, 'sq special passgo', at + `" aria-label="Pass Go, 20. Collect ${gbp(TY_GO[0])}" ${lock}`);
+    if (num === TY_JAIL) return btn('tyhit:5', `<span class="band">Jail</span><span class="no">5</span><span class="ride">Get out</span><span class="who">${s.players.map((_, i) => s.jail[i] && !s.gone[i] ? `<i style="--c:${col(i)}"></i>` : '').join('')}</span>`, 'sq special jail', at + `" aria-label="Jail, 5. Hit a 5 to get out" ${lock}`);
     const { park, ride } = TY_RIDE[num], o = s.own[num];
     const homes = !o || !o.h ? '' : `<span class="homes${o.h === 5 ? ' hotel' : ''}" role="img" aria-label="${o.h === 5 ? 'Hotel' : o.h === 1 ? '1 house' : o.h + ' houses'}">${o.h === 5 ? '' : o.h}</span>`;
     return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="sr">${o ? `Owned by ${nm(o.p)}. Rent ${gbp(tyRent(num))}` : `Price ${gbp(park.price)}`}</span>${homes}${o ? '' : tyDots(num)}`,
