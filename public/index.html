@@ -1774,7 +1774,6 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboardview .dark .bed{fill:#121214}.tyboardview .pale .bed{fill:#F4E0B4}
 .tyboardview .dark .ring{fill:#EC151D}.tyboardview .pale .ring{fill:#0C9C33}
 .tyboardview text{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#000B;stroke-width:5px}
-.tyboardview .pip{fill:#fff;stroke:#111;stroke-width:4}.tyboardview .pip.got{fill:var(--me)}
 .tyboardview .bull{fill:#0C9C33;stroke:#D9DCE0;stroke-width:3}.tyboardview .bull.in{fill:#EC151D}
 .tyboardview text.q{font-size:28px}
 .tyboardview .num{font-size:56px;stroke:none}
@@ -1791,6 +1790,8 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboard .sq .homes.hotel::before{clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -18 28 35'%3E%3Cpath fill='%23D62828' d='M-13 16V-11H-8V-17H8V-11H13V16Z'/%3E%3Cpath fill='%23fff' d='M-9-7h5v5h-5zM4-7h5v5H4zM-9 2h5v5h-5zM4 2h5v5H4zM-3 7h6v9h-6z'/%3E%3C/svg%3E") center bottom/contain no-repeat}
 .tyboardview .win{fill:#fff}
 .tyboardview text.inhouse{font-size:30px}
+.tyboardview .pip{fill:var(--me);stroke:#fff;stroke-width:4}
+.tyboardview text.mine{font-size:40px}
 </style>
 </head>
 <body>
@@ -1800,7 +1801,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.36', BUILT = 'Jan 1, 2027, 7:36 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.37', BUILT = 'Jan 1, 2027, 7:40 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -5516,7 +5517,7 @@ function tyBoardView() {
     else if (n === 20) extra = word(228, d, '$', 'cash');
     else if (!o) {
       const got = s.hits[n]?.[t] || 0;
-      extra = [0, 1, 2].map((k) => { const [x, y] = xy(200 + k * 28, d); return `<circle class="pip${k < got ? ' got' : ''}" cx="${x}" cy="${y}" r="11"/>`; }).join('');
+      if (got) { const [x, y] = xy(224, d); extra = `<circle class="pip" cx="${x}" cy="${y}" r="29"/>${word(224, d, got, 'mine')}`; }
       said.push(`${n} needs ${TY_NEED - got}`);
     } else if (mine) {
       extra = house(220, d, o.h) + (mark === 'go' && o.h < 5 ? word(112, d, '+', 'tick') : '');
