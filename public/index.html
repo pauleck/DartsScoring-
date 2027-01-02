@@ -1753,6 +1753,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboard .sq .part{width:calc(var(--u)*29);height:calc(var(--u)*29);top:calc(var(--u)*30)}
 .tyboard .sq .part.d1,.tyboard .sq .part.d3{top:calc(var(--u)*60)}
 .tyboard .sq .part b{font-size:calc(var(--u)*20)}
+.tyboard .sq .part{border-radius:calc(var(--u)*6);background:var(--c)}.tyboard .sq .part b{border-radius:calc(var(--u)*4)}
 .tyboard .sq.special.passgo{background:#0F3B3A url('tycoon/passgo.webp') center/cover}
 .key{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);margin:0}
 .key button{font-size:calc(var(--u)*36);padding:calc(var(--u)*10) calc(var(--u)*40);min-height:0}
@@ -1818,7 +1819,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.53', BUILT = 'Jan 2, 2027, 8:21 AM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.54', BUILT = 'Jan 2, 2027, 9:20 AM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
