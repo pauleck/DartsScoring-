@@ -1428,17 +1428,29 @@ button:disabled .new{background:var(--yel)}
 .deed .built i.hotel{width:calc(var(--u)*66);background:#C62828}
 .deed .duelneed+.buyer+.deedbtns button{height:calc(var(--u)*120)}
 .deed .duelneed{font-size:calc(var(--u)*46);font-weight:700}.deed .duelneed b{display:block;font-size:calc(var(--u)*96);line-height:1;color:#C62828}
-.deed.tyduel{width:calc(var(--u)*940)}
-.tyduel h2{font-size:calc(var(--u)*52)}
-.tyduel .deedbtns{grid-template-columns:1fr 2fr}
-.tyduel .sides{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:calc(var(--u)*16)}.tyduel em{align-self:center;font-size:calc(var(--u)*46);font-weight:800}
-.tyduel .side{display:flex;flex-direction:column;gap:calc(var(--u)*8);padding:calc(var(--u)*10);border:calc(var(--u)*4) solid #141414;border-radius:calc(var(--u)*18);background:var(--c)}
-.tyduel .who{display:flex;justify-content:center;align-items:baseline;gap:calc(var(--u)*16);color:#fff;text-shadow:0 2px 3px #000a}
-.tyduel .who small{font-size:calc(var(--u)*28)}.tyduel .who strong{font-size:calc(var(--u)*46)}
-.tyduel output{display:block;background:#fff;color:#141414;border-radius:calc(var(--u)*12);font-size:calc(var(--u)*76);font-weight:800;line-height:1.15;text-align:center}
-.tyduel .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*6)}
-.tyduel button{height:calc(var(--u)*76);font-size:calc(var(--u)*42)}
-.tyduel button.line{background:#2A2D31;color:#fff}
+.deed.tyduel{width:calc(var(--u)*940);max-height:none;overflow:visible;gap:calc(var(--u)*8);padding:calc(var(--u)*12) calc(var(--u)*26) calc(var(--u)*14);border-radius:calc(var(--u)*30);border:calc(var(--u)*4) solid transparent;color:#fff;text-align:center;
+  background:linear-gradient(#27316a,#131a3d) padding-box,linear-gradient(100deg,#B56BFF,#5CF0E0) border-box;box-shadow:0 0 calc(var(--u)*50) #7B4DFF88}
+.tyduel header{background:none;border:0;padding:0;margin:0;color:#fff}
+.tyduel h2{margin:0;font-size:calc(var(--u)*60);line-height:1.1;font-weight:800;text-transform:uppercase;color:#FFD36B;text-shadow:0 3px 0 #7A4B00,0 4px 10px #000}
+.tyduel .terms{margin:0;font-size:calc(var(--u)*32);font-weight:700;line-height:1.2}.tyduel .terms b{color:#FFC94D}
+.tyduel .ribbon{align-self:center;min-width:calc(var(--u)*580);margin:0;padding:calc(var(--u)*4) calc(var(--u)*60);font-size:calc(var(--u)*40);font-weight:800;line-height:1.25;background:linear-gradient(#9B4BE0,#5B1E9E);border-block:calc(var(--u)*3) solid #FFD36B;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.tyduel .sides{display:grid;grid-template-columns:1fr calc(var(--u)*80) 1fr;align-items:stretch;margin-top:calc(var(--u)*14)}
+.tyduel .side{position:relative;display:flex;flex-direction:column;gap:calc(var(--u)*8);padding:calc(var(--u)*22) calc(var(--u)*14) calc(var(--u)*14);border:calc(var(--u)*3) solid color-mix(in srgb,var(--c),#fff 45%);border-radius:calc(var(--u)*20);
+  background:linear-gradient(color-mix(in srgb,var(--c),#000 20%),color-mix(in srgb,var(--c),#000 55%))}
+.tyduel .tab{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);white-space:nowrap;padding:calc(var(--u)*2) calc(var(--u)*22);font-size:calc(var(--u)*25);font-weight:700;border-radius:calc(var(--u)*10);background:color-mix(in srgb,var(--c),#000 35%);border:calc(var(--u)*2) solid color-mix(in srgb,var(--c),#fff 45%)}
+.tyduel .dwho{display:flex;align-items:center;gap:calc(var(--u)*16);text-align:left;text-shadow:0 2px 3px #000a}
+.tyduel .dwho img{width:calc(var(--u)*84);height:calc(var(--u)*84);border-radius:50%;object-fit:cover;object-position:top;background:color-mix(in srgb,var(--c),#fff 35%);border:calc(var(--u)*3) solid #FFE3A0}
+.tyduel .dwho strong{display:block;font-size:calc(var(--u)*42);line-height:1.05}.tyduel .dwho span{font-size:calc(var(--u)*27)}.tyduel .dwho b{color:#FFD36B}
+.tyduel output{display:block;background:linear-gradient(#fff,color-mix(in srgb,var(--c),#fff 80%));color:#1B2240;border-radius:calc(var(--u)*14);font-size:calc(var(--u)*64);font-weight:800;line-height:calc(var(--u)*82);text-align:center;box-shadow:inset 0 3px 8px #0005}
+.tyduel .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*8)}
+.tyduel button{height:calc(var(--u)*66);font-size:calc(var(--u)*40);border-radius:calc(var(--u)*14)}
+.tyduel .pad button{background:linear-gradient(color-mix(in srgb,var(--c),#000 35%),color-mix(in srgb,var(--c),#000 62%));color:#fff;border:calc(var(--u)*2) solid color-mix(in srgb,var(--c),#fff 40%);box-shadow:0 3px 0 #0006}
+.tyduel .vs{align-self:center;justify-self:center;position:relative;display:grid;place-items:center;width:calc(var(--u)*80);height:calc(var(--u)*150)}
+.tyduel .vs svg{position:absolute;inset:0;width:100%;height:100%}
+.tyduel .vs em{position:relative;font-size:calc(var(--u)*60);font-weight:900;color:#FFD84A;text-shadow:0 3px 0 #7A4B00,0 0 calc(var(--u)*20) #FF9A3D}
+.tyduel .deedbtns{display:grid;grid-template-columns:1fr 2fr;gap:calc(var(--u)*18)}
+.tyduel .deedbtns button{height:calc(var(--u)*72)}
+.tyduel .deedbtns button.line{background:linear-gradient(#3A4478,#232B55);color:#fff;border:calc(var(--u)*3) solid #8D9AD6}
 
 .deed.luck{text-align:center;align-items:stretch}
 .deed.luck.chance{background:#FFE1B8}.deed.luck.chest{background:#CDE8FF}
@@ -1524,9 +1536,6 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .stake div{display:flex;flex-direction:column;padding:calc(var(--u)*8);border-radius:calc(var(--u)*14);color:#fff;font-size:calc(var(--u)*24)}
 .stake .win{background:#1B7F3B}.stake .lose{background:#B71C1C}.stake b{font-size:calc(var(--u)*52);line-height:1}
 .tydeed.arena{background:radial-gradient(circle at 50% 45%,#5A1030ee,#05070Ff6 70%)}
-.arena .deed{box-shadow:0 0 0 calc(var(--u)*6) #FFD84A,0 0 calc(var(--u)*70) #FF3D6E;background:#11162A;color:#fff}
-.arena .side .who span{font-size:calc(var(--u)*24)}
-.arena .sides>em{color:#FFD84A;text-shadow:0 0 calc(var(--u)*20) #FF3D6E;animation:vs .8s ease-in-out infinite}
 @keyframes vs{50%{transform:scale(1.4) rotate(-8deg)}}
 .arena.enter .side.first{animation:fromleft .6s cubic-bezier(.3,1.5,.5,1) both}
 .arena.enter .side.second{animation:fromright .6s cubic-bezier(.3,1.5,.5,1) both}
@@ -1809,7 +1818,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.51', BUILT = 'Jan 1, 2027, 8:11 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.52', BUILT = 'Jan 1, 2027, 11:09 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -5477,14 +5486,18 @@ function tyDuel() {
   const offer = s.toffer, { park, ride } = TY_RIDE[offer.n], owner = s.own[offer.n].p, t = s.turn, b = offer.typed[1];
   const side = (p, k, what) => {
     const key = (v, label) => btn(`tyd:${k}.${v}`, label, 'line', `aria-label="${nm(p)} ${v === 'del' ? 'delete' : v}"`);
-    return `<div class="side ${k ? 'first' : 'second'}" style="--c:${LINES[s.players[p]]}"><div class="who"><small>${what}</small><strong>${nm(p)}</strong><span>has ${gbp(s.cash[p])}</span></div><output>${offer.typed[k] || '–'}</output>
+    const name = nm(p), art = `pick-${FAMILY[s.players[p]].toLowerCase()}.webp`;
+    return `<div class="side ${k ? 'first' : 'second'}" style="--c:${LINES[s.players[p]]}"><span class="tab">${what}</span><div class="dwho"><img src="${art}" alt=""><div><strong>${name}</strong><span>has <b>${gbp(s.cash[p])}</b></span></div></div><output>${offer.typed[k] || '–'}</output>
       <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => key(n, n)).join('')}${key('del', '⌫')}${key(0, 0)}</div></div>`;
   };
   const head = b === '' ? `${nm(t)} throws first` : Number(b) < park.beat ? `${nm(t)} is short of ${park.beat}` : `${nm(owner)} needs ${Number(b) - park.beat + 1} to keep it`;
-  return `<div class="tydeed arena"><div class="deed tyduel" role="dialog" aria-label="Duel for ${ride}" style="--pc:${park.col}">
-    <header><small>Duel for ${ride} · win: pay ${gbp(park.price)} · lose: pay ${gbp(tyDuelRent(offer.n))}</small><h2>${head}</h2></header>
-    <div class="sides">${side(t, 1, `Must win by ${park.beat}`)}<em>VS</em>${side(owner, 0, 'Owner, throws second')}</div>
-    <div class="deedbtns">${btn('undo', 'Undo', 'line')}${btn('tydgo', 'Submit scores', 'yellow', off(offer.typed.includes('')))}</div></div></div>`;
+  const dart = '<path d="M-3-62 0-76 3-62V-40h-6z" fill="#E8ECF5"/><rect x="-5" y="-40" width="10" height="80" rx="4" fill="#C8902A"/><path d="M0 40 14 56 12 74 0 62-12 74-14 56z" fill="#FFD36B"/>';
+  return `<div class="tydeed arena"><div class="deed tyduel" role="dialog" aria-label="Duel for ${ride}">
+    <header><h2>Duel for ${ride}</h2></header>
+    <p class="terms">WIN: <b>PAY ${gbp(park.price)}</b> · LOSE: <b>PAY ${gbp(tyDuelRent(offer.n))}</b></p>
+    <p class="ribbon">${head}</p>
+    <div class="sides">${side(t, 1, `Must win by ${park.beat}`)}<div class="vs"><svg viewBox="-40 -80 80 160" aria-hidden="true"><g transform="rotate(28)">${dart}</g><g transform="rotate(-28)">${dart}</g></svg><em>VS</em></div>${side(owner, 0, 'Owner, throws second')}</div>
+    <div class="deedbtns">${btn('undo', '↶ Undo', 'line')}${btn('tydgo', 'Submit scores', 'yellow', off(offer.typed.includes('')))}</div></div></div>`;
 }
 // what this turn did, and what it came to
 function tySummary() {
