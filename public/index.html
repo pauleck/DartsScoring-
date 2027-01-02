@@ -1355,9 +1355,6 @@ button:disabled .new{background:var(--yel)}
 .sq .no{font-size:calc(var(--u)*46);line-height:.85}
 .sq .ride{font-size:calc(var(--u)*19);font-weight:700;padding:0 calc(var(--u)*3);line-height:.95}
 .sq .cost{font-size:calc(var(--u)*18);font-weight:600;white-space:nowrap}
-.sq .homes{position:absolute;right:calc(var(--u)*7);top:calc(var(--u)*27);display:flex;flex-direction:column;gap:calc(var(--u)*3)}
-.sq .homes i{width:calc(var(--u)*13);height:calc(var(--u)*13);background:#168A3E;border:calc(var(--u)*2) solid #fff;border-radius:2px}
-.sq .homes i.hotel{width:calc(var(--u)*18);height:calc(var(--u)*24);background:#D62828}
 .sq.special{background:#FFD500;justify-content:center;gap:calc(var(--u)*3);padding:0}
 .sq .who{position:absolute;left:calc(var(--u)*6);bottom:calc(var(--u)*5);display:flex;gap:2px}
 .sq .who i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:var(--c);border:2px solid #111}
@@ -1739,7 +1736,6 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboard .sq.go:not(.owned):not(.special){background:#BFF0C9}
 .tyboard .sq.owned:not(.avoid){background:var(--oc);color:#fff}
 .tyboard .sq.owned:not(.avoid) .no,.tyboard .sq.owned:not(.avoid) .ride{text-shadow:0 1px 4px #000b}
-.tyboard .sq.owned:not(.avoid)::after{content:'✓';position:absolute;top:calc(var(--u)*24);left:calc(var(--u)*8);font-size:calc(var(--u)*34);font-weight:800;text-shadow:0 1px 4px #000b}
 .tyboard .sq.owned.avoid{background:#C9CBD2}
 .tyboard .sq.owned.avoid>*:not(.part):not(.sr){opacity:.4}
 .tyboard .sq.owned.avoid::before{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*11);background:var(--oc)}
@@ -1762,7 +1758,6 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboardview .dark .ring{fill:#EC151D}.tyboardview .pale .ring{fill:#0C9C33}
 .tyboardview text{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#000B;stroke-width:5px}
 .tyboardview .pip{fill:#fff;stroke:#111;stroke-width:4}.tyboardview .pip.got{fill:var(--me)}
-.tyboardview .house{fill:#168A3E;stroke:#fff;stroke-width:3}.tyboardview .hotel{fill:#D62828;stroke:#fff;stroke-width:2}
 .tyboardview .bull{fill:#0C9C33;stroke:#D9DCE0;stroke-width:3}.tyboardview .bull.in{fill:#EC151D}
 .tyboardview text.q{font-size:28px}
 .tyboardview .side{display:flex;flex-direction:column;gap:calc(var(--u)*16);width:calc(var(--u)*320);flex:none;text-align:center}
@@ -1777,9 +1772,6 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboard .sq:not(.special) .no{font-size:calc(var(--u)*50);margin-top:calc(var(--u)*2)}
 .tyboard .sq:not(.special) .ride{font-size:calc(var(--u)*23);line-height:.95}
 /* houses on owned squares */
-.tyboard .sq .homes{top:calc(var(--u)*30);right:calc(var(--u)*6);gap:calc(var(--u)*2)}
-.tyboard .sq .homes i{width:calc(var(--u)*22);height:calc(var(--u)*21);border:0;border-radius:0;background:#0E7A34;clip-path:polygon(50% 0,100% 42%,88% 42%,88% 100%,12% 100%,12% 42%,0 42%);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff)}
-.tyboard .sq .homes i.hotel{width:calc(var(--u)*32);height:calc(var(--u)*34);background:#D62828}
 .tyboard .sq.special.jail{background:#101A38 url('tycoon/jail.webp') center/cover}
 .tyboard .sq.special.jail .who i{width:calc(var(--u)*30);height:calc(var(--u)*30);border:calc(var(--u)*3) solid #fff}
 .tyboard .sq.special.jail .who{flex-direction:row}
@@ -1802,6 +1794,12 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 .tyboardview .side p b{min-width:calc(var(--u)*70);text-align:center}
 .tyboardview .side p .cash{color:#FFD500;font-size:calc(var(--u)*34)}.tyboardview .side p .hs{color:#22B355;font-size:calc(var(--u)*40);line-height:.8}
 .tyboardview .side p.blk{background:#000;border:2px solid #555;justify-content:center}
+/* one house, with how many inside */
+.tyboard .sq .homes{position:absolute;right:calc(var(--u)*5);top:calc(var(--u)*27);width:calc(var(--u)*44);height:calc(var(--u)*46);display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(var(--u)*3);box-sizing:border-box;font-size:calc(var(--u)*27);font-weight:800;color:#fff;text-shadow:0 1px 2px #000c;filter:drop-shadow(0 0 2px #fff);isolation:isolate}
+.tyboard .sq .homes::before{content:'';position:absolute;inset:0;z-index:-1;background:#0E7A34;clip-path:polygon(50% 0,100% 42%,90% 42%,90% 100%,10% 100%,10% 42%,0 42%)}
+.tyboard .sq .homes.hotel::before{background:#D62828}
+.tyboardview .house{fill:#168A3E;stroke:#fff;stroke-width:1.4}.tyboardview .hotel{fill:#D62828;stroke:#fff;stroke-width:1.4}
+.tyboardview text.inhouse{font-size:40px;stroke:none}
 </style>
 </head>
 <body>
@@ -1811,7 +1809,7 @@ body:has(.tyfin) #sky{background:#0D1628 url(tycoon-bg.jpg) center bottom/cover 
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 {
-const VERSION = '26.32', BUILT = 'Jan 1, 2027, 7:21 PM';   // set by scripts/version.mjs, never by hand
+const VERSION = '26.33', BUILT = 'Jan 1, 2027, 7:23 PM';   // set by scripts/version.mjs, never by hand
 const FAMILY = ['Paul', 'Keelie', 'Aaron', 'Karis'];
 const ICON_PEOPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><circle cx="4.8" cy="9.5" r="2.5"/><circle cx="19.2" cy="9.5" r="2.5"/><path d="M5.5 20c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6zM0 18.5c0-3 2-5 4.8-5 .8 0 1.500.2 2.1.5-1.6 1.200-2.6 2.700-2.9 4.500zM24 18.5c0-3-2-5-4.8-5-.8 0-1.5.2-2.100.5 1.600 1.200 2.600 2.700 2.900 4.500z"/></svg>';
 const LINES = ['#338ced', '#e76624', '#00a888', '#d28e05'];   // graph color for each of FAMILY, always the same person
@@ -5515,7 +5513,7 @@ function tyBoardView() {
   const pt = (rad, deg) => xy(rad, deg).join(' ');
   const seg = (r0, r1, d) => `M${pt(r0, d - 9)}L${pt(r1, d - 9)}A${r1} ${r1} 0 0 1 ${pt(r1, d + 9)}L${pt(r0, d + 9)}A${r0} ${r0} 0 0 0 ${pt(r0, d - 9)}Z`;
   const word = (rad, d, text, cls) => { const [x, y] = xy(rad, d); return `<text class="${cls}" x="${x}" y="${y}">${text}</text>`; };
-  const house = (rad, deg, hotel) => { const [x, y] = xy(rad, deg), k = hotel ? 1.6 : 1; return `<path class="${hotel ? 'hotel' : 'house'}" transform="translate(${x} ${y}) scale(${k})" d="M-14 -2L0 -15L14 -2H10V13H-10V-2Z"/>`; };
+  const house = (rad, deg, count) => { const [x, y] = xy(rad, deg); return `<path class="${count === 5 ? 'hotel' : 'house'}" transform="translate(${x} ${y}) scale(2.3)" d="M-14 -2L0 -16L14 -2H11V14H-11V-2Z"/><text class="inhouse" x="${x}" y="${y + 6}">${count === 5 ? 'H' : count}</text>`; };
   const said = [];
   const wedges = RING.map((n, i) => {
     const o = s.own[n], mine = o?.p === t, mark = tyMark(n), d = i * 18;
@@ -5528,14 +5526,14 @@ function tyBoardView() {
       extra = [0, 1, 2].map((k) => { const [x, y] = xy(200 + k * 28, d); return `<circle class="pip${k < got ? ' got' : ''}" cx="${x}" cy="${y}" r="11"/>`; }).join('');
       said.push(`${n} needs ${TY_NEED - got}`);
     } else if (mine) {
-      extra = word(122, d, '✓', 'tick') + (mark === 'go' && o.h < 5 ? word(82, d, '+', 'tick') : '') + (o.h === 5 ? house(226, d, true) : Array.from({ length: o.h }, (_, k) => house(k < 2 ? 248 : 206, d + (k % 2 ? 4.3 : -4.3))).join(''));
+      extra = house(220, d, o.h) + (mark === 'go' && o.h < 5 ? word(112, d, '+', 'tick') : '');
       said.push(`${n} yours, ${o.h === 5 ? 'hotel' : o.h + ' houses'}`);
     }
     return `<g class="${bad ? 'bad' : i % 2 ? 'pale' : 'dark'}"><path class="bed" d="${seg(46, 160, d)}"/><path class="ring" d="${seg(160, 186, d)}"/><path class="bed" d="${seg(186, 268, d)}"/><path class="ring" d="${seg(268, 296, d)}"/>${extra}${word(343, d, n, 'num')}</g>`;
   }).join('');
   return `<div class="tyboardview" style="--me:${LINES[s.players[t]]}">
     <svg viewBox="-392 -392 784 784" role="img" aria-label="${said.join(', ')}"><circle r="390" class="rim"/>${wedges}<circle r="312" class="outer"/><circle r="46" class="bull"/><circle r="22" class="bull in"/><text class="q" y="2">?</text></svg>
-    <div class="side"><h2>${nm(t)}</h2><p><b class="cash">$</b> Pass Go</p><p><b>●○○</b> Hits to buy</p><p><b>✓</b> Yours</p><p><b class="hs">⌂</b> Houses</p><p><b>?</b> Chance card</p><p class="blk">Black: avoid</p>${btn('tyboard', 'Close', 'white')}</div></div>`;
+    <div class="side"><h2>${nm(t)}</h2><p><b class="cash">$</b> Pass Go</p><p><b>●○○</b> Hits to buy</p><p><b class="hs">⌂</b> Yours (houses)</p><p><b>?</b> Chance card</p><p class="blk">Black: avoid</p>${btn('tyboard', 'Close', 'white')}</div></div>`;
 }
 function tycoonScreen() {
   const t = s.turn, n = s.players.length, col = (p) => LINES[s.players[p]], done = tyDone(), locked = done || !!s.toffer;
@@ -5552,7 +5550,7 @@ function tycoonScreen() {
     if (num === 20) return btn('tyhit:20', '', 'sq special passgo', at + `" aria-label="Pass Go, 20. Collect ${gbp(TY_GO[0])}" ${lock}`);
     if (num === TY_JAIL) return btn('tyhit:5', `<span class="who">${s.players.map((_, i) => s.jail[i] && !s.gone[i] ? `<i style="--c:${col(i)}"></i>` : '').join('')}</span>`, 'sq special jail', at + `" aria-label="Jail, 5. Hit a 5 to get out" ${lock}`);
     const { park, ride } = TY_RIDE[num], o = s.own[num];
-    const homes = !o || !o.h ? '' : `<span class="homes">${o.h === 5 ? '<i class="hotel"></i>' : '<i></i>'.repeat(o.h)}</span>`;
+    const homes = !o || !o.h ? '' : `<span class="homes${o.h === 5 ? ' hotel' : ''}" role="img" aria-label="${o.h === 5 ? 'Hotel' : o.h === 1 ? '1 house' : o.h + ' houses'}">${o.h === 5 ? 'H' : o.h}</span>`;
     return btn('tyhit:' + num, `<span class="band">${park.name}</span><span class="no">${num}</span><span class="ride">${ride}</span><span class="sr">${o ? `Owned by ${nm(o.p)}. Rent ${gbp(tyRent(num))}` : `Price ${gbp(park.price)}`}</span>${homes}${o ? '' : tyDots(num)}`,
       'sq' + (o ? ' owned' : '') + (tyMark(num) ? ' ' + tyMark(num) : ''), at + `--pc:${park.col};--me:${col(t)};${o ? `--oc:${col(o.p)}` : ''}" ${lock}`);
   }).join('');
